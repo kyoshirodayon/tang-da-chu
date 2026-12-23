@@ -4,10 +4,10 @@
 <meta name="claude:search" content="横屏手机做饭经营游戏。玩家扮演女厨师汤大厨，切菜、调火候、放调料、摆盘，给客人上菜赚钱，再进货、扩建座位和升级装潢，慢慢解锁西安菜、中华名菜、日料和西餐共 65 道菜。奶油色手绘 Q 版画风，类似开罗经营游戏加做饭模拟器。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="美女汤大厨"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#ecdcbc"><script>window.PWA=1</script><style>@font-face{font-family:"ZCOOL KuaiLe";src:url(assets/font/kuaile.ttf);font-display:block}
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#8f6242"><script>window.PWA=1</script><style>@font-face{font-family:"ZCOOL KuaiLe";src:url(assets/font/kuaile.ttf);font-display:block}
 @font-face{font-family:Yen;src:local("ArialRoundedMTBold"),local("Arial Rounded MT Bold"),local("PingFangSC-Semibold"),local("Helvetica-Bold");unicode-range:U+A5,U+30-39}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{margin:0;height:100vh;overflow:hidden;background:#ecdcbc;overscroll-behavior:none;color-scheme:light}
+html,body{margin:0;height:100vh;overflow:hidden;background:#8f6242;overscroll-behavior:none;color-scheme:light}
 body{font:14px/1.4 Yen,"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;color:#6b4a3a}
 #probe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #app{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -61,8 +61,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
 .at{display:grid;grid-template-columns:repeat(2,auto);gap:0 10px;font-size:12.5px;color:#977862}.at span{display:flex;align-items:center;gap:5px;white-space:nowrap}.at i{width:42px;height:7px;border-radius:4px;background:linear-gradient(90deg,#9db592 var(--v),#e6d6b4 0)}
 
 .aw{vertical-align:middle;display:inline-block;width:auto}.btn .aw{margin:-6px 0}#title h1.pic{-webkit-text-stroke:0;filter:none;top:34px;left:calc(var(--l) + 6px);line-height:0}#title .btn{display:flex;align-items:center;gap:10px}
+/* 竖屏锁定时的时间栏那一条：苹果会按这里的颜色铺底，做成木框 */
+#edge{display:none;position:fixed;top:0;left:0;right:0;z-index:9;background:#8f6242;border-bottom:3px solid #7a5240;pointer-events:none}
 </style></head><body>
-<div id="probe"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
+<div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
 <script>
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
@@ -608,10 +610,10 @@ const RAW=`
 const CUI={xa:'西安味道',cn:'中华名菜',jp:'日本料理',we:'西餐'};
 const REC=RAW.trim().split('\n').map((l,i)=>{const[lv,cu,id,n,ing,st,cond]=l.split('|');const ings=ing.split(',');
   const steps=st.split(';').map(s=>{const a=s.split(' ');switch(a[0]){
-    case'C':return{t:'chop',id:a[1],n:+a[2]};case'S':return{t:'season',id:a[1],v:+a[2]};
+    case'C':return{t:'chop',id:a[1],n:Math.max(3,Math.round(a[2]*.65))};case'S':return{t:'season',id:a[1],v:+a[2]};
     case'K':return{t:'cook',v:a[1],T:+a[2],stir:+a[3]||0,heat:+a[4]||0,c:a[5]?a[5].split(','):ings};
-    case'P':return{t:'pull',n:+a[1]};case'R':return{t:'roll',n:+a[1]};case'W':return{t:'wrap',n:+a[1]};
-    case'T':return{t:'mash',lb:a[1],n:+a[2]};case'L':return{t:'stack',c:a[1].split(',')};case'O':return{t:'spots',n:+a[1]}}});
+    case'P':return{t:'pull',n:Math.min(3,+a[1])};case'R':return{t:'roll',n:Math.min(3,+a[1])};case'W':return{t:'wrap',n:Math.max(4,Math.round(a[1]*.7))};
+    case'T':return{t:'mash',lb:a[1],n:Math.max(5,Math.round(a[2]*.65))};case'L':return{t:'stack',c:a[1].split(',')};case'O':return{t:'spots',n:+a[1]}}});
   steps.unshift({t:'pick'});steps.push({t:'plate'});
   const cost=ings.reduce((s,x)=>s+FOOD[x][1],0);
   const price=Math.round(Math.max(cost*2.1,9+cost*1.1+3.2*Math.pow(1.066,i)*2));
@@ -662,7 +664,7 @@ const TIPS=['提前做好的菜可以放在保温台，饭点就不慌了。','�
 /* ===== 存档 ===== */
 const KEY='tangdachu-v1',$=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
 const fresh=()=>({day:1,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
-  stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1,mach:{},moff:{},help:{},hduty:[],mk:{},easy:1});
+  stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1,mach:{},moff:{},help:{},hduty:[],mk:{},easy:1,calm:0,gifts:0});
 let S=fresh(),hasSave=false;
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;if(!j.mk){S.mk={};for(const i in S.made)S.mk[i]={n:S.made[i],q:.82}}for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
 function save(){try{typeof saveRun=='function'&&mode=='play'&&saveRun();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hasSave=true}
@@ -711,6 +713,7 @@ let VS='';const relayout=()=>{const k=viewSize()+'|'+INS;if(k!=VS){layout();UI&&
 function layout(){let[vw,vh]=viewSize();VS=[vw,vh]+'|'+INS;ROT=vh>vw*1.05&&matchMedia('(pointer:coarse)').matches;if(ROT)[vw,vh]=[vh,vw];
   W=clamp(vw/vh*440,800,1000);SC=Math.min(vw/W,vh/440);const w=W*SC,h=440*SC;offX=(vw-w)/2;offY=(vh-h)/2;
   const sl=ROT?INS[0]:INS[3],sr=ROT?INS[2]:INS[1];
+  {const e=$('#edge'),on=ROT&&ICONED();e.style.display=on?'block':'none';e.style.height=(INS[0]-4)+'px'}
   L=Math.max(14,(sl-offX)/SC);RR=W-Math.max(14,(sr-offX)/SC);
   app.style.cssText=ROT?`width:${vw}px;height:${vh}px;transform:translateX(${vh}px) rotate(90deg)`:`width:${vw}px;height:${vh}px`;
   $('#box').style.cssText=`left:${offX}px;top:${offY}px;width:${w}px;height:${h}px`;
@@ -942,7 +945,7 @@ const soup=r=>r.need.includes('pot'),EV={
 for(const k in EV)if(EV[k].cu){const c=EV[k].cu;EV[k].like=r=>r.cu==c;EV[k].lk=2.6;EV[k].pay=r=>r.cu==c?1.25:1}
 const ev=()=>EV[S.ev]||EV.sun;
 function rollEvent(){if(S.day<2)return'sun';const L=Object.keys(EV).filter(k=>k!=S.ev&&(!EV[k].crew||S.day>3)&&(!EV[k].cu||S.menu.some(i=>R[i].cu==EV[k].cu)));let t=L.reduce((s,k)=>s+EV[k].w,0)*Math.random();for(const k of L){t-=EV[k].w;if(t<0)return k}return'sun'}
-const flow=()=>lerp(.55,1.5,clamp((rating()-1)/3.8,0,1))*(1+(S.decor-1)*.08)*(1+(S.seats-2)*.1)*(1+(S.buzz||0))*([.5,.62,.8,.92][S.menu.length]||1);
+const flow=()=>lerp(.55,1.5,clamp((rating()-1)/3.8,0,1))*(1+(S.decor-1)*.08)*(1+(S.seats-2)*.1)*(1+(S.buzz||0))*(S.calm?.8:1)*([.5,.62,.8,.92][S.menu.length]||1);
 const inRush=()=>{const u=clock/DAY;return u>.05&&u<.2?'午市高峰':u>.65&&u<.84?'晚市高峰':''};
 /* 位置：每张桌子两个座位，左边的朝右坐，右边的朝左坐 */
 const doorX=()=>62,nTab=()=>S.tables,tabX=i=>{const w=(HW()-130)/S.tables;return 124+w*(i+.5)},seatX=k=>tabX(k>>1)+(k%2?52:-52),passX=()=>HW()/2;
@@ -987,7 +990,7 @@ function custStep(dt){
   if(queue.length){const f=free();if(f.length){const c=queue.shift();twin(c,pick(f))}}
   for(let i=cust.length;i--;){const c=cust[i];c.t+=dt;c.sayT-=dt;const sx=c.seat>=0?seatX(c.seat):0;
   if(c.st=='in'){if(to(c,sx,146,150,dt)){c.st='wait';c.t=0;c.x=sx;c.y=176;c.flip=.28}}
-  else if(c.st=='wait'){c.p-=dt*(c.claim?.3:1);const u=c.p/c.pm;c.mood=u>.5?'idle':u>.22?'worry':'angry';c.nag-=dt*(u<.3?2:1);
+  else if(c.st=='wait'){c.p-=dt*(c.claim?.3:1)*(S.calm?.3:1);const u=c.p/c.pm;c.mood=u>.5?'idle':u>.22?'worry':'angry';c.nag-=dt*(u<.3?2:1);
     if(c.chg>0&&!c.claim&&(c.chg-=dt)<=0&&S.menu.length>1&&!jobs.some(j=>j&&j.r==c.r)){const p=c.p;const old=c.r;order(c);c.chg=0;c.p=Math.max(p,c.pm*.6);if(c.r!=old){c.say='等等，还是换成'+c.r.n+'吧！';c.sayT=3}}
     if(c.nag<0){c.nag=rnd(9,15);c.say=pick(u>.35?SAY.nag1:SAY.nag2).replace('{d}',c.r.n);c.sayT=2.6;c.hop=.4;if(u<.35)SFX.angry()}
     if(c.p<=0){c.claim=null;c.mood='angry';c.say=pick(SAY.missed);c.sayT=2.4;const G=gst(c.P.id);G.v++;G.last=1;review(c.P,1,c.say,c.r.id);if(c.tag=='blog'){S.buzz=(S.buzz||0)-.12}today.miss++;SFX.angry();say('呜……有客人气走了','worry');leave(c)}}
@@ -1112,7 +1115,7 @@ function closeShop(){jobs=[];cur=0;crew.forEach(w=>{w.carry=[];w.task=null});zoo
   let wage=0,off=[];for(const i of onDuty().sort((a,b)=>STAFF[a].wage-STAFF[b].wage)){const w=STAFF[i].wage;if(S.coin>=w){S.coin-=w;wage+=w}else{off.push(STAFF[i].n);S.duty=S.duty.filter(x=>x!=i)}}
   for(const i of helpers()){const w=helpInfo(i).wage;if(S.coin>=w){S.coin-=w;wage+=w}else{off.push(PEOPLE[PID[i]].n);S.hduty=S.hduty.filter(x=>x!=i)}}
   const h={d:S.day,inc:today.inc,buy:S.nb||0,wage,n:today.n,g:today.good,b:today.bad,m:today.miss,r:+rating().toFixed(1)};S.hist.push(h);S.hist.length>30&&S.hist.shift();
-  checkUnlock();if(!onDuty().length)S.duty=['a'];S.phase='night';S.run=null;nclock=0;S.evn=rollEvent();mix();let gift=0;if(S.coin<30&&!S.open.some(i=>okGear(R[i])&&canMake(R[i])>1)){gift=60;S.coin+=gift}save();openUI('sum',{h,left,back,gift,off,t:today});S.nb=0;today=newDay()}
+  checkUnlock();if(!onDuty().length)S.duty=['a'];S.phase='night';S.run=null;nclock=0;S.evn=rollEvent();mix();let gift=0;if(S.coin<30&&!S.open.some(i=>okGear(R[i])&&canMake(R[i])>1)){gift=60;S.coin+=gift}/* 前三晚，好老公各送一台机器 */const mg=['cut','noodle','mixer'].find(k=>!mLv(k));if(mg&&(S.gifts||0)<3){S.mach[mg]=1;S.gifts=(S.gifts||0)+1}const mg1=mg&&S.gifts<=3&&mLv(mg)==1&&!S.giftDone?mg:null;if(S.gifts>=3)S.giftDone=1;save();openUI('sum',{h,left,back,gift,off,t:today,mg:mg1});S.nb=0;today=newDay()}
 function sleep(){S.day++;S.phase='dawn';S.ev=S.evn||'sun';nclock=0;checkUnlock();setCrew();save();SFX.open();say(S.ev!='sun'?'今天'+ev().n+'：'+ev().d:pick(TIPS),'happy',7,'greet');}
 /* 夜晚是白天的一半长，逛商店时时间也在走；天亮了会自动进入清晨备菜 */
 function nightStep(dt){if(mode!='play'||S.phase!='night'||UI=='sum'||UI=='pause')return;nclock+=dt;if(nclock>=NIGHT&&!UI)sleep()}
@@ -1192,25 +1195,25 @@ const careScore=s=>s.care&&s.care.length?.87+.13*s.care.filter(c=>c.d).length/s.
 /* ===== 越玩越省力：自动机器、熟练度、帮厨 ===== */
 /* 机器：接手某一类步骤，自己在后台做。五级从 10 秒降到 1 秒；智能灶按菜的火候时间打折 */
 const MSEC=[0,10,6,3.5,2,1],MQ=[0,.8,.84,.87,.9,.92],MACH={
- cut:{n:'切菜机',d:'切菜、切肉、剁葱姜蒜',ic:0,c:[350,1100,4500,17000,60000],ok:s=>s.t=='chop'&&s.id!='dough'},
- noodle:{n:'切面机',d:'扯面、擀面、切面条',ic:1,c:[250,800,3300,12500,45000],ok:s=>s.t=='pull'||s.t=='roll'||s.t=='chop'&&s.id=='dough'},
- mixer:{n:'搅拌机',d:'打蛋、和馅、调面糊、打奶油',ic:2,c:[250,800,3300,12500,45000],ok:s=>s.t=='mash'&&!/捏|掰/.test(s.lb)},
- wrapm:{n:'包馅机',d:'包饺子包子、捏饭团、掰馍',ic:3,c:[450,1400,5200,19000,65000],ok:s=>s.t=='wrap'||s.t=='mash'&&/捏|掰/.test(s.lb)},
- spice:{n:'调料机',d:'自动放准盐、酱、油',ic:4,c:[1100,3200,11000,36000,110000],ok:s=>s.t=='season'},
- stovem:{n:'智能灶',d:'自己调火、翻炒、到点出锅',ic:5,c:[2200,6500,21000,65000,180000],ok:s=>s.t=='cook'}};
+ cut:{n:'切菜机',d:'切菜、切肉、剁葱姜蒜',ic:0,c:[90,500,3200,15000,60000],ok:s=>s.t=='chop'&&s.id!='dough'},
+ noodle:{n:'切面机',d:'扯面、擀面、切面条',ic:1,c:[70,380,2400,11000,45000],ok:s=>s.t=='pull'||s.t=='roll'||s.t=='chop'&&s.id=='dough'},
+ mixer:{n:'搅拌机',d:'打蛋、和馅、调面糊、打奶油',ic:2,c:[70,380,2400,11000,45000],ok:s=>s.t=='mash'&&!/捏|掰/.test(s.lb)},
+ wrapm:{n:'包馅机',d:'包饺子包子、捏饭团、掰馍',ic:3,c:[130,700,3800,17000,65000],ok:s=>s.t=='wrap'||s.t=='mash'&&/捏|掰/.test(s.lb)},
+ spice:{n:'调料机',d:'自动放准盐、酱、油',ic:4,c:[260,1500,8000,32000,110000],ok:s=>s.t=='season'},
+ stovem:{n:'智能灶',d:'自己调火、翻炒、到点出锅',ic:5,c:[480,3000,15000,58000,180000],ok:s=>s.t=='cook'}};
 const mLv=k=>S.mach[k]||0,machFor=st=>{for(const k in MACH)if(mLv(k)&&!S.moff[k]&&MACH[k].ok(st))return k;return null};
 const mTime=(k,st)=>k=='stovem'?st.T*[0,1.35,1.15,.95,.75,.5][mLv(k)]+.4:MSEC[mLv(k)];
-/* 熟练度：亲手做满 10 份省掉选料和切菜，满 30 份可以一键完成 */
-const EASY1=10,EASY2=30,mkOf=id=>S.mk[id]||{n:0,q:.8},canSkip=r=>S.easy&&mkOf(r.id).n>=EASY1,canOne=r=>S.easy&&mkOf(r.id).n>=EASY2;
+/* 熟练度：亲手做做过 1 份就省掉选料和切菜，满 3 份可以一键完成 */
+const EASY1=1,EASY2=3,mkOf=id=>S.mk[id]||{n:0,q:.8},canSkip=r=>S.easy&&mkOf(r.id).n>=EASY1,canOne=r=>S.easy&&mkOf(r.id).n>=EASY2;
 function learn(j,q){const m=S.mk[j.r.id]||(S.mk[j.r.id]={n:0,q}),a=m.n;m.n+=j.qty;m.q=m.q*.8+q*.2;const up=t=>a<t&&m.n>=t;if(up(EASY2))SCR(()=>pop(j.r.n+'：可以一键完成啦！',W/2,120,'#e5806a',26));else if(up(EASY1))SCR(()=>pop(j.r.n+'：练熟啦，不用再选料切菜！',W/2,120,'#7f9f6c',24))}
-/* 帮厨：从给过 3 次好评的熟客里请，每人守一个灶，照订单做菜单上的菜。上班的人不会再进店吃饭（见 newGuest） */
+/* 帮厨：从给过好评的客人里请，每人守一个灶，照订单做菜单上的菜。上班的人不会再进店吃饭（见 newGuest） */
 const HSPEC={sea4:[4,5,5],oldchef:[3,5,5],cur1:[5,4,3],rock0:[4,4,3],rock4:[4,3,4],hunt1:[5,3,4],hunt3:[3,4,5],sea6:[4,4,4],sea1:[4,3,3],sea0:[4,1,1],emp2:[3,5,3],lishen:[3,3,3],laopao:[2,4,4],dragon:[5,5,5],princess:[2,2,5]};
-const NEEDG=3,PAYT=[0,40,100,300,900,2600];
+const NEEDG=1,PAYT=[0,40,100,300,900,2600];
 function helpInfo(id){const P=PEOPLE[PID[id]];let a=HSPEC[id];if(!a){let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))%9973;a=[0,1,2].map(k=>clamp(P.t+1+((h>>(k*3))%3)-(k==1?1:0),1,5))}const m=(a[0]+a[1]*1.4+a[2]*.6)/3,lo=Math.min(4,Math.max(1,Math.floor(m))),w=Math.round(lerp(PAYT[lo],PAYT[lo+1],m-lo)/5)*5;
-  return{n:P.n,at:a,wage:w,fee:w*12,slow:[2,1.75,1.45,1.15,.9,.65][a[0]],q:[.6,.66,.73,.8,.86,.91][a[1]],bad:[.12,.09,.06,.035,.015,.004][a[2]]}}
+  return{n:P.n,at:a,wage:w,fee:w*5,slow:[2,1.75,1.45,1.15,.9,.65][a[0]],q:[.6,.66,.73,.8,.86,.91][a[1]],bad:[.12,.09,.06,.035,.015,.004][a[2]]}}
 const helpers=()=>S.hduty.filter(i=>S.help[i]).slice(0,Math.max(0,S.up.stove-1)),mySlots=()=>S.up.stove-helpers().length,slotHelper=i=>i>=mySlots()&&i<S.up.stove?helpers()[S.up.stove-1-i]:null,atWork=i=>helpers().includes(PEOPLE[i].id);
 const recruits=()=>PEOPLE.filter(p=>(S.guests[p.id]?.g||0)>=NEEDG||S.help[p.id]);
-const knows=r=>mkOf(r.id).n>=3;
+const knows=r=>mkOf(r.id).n>=1;
 function autoJob(r,qty,T,q,hp,bad){r.ings.forEach(i=>S.stock[i]-=qty);return{r,qty,i:0,sc:[],full:{T,q,bad},hp,s:{st:{t:'auto'},vk:'auto',t:0,lock:0,p:0,T,q}}}
 let helpT=0;function helpStep(dt){if((helpT-=dt)>0)return;helpT=.5;if(S.phase!='open'&&S.phase!='dawn')return;
   helpers().forEach((id,h)=>{const k=S.up.stove-1-h;if(jobs[k])return;const H=helpInfo(id),pend={};for(const d of S.shelf)pend[d.id]=(pend[d.id]||0)+1;for(const j of jobs)if(j)pend[j.r.id]=(pend[j.r.id]||0)+j.qty;const total=Object.values(pend).reduce((a,b)=>a+b,0),room=shelfCap()-total;
@@ -1231,7 +1234,7 @@ function cookPuppet(id,x,y,k=1){const g=PID[id],s=figure(g,'f').s,b=Math.floor(t
 
 /* ===== 界面：商城 / 菜谱 / 经营 / 结算 ===== */
 /* 艺术字标签：有图用图，读屏和缺图时仍是文字 */
-const aw=(t,h=24)=>WORDS&&WORDS[t]?`<img class="aw" src="assets/words/${WORDS[t].f}" alt="${t.replace('t:','')}" style="height:${h}px">`:t.replace('t:','');
+const aw=(t,h=24)=>WORDS&&WORDS[t]?`<img class="aw" src="assets/words/${WORDS[t].f}" alt="${t.replace('t:','')}" onerror="this.replaceWith(this.alt)" style="height:${h}px">`:t.replace('t:','');
 const img=(id,c='')=>`<img class="${c}" src="${iconURL(id)}" alt="">`,PU={};
 const face=i=>META?PU[i]||(PU[i]=guestFace(i)):guestFace(i);
 const surge=()=>S.phase=='open'?1.3:1,cost1=id=>Math.ceil(FOOD[id][1]*surge());
@@ -1253,7 +1256,7 @@ const V={
    <div class="row" style="margin-top:10px;background:#f3e3c0;border-radius:14px;padding:8px 12px"><span>按今日菜单，每道菜补够 8 份</span><span class="sp"></span><button class="btn gr" data-a="fill" ${!f8.c?'disabled':''}>${!f8.c?'都备齐了':S.coin<f8.c?`有多少补多少（共 ¥${f8.c}）`:`一键补货　¥${f8.c}`}</button></div>${surge()>1?'<p class="lbl no">营业中加急送货，价格贵一些</p>':''}</div>`}
   if(tab=='gear')b=`<div class="main scr wide" id="mn"><p class="lbl">灶具</p><div class="grid">${Object.entries(GEAR).map(([k,[n,d,c]])=>`<div class="card">${img(k)}<div><b>${n}</b><small>${d}</small></div><div class="r">${S.gear[k]?'<small class="ok">已有</small>':`<button class="btn go" data-a="gear" data-v="${k}" ${c>S.coin?'disabled':''}>¥${c}</button>`}</div></div>`).join('')}</div><p class="lbl">自动机器：买来就会替你做那一步，升级后更快更好。想亲手做，可以随时关掉</p><div class="grid">${Object.entries(MACH).map(([k,m])=>{const l=mLv(k),c=m.c[l],t=v=>k=='stovem'?['','慢火细调','更稳','接近原速','快手','飞快'][v]:MSEC[v]+' 秒';return`<div class="card"><img src="assets/hall/mach-${m.ic}.png" style="object-fit:contain" alt=""><div><b>${m.n}${l?` ${l} 级`:''}</b><small>${m.d}</small><small class="ok">${l?`现在 ${t(l)}${l<5?` → ${t(l+1)}`:''}`:`第一级 ${t(1)}`}</small></div><div class="r">${c?`<button class="btn go" data-a="mach" data-v="${k}" ${c>S.coin?'disabled':''}>${l?'升级':'买'} ¥${c}</button>`:'<small class="ok">满级</small>'}${l?`<button class="btn ${S.moff[k]?'':'gr'}" data-a="moff" data-v="${k}">${S.moff[k]?'已关':'开着'}</button>`:''}</div></div>`}).join('')}</div><p class="lbl">升级</p><div class="grid">${Object.entries(UPG).map(([k,u])=>{const l=S.up[k],m=l>=u.max;return`<div class="card">${img(u.ic)}<div><b>${u.n} ${l} 级</b><small>${m?u.d(l):'升级后：'+u.d(l+1)}</small></div><div class="r">${m?'<small class="ok">满级</small>':`<button class="btn go" data-a="up" data-v="${k}" ${u.c[l]>S.coin?'disabled':''}>¥${u.c[l]}</button>`}</div></div>`}).join('')}</div></div>`;
   if(tab=='seat'){const z=SIZE[S.size],n=SIZE[S.size+1],tc=TABC[S.tables+1],full=S.tables>=z.t,di=S.decor-1;b=`<div class="main scr" id="mn"><div class="plan" style="width:${(130+z.t*155)*.62}px">${Array.from({length:z.t},(_,i)=>`<span class="${i<S.tables?'':'emp'}">${i<S.tables?'<i></i><b></b><i></i>':'空位'}</span>`).join('')}</div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card">${img('seat')}<div><b>再买一张餐桌</b><small>现在 ${S.tables} 张桌，坐 ${S.tables*2} 位客人</small><small>${S.tables>=6?'桌子已经摆满全店':full?'这个店面放不下了，先扩店面':'一张桌子配两把椅子'}</small></div><div class="r">${tc&&!full?`<button class="btn go" data-a="table" ${tc>S.coin?'disabled':''}>¥${tc}</button>`:`<small>${S.tables>=6?'满了':'放不下'}</small>`}</div></div><div class="card"><div class="rm" style="width:84px;background-image:url(assets/hall/room-${S.decor}.webp);background-position:left"></div><div><b>扩大店面</b><small>现在「${z.n}」，最多放 ${z.t} 张桌</small><small>${n?`扩成「${n.n}」，能放 ${n.t} 张桌`:'已经是最大的店面'}</small></div><div class="r">${n?`<button class="btn go" data-a="size" ${n.c>S.coin?'disabled':''}>¥${n.c}</button>`:'<small class="ok">满级</small>'}</div></div></div><p class="lbl">店面越大，窗外能看到的风景越多，也能同时安排更多服务员（现在最多 ${DUTYMAX()} 人上班）。</p></div>`}
-  if(tab=='staff'){const D=onDuty();b=`<div class="main scr wide" id="mn"><p class="lbl">每天打烊时发工资。今天上班 ${D.length}/${DUTYMAX()} 人，日薪合计 ¥${wages()}。越累走得越慢，粗心的还会惹客人生气。</p><div class="grid" style="grid-template-columns:1fr 1fr">${['a','f','b','c','d','e'].map(i=>{const a=STAFF[i],h=S.staff[i],on=D.includes(i);return`<div class="card"><img src="assets/hall/staff-${i}-idle.webp" style="width:58px;height:88px;object-fit:contain" alt=""><div><b>${a.n}</b><div class="at">${[['速度',a.spd],['端盘',a.cap],['亲和',a.charm],['细心',a.care],['体力',a.sta]].map(([n,v])=>`<span>${n}<i style="--v:${v*20}%"></i></span>`).join('')}</div><small>${a.wage?`日薪 ¥${a.wage}`:'永远不收工资，体力无限'}</small></div><div class="r">${h?`<button class="btn ${on?'gr':''}" data-a="duty" data-v="${i}">${on?'上班中':'休息中'}</button>`:`<button class="btn go" data-a="hire" data-v="${i}" ${a.fee>S.coin?'disabled':''}>请来 ¥${a.fee}</button>`}</div></div>`}).join('')}</div><p class="lbl">帮厨：给过 3 次好评的熟客，可以请来后厨守灶。${S.up.stove<2?'先添第二个灶台才能请。':`最多 ${S.up.stove-1} 位，给你留一个灶。`}上班的人不会来店里吃饭。他们只做菜单上你亲手做过 3 份的菜</p><div class="grid" style="grid-template-columns:1fr 1fr">${recruits().map(p=>{const H=helpInfo(p.id),h=S.help[p.id],on=helpers().includes(p.id);return`<div class="card"><img src="${face(PID[p.id])}" style="width:58px;height:76px;object-fit:contain" alt=""><div><b>${p.n}</b><div class="at">${['手速','手艺','稳当'].map((n,k)=>`<span>${n}<i style="--v:${H.at[k]*20}%"></i></span>`).join('')}</div><small>日薪 ¥${H.wage}</small></div><div class="r">${h?`<button class="btn ${on?'gr':''}" data-a="hduty" data-v="${p.id}" ${S.up.stove<2?'disabled':''}>${on?'上班中':'休息中'}</button>`:`<button class="btn go" data-a="hhire" data-v="${p.id}" ${H.fee>S.coin||S.up.stove<2?'disabled':''}>请来 ¥${H.fee}</button>`}</div></div>`}).join('')||'<p style="padding:8px">还没有够熟的客人，先多攒几次好评吧。</p>'}</div></div>`}
+  if(tab=='staff'){const D=onDuty();b=`<div class="main scr wide" id="mn"><p class="lbl">每天打烊时发工资。今天上班 ${D.length}/${DUTYMAX()} 人，日薪合计 ¥${wages()}。越累走得越慢，粗心的还会惹客人生气。</p><div class="grid" style="grid-template-columns:1fr 1fr">${['a','f','b','c','d','e'].map(i=>{const a=STAFF[i],h=S.staff[i],on=D.includes(i);return`<div class="card"><img src="assets/hall/staff-${i}-idle.webp" style="width:58px;height:88px;object-fit:contain" alt=""><div><b>${a.n}</b><div class="at">${[['速度',a.spd],['端盘',a.cap],['亲和',a.charm],['细心',a.care],['体力',a.sta]].map(([n,v])=>`<span>${n}<i style="--v:${v*20}%"></i></span>`).join('')}</div><small>${a.wage?`日薪 ¥${a.wage}`:'永远不收工资，体力无限'}</small></div><div class="r">${h?`<button class="btn ${on?'gr':''}" data-a="duty" data-v="${i}">${on?'上班中':'休息中'}</button>`:`<button class="btn go" data-a="hire" data-v="${i}" ${a.fee>S.coin?'disabled':''}>请来 ¥${a.fee}</button>`}</div></div>`}).join('')}</div><p class="lbl">帮厨：给过好评的客人，可以请来后厨守灶。${S.up.stove<2?'先添第二个灶台才能请。':`最多 ${S.up.stove-1} 位，给你留一个灶。`}上班的人不会来店里吃饭。他们只做菜单上你亲手做过的菜</p><div class="grid" style="grid-template-columns:1fr 1fr">${recruits().map(p=>{const H=helpInfo(p.id),h=S.help[p.id],on=helpers().includes(p.id);return`<div class="card"><img src="${face(PID[p.id])}" style="width:58px;height:76px;object-fit:contain" alt=""><div><b>${p.n}</b><div class="at">${['手速','手艺','稳当'].map((n,k)=>`<span>${n}<i style="--v:${H.at[k]*20}%"></i></span>`).join('')}</div><small>日薪 ¥${H.wage}</small></div><div class="r">${h?`<button class="btn ${on?'gr':''}" data-a="hduty" data-v="${p.id}" ${S.up.stove<2?'disabled':''}>${on?'上班中':'休息中'}</button>`:`<button class="btn go" data-a="hhire" data-v="${p.id}" ${H.fee>S.coin||S.up.stove<2?'disabled':''}>请来 ¥${H.fee}</button>`}</div></div>`}).join('')||'<p style="padding:8px">还没有够熟的客人，先多攒几次好评吧。</p>'}</div></div>`}
   if(tab=='decor')b=`<div class="main scr wide" id="mn"><p class="lbl">装潢越好，客人越多，也更舍得点贵的菜。</p><div class="grid">${DECOR.map((d,i)=>{const l=i+1,on=S.decor>=l,nx=S.decor+1==l;return`<div class="card ${on||nx?'':'off'}"><div class="rm" style="background-image:url(assets/hall/room-${l}.webp)"></div><div><b>${d.n}</b><small>${['街坊邻居','街坊邻居','上班族变多','点心茶客','名流开始光顾','名流变多','名流常来','贵客驾到','贵客变多','四方贵客云集'][i]}</small></div><div class="r">${on?`<small class="ok">${S.decor==l?'使用中':'已完成'}</small>`:nx?`<button class="btn go" data-a="decor" ${d.c>S.coin?'disabled':''}>¥${d.c}</button>`:`<small>¥${d.c}</small>`}</div></div>`}).join('')}</div></div>`;
   return`<div class="sheet">${hdr('商城',T)}<div class="body">${b}</div></div>`},
  book(){const F=[['all','全部'],...Object.entries(CUI)].map(([k,n])=>`<button class="tab ${cuiF==k?'on':''}" data-a="cui" data-v="${k}">${n}</button>`).join('');const L=REC.filter(r=>cuiF=='all'||r.cu==cuiF).sort((a,b)=>S.open.includes(b.id)-S.open.includes(a.id)||a.i-b.i);
@@ -1264,9 +1267,9 @@ const V={
   if(bizT=='rev')b=S.revs.length?S.revs.slice(0,50).map(rev).join(''):'<p style="padding:40px;text-align:center">还没有评价，先开门营业吧。</p>';
   if(bizT=='guest')b=`<p class="lbl">认识了 ${Object.keys(S.guests).length}/${PEOPLE.length} 位客人，给过好评的都会再来</p><div class="grid">${PEOPLE.map((p,i)=>{const g=S.guests[p.id];return`<div class="card ${g?'':'off'}">${g?`<img src="${face(i,g.last>=4?'happy':'idle')}" style="height:62px;object-fit:contain" alt="">`:'<span style="width:52px;text-align:center;font-size:28px">？</span>'}<div><b>${g?p.n:'神秘客人'}</b><small>${['街坊','上班族','讲究人','名流','贵客'][p.t]}${g?`　来过 ${g.v} 次`:p.t>1?`　装潢 ${NEEDD[p.t]} 级后出现`:''}</small>${g?`<small>${g.g?'回头客':'还没给过好评'}${g.fav?'，爱吃'+R[g.fav].n:''}</small>${grpOf(p)?`<small class="ok">「${GRP[grpOf(p)]}」成员，已熟络 ${mates(grpOf(p)).filter(i=>S.guests[PEOPLE[i].id]?.g>0).length}/${mates(grpOf(p)).length}</small>`:''}${p.line&&g.st?`<small class="ok">“${p.line.split('|')[g.st-1]}”</small>`:''}`:''}</div></div>`}).join('')}</div>`;
   return`<div class="sheet">${hdr('经营情况',T)}<div class="main scr wide" id="mn">${b}</div></div>`},
- sum(){const{h,left,back,gift,off,t}=UIarg,lv=level();return`<div class="dim"></div><div class="pop lg"><h2>第 ${h.d} 天打烊啦</h2><div class="big" style="margin:0"><div><b>¥${h.inc}</b><span>今日营业额</span></div><div><b>¥${h.inc-h.buy-h.wage+back}</b><span>净赚（扣采购、升级、工资）</span></div><div><b>${h.n}</b><span>招待客人</span></div><div><b>${h.g} / ${h.b}</b><span>好评 / 差评</span></div></div><div class="scr" style="text-align:left;flex:1">${t.revs.slice(0,3).map(rev).join('')}</div>${h.wage||off.length?`<p>发了工资 ¥${h.wage}${off.length?`，<span class="no">${off.join('、')}没领到工资，明天不来了</span>`:''}</p>`:''}${left?`<p>剩下 ${left} 份菜分给了街坊，换回 ¥${back}</p>`:''}${gift?`<p class="no">房东奶奶塞来一个红包：¥${gift}，“丫头，别灰心！”</p>`:''}${S.news.length?`<p class="ok" style="font-size:17px">新菜谱：${S.news.map(i=>R[i].n).join('、')}</p>`:''}<div class="row"><span>Lv.${lv} ${TITLES[Math.min(6,lv/5|0)]}　口碑 ${rating().toFixed(1)}</span><button class="btn go" data-a="close">打烊，慢慢打理</button></div></div>`},
+ sum(){const{h,left,back,gift,off,t,mg}=UIarg,lv=level();return`<div class="dim"></div><div class="pop lg"><h2>第 ${h.d} 天打烊啦</h2><div class="big" style="margin:0"><div><b>¥${h.inc}</b><span>今日营业额</span></div><div><b>¥${h.inc-h.buy-h.wage+back}</b><span>净赚（扣采购、升级、工资）</span></div><div><b>${h.n}</b><span>招待客人</span></div><div><b>${h.g} / ${h.b}</b><span>好评 / 差评</span></div></div><div class="scr" style="text-align:left;flex:1">${t.revs.slice(0,3).map(rev).join('')}</div>${h.wage||off.length?`<p>发了工资 ¥${h.wage}${off.length?`，<span class="no">${off.join('、')}没领到工资，明天不来了</span>`:''}</p>`:''}${left?`<p>剩下 ${left} 份菜分给了街坊，换回 ¥${back}</p>`:''}${gift?`<p class="no">房东奶奶塞来一个红包：¥${gift}，“丫头，别灰心！”</p>`:''}${mg?`<div class="rev"><img src="assets/hall/staff-a-idle.webp" style="object-fit:contain" alt=""><div><p>好老公：“别累着，我给你买了台${MACH[mg].n}，以后这步让它来！”</p></div><img src="assets/hall/mach-${MACH[mg].ic}.png" style="object-fit:contain" alt=""></div>`:''}${S.news.length?`<p class="ok" style="font-size:17px">新菜谱：${S.news.map(i=>R[i].n).join('、')}</p>`:''}<div class="row"><span>Lv.${lv} ${TITLES[Math.min(6,lv/5|0)]}　口碑 ${rating().toFixed(1)}</span><button class="btn go" data-a="close">打烊，慢慢打理</button></div></div>`},
  quick(){const r=UIarg,m=r.ings.filter(i=>!have(i)),c=n=>m.reduce((s,i)=>s+cost1(i)*n,0);return`<div class="dim"></div><img class="pp" src="assets/hall/chef-shop.webp" alt=""><div class="pop"><h2>${r.n}缺食材</h2><div class="ing">${m.map(i=>`<div>${img(i)}${FOOD[i][0]}<br>¥${cost1(i)}</div>`).join('')}</div>${surge()>1?'<p class="lbl">营业中加急送货，价格贵三成</p>':''}<div class="row">${[1,3,6].map(n=>`<button class="btn go" data-a="q" data-v="${n}" ${c(n)>S.coin?'disabled':''}>各买 ${n} 份　¥${c(n)}</button>`).join('')}</div><div class="row"><button class="btn" data-a="close">先不买</button></div></div>`},
- pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p><p class="lbl">${PERF.fps?`帧率 ${PERF.fps}　`:''}屏幕 ${VS} 报 ${innerWidth},${innerHeight}　${typeof offMsg=='string'?offMsg:''}</p><div class="row"><button class="btn go" data-a="close">继续</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
+ pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p><p class="lbl">${PERF.fps?`帧率 ${PERF.fps}　`:''}屏幕 ${VS} 报 ${innerWidth},${innerHeight}　${typeof offMsg=='string'?offMsg:''}</p><div class="row"><button class="btn go" data-a="close">继续</button><button class="btn ${S.calm?'gr':''}" data-a="calm">悠闲模式：${S.calm?'开':'关'}</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
  reset(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>重新开店？</h2><p>现在的存档会被清空，不能找回。</p><div class="row"><button class="btn" data-a="title">算了</button><button class="btn go" data-a="wipe">清空并重来</button></div></div>`},
  title(){return`<div id="title"><img class="hero" src="assets/hall/chef-title.webp" alt="汤大厨">${[['roujiamo','left:calc(var(--l) + 14px);bottom:0'],['burger','left:calc(var(--l) + 132px);bottom:-6px'],['paomo','left:calc(var(--l) + 250px);bottom:2px'],['duck_d','left:calc(var(--l) + 366px);bottom:-4px'],['sushi','right:calc(var(--r) + 6px);bottom:20px']].map(([d,p])=>`<img class="d" style="${p}" src="${iconURL(d)}" alt="">`).join('')}<h1 class="${WORDS?'pic':''}">${WORDS?aw('美女汤大厨',214):'美女<br>汤大厨'}</h1><p>从巷口小摊，做到天下第一味</p>${typeof offMsg=='string'&&offMsg?`<small class="off">${offMsg}</small>`:''}<div class="row"><button class="btn go" data-a="play">${hasSave?aw('继续',34)+`<span>第${S.day}天</span>`:aw('开店',36)}</button>${hasSave?`<button class="btn s" data-a="askreset">${aw('重新开始',24)}</button>`:''}</div></div>`}};
 const rev=v=>{const p=PEOPLE[PID[v.g]];return`<div class="rev"><img src="${face(PID[v.g],v.s>=4?'happy':v.s<=2?'angry':'idle')}" alt=""><div><p>${v.t}</p><small><span class="st">${'★'.repeat(v.s)}${'☆'.repeat(5-v.s)}</span>　${p.n}　${R[v.d]?.n||''}　第${v.day}天</small></div></div>`};
@@ -1286,7 +1289,7 @@ const ACT={close:closeUI,tab(v){tab=v;render()},sel(v){sel=v;re()},cui(v){cuiF=v
  decor(){if(pay(DECOR[S.decor].c)){S.decor++;S.exp+=15*S.decor;checkUnlock();roomArt();paintBG();show('焕然一新！')}else re()},
  menu(v){const i=S.menu.indexOf(v);if(i>=0){if(S.menu.length>1)S.menu.splice(i,1)}else if(S.menu.length<8)S.menu.push(v);else{menuFull=1}SFX.tap();re()},
  togear(){tab='gear';UI='shop';render()},shop(){openUI('shop','food')},q(n){const r=UIarg;r.ings.filter(i=>!have(i)).forEach(i=>buy(i,+n));save();closeUI();if(freeSlot()>=0)start(r)},
- snd(){S.snd=S.snd?0:1;audio();mix();re()},mus(){S.mus=S.mus?0:1;audio();mix();re()},title(){save();mode='title';openUI('title')},askreset(){openUI('reset')},
+ snd(){S.snd=S.snd?0:1;audio();mix();re()},calm(){S.calm=S.calm?0:1;re()},mus(){S.mus=S.mus?0:1;audio();mix();re()},title(){save();mode='title';openUI('title')},askreset(){openUI('reset')},
  wipe(){S=fresh();hasSave=false;jobs=[];cust=[];queue=[];dirty=[];crew=[];cat=null;HZ.on=0;HZ.t=0;roomArt();try{localStorage.removeItem(KEY)}catch(e){}cur=0;clock=0;today=newDay();paintBG();ACT.play()},
  play(){audio();const cont=S.phase=='open';mode='play';closeUI();if(!jobs.some(j=>j)&&!cust.length&&!loadRun()&&cont)S.phase='dawn';if(!crew.length)setCrew();if(S.day==1&&S.phase=='dawn'){say('我是汤大厨！点一道菜，先做几份备着吧～','happy',12,'greet')}else say('今天也要好好做饭！','happy')}};
 ui.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){audio();SFX.tap()}});
@@ -1299,12 +1302,14 @@ layout();for(const e of['resize','orientationchange','pageshow'])addEventListene
    iPhone 的桌面图标和 Safari 各存各的，所以图标版第一次也要联网打开 */
 offMsg='';const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
 function offSay(s){if(s==offMsg)return;const was=!!offMsg;offMsg=s;const e=document.querySelector('.off');if(e)e.textContent=s;else if(UI=='title'&&!was)render()}
-var OFFP=100;let offBusy=0;async function offline(){if(offBusy)return;offBusy=1;const done=standalone()?'已可离线游玩，断网也能打开':'在 Safari 里点“分享”→“添加到主屏幕”，再联网打开一次图标';
-  try{const m=await(await fetch('files.json',{cache:'no-store'})).json(),c=await caches.open('tdc-'+m.v),q=[...m.files],N=q.length;let n=0,bad=0;
-    const go=async()=>{for(let f;f=q.shift();){if(!await c.match(f))for(let k=0;;k++){try{const r=await fetch(new Request(f,{cache:'reload'}));if(!r.ok)throw r.status;await c.put(f,r);break}catch(e){if(k>2){bad++;break}await new Promise(r=>setTimeout(r,700*(k+1)))}}n++;OFFP=Math.floor(n/N*100);offSay(`正在存离线素材 ${Math.floor(n/N*100)}%，先别关、别断网`)}};
-    await Promise.all([1,2,3,4].map(go));if(bad)throw'bad';
-    await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;navigator.storage?.persist?.().catch(()=>{});offSay(done)}
-  catch(e){const r=await navigator.serviceWorker.getRegistration().catch(()=>0);offSay(r&&r.active?done:'离线素材还没存全，联网后会自动接着存');if(!(r&&r.active))setTimeout(offline,8000)}
+var OFFP=100;let offBusy=0;async function offline(){if(offBusy)return;offBusy=1;const S0=navigator.serviceWorker,done=standalone()?'已可离线游玩，断网也能打开':'在 Safari 里点“分享”→“添加到主屏幕”，再联网打开一次图标';let ok=0;
+  try{const m=await(await fetch('files.json',{cache:'no-store'})).json(),N=Object.keys(m.files).length,name='tdx-'+m.v;
+    /* 下载全部交给离线程序自己做（它会核对指纹），页面只负责看进度 */
+    const r=await S0.register('sw.js',{updateViaCache:'none'});r.update().catch(()=>{});
+    for(let k=0,last=-1,idle=0;k<1200;k++){const g=await S0.getRegistration(),n=await caches.has(name)?(await(await caches.open(name)).keys()).length:0,busy=g&&(g.installing||g.waiting);
+      if(n>=N&&g&&g.active&&!busy){ok=1;break}OFFP=Math.min(99,Math.floor(n/N*100));offSay(`正在存离线素材 ${OFFP}%，先别关、别断网`);idle=n==last?idle+1:0;last=n;if(idle>12&&!busy)throw'stop';await new Promise(r=>setTimeout(r,500))}
+    navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+  const g=await S0.getRegistration().catch(()=>0);OFFP=100;if(ok||(g&&g.active&&!navigator.onLine))offSay(done);else{offSay(g&&g.active?done:'离线素材还没存全，联网后会自动接着存');setTimeout(offline,g&&g.active?60000:6000)}
   offBusy=0}
 if('serviceWorker'in navigator&&window.PWA){/* 新版下好后：在标题页就直接换上，正在玩就等下次 */if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(UI=='title')location.reload()});offline();addEventListener('online',offline)}
 
