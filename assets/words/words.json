@@ -1,0 +1,162 @@
+{
+ "美女汤大厨": {
+  "f": "title.webp",
+  "w": 628,
+  "h": 520
+ },
+ "开店": {
+  "f": "kaidian.webp",
+  "w": 269,
+  "h": 150
+ },
+ "继续": {
+  "f": "jixu.webp",
+  "w": 275,
+  "h": 150
+ },
+ "重新开始": {
+  "f": "chongxinkaishi.webp",
+  "w": 479,
+  "h": 150
+ },
+ "开门营业": {
+  "f": "kaimenyingye.webp",
+  "w": 472,
+  "h": 150
+ },
+ "去进货": {
+  "f": "qujinhuo.webp",
+  "w": 382,
+  "h": 150
+ },
+ "睡到天亮": {
+  "f": "shuidaotianliang.webp",
+  "w": 478,
+  "h": 150
+ },
+ "回厨房": {
+  "f": "huichufang.webp",
+  "w": 395,
+  "h": 150
+ },
+ "出锅": {
+  "f": "chuguo.webp",
+  "w": 284,
+  "h": 150
+ },
+ "出炉": {
+  "f": "chulu.webp",
+  "w": 283,
+  "h": 150
+ },
+ "出笼": {
+  "f": "chulong.webp",
+  "w": 279,
+  "h": 150
+ },
+ "菜谱": {
+  "f": "caipu.webp",
+  "w": 282,
+  "h": 150
+ },
+ "经营": {
+  "f": "jingying.webp",
+  "w": 274,
+  "h": 150
+ },
+ "暂停": {
+  "f": "zanting.webp",
+  "w": 283,
+  "h": 150
+ },
+ "关闭": {
+  "f": "guanbi.webp",
+  "w": 284,
+  "h": 150
+ },
+ "t:进货": {
+  "f": "t-jinhuo.webp",
+  "w": 278,
+  "h": 150
+ },
+ "t:厨具": {
+  "f": "t-chuju.webp",
+  "w": 289,
+  "h": 150
+ },
+ "t:店面餐桌": {
+  "f": "t-dianmiancanzhuo.webp",
+  "w": 447,
+  "h": 150
+ },
+ "t:装潢": {
+  "f": "t-zhuanghuang.webp",
+  "w": 277,
+  "h": 150
+ },
+ "t:服务员": {
+  "f": "t-fuwuyuan.webp",
+  "w": 376,
+  "h": 150
+ },
+ "t:顾客": {
+  "f": "t-guke.webp",
+  "w": 288,
+  "h": 150
+ },
+ "t:商城": {
+  "f": "t-shangcheng.webp",
+  "w": 294,
+  "h": 150
+ },
+ "t:经营情况": {
+  "f": "t-jingyingqingkuang.webp",
+  "w": 512,
+  "h": 150
+ },
+ "完美！": {
+  "f": "c-wanmei.webp",
+  "w": 317,
+  "h": 150
+ },
+ "不错！": {
+  "f": "c-bucuo.webp",
+  "w": 339,
+  "h": 150
+ },
+ "神级料理！": {
+  "f": "c-shenjiliaoli.webp",
+  "w": 555,
+  "h": 150
+ },
+ "午市高峰！": {
+  "f": "c-wushigaofeng.webp",
+  "w": 509,
+  "h": 150
+ },
+ "晚市高峰！": {
+  "f": "c-wanshigaofeng.webp",
+  "w": 521,
+  "h": 150
+ },
+ "开门营业啦！": {
+  "f": "c-kaimenyingyela.webp",
+  "w": 602,
+  "h": 150
+ },
+ "焕然一新！": {
+  "f": "c-huanranyixin.webp",
+  "w": 542,
+  "h": 150
+ },
+ "店面变大啦！": {
+  "f": "c-dianmianbiandala.webp",
+  "w": 619,
+  "h": 150
+ },
+ "新餐桌！": {
+  "f": "c-xincanzhuo.webp",
+  "w": 451,
+  "h": 150
+ }
+}

@@ -4,7 +4,8 @@
 <meta name="claude:search" content="横屏手机做饭经营游戏。玩家扮演女厨师汤大厨，切菜、调火候、放调料、摆盘，给客人上菜赚钱，再进货、扩建座位和升级装潢，慢慢解锁西安菜、中华名菜、日料和西餐共 65 道菜。奶油色手绘 Q 版画风，类似开罗经营游戏加做饭模拟器。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="美女汤大厨"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#f6dfb6"><script>window.PWA=1</script><style>@font-face{font-family:Yen;src:local("PingFangSC-Regular"),local("Helvetica"),local("Arial");unicode-range:U+A5}
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#f6dfb6"><script>window.PWA=1</script><style>@font-face{font-family:"ZCOOL KuaiLe";src:url(assets/font/kuaile.ttf);font-display:block}
+@font-face{font-family:Yen;src:local("ArialRoundedMTBold"),local("Arial Rounded MT Bold"),local("PingFangSC-Semibold"),local("Helvetica-Bold");unicode-range:U+A5,U+30-39}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 html,body{height:100%;overflow:hidden;background:#e9d3aa;overscroll-behavior:none;position:fixed;inset:0;color-scheme:light}
 body{font:14px/1.4 Yen,"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;color:#6b4a3a}
@@ -22,9 +23,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
 .sheet>header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f3d9a8;border-bottom:3px solid #7a5240}
 .sheet h2{font-size:22px;font-weight:400;margin-right:6px}
 .tab,.btn{border:2.4px solid #7a5240;border-radius:13px;padding:5px 13px;background:#fff6e3;font-size:15px;min-height:36px;white-space:nowrap}
-.tab.on{background:#e5806a;color:#fff}.btn.go{background:#e5806a;color:#fff}.btn.gr{background:#9db592;color:#fff}.btn:active,.tab:active{transform:scale(.95)}.btn[disabled]{background:#ddcfb4;color:#a08c74;border-color:#b9a488}
+.tab.on{background:#e5806a;color:#fff}.btn.go{background:#e5806a;color:#fff}.btn.gr{background:#9db592;color:#fff}
+.btn,.tab,.chip{transition:transform .13s cubic-bezier(.3,1.7,.5,1),box-shadow .1s;box-shadow:0 3px 0 #7a524055}.chip{box-shadow:none}.btn:active,.tab:active{transform:translateY(3px) scale(.96);box-shadow:0 0 0 #7a524055;filter:brightness(.94);transition-duration:.03s}.chip:active{transform:scale(.97)}.btn[disabled]{background:#ddcfb4;color:#a08c74;border-color:#b9a488}
 .sp{flex:1}.coin{font-size:18px;color:#a86c1e;display:flex;align-items:center;gap:4px}.coin:before{content:"";width:16px;height:16px;border-radius:50%;background:#f7cf62;border:2.4px solid #7a5240}
-.body{flex:1;display:flex;min-height:0}.scr{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.body{flex:1;display:flex;min-height:0}.scr{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:manipulation;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
 .side{width:236px;border-right:2.4px dashed #cfae7c;padding:8px;flex:none}
 .chip{display:flex;align-items:center;gap:7px;width:100%;padding:3px 8px;border-radius:12px;font-size:15px;text-align:left;border:2.4px solid transparent;min-height:42px}.chip img{width:36px;height:36px}.chip.on{background:#ffe0bd;border-color:#7a5240}.chip small{margin-left:auto;color:#a08068;font-size:12.5px;white-space:nowrap}
 .side h3,.lbl{font-size:13px;font-weight:400;color:#a08068;margin:6px 6px 2px}
@@ -57,6 +59,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
 .rm{width:104px;height:56px;border-radius:10px;border:2.4px solid #7a5240;flex:none;background:#eee center/auto 100%}
 .plan{height:92px;margin:4px auto 14px;border:3px solid #7a5240;border-radius:12px;background:#f0d3a2;display:flex;align-items:center;padding-left:54px;gap:8px;max-width:100%}.plan span{flex:1;display:flex;gap:4px;align-items:center;justify-content:center;font-size:13px;color:#a08068}.plan .emp{border:2.4px dashed #b9966a;border-radius:10px;height:52px}.plan b{width:34px;height:34px;border-radius:9px;background:#c98f5c;border:2.4px solid #7a5240}.plan i{width:15px;height:20px;border-radius:5px;background:#e8a894;border:2.4px solid #7a5240}
 .at{display:grid;grid-template-columns:repeat(2,auto);gap:0 10px;font-size:12.5px;color:#977862}.at span{display:flex;align-items:center;gap:5px;white-space:nowrap}.at i{width:42px;height:7px;border-radius:4px;background:linear-gradient(90deg,#9db592 var(--v),#e6d6b4 0)}
+
+.aw{vertical-align:middle;display:inline-block;width:auto}.btn .aw{margin:-6px 0}#title h1.pic{-webkit-text-stroke:0;filter:none;top:34px;left:calc(var(--l) + 6px);line-height:0}#title .btn{display:flex;align-items:center;gap:10px}
 </style></head><body>
 <div id="probe"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
 <script>
@@ -94,7 +98,7 @@ function ink(s,k,amp){const w=s.width,h=s.height,c=s.getContext('2d'),a=(amp??Ma
   c.globalCompositeOperation='saturation';c.globalAlpha=.24;c.fillStyle='#888';c.fillRect(0,0,w,h);
   c.globalCompositeOperation='multiply';c.globalAlpha=.55;c.fillStyle='#ffeccb';c.fillRect(0,0,w,h);
   c.globalAlpha=1;c.globalCompositeOperation='destination-in';c.drawImage(t,0,0);c.globalCompositeOperation='source-over'}
-const icon=(id,z)=>spr('i'+id+z,z,z,(g,c)=>{c.scale(z/100,z/100);(ING[id]||DISH[id]||TOOL[id]||SEAS_ART(id))(g)});
+const icon=(id,z)=>spr('i'+id+z,z,z,(g,c)=>{c.scale(z/100,z/100);(ING[id]||DISH[id]||TOOL[id]||(SEAS[id]?SEAS_ART(id):ING.tofu))(g)});
 const URLS={};
 function iconURL(id){if(URLS[id])return URLS[id];const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');x.scale(1.8,1.8);
   (ING[id]||DISH[id]||TOOL[id]||SEAS_ART(id))(new Pen(x));ink(c,1.8,.5);return URLS[id]=c.toDataURL()}
@@ -391,6 +395,25 @@ const PEOPLE=[
  mk('sea7','蓝发船匠',2,hu('spike','#7fb6cf','#d9604a','',0),'we'),
  mk('sea8','爱唱歌的骨头',3,hu('curl','#3a3440','#5a5060','',0),'jp'),
  mk('sea9','鱼人舵手',3,hu('spike','#3f3a44','#e8925a','',0),'jp'),
+ mk('emp0','红发大叔',3,hu('short','#5a4a44','#8fb0bd','',0),'jp'),
+ mk('emp1','龙角巨汉',3,hu('short','#5a4a44','#8fb0bd','',0),'jp'),
+ mk('emp2','甜点大妈',3,hu('short','#5a4a44','#8fb0bd','',0),'we'),
+ mk('emp3','白胡子老爹',3,hu('short','#5a4a44','#8fb0bd','',0),'cn'),
+ mk('ball0','失忆的捕手',1,hu('short','#5a4a44','#8fb0bd','',0),'cn'),
+ mk('ball1','冷面投手',1,hu('short','#5a4a44','#8fb0bd','',0),'jp'),
+ mk('ball2','金发马尾打者',1,hu('short','#5a4a44','#8fb0bd','',0),'xa'),
+ mk('ball3','眼镜二垒手',1,hu('short','#5a4a44','#8fb0bd','',0),'we'),
+ mk('cur0','墨镜白发老师',3,hu('short','#5a4a44','#8fb0bd','',0),'jp'),
+ mk('cur1','四手大王',3,hu('short','#5a4a44','#8fb0bd','',0),'xa'),
+ mk('cur2','粉发少年',1,hu('short','#5a4a44','#8fb0bd','',0),'xa'),
+ mk('cur3','困困的剑士',2,hu('short','#5a4a44','#8fb0bd','',0),'jp'),
+ mk('ball4','寸头老好人',1,hu('short','#5a4a44','#8fb0bd','',0),'cn'),
+ mk('hunt0','钓鱼竿少年',1,hu('spike','#4a5a48','#a9bf8c','',0),'xa'), mk('hunt1','滑板银发少年',1,hu('spike','#dfe0e6','#8b7fae','',0),'we'), mk('hunt2','圆墨镜大哥',2,hu('short','#3f3a40','#5b6f94','glass',1),'cn'), mk('hunt3','锁链金发青年',2,hu('bob','#ecd08a','#6f8fb5','ear',0),'jp'),
+ mk('rock0','葱头科学家',2,hu('spike','#eef0d8','#f4eee0','',0),'cn'),
+ mk('rock1','响指船长',3,hu('cap','#ecd08a','#5f6f94','',0),'we'),
+ mk('rock2','蓝裙女战士',1,hu('pony','#ecd08a','#8fc4cf','',0),'xa'),
+ mk('rock3','西瓜头小帮手',1,hu('bun','#7fae64','#e8d8b4','',0),'cn'),
+ mk('rock4','双色发魔术师',2,hu('bob','#4a4550','#a58fc0','',0),'jp'),
 ];
 PEOPLE[46].tag='rush';PEOPLE[47].tag='blog';
 const PID=Object.fromEntries(PEOPLE.map((p,i)=>[p.id,i]));
@@ -506,6 +529,7 @@ Object.assign(ING,{
 });
 Object.assign(CH,{basil:['leaf','#6fb562'],radish:['strip','#fdfaf0'],pidong:['cube','#f3d79c'],suanmiao:['strip','#86bd68'],yacai:['grain','#8a6a3a'],pinenut:['nut','#f0d49a']});
 Object.assign(SEAS,{otafuku:['大阪酱','#5f2a18','#c9a27c',1],wasabi:['山葵','#a9c96a','#7f9f5c',2],coffee:['浓缩咖啡','#4a2c1e','#c9a27c',3],sushivin:['寿司醋','#f0dc9a','#e8a899',1],huangjiang:['黄酱','#8a5326','#8d5a3b',2],tianmian:['甜面酱','#4f2517','#d9a05c',2],shaoxing:['绍兴酒','#b8692c','#c4553c',1]});
+ING.cutlet=g=>{g.e(50,84,38,6,'#0001',0);g.p('M14 50C16 28 46 20 68 26C92 32 94 58 82 72C64 86 34 82 22 74C12 68 12 58 14 50Z',['#f3c069','#c98436',22,84]);const R=rng(6);for(let i=0;i<22;i++)g.e(24+R()*52,32+R()*42,3,2,i%2?'#ffe0a0':'#a9692a',0);g.hl('M26 46C32 36 44 32 56 32',4,.4)};
 ING.baocui=g=>{for(let i=0;i<2;i++)g.at(46+i*8,46+i*12,1,-.15,g=>{g.p('M-34-16C-12-24 12-10 34-18V14C12 22-12 8-34 16Z',['#ffe09a','#dd9f4c',-18,18]);for(const[x,y]of[[-20,-4],[-4,2],[12,-4],[24,4]])g.e(x,y,4,3,'#f7cf86','#c98a42')})};CH.baocui=['roll','#f0c069'];
 
 /* ===== 食材价格 ===== */
@@ -640,7 +664,7 @@ const KEY='tangdachu-v1',$=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random
 const fresh=()=>({day:1,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
   stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1});
 let S=fresh(),hasSave=false;
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
 function save(){try{typeof saveRun=='function'&&mode=='play'&&saveRun();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hasSave=true}
 const level=()=>{let n=1;while(S.exp>=LV(n+1))n++;return n};
 const rating=()=>{const a=S.revs.slice(0,30);return(a.reduce((s,r)=>s+r.s,0)+3.5*4)/(a.length+4)};
@@ -686,26 +710,31 @@ function layout(){let vw=innerWidth,vh=innerHeight;ROT=vh>vw*1.05&&matchMedia('(
   const d=Math.min(capDPR,(window.devicePixelRatio||1)*1)*SC;const nd=Math.max(1,Math.min(3,d));if(Math.abs(nd-DPR)>.01){DPR=nd;SPR.clear();TX.clear()}
   for(const c of[bgC,fgC]){c.width=Math.round(W*DPR);c.height=Math.round(440*DPR)}
   ui.style.cssText=`width:${W}px;height:440px;transform:scale(${SC});--l:${L}px;--r:${W-RR}px`;
-  KT.k=Math.min(1.3,(RR-L-236)/470);ST={x:(L+92)/KT.k,y:138/KT.k,w:(RR-L-236)/KT.k,h:296/KT.k};CX=ST.x+ST.w/2;CY=ST.y+ST.h/2+6;paintBG();redraw=true}
+  KT.k=Math.min(1.3,(RR-L-236)/470);ST={x:(L+90)/KT.k,y:138/KT.k,w:(RR-L-236)/KT.k,h:296/KT.k};CX=ST.x+ST.w/2;CY=ST.y+ST.h/2+6;paintBG();redraw=true}
 function paintBG(){const c=bgC.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);const g=new Pen(c),t=DECOR[S.decor-1];c.fillStyle='#ecdcbc';c.fillRect(0,0,W,440);for(let y=0;y<440;y+=30)for(let x=(y/30%2)*30;x<W;x+=60)g.r(x,y,30,30,0,'#e4d0a8',0);g.r(-4,-6,W+8,38,0,t.trim);g.l(`M0 26H${W}`,'#fff3',3);window.META&&roomArt()}
 /* 文字贴图缓存 */
 const TX=new Map(),FONT='Yen,"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif';let fontOK=false;
 function txt(s,x,y,z=14,col='#6b4a3a',al='c',st){s=''+s;const k=s+'|'+z+col+(st||'');let t=TX.get(k);
   if(!t){if(TX.size>500)TX.clear();t=document.createElement('canvas');let c=t.getContext('2d');const f=`${z}px ${FONT}`;c.font=f;const w=Math.ceil(c.measureText(s).width)+8,h=Math.ceil(z*1.5)+4;t.width=w*DPR;t.height=h*DPR;t.w=w;t.h=h;c=t.getContext('2d');c.scale(DPR,DPR);c.font=f;c.textBaseline='middle';
-    if(st){c.lineJoin='round';c.strokeStyle=st;c.lineWidth=4;c.strokeText(s,4,h/2)}c.fillStyle=col;c.fillText(s,4,h/2);TX.set(k,t);if(window.fontReady)fontReq(s)}
+    if(st){c.lineJoin='round';c.strokeStyle=st;c.lineWidth=4;c.strokeText(s,4,h/2)}c.fillStyle=col;c.fillText(s,4,h/2);TX.set(k,t);}
   X.drawImage(t,al=='c'?x-t.w/2:al=='r'?x-t.w+4:x-4,y-t.h/2,t.w,t.h);return t.w-8}
-let fontQ='',fontT;function fontReq(s){fontQ+=s;clearTimeout(fontT);fontT=setTimeout(()=>{const q=fontQ;fontQ='';document.fonts.load('16px "ZCOOL KuaiLe"',q).then(a=>{if(a.length)TX.clear()}).catch(()=>{})},60)}
 const im=(s,x,y,w=s.w,h=s.h)=>X.drawImage(s,x,y,w,h),imc=(s,x,y,k=1)=>X.drawImage(s,x-s.w*k/2,y-s.h*k/2,s.w*k,s.h*k);
 const imr=(s,x,y,r,k=1,ky=k)=>{X.save();X.translate(x,y);X.rotate(r);X.scale(k,ky);X.drawImage(s,-s.w/2,-s.h/2,s.w,s.h);X.restore()};
 const pan=(x,y,w,h,f='#fff6e3',q=14,o=2.4,key='')=>im(spr('pn'+[w|0,h|0,f,q,o,key],(w|0)+6,(h|0)+8,g=>{g.r(3,6,w|0,h|0,q,'#7a524033',0);g.r(3,3,w|0,h|0,q,f,o)}),x-3,y-3);
 const bar=(x,y,w,h,p,f,b='#e9d8b8')=>{X.fillStyle=b;rr(x,y,w,h,h/2);p>0&&(X.fillStyle=f,rr(x,y,Math.max(h,w*clamp(p,0,1)),h,h/2))};
 const rr=(x,y,w,h,q)=>{X.beginPath();X.roundRect(x,y,w,h,q);X.fill()};
-const TF0={k:1,x:0,y:0};let TF=TF0,hits=[];const hit=(x,y,w,h,f)=>hits.push(TF.x+x*TF.k,TF.y+y*TF.k,w*TF.k,h*TF.k,f),SCR=f=>{const o=TF;TF=TF0;f();TF=o};
-function button(x,y,w,h,s,f,col='#e5806a',z=16,tc='#fff'){pan(x,y,w,h,col,Math.min(16,h/2));txt(s,x+w/2,y+h/2,z,tc);f&&hit(x,y,w,h,f)}
+const TF0={k:1,x:0,y:0};let TF=TF0,hits=[];const hit=(x,y,w,h,f,b=0)=>hits.push(TF.x+x*TF.k,TF.y+y*TF.k,w*TF.k,h*TF.k,f,b),SCR=f=>{const o=TF;TF=TF0;f();TF=o};
+/* 按压反馈：按下立刻缩一下、变暗、出声；松手才执行，手指滑出去就取消 */
+const PR={x:0,y:0,on:0,t:9},isP=(x,y)=>Math.abs(TF.x+x*TF.k-PR.x)<3&&Math.abs(TF.y+y*TF.k-PR.y)<3;
+function tap(x,y,w,h,paint,f){const p=isP(x,y),k=p?(PR.on?.93:PR.t<.22?1+Math.sin(PR.t/.22*Math.PI)*.05:1):1;if(k!=1){X.save();X.translate(x+w/2,y+h/2+(PR.on?2:0));X.scale(k,k);X.translate(-x-w/2,-y-h/2);paint();if(PR.on){X.fillStyle='#5a3a2a26';rr(x+1,y+1,w-2,h-2,Math.min(14,h/2))}X.restore()}else paint();f&&hit(x,y,w,h,f,1)}
+function button(x,y,w,h,s,f,col='#e5806a',z=16,tc='#fff'){tap(x,y,w,h,()=>{pan(x,y,w,h,col,Math.min(16,h/2));tc=='#fff'||WORDS&&WORDS[s]?word(s,x+w/2,y+h/2,Math.min(h*.78,z*1.95),z,tc,w-8):txt(s,x+w/2,y+h/2,z,tc)},f)}
+/* 艺术字：有手绘字图就用图，没有就用手写字体 */
+let WORDS=null;fetch('assets/words/words.json').then(r=>r.ok?r.json():null).then(m=>{WORDS=m;if(UI=='title')render();if(m)for(const k in m){const i=new Image();i.onload=()=>{m[k].i=i;redraw=true};i.src='assets/words/'+m[k].f}}).catch(()=>{});
+function word(s,x,y,h,z,col='#6b4a3a',mw=999){const w=WORDS&&WORDS[s];if(!w||!w.i)return txt(s.replace('t:',''),x,y,z,col);let k=h/w.h;if(w.w*k>mw)k=mw/w.w;const sp=spr0('wd'+s+(k*1e3|0),w.w*k,w.h*k,c=>c.drawImage(w.i,0,0,w.w*k,w.h*k),1.3);X.drawImage(sp,x-sp.w/2,y-sp.h/2,sp.w,sp.h)}
 
 /* ===== 特效 ===== */
 const FX=[];const fx=(o)=>{if(FX.length<140)FX.push(Object.assign({x:0,y:0,vx:0,vy:0,g:0,t:0,life:.8,q:TF},o))};
-const pop=(s,x,y,col='#e5806a',z=20)=>fx({k:'t',s,x,y,vy:-42,life:1,col,z});
+const pop=(s,x,y,col='#e5806a',z=20)=>fx({k:'t',s,x,y,vy:z>28?-14:-42,life:z>28?1.5:1,col,z});
 const burst=(x,y,n,cols,sp=120)=>{for(let i=0;i<n;i++){const a=rnd(0,6.28);fx({k:'d',x,y,vx:Math.cos(a)*sp*rnd(.4,1),vy:Math.sin(a)*sp*rnd(.4,1)-40,g:260,life:rnd(.4,.8),col:pick(cols),r:rnd(2,4.5)})}};
 const starS=()=>spr('star',22,22,g=>g.at(11,11,.2,0,g=>g.p('M0-46L13-15L46-14L20 7L29 40L0 21L-29 40L-20 7L-46-14L-13-15Z','#f7cf62',9)));
 const heartS=()=>spr('heart',24,22,g=>g.p('M12 19C2 12 1 4 7 3C10 2.6 12 5 12 7C12 5 14 2.6 17 3C23 4 22 12 12 19Z','#ee8a80',2));
@@ -714,7 +743,7 @@ const steamS=()=>spr('steam',22,30,g=>{g.l('M7 26q-5-7 0-12t0-11M15 26q-5-7 0-12
 const smokeS=()=>spr('smk',40,40,g=>g.e(20,20,15,14,'#6d5f5a99',0));
 function fxStep(dt){for(let i=FX.length;i--;){const p=FX[i];p.t+=dt;if(p.t>=p.life){FX[i]=FX[FX.length-1];FX.pop();p.end&&p.end();continue}p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}}
 function fxDraw(){for(const p of FX){const u=p.t/p.life;if(u<0)continue;const q=p.q;X.setTransform(DPR*q.k,0,0,DPR*q.k,DPR*q.x,DPR*q.y);
-  if(p.k=='t'){X.globalAlpha=u>.6?(1-u)/.4:1;txt(p.s,p.x,p.y,p.z,p.col,'c','#fffaf0')}
+  if(p.k=='t'){X.globalAlpha=u>.6?(1-u)/.4:1;const pk=u<.12?1.35-u/.12*.35:1;if(WORDS&&WORDS[p.s]&&WORDS[p.s].i){X.save();X.translate(p.x,p.y);X.scale(pk,pk);word(p.s,0,0,p.z*1.7,p.z);X.restore()}else txt(p.s,p.x,p.y,p.z,p.col,'c','#fffaf0')}
   else if(p.k=='d'){X.globalAlpha=1-u;X.fillStyle=p.col;X.beginPath();X.arc(p.x,p.y,p.r,0,7);X.fill()}
   else if(p.k=='i'){X.globalAlpha=p.fade?1-u:1;imc(p.s,p.x,p.y,p.z?lerp(p.z,p.z2??p.z,u):1)}
   else if(p.k=='f'){const e=u*u*(3-2*u);imc(p.s,lerp(p.x0,p.x1,e),lerp(p.y0,p.y1,e)-Math.sin(e*3.14)*46)}}X.globalAlpha=1;X.setTransform(DPR,0,0,DPR,0,0)}
@@ -790,7 +819,7 @@ const STEP={
    if(u>.3&&v!='pot'){const o=clamp((s.p-T*.3)/T*.16+(s.p>T+w?(s.p-T-w)*.13:0),0,.62);X.fillStyle=s.p>T+w?'#3a2a22':'#b4692c';X.globalAlpha=o;X.beginPath();X.ellipse(CX,CY+oy,POS[v][2]+14,POS[v][3]+10,0,0,7);X.fill();X.globalAlpha=1}
    if(st.heat){for(let h=3;h>0;h--){const x=ST.x+10,y=ST.y+36+(3-h)*44;pan(x,y,42,40,s.h==h?'#f3a35c':'#f6e7c9',12,2);const f=spr('fl'+h,30,26,g=>g.at(15,24,.45+h*.16,0,g=>flame(g,0,0,1)));imc(f,x+14,y+19);txt(['','小','中','大'][h],x+31,y+20,12.5,s.h==h?'#fff':'#8a6a54');hit(x-6,y-2,54,44,()=>{s.h=h;SFX.tap()})}}
    const bx=CX-128,by=ST.y+ST.h-26,bw=230;pan(bx-4,by-4,bw+8,20,'#fffaf0',10,2);X.fillStyle='#f0d9a8';rr(bx,by,bw,12,6);X.fillStyle='#a9c485';X.fillRect(bx+bw*T/mx,by,bw*w/mx,12);X.fillStyle='#d97a62';X.fillRect(bx+bw*(T+w)/mx,by,bw*4/mx-3,12);const px=bx+bw*clamp(s.p/mx,0,1);X.fillStyle='#6b4a3a';X.beginPath();X.arc(px,by+6,8,0,7);X.fill();X.fillStyle='#fffaf0';X.beginPath();X.arc(px,by+6,4.5,0,7);X.fill();
-   const r=s.p>=T,k=r?Math.sin(time*12)*2:0;button(ST.x+ST.w-78,CY-22-k,70,60+k*2,v=='oven'?'出炉':v=='steamer'?'出笼':'出锅',()=>{if(s.lock<=0)takeOut(j)},s.p>T+w?'#c9584a':r?'#8fb06c':'#c9b592',18)}},
+   const r=s.p>=T,k=r?Math.sin(time*12)*2:0;button(ST.x+ST.w-78,CY-22-k,70,60+k*2,v=='oven'?'出炉':v=='steamer'?'出笼':'出锅',()=>{if(s.lock<=0&&j.s==s)takeOut(j)},s.p>T+w?'#c9584a':r?'#8fb06c':'#c9b592',18)}},
  mash:{tipf:s=>`快速连点：${s.st.lb}`,init(s){s.n=0;s.k=0},up(s,dt){s.k=Math.max(0,s.k-dt*5)},down(s,j){s.n++;s.k=1;punch();/蛋|奶|糊/.test(s.st.lb)?SFX.mix():SFX.dough();for(let i=0;i<3;i++)fx({k:'d',x:CX+rnd(-40,40),y:CY,vx:rnd(-60,60),vy:rnd(-140,-60),g:500,life:.45,col:pick(['#fff3cf','#ffd467']),r:3});if(s.n>=s.st.n){s.lock=.3;next(j,1)}},
   draw(s,j){const k=1+s.k*.08;X.save();X.translate(CX,CY+20);X.rotate(Math.sin(s.n*2)*s.k*.12);X.scale(k,2-k);X.translate(-CX,-CY-20);bowlS(j,CX,CY+24);X.restore();imr(spr('whisk',40,110,g=>{g.r(15,2,10,50,5,'#b9805a');g.l('M20 52C2 74 8 102 20 104C32 102 38 74 20 52M20 52V104','#9a9a94',2.6)}),CX+30+Math.cos(s.n*1.7)*26*s.k,CY-42+s.k*22,.35);txt(s.st.lb,ST.x+70,CY-20,20);bar(ST.x+30,CY+4,84,12,s.n/s.st.n,'#a9c485')}},
  pull:{tip:'手指左右来回拉，把面扯长',init(s){s.d=0;s.a=0},up(s,dt){s.a*=1-4*dt},move(s,j,p,dx){if(s.lock>0)return;s.d+=Math.abs(dx);s.a=clamp(s.a+dx*.02,-1,1);if((s.d/190|0)>(s.c||0)){s.c=s.d/190|0;SFX.dough();punch()}if(s.d>=s.st.n*190)next(j,1)},
@@ -837,7 +866,7 @@ function chefDraw(x,y,h){const f=FL.t<1,half=FL.t<.5,p=f&&half?FL.old:FL.cur;if(
   X.save();X.translate(x,y);X.rotate(rot);X.scale(sx*(1+k*.03),1-k*.04);X.globalAlpha=.16;X.fillStyle='#5a3a2a';X.beginPath();X.ellipse(3,-3,h*.27,5,0,0,7);X.fill();X.globalAlpha=1;X.drawImage(s,-s.w/2,-s.h+5+dy,s.w,s.h);X.restore()}
 
 /* ===== 主循环 ===== */
-function update(dt){time+=dt;hallCam(dt);fxStep(dt);if(sayT>0)sayT-=dt;if(chefT>0&&(chefT-=dt)<=0)chefM='idle';chefStep(dt);for(const k in SH)if((SH[k]-=dt*1.8)<=0)delete SH[k];if(warm.length)warm.shift()();
+function update(dt){time+=dt;PR.t+=dt;hallCam(dt);fxStep(dt);if(sayT>0)sayT-=dt;if(chefT>0&&(chefT-=dt)<=0)chefM='idle';chefStep(dt);for(const k in SH)if((SH[k]-=dt*1.8)<=0)delete SH[k];if(warm.length)warm.shift()();
   if(mode!='play')return;
   let sz=0,bo=0;for(let i=0;i<jobs.length;i++){const j=jobs[i];if(!j)continue;const s=j.s,T=SX(s);s.lock-=dt;if(T.bg){T.bg(s,dt,j);const v=s.st.v;v=='pot'||v=='steamer'?bo=1:v!='oven'&&(sz=1)}if(i==cur&&j.s==s&&!HZ.on){s.t+=dt;T.up&&inK(()=>T.up(s,dt,j))()}}
   loop('sizzle',sz*.34);loop('boil',bo*.3);loop('crowd',S.phase=='open'?Math.min(.3,cust.length*.06):0);
@@ -847,34 +876,34 @@ function update(dt){time+=dt;hallCam(dt);fxStep(dt);if(sayT>0)sayT-=dt;if(chefT>
 const slotXY=i=>[L,138+i*74.5];
 
 function speech(s,x,y,f){const l=wrapT(s,11),z=13,w=Math.max(...l.map(t=>t.length))*z*1.02+20,h=l.length*17+12,lo=TF==HTF?(HZ.rect.x-HTF.x)/HTF.k+4:L,hi=TF==HTF?(HZ.rect.x+HZ.rect.w-HTF.x)/HTF.k-4:RR,X0=clamp(x-w/2,lo,Math.max(lo,hi-w));pan(X0,y-h/2,w,h,f,11,2);l.forEach((t,i)=>txt(t,X0+w/2,y-h/2+14.5+i*17,z))}
-function hud(){const lv=level(),p=(S.exp-LV(lv))/(LV(lv+1)-LV(lv));pan(L-6,5,96,26,'#fff6e3',13,2);im(coinS(),L-2,7);txt(S.coin,L+22,18.5,15,'#b9782a','l');pan(L+96,5,62,26,'#fff6e3',13,2);im(starS(),L+99,7);txt(rating().toFixed(1),L+140,18.5,15,'#b9782a');
+function hud(){const lv=level(),p=(S.exp-LV(lv))/(LV(lv+1)-LV(lv));pan(L,5,90,26,'#fff6e3',13,2);im(coinS(),L+4,7);txt(S.coin,L+28,18.5,S.coin>99999?12.5:15,'#b9782a','l');pan(L+96,5,62,26,'#fff6e3',13,2);im(starS(),L+99,7);txt(rating().toFixed(1),L+140,18.5,15,'#b9782a');
   pan(L+164,5,110,26,'#fff6e3',13,2);txt('Lv.'+lv,L+189,18.5,14);bar(L+212,14,54,8,p,'#a9c485');
   pan(W/2-70,5,140,26,'#fff6e3',13,2);const m=660+clock/DAY*600,hh=S.phase=='open'?`${m/60|0}:${String(m%60/10|0)}0`:S.phase=='night'?(m=>`打烊 ${m/60|0}:${String(m%60/10|0)}0`)(1260+Math.min(.99,nclock/NIGHT)*180):'早上备菜';txt(`第${S.day}天 ${clock>=DAY&&S.phase=='open'?'打烊中':hh}`,W/2,18.5,14.5,rush?'#e5604a':'#6b4a3a');
-  const b=(i,s,f)=>{const x=RR-52-i*58;button(x,3,52,30,s,f,'#e9c58f',14,'#6b4a3a')};b(0,'暂停',()=>openUI('pause'));b(1,'经营',()=>openUI('biz'));b(2,'菜谱',()=>openUI('book'))}
-function stoves(){for(let i=0;i<4;i++){const[x,y]=slotXY(i),j=jobs[i],on=i==cur,lk=i>=S.up.stove;pan(x,y,82,70,lk?'#d9c7a4':on?'#fff2cf':'#f3e3c2',13,on?3.4:2.2);if(lk){X.globalAlpha=.3;imc(icon('stove',34),x+41,y+28);X.globalAlpha=1;txt('待添灶',x+41,y+56,12,'#a48a68');continue}
+  const b=(i,s,f)=>{const x=RR-54-i*60;button(x,3,54,30,s,f,'#d9a76a',13,'#6b4a3a')};b(0,'暂停',()=>openUI('pause'));b(1,'经营',()=>openUI('biz'));b(2,'菜谱',()=>openUI('book'))}
+function stoves(){for(let i=0;i<4;i++){const[x,y]=slotXY(i),j=jobs[i],on=i==cur,lk=i>=S.up.stove;tap(x,y,82,70,()=>{pan(x,y,82,70,lk?'#d9c7a4':on?'#fff2cf':'#f3e3c2',13,on?3.4:2.2);if(lk){X.globalAlpha=.3;imc(icon('stove',34),x+41,y+28);X.globalAlpha=1;txt('待添灶',x+41,y+56,12,'#a48a68');return}
    if(!j){imc(icon('stove',40),x+41,y+28);txt('空闲',x+41,y+57,13,'#a08068')}else{const s=j.s,st=s.st;if(st.t=='cook'){const T=st.T,w=WIN(),u=s.p/T,r=s.p>=T,o=s.p>T+w,cr=careNow(s);imc(icon(st.v,38),x+41,y+23+(r?Math.sin(time*14)*2:0));bar(x+10,y+43,62,7,r?1:u,o?'#e5604a':r?'#8fb06c':'#f0c05f');txt(o?'要糊了！':r?'好了！':cr?cr.lb+'！':`${Math.ceil((T-s.p)/(st.heat?SPD[s.h]/SPD[st.heat]:1))}秒`,x+41,y+59,13,o||cr?'#e5604a':r?'#6f8f4c':'#8a6a54')}
      else{imc(icon(j.r.id,44),x+41,y+26);txt('等你来做',x+41,y+57,12.5,'#d9775c')}if(j.qty>1)txt('×'+j.qty,x+68,y+12,13,'#e5806a','c','#fff')}
-   hit(x,y,84,73,()=>{SFX.tap();letGo();cur=i;if(j&&j.s.st.t=='cook'&&j.s.p>=j.s.st.T)takeOut(j)})}}
-function stage(){const sx=L+92,sy=138,sw=RR-L-236,sh=296;pan(sx,sy,sw,sh,'#fbeed2',18,2.6);const j=jobs[cur];if(j){const s=j.s,T=SX(s);X.save();X.beginPath();X.rect(sx,sy+2,sw,sh-4);X.clip();withTF(KT,()=>{T.draw(s,j)});X.restore();withTF(KT,()=>{const tp=T.tipf?T.tipf(s):T.tip;pan(CX-tp.length*8.6-12,ST.y+5,tp.length*17.2+24,27,'#fffaf0',14,2);txt(tp,CX,ST.y+19,16)});return}
-  const m=S.menu,w=(sw-20)/4;txt('点菜名开做',sx+14,sy+20,17,'#6b4a3a','l');if(S.up.bigpot>1)for(let q=1;q<=S.up.bigpot;q++){const x=sx+sw-6-(S.up.bigpot-q+1)*48;button(x,sy+5,44,30,q+'份',()=>{qty=q;SFX.tap()},qty==q?'#e5806a':'#ead3a6',14,qty==q?'#fff':'#8a6a54')}
-  m.forEach((id,i)=>{const r=R[id],x=sx+10+i%4*w,y=sy+40+(i>3)*126,n=canMake(r),ask=cust.filter(c=>c.st=='wait'&&!c.claim&&c.r==r).length,g=okGear(r);pan(x+2,y,w-6,120,ask?'#ffe3c2':'#fffaf0',13,2);X.globalAlpha=n&&g?1:.4;imc(icon(id,74),x+w/2-1,y+48);X.globalAlpha=1;txt(r.n,x+w/2-1,y+92,15);txt(g?n?'可做'+n:'缺食材':'缺厨具',x+w/2-1,y+109,11.5,n&&g?'#8fa57a':'#d9775c');if(ask){X.fillStyle='#e5604a';X.beginPath();X.arc(x+15,y+14,12,0,7);X.fill();txt(ask,x+15,y+14.5,15,'#fff')}hit(x,y,w-2,124,()=>{const f=freeSlot();if(f<0)return;cur=f;SFX.tap();start(r)})})}
+   },lk?null:()=>{letGo();cur=i;if(jobs[i]==j&&j&&j.s.st.t=='cook'&&j.s.p>=j.s.st.T)takeOut(j)})}}
+function stage(){const sx=L+90,sy=138,sw=RR-L-236,sh=296;pan(sx,sy,sw,sh,'#fbeed2',18,2.6);const j=jobs[cur];if(j){const s=j.s,T=SX(s);X.save();X.beginPath();X.rect(sx,sy+2,sw,sh-4);X.clip();withTF(KT,()=>{T.draw(s,j)});X.restore();withTF(KT,()=>{const tp=T.tipf?T.tipf(s):T.tip;pan(CX-tp.length*8.6-12,ST.y+5,tp.length*17.2+24,27,'#fffaf0',14,2);txt(tp,CX,ST.y+19,16)});return}
+  const m=S.menu,w=(sw-14)/4;txt('点菜名开做',sx+14,sy+20,17,'#6b4a3a','l');if(S.up.bigpot>1)for(let q=1;q<=S.up.bigpot;q++){const x=sx+sw-6-(S.up.bigpot-q+1)*48;button(x,sy+5,44,30,q+'份',()=>{qty=q},qty==q?'#e5806a':'#ead3a6',14,qty==q?'#fff':'#8a6a54')}
+  m.forEach((id,i)=>{const r=R[id],x=sx+10+i%4*w,y=sy+40+(i>3)*126,n=canMake(r),ask=cust.filter(c=>c.st=='wait'&&!c.claim&&c.r==r).length,g=okGear(r);tap(x,y,w-6,120,()=>{pan(x,y,w-6,120,ask?'#ffe3c2':'#fffaf0',13,2);X.globalAlpha=n&&g?1:.4;imc(icon(id,74),x+w/2-3,y+48);X.globalAlpha=1;txt(r.n,x+w/2-3,y+92,15);txt(g?n?'可做'+n:'缺食材':'缺厨具',x+w/2-3,y+109,11.5,n&&g?'#8fa57a':'#d9775c');if(ask){X.fillStyle='#e5604a';X.beginPath();X.arc(x+15,y+14,12,0,7);X.fill();txt(ask,x+15,y+14.5,15,'#fff')}},()=>{const f=freeSlot();if(f<0)return;cur=f;start(r)})})}
 function side(){const w=138,x=RR-w,j=jobs[cur],y0=138;if(j){pan(x,y0,w,92,'#fffaf0',14,2.2);imc(icon(j.r.id,38),x+24,y0+22);const l=wrapT(j.r.n,5);l.forEach((t,i)=>txt(t,x+45,y0+(l.length>1?15:22)+i*16,14,'#6b4a3a','l'));j.r.ings.forEach((id,i)=>{const g=j.s.st.t!='pick'||j.s.got.has(id),k=j.r.ings.length,d=Math.min(32,(w-12)/k);X.globalAlpha=g?1:.38;imc(icon(id,28),x+6+d/2+i*d,y0+53);X.globalAlpha=1});const n=j.r.steps.length,d=Math.min(13,(w-20)/n);for(let i=0;i<n;i++){X.fillStyle=i<j.i?'#a9c485':i==j.i?'#e5806a':'#e6d6b4';X.beginPath();X.arc(x+w/2-(n-1)*d/2+i*d,y0+76,i==j.i?5:3.8,0,7);X.fill()}txt('倒掉重做',x+w-34,y0+104,12,'#a48a70');hit(x+w-72,y0+92,74,26,()=>{if(j.drop&&time-j.drop<3){jobs[cur]=null;SFX.bad()}else{j.drop=time;say('真的要倒掉吗？再点一下就倒掉')}})}
   else if(S.phase=='dawn'){button(x,y0,w,56,'开门营业',openShop,'#e5806a',21);button(x,y0+62,w,36,'去进货',()=>openUI('shop','food'),'#9db592',16)}
   else{pan(x,y0,w,92,'#fffaf0',14,2.2);txt('今日收入',x+w/2,y0+15,13,'#a08068');txt('¥'+today.inc,x+w/2,y0+39,23,'#b9782a');txt(`好评 ${today.good}  差评 ${today.bad}`,x+w/2,y0+62,12.5);txt(`回头客 ${today.ret}`,x+w/2,y0+78,12.5)}
-  chefDraw(x+w-66,446,j?196:200);if(sayT>0){const l=wrapT(chefSay,9).slice(0,3),h=l.length*17+11,bw=Math.max(...l.map(t=>t.length))*13+18,bx=Math.max(L+100,x-bw+18);pan(bx,y0+100,bw,h,'#fffaf0',11,2);l.forEach((t,i)=>txt(t,bx+bw/2,y0+100+14+i*17,13))}}
+  {const T=sayT>0?.8:1;FL.sc=(FL.sc||1)+(T-(FL.sc||1))*.16;X.save();X.translate(x+w-69,446);X.scale(FL.sc,FL.sc);chefDraw(0,0,196);X.restore()}if(sayT>0){const l=wrapT(chefSay,9).slice(0,3),h=l.length*17+11,bw=Math.max(...l.map(t=>t.length))*13+18,bx=Math.min(RR-bw,x+(w-bw)/2);pan(bx,y0+100,bw,h,'#fffaf0',11,2);l.forEach((t,i)=>txt(t,bx+bw/2,y0+100+14+i*17,13))}}
 
 /* ===== 触控：每根手指独立，可边炒菜边上菜 ===== */
 const PT=new Map();const loc=e=>{let x=e.clientX,y=e.clientY;if(ROT)[x,y]=[y,innerWidth-x];return{x:(x-offX)/SC,y:(y-offY)/SC}};
-const inStage=p=>p.x>L+92&&p.x<RR-140&&p.y>138&&p.y<440,sp=p=>({x:p.x/KT.k,y:p.y/KT.k});
-fgC.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(paused)return;try{fgC.setPointerCapture(e.pointerId)}catch(_){}const p=loc(e);p.stage=false;PT.set(e.pointerId,p);for(let i=hits.length-5;i>=0;i-=5){if(p.x>=hits[i]&&p.x<=hits[i]+hits[i+2]&&p.y>=hits[i+1]&&p.y<=hits[i+1]+hits[i+3]){hits[i+4]();return}}
+const inStage=p=>p.x>L+90&&p.x<RR-146&&p.y>138&&p.y<440,sp=p=>({x:p.x/KT.k,y:p.y/KT.k});
+fgC.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(paused)return;try{fgC.setPointerCapture(e.pointerId)}catch(_){}const p=loc(e);p.stage=false;p.x0=p.x;p.y0=p.y;PT.set(e.pointerId,p);if(HZ.on){p.pan=true;return}for(let i=hits.length-6;i>=0;i-=6){if(p.x>=hits[i]&&p.x<=hits[i]+hits[i+2]&&p.y>=hits[i+1]&&p.y<=hits[i+1]+hits[i+3]){if(hits[i+5]){p.b=hits.slice(i,i+5);PR.x=hits[i];PR.y=hits[i+1];PR.on=1;PR.t=0;SFX.tap();navigator.vibrate&&navigator.vibrate(8)}else hits[i+4]();return}}
   if(HZ.on){p.pan=true;return}const j=jobs[cur];if(j&&S.phase!='night'&&inStage(p)){p.stage=true;const T=SX(j.s);if(T.down&&j.s.lock<=0)inK(()=>T.down(j.s,j,sp(p)))()}});
 fgC.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p)return;const n=loc(e),dx=n.x-p.x,dy=n.y-p.y;p.x=n.x;p.y=n.y;if(p.pan){HZ.cam-=dx/HTF.k;return}if(!p.stage)return;const j=jobs[cur];if(j){const T=SX(j.s);T.move&&j.s.lock<=0&&inK(()=>T.move(j.s,j,sp(p),dx/KT.k,dy/KT.k))()}});
-const up=e=>{const p=PT.get(e.pointerId);PT.delete(e.pointerId);if(p&&p.stage){const j=jobs[cur];if(j){const T=SX(j.s);T.rel&&inK(()=>T.rel(j.s,j))()}}};fgC.addEventListener('pointerup',up);fgC.addEventListener('pointercancel',up);
+const up=e=>{const p=PT.get(e.pointerId);PT.delete(e.pointerId);if(p&&p.b){PR.on=0;PR.t=0;const b=p.b,q=loc(e);if(e.type=='pointerup'&&!paused&&q.x>=b[0]-14&&q.x<=b[0]+b[2]+14&&q.y>=b[1]-14&&q.y<=b[1]+b[3]+14)b[4]();return}if(p&&p.pan&&e.type=='pointerup'&&Math.hypot(p.x-p.x0,p.y-p.y0)<9&&!paused){for(let i=hits.length-6;i>=0;i-=6)if(p.x>=hits[i]&&p.x<=hits[i]+hits[i+2]&&p.y>=hits[i+1]&&p.y<=hits[i+1]+hits[i+3]){hits[i+4]();break}return}if(p&&p.stage){const j=jobs[cur];if(j){const T=SX(j.s);T.rel&&inK(()=>T.rel(j.s,j))()}}};fgC.addEventListener('pointerup',up);fgC.addEventListener('pointercancel',up);
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.scr'))e.preventDefault()},{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm&&bgm.pause();save();if(mode=='play'&&!paused&&S.phase=='open')openUI('pause')}else{audio();mix()}});
 /* 帧循环：按真实时间推进，刷新率多高都一样快；掉帧时自动降低画布清晰度 */
 let last=0,PERF={n:0,ms:0,max:0,dt:[],fps:0},slow=0;
-function frame(t){requestAnimationFrame(frame);const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);if(paused)nightStep(dt);if(paused&&!redraw){return}redraw=false;const a=performance.now();if(!paused)update(dt);else time+=dt;draw();const m=performance.now()-a;PERF.n++;PERF.ms+=m;PERF.max=Math.max(PERF.max,m);
+function frame(t){requestAnimationFrame(frame);const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);if(paused)nightStep(dt);if(paused&&!redraw){return}redraw=false;const a=performance.now();if(!paused)update(dt);else time+=dt;try{draw()}catch(e){/* 画错一帧也不能卡死：还原画布继续 */TF=TF0;layout();if((frame.er=(frame.er||0)+1)>40&&jobs[cur]&&mode=='play'){frame.er=0;const j=jobs[cur];j.r.steps[j.i+1]?next(j,.8):finish(j)}}const m=performance.now()-a;PERF.n++;PERF.ms+=m;PERF.max=Math.max(PERF.max,m);
   PERF.dt.push(raw);if(PERF.dt.length>=120){const s=[...PERF.dt].sort((x,y)=>x-y);PERF.fps=Math.round(1000/s[60]);const base=s[6];slow=s[102]>base*1.7&&PERF.ms/PERF.n>5?slow+1:0;if(slow>2&&capDPR>1.5){capDPR-=.5;slow=0;layout()}PERF.dt=[];PERF.ms=PERF.n=PERF.max=0}}
 
 /* ===== 堂食大厅：客人进门、坐下、离店；服务员端菜、收盘子 ===== */
@@ -898,7 +927,7 @@ const HW=()=>130+SIZE[S.size].t*155;
 const soup=r=>r.need.includes('pot'),EV={
  sun:{n:'晴天',d:'普普通通的好天气',w:6},rain:{n:'下雨天',d:'客人少一点，但更有耐心，爱点热汤热面',w:2,flow:.85,pat:1.25,like:soup,lk:2.2},cold:{n:'降温',d:'大家都想吃点热乎的，汤锅菜多卖两成钱',w:2,like:soup,lk:2.6,pay:r=>soup(r)?1.2:1},
  school:{n:'放学热潮',d:'学生一窝蜂来，爱点便宜的',w:2,flow:1.35,like:r=>r.price<60,lk:2},fest:{n:'节日',d:'客人特别多，小费也多',w:1,flow:1.45,tip:1.6},rider:{n:'外卖日',d:'赶时间的骑手很多，做得快小费高',w:1.5,flow:1.1,tag:'rush'},blog:{n:'探店日',d:'博主会来，好评差评都会传开',w:1.5,tag:'blog'},
- sea:{n:'海上来客',d:'听说有一船伙伴靠岸了，要来大吃一顿！',w:1.6,flow:1.25,crew:1},
+ sea:{n:'海上来客',d:'听说有一船伙伴靠岸了，要来大吃一顿！',w:1.5,flow:1.25,crew:/^(sea|emp)/},ball:{n:'棒球部聚餐',d:'训练结束，棒球少年们饿坏了！',w:1.1,flow:1.15,crew:/^ball/},rock:{n:'科学队开饭',d:'一群做实验的客人饿坏了，点名要吃热乎的',w:1.1,flow:1.15,crew:/^rock/},hunt:{n:'旅行团到站',d:'四个感情很好的旅人今天会来歇脚',w:1.1,flow:1.1,crew:/^hunt/},cur:{n:'神秘学生会',d:'几位气场很强的客人今天会来',w:1.1,flow:1.1,crew:/^cur/},
  xa:{n:'西安美食节',d:'西安菜人气翻倍，加价两成五',w:1.6,cu:'xa'},cn:{n:'国宴周',d:'中华名菜人气翻倍，加价两成五',w:1.2,cu:'cn'},jp:{n:'日料之夜',d:'日本料理人气翻倍，加价两成五',w:1.2,cu:'jp'},we:{n:'西餐派对',d:'西餐人气翻倍，加价两成五',w:1.2,cu:'we'}};
 for(const k in EV)if(EV[k].cu){const c=EV[k].cu;EV[k].like=r=>r.cu==c;EV[k].lk=2.6;EV[k].pay=r=>r.cu==c?1.25:1}
 const ev=()=>EV[S.ev]||EV.sun;
@@ -908,6 +937,10 @@ const inRush=()=>{const u=clock/DAY;return u>.05&&u<.2?'午市高峰':u>.65&&u<.
 /* 位置：每张桌子两个座位，左边的朝右坐，右边的朝左坐 */
 const doorX=()=>62,nTab=()=>S.tables,tabX=i=>{const w=(HW()-130)/S.tables;return 124+w*(i+.5)},seatX=k=>tabX(k>>1)+(k%2?52:-52),passX=()=>HW()/2;
 const free=()=>{const a=[];for(let i=0;i<S.seats;i++)if(!dirty[i]&&!cust.some(c=>c.seat==i))a.push(i);return a};
+/* 小团体：同组的人会结伴来、互相打招呼，全员成为回头客有奖励 */
+const artOf=g=>g>70?g+5:g>57?g+2:g,GRP={sea:'航海伙伴',emp:'海上四老',ball:'棒球部',cur:'神秘学生会',hunt:'四人旅行团',rock:'石器科学队'},grpOf=P=>(/^(sea|emp|ball|cur|hunt|rock)\d/.exec(P.id)||[])[1],mates=k=>PEOPLE.map((p,i)=>i).filter(i=>grpOf(PEOPLE[i])==k);
+const HEY=['咦，{n}也在这儿！','{n}，给我留个位子！','{n}你怎么又比我先到！','就知道能在这儿碰到{n}。','{n}，今天你请客吧？','我和{n}约好了来吃这家！'];
+function grpCheck(P){const k=grpOf(P);if(!k||S.grp?.[k])return;const m=mates(k);if(m.every(i=>S.guests[PEOPLE[i].id]?.g>0)){(S.grp||(S.grp={}))[k]=1;const b=m.length*150;S.coin+=b;S.exp+=30;SCR(()=>pop(`「${GRP[k]}」全员成了回头客！ +${b}`,W/2,190,'#e5806a',30));SFX.open()}}
 const TAGN={rush:'急',big:'大胃王',blog:'探店',pick:'纠结',duo:'结伴'};
 function newGuest(force){const here=new Set([...cust,...queue].map(c=>c.g)),pool=PEOPLE.map((p,i)=>i).filter(i=>!here.has(i));
   const due=pool.filter(i=>{const g=S.guests[PEOPLE[i].id];return g&&g.due&&g.due<=S.day});let g,ret=false;
@@ -916,13 +949,13 @@ function newGuest(force){const here=new Set([...cust,...queue].map(c=>c.g)),pool
     const wt=i=>w[PEOPLE[i].t]*((S.guests[PEOPLE[i].id]?.last||4)<3?.35:1);let t=c.reduce((s,i)=>s+wt(i),0)*Math.random();g=c[0];for(const i of c){t-=wt(i);if(t<0){g=i;break}}}
   const P=PEOPLE[g],G=S.guests[P.id];ret=!!(G&&G.g);seenToday.add(g);
   const c={g,P,st:'in',t:0,mood:'idle',say:'',sayT:0,nag:rnd(12,18),again:0,ret,x:doorX()-30,y:150,qt:0};
-  c.tag=P.tag||(S.day>1&&Math.random()<.1+Math.min(.2,S.day*.012)?pick(['rush','big','pick','pick','big']):'');order(c);if(G)G.due=0;if(ret){c.say=pick(SAY.back);c.sayT=3.2;today.ret++}return c}
+  c.tag=P.tag||(S.day>1&&Math.random()<.1+Math.min(.2,S.day*.012)?pick(['rush','big','pick','pick','big']):'');order(c);if(G)G.due=0;if(ret){c.say=pick(SAY.back);c.sayT=3.2;today.ret++}const k=grpOf(P),f=k&&cust.find(q=>q.st!='out'&&grpOf(q.P)==k);if(f&&Math.random()<.7&&!cust.some(q=>q.sayT>1.5&&grpOf(q.P)==k)){c.say=pick(HEY).replace('{n}',f.P.n);c.sayT=3.2}return c}
 const twin=(c,seat)=>{c.seat=seat;c.st='in';c.t=0;cust.push(c)};
-function spawn(){const f=free(),E=ev();let force=null;if(E.crew&&Math.random()<.65){const L0=PEOPLE.map((p,i)=>i).filter(i=>/^sea/.test(PEOPLE[i].id)&&![...cust,...queue].some(c=>c.g==i)&&!seenToday.has(i));if(L0.length)force=pick(L0)}if(E.tag&&Math.random()<.4){const i=PEOPLE.findIndex(p=>p.tag==E.tag);if(![...cust,...queue].some(c=>c.g==i))force=i}
+function spawn(){const f=free(),E=ev();let force=null;if(E.crew&&Math.random()<.65){const L0=PEOPLE.map((p,i)=>i).filter(i=>E.crew.test(PEOPLE[i].id)&&![...cust,...queue].some(c=>c.g==i)&&!seenToday.has(i));if(L0.length)force=pick(L0)}if(E.tag&&Math.random()<.4){const i=PEOPLE.findIndex(p=>p.tag==E.tag);if(![...cust,...queue].some(c=>c.g==i))force=i}
   if(!f.length||queue.length){if(queue.length>=3)return false;const c=newGuest(force);if(!c)return false;c.st='queue';queue.push(c);SFX.come();return true}
   const c=newGuest(force);if(!c)return false;
   /* 结伴：同一张桌子两个座位都空着，点一样的菜 */
-  const pair=f.filter(i=>!(i%2)&&f.includes(i+1));if(pair.length&&S.day>1&&!c.tag&&Math.random()<.24){const s=pick(pair);twin(c,s);const d=newGuest();if(d){d.r=c.r;d.pm=d.p=c.pm*1.12;d.tag=c.tag='duo';d.x-=34;twin(d,s+1);c.say='我们一起的，来两份一样的！';c.sayT=3}}
+  const pair=f.filter(i=>!(i%2)&&f.includes(i+1));const gk=grpOf(c.P),gm=gk?mates(gk).filter(i=>i!=c.g&&![...cust,...queue].some(q=>q.g==i)&&S.decor>=NEEDD[PEOPLE[i].t]):[],bro=gm.length&&Math.random()<.55;if(pair.length&&S.day>1&&(bro||!c.tag&&Math.random()<.24)){const s=pick(pair);twin(c,s);const d=newGuest(bro?pick(gm):null);if(d){d.r=c.r;d.pm=d.p=c.pm*1.12;d.tag=c.tag='duo';d.x-=34;twin(d,s+1);c.say=bro?'我和'+d.P.n+'一起来的！':'我们一起的，来两份一样的！';c.sayT=3}}
   else twin(c,pick(f));SFX.come();if(c.P.t>=3)SCR(()=>pop(c.P.n+'来了！',W/2,64,'#a8718f',24));return true}
 const warm=[];
 function order(c){const m=S.menu.map(i=>R[i]).filter(okGear),E=ev();const mx=Math.max(...m.map(r=>r.price)),k=(S.decor-1)/9*1.9+c.P.t*.35;const w=r=>(Math.pow(r.price/mx,k)+.04)*(c.P.like==r.cu?2.2:1)*(E.like&&E.like(r)?E.lk:1)*(c.r==r?.05:1)*Math.pow(.6,cust.filter(x=>x.r==r&&x!=c).length);let t=m.reduce((s,r)=>s+w(r),0)*Math.random();let o=m[0];for(const r of m){t-=w(r);if(t<0){o=r;break}}
@@ -933,7 +966,7 @@ const gst=id=>S.guests[id]||(S.guests[id]={v:0,g:0,last:0,due:0,st:0});
 function eat(c,d,charm,w0){const r=R[d.id],f=fr(d),q=d.q*f;c.p=Math.min(c.pm,c.p+c.pm*charm*.015);const w=c.p/c.pm;let s=q*5+.12+(w>.6?.35:w<.22?-.7:0)-(c.P.t==2?.1:0);let oops=false;if(w0){const a=STAFF[w0.id];oops=!a.inf&&Math.random()<(5-a.care)*.035*(1+2.2*(1-w0.sta))}if(oops)s-=1.4;s=clamp(Math.round(s),1,5);
   let cat;if(oops)cat='oops';else if(d.q<.76&&d.bad)cat=d.bad.k;else if(f<.8)cat='cold';else if(w<.2)cat='slow';else if(q>.9)cat=Math.random()<.3?r.cu:Math.random()<.25&&w>.75?'fast':'perfect';else if(q>.74)cat=Math.random()<.2&&w>.75?'fast':'good';else cat='ok';
   if(['oops','cold','slow'].includes(cat)||(d.q<.76&&d.bad))s=Math.min(s,cat=='slow'?4:d.q>.68?4:3);let line=pick(cat=='oops'?OOPS:SAY[cat]).replaceAll('{d}',r.n).replaceAll('{s}',d.bad?.s||'调料');const G=gst(c.P.id);if(s>=4&&c.P.line&&G.st<3){line=c.P.line.split('|')[G.st];G.st++}
-  G.v++;G.last=s;if(s>=4){G.g++;G.due=S.day+1+(Math.random()<.4?1:0);G.fav=r.id}
+  G.v++;G.last=s;if(s>=4){G.g++;grpCheck(c.P);G.due=S.day+1+(Math.random()<.4?1:0);G.fav=r.id}
   const E=ev(),base=priceOf(r)*(.42+.62*q)*TIER[c.P.t]*(E.pay?E.pay(r):1),tip=s>=4?base*(.06+.12*w)*(s==5?1.6:1)*(1+charm*.05)*(E.tip||1)*(c.tag=='rush'?2.6:1):0;
   Object.assign(c,{st:'eat',t:0,dish:r.id,stars:s,line,mood:'idle',sayT:0,paid:0,claim:null,pay:Math.round(base+tip)});today.tip+=tip;S.made[r.id]=(S.made[r.id]||0)+1;SFX.drop()}
 function review(P,s,line,dish){const v={g:P.id,s,t:line,d:dish,day:S.day};S.revs.unshift(v);S.revs.length>80&&S.revs.pop();today.revs.unshift(v);s>=4?(S.good++,today.good++):s<=2&&(S.bad++,today.bad++)}
@@ -990,12 +1023,12 @@ function roomArt(){if(META&&!ART['r'+S.decor])art('r'+S.decor,`assets/hall/room-
 /* 从图集裁一格并加剪纸白边 */
 function cut(key,im,q,h,edge=2){return spr0('fg'+key+(h|0),q[2]/q[3]*h+edge*2+2,h+edge*2+2,(c,k)=>{const w=q[2]/q[3]*h,o=edge+1;if(edge){const t=document.createElement('canvas');t.width=c.canvas.width;t.height=c.canvas.height;const x=t.getContext('2d');x.scale(k,k);x.drawImage(im,q[0],q[1],q[2],q[3],o,o,w,h);x.globalCompositeOperation='source-in';x.fillStyle='#fffdf6';x.fillRect(0,0,999,999);c.setTransform(1,0,0,1,0,0);for(let a=0;a<10;a++)c.drawImage(t,Math.cos(a/10*6.283)*edge*k,Math.sin(a/10*6.283)*edge*k);c.setTransform(k,0,0,k,0,0)}c.drawImage(im,q[0],q[1],q[2],q[3],o,o,w,h)},1.4)}
 const FH=86;
-function figure(g,p){const m=META&&META.people[g],i=m&&ART['p'+m.s];if(p=='s')p='sit';if(!i){const s=pSpr(g,'idle');return{s,h:s.h*.7}}const q=m[p],k=FH/m.f[3];return{s:cut('g'+g+p,i,q,Math.min(FH+8,q[3]*k)),h:0}}
+function figure(g,p){const m=META&&META.people[artOf(g)],i=m&&ART['p'+m.s];if(p=='s')p='sit';if(!i){const s=pSpr(g,'idle');return{s,h:s.h*.7}}const q=m[p],k=FH/m.f[3];return{s:cut('g'+g+p,i,q,Math.min(FH+8,q[3]*k)),h:0}}
 /* 纸片人：以脚底为支点，走路一摇一摆，换姿势时翻面 */
 function puppet(s,x,y,{face=1,flip=0,walk=0,hop=0,k=1,rot=0}={}){let sx=face,dy=0;if(flip>0)sx*=Math.max(.05,Math.abs(Math.cos(flip/.28*Math.PI)));if(walk){const b=Math.floor(time*6+x*.02)%2;rot+=b?.07:-.07;dy-=b?3:0}if(hop>0)dy-=Math.abs(Math.sin(hop*16))*7;
   X.save();X.translate(x,y+dy);X.rotate(rot);X.scale(sx*k,k);X.drawImage(s,-s.w/2,-s.h+2,s.w,s.h);X.restore()}
 const shade=(x,y,r)=>{X.fillStyle='#5a3a2a22';X.beginPath();X.ellipse(x,y,r,r*.24,0,0,7);X.fill()};
-function guestFace(g,m){const q=META&&META.people[g],i=q&&ART['p'+q.s];if(!i)return pSpr(g,m||'idle').toDataURL();const c=document.createElement('canvas');c.width=132;c.height=160;const x=c.getContext('2d'),f=q.f,h=Math.min(f[3],f[2]*1.21);x.imageSmoothingQuality='high';const w=Math.min(f[2],h/1.21);x.drawImage(i,f[0]+(f[2]-w)/2,f[1],w,h,0,0,132,160);return c.toDataURL()}
+function guestFace(g,m){const q=META&&META.people[artOf(g)],i=q&&ART['p'+q.s];if(!i)return pSpr(g,m||'idle').toDataURL();const c=document.createElement('canvas');c.width=132;c.height=160;const x=c.getContext('2d'),f=q.f,h=Math.min(f[3],f[2]*1.21);x.imageSmoothingQuality='high';const w=Math.min(f[2],h/1.21);x.drawImage(i,f[0]+(f[2]-w)/2,f[1],w,h,0,0,132,160);return c.toDataURL()}
 const seatRot=c=>c.st=='eat'?Math.sin(time*7)*.03:Math.sin(time*1.7+c.g)*.012;
 function hallBody(){const di=S.decor-1,tb=META&&ART.tables&&META.tables[di],ch=META&&ART.chairs&&META.chairs[di];
   for(const c of[...queue].reverse()){shade(c.x,150,18);puppet(figure(c.g,'f').s,c.x,150,{walk:0,k:.92,rot:Math.sin(time*2+c.g)*.02})}
@@ -1013,13 +1046,13 @@ function bubbles(){for(const c of cust){if(c.st=='wait'){const x=c.x,u=c.p/c.pm,
     if(c.mood=='worry'&&c.st=='wait')im(spr('swt',12,16,g=>g.p('M6 2C2 8 2 13 6 13C10 13 10 8 6 2Z','#b9dbe2',1.6)),c.x+16,96+Math.sin(time*5)*2);if(c.mood=='angry')im(spr('ang',20,20,g=>g.l('M8 2q1 6-6 6M12 2q-1 6 6 6M2 12q6-1 6 6M18 12q-6-1-6 6','#e5604a',3)),c.x+12,92);
     if(c.st=='wait')hit(c.x-46,32,92,146,()=>tapCust(c))}
   queue.forEach((c,i)=>{if(!i)txt('排队 '+queue.length,L+44,54,13,'#6b4a3a','c','#fffaf0')});
-  for(const c of[...queue,...cust])if(c.sayT>0)speech(c.say,c.x,c.st=='wait'?98:78,c.st=='out'&&c.mood=='angry'?'#ffd9cc':'#fffaf0')}
+  for(const c of[...queue,...cust].filter(c=>c.sayT>0).sort((a,b)=>b.sayT-a.sayT).filter((c,i,a)=>!a.slice(0,i).some(q=>Math.abs(q.x-c.x)<150)))speech(c.say,c.x,c.st=='wait'?19:62,c.st=='out'&&c.mood=='angry'?'#ffd9cc':'#fffaf0')}
 /* ===== 传菜窗：后厨墙上的小窗，点一下镜头推近看大厅 ===== */
 const HZ={on:0,t:0,cam:220,rect:null},HTF={k:1,x:0,y:0},HB=276;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,scr=(x,y)=>({x:HTF.x+x*HTF.k,y:HTF.y+y*HTF.k});
 function zoom(on){if(HZ.on==on)return;HZ.on=on;play('whoosh',.6,-.15);if(on)HZ.cam=clamp(HZ.cam||HW()/2,0,HW())}
-function hallCam(dt){HZ.t=clamp(HZ.t+(HZ.on?dt:-dt)/.6,0,1);const e=ease(HZ.t),w=HW(),s0=66/190,s1=HB/190,sw=Math.min(330,w*s0),bw=Math.min(RR-L,w*s1),R0={x:L,y:36,w:sw,h:66},R1={x:(L+RR-bw)/2,y:36,w:bw,h:HB};
-  const r=HZ.rect={x:lerp(R0.x,R1.x,e),y:36,w:lerp(R0.w,R1.w,e),h:lerp(66,HB,e)},k=r.h/190,half=r.w/k/2;const lo=half,hi=Math.max(half,w-half);HZ.cam=clamp(HZ.cam,Math.min(lo,w/2),Math.max(hi,w/2));
+function hallCam(dt){HZ.t=clamp(HZ.t+(HZ.on?dt:-dt)/.6,0,1);const e=ease(HZ.t),w=HW(),s0=64/190,s1=HB/190,sw=Math.min(330,w*s0),bw=Math.min(RR-L,w*s1),R0={x:L+6,y:37,w:sw,h:64},R1={x:(L+RR-bw)/2,y:36,w:bw,h:HB};
+  const r=HZ.rect={x:lerp(R0.x,R1.x,e),y:37,w:lerp(R0.w,R1.w,e),h:lerp(64,HB,e)},k=r.h/190,half=r.w/k/2;const lo=half,hi=Math.max(half,w-half);HZ.cam=clamp(HZ.cam,Math.min(lo,w/2),Math.max(hi,w/2));
   /* 缩小时缓慢左右摇镜，让整个大厅都能看到 */
   const wide=w/2+Math.sin(time*.25)*Math.max(0,w/2-half),c=clamp(lerp(wide,HZ.cam,e),Math.min(half,w/2),Math.max(w-half,w/2));HTF.k=k;HTF.x=r.x+r.w/2-c*k;HTF.y=r.y}
 /* 各装潢窗玻璃的位置（占房间宽高的比例），按时间染上正午、下午、黄昏、夜色 */
@@ -1042,18 +1075,18 @@ function drawWindow(){const r=HZ.rect,e=ease(HZ.t),big=HZ.t>.5;
   X.fillStyle='#7a5240';rr(r.x-7,r.y-7,r.w+14,r.h+12,12);X.fillStyle='#b9805a';rr(r.x-5,r.y-5,r.w+10,r.h+8,10);
   X.save();X.beginPath();X.roundRect(r.x,r.y,r.w,r.h,7);X.clip();withTF(HTF,()=>{drawRoom();hallBody();if(S.phase=='open'&&big)bubbles();drawCat()});X.restore();
   X.strokeStyle='#7a5240';X.lineWidth=2;X.beginPath();X.roundRect(r.x,r.y,r.w,r.h,7);X.stroke();
-  if(!HZ.on&&HZ.t==0){hit(r.x-6,r.y-6,r.w+12,r.h+8,()=>zoom(1));pan(r.x+r.w-40,r.y+r.h-19,38,17,'#fff6e3',8,1.6);txt('放大',r.x+r.w-21,r.y+r.h-10.5,11);if(cat&&cat.st=='creep')txt('有小猫！',r.x+r.w/2,r.y+12,13,'#e5604a','c','#fff');if(queue.length)txt('排队'+queue.length,r.x+24,r.y+11,12,'#6b4a3a','c','#fff')}
+  if(!HZ.on&&HZ.t==0){hit(r.x-6,r.y-6,r.w+12,r.h+8,()=>zoom(1),1);pan(r.x+r.w-40,r.y+r.h-19,38,17,'#fff6e3',8,1.6);txt('放大',r.x+r.w-21,r.y+r.h-10.5,11);if(cat&&cat.st=='creep')txt('有小猫！',r.x+r.w/2,r.y+12,13,'#e5604a','c','#fff');if(queue.length)txt('排队'+queue.length,r.x+24,r.y+11,12,'#6b4a3a','c','#fff')}
   drawPass(r.y+r.h+4,e);if(big){button(RR-104,r.y+r.h-44,96,36,'回厨房',()=>zoom(0),'#e5806a',16);if(HW()*HB/190>RR-L+4)txt('左右拖动看全店',r.x+92,r.y+r.h-14,13,'#fff','c','#6b4a3a')}}
 /* 窗台＝出餐口 */
 function drawPass(y,e){im(spr('sill'+S.decor,RR-L+26,34,g=>{const t=DECOR[S.decor-1];g.r(4,8,RR-L+18,22,7,t.ct[1]);g.r(2,3,RR-L+22,13,6,t.ct[0]);g.hl(`M12 7H${RR-L+10}`,2,.4)}),L-13,y);if(S.phase=='night')return;const g=groups(),x0=L+30;
-  g.forEach((o,i)=>{const x=x0+i*56;imc(icon(o.id,40),x,y+4,1+Math.max(0,(SH[o.id]||0))*.35*Math.sin((SH[o.id]||0)*9));if(o.f>=1)im(steamS(),x-9,y-26+Math.sin(time*3+i)*2,17,20);else txt('凉了',x,y-14,11.5,'#7f9fb0','c','#fff');if(o.n>1){X.fillStyle='#e5806a';X.beginPath();X.arc(x+18,y+16,8.5,0,7);X.fill();txt(o.n,x+18,y+16.5,12,'#fff')}hit(x-28,y-16,56,42,()=>tapShelf(o.id))});
-  if(!g.length)txt(S.phase=='dawn'?'出餐口：先做几道菜摆在这里，开门就不慌':'出餐口：做好的菜放这里，服务员会来端',L+(RR-L)/2,y+10,13,'#fff3dc')}
+  g.forEach((o,i)=>{const x=x0+i*56;imc(icon(o.id,40),x,y+4,1+Math.max(0,(SH[o.id]||0))*.35*Math.sin((SH[o.id]||0)*9));if(o.f>=1)im(steamS(),x-9,y-26+Math.sin(time*3+i)*2,17,20);else txt('凉了',x,y-8,11.5,'#7f9fb0','c','#fff');if(o.n>1){X.fillStyle='#e5806a';X.beginPath();X.arc(x+18,y+16,8.5,0,7);X.fill();txt(o.n,x+18,y+16.5,12,'#fff')}hit(x-28,y-16,56,42,()=>tapShelf(o.id))});
+  if(!g.length)txt(S.phase=='dawn'?'出餐口：先做几道菜摆在这里，开门就不慌':'出餐口：做好的菜放这里，服务员会来端',L+(RR-L)/2,y+11,13.5,'#6b4a3a','c','#fff6e3')}
 function drawCat(){if(!cat)return;const i=ART.cat;if(i){const s=cut('cat',i,META?.staff?.cat||[0,0,i.width,i.height],44);puppet(s,cat.x,189,{face:cat.st=='creep'?-1:1,walk:1})}if(cat.dish)imc(icon(cat.dish,24),cat.x+20,160);if(cat.st=='creep'&&HZ.t>.5){txt('点我赶走',cat.x,134,11,'#a8718f','c','#fff');hit(cat.x-36,126,72,64,shoo)}}
 /* 厨房里的订单条：小窗右边一排小票 */
-function tickets(){const r=HZ.rect,L0=cust.filter(c=>c.st=='wait'||c.st=='in').sort((a,b)=>(a.claim?1:0)-(b.claim?1:0)||a.p/a.pm-b.p/b.pm),x0=L+Math.min(330,HW()*66/190)+16,sp=Math.min(56,(RR-x0)/Math.max(1,L0.length)),tk=[];
+function tickets(){const r=HZ.rect,L0=cust.filter(c=>c.st=='wait'||c.st=='in').sort((a,b)=>(a.claim?1:0)-(b.claim?1:0)||a.p/a.pm-b.p/b.pm),x0=L+Math.min(330,HW()*64/190)+20,sp=Math.min(56,(RR-x0)/Math.max(1,L0.length)),tk=[];
   if(!L0.length){if(S.phase=='open')txt('等客人进门…',(x0+RR)/2,68,15,'#a08068');else if(S.phase=='dawn'){const E=ev();txt(`今天${E.n}`,(x0+RR)/2,56,18,'#a86c4a');txt(E.d,(x0+RR)/2,80,14,'#8a6a54')}else{const E=EV[S.evn||'sun'];txt('打烊了，慢慢进货和升级',(x0+RR)/2,56,17,'#6b4a3a');txt(`明天${E.n}：${E.d}`,(x0+RR)/2,80,13.5,'#a86c4a')}}
-  L0.forEach((c,i)=>{const x=x0+i*sp,u=c.p/c.pm,bad=u<.22&&!c.claim,y=36+(bad?Math.sin(time*24)*1.6:0),rdy=c.claim||bestDish(c.r.id)>=0;pan(x,y,50,62,c.claim?'#dfe6c8':bad?'#ffcfbf':'#fffaf0',9,2);imc(icon(c.r.id,38),x+25,y+24);bar(x+6,y+48,38,6,u,u>.5?'#a9c485':u>.22?'#f0c05f':'#e5604a');
-    if(rdy)imc(spr('tick',20,20,g=>{g.e(10,10,8.4,8.4,'#8fb06c',2);g.l('M6 10l3 3l5-6','#fff',2.6)}),x+42,y+8);if(c.tag){const s=TAGN[c.tag];txt(s,x+25,y+5,11,c.tag=='rush'?'#e5604a':c.tag=='blog'?'#a8718f':'#5f8a97','c','#fff')}hit(x-2,34,54,68,()=>tapCust(c));if(c.sayT>0&&c.st=='wait')tk.push([c,x+25])});
+  L0.forEach((c,i)=>{const x=x0+i*sp,u=c.p/c.pm,bad=u<.22&&!c.claim,y=36+(bad?Math.sin(time*24)*1.6:0),rdy=c.claim||bestDish(c.r.id)>=0;tap(x,y,50,62,()=>{pan(x,y,50,62,c.claim?'#dfe6c8':bad?'#ffcfbf':'#fffaf0',9,2);imc(icon(c.r.id,38),x+25,y+24);bar(x+6,y+48,38,6,u,u>.5?'#a9c485':u>.22?'#f0c05f':'#e5604a');
+    if(rdy)imc(spr('tick',20,20,g=>{g.e(10,10,8.4,8.4,'#8fb06c',2);g.l('M6 10l3 3l5-6','#fff',2.6)}),x+42,y+8)},()=>tapCust(c));if(c.tag){const s=TAGN[c.tag];txt(s,x+25,y+5,11,c.tag=='rush'?'#e5604a':c.tag=='blog'?'#a8718f':'#5f8a97','c','#fff')}if(c.sayT>0&&c.st=='wait')tk.push([c,x+25])});
   if(HZ.t<.3)for(const[c,x]of tk.sort((a,b)=>b[0].sayT-a[0].sayT).slice(0,2))speech(c.say,x,120,c.mood=='angry'?'#ffd9cc':'#fffaf0')}
 function draw(){X.setTransform(DPR,0,0,DPR,0,0);X.clearRect(0,0,W,440);hits.length=0;if(mode=='title')return;hallCam(0);const e=ease(HZ.t);
   /* 镜头推近时厨房微微放大后退 */
@@ -1067,21 +1100,23 @@ function openShop(){if(!S.menu.length||!S.menu.some(i=>okGear(R[i]))){say('先�
 function closeShop(){jobs=[];cur=0;crew.forEach(w=>{w.carry=[];w.task=null});zoom(0);const left=S.shelf.length;let back=0;for(const d of S.shelf)back+=R[d.id].cost*.6;back=Math.round(back);S.shelf=[];S.coin+=back;S.best=Math.max(S.best,today.inc);
   /* 结工资：付不起的人第二天休息 */
   let wage=0,off=[];for(const i of onDuty().sort((a,b)=>STAFF[a].wage-STAFF[b].wage)){const w=STAFF[i].wage;if(S.coin>=w){S.coin-=w;wage+=w}else{off.push(STAFF[i].n);S.duty=S.duty.filter(x=>x!=i)}}
-  const h={d:S.day,inc:today.inc,buy:today.buy,wage,n:today.n,g:today.good,b:today.bad,m:today.miss,r:+rating().toFixed(1)};S.hist.push(h);S.hist.length>30&&S.hist.shift();
-  checkUnlock();S.phase='night';S.run=null;nclock=0;S.evn=rollEvent();mix();let gift=0;if(S.coin<30&&!S.open.some(i=>okGear(R[i])&&canMake(R[i])>1)){gift=60;S.coin+=gift}save();openUI('sum',{h,left,back,gift,off,t:today});today=newDay()}
+  const h={d:S.day,inc:today.inc,buy:S.nb||0,wage,n:today.n,g:today.good,b:today.bad,m:today.miss,r:+rating().toFixed(1)};S.hist.push(h);S.hist.length>30&&S.hist.shift();
+  checkUnlock();if(!onDuty().length)S.duty=['a'];S.phase='night';S.run=null;nclock=0;S.evn=rollEvent();mix();let gift=0;if(S.coin<30&&!S.open.some(i=>okGear(R[i])&&canMake(R[i])>1)){gift=60;S.coin+=gift}save();openUI('sum',{h,left,back,gift,off,t:today});S.nb=0;today=newDay()}
 function sleep(){S.day++;S.phase='dawn';S.ev=S.evn||'sun';nclock=0;checkUnlock();setCrew();save();SFX.open();say(S.ev!='sun'?'今天'+ev().n+'：'+ev().d:pick(TIPS),'happy',7,'greet');}
 /* 夜晚是白天的一半长，逛商店时时间也在走；天亮了会自动进入清晨备菜 */
-function nightStep(dt){if(mode!='play'||S.phase!='night'||UI=='sum')return;nclock+=dt;if(nclock>=NIGHT&&!UI)sleep()}
+function nightStep(dt){if(mode!='play'||S.phase!='night'||UI=='sum'||UI=='pause')return;nclock+=dt;if(nclock>=NIGHT&&!UI)sleep()}
 function night(){const x0=L,w0=RR-L-150,y0=138,h0=296;pan(x0,y0,w0,h0,'#fbeed2',18,2.6);const T=[['进货','给明天备好食材','fridge','shop','food','#f2e0b4'],['厨具','升级锅灶保温台','wok','shop','gear','#f0cfa8'],['店面餐桌','扩店面、添桌子','seat','shop','seat','#dfe3c0'],['装潢','整店换个风格','lantern','shop','decor','#f3cdbf'],['服务员','请人、排班、发工资','plates','shop','staff','#cfdcd9'],['菜谱','定菜单，看解锁','jiaozi','book',0,'#d9e2dc'],['经营','账本和评价','painting','biz','book','#ddd3e6'],['顾客','认识的客人','cat','biz','guest','#f5dcc8']];
-  const w=(w0-16)/4;T.forEach((t,i)=>{const x=x0+8+i%4*w,y=y0+10+(i>3)*139;pan(x+3,y,w-7,132,t[5],14,2.2);imc(icon(t[2],64),x+w/2,y+42);txt(t[0],x+w/2,y+88,19);txt(t[1],x+w/2,y+112,12,'#8a6a54');hit(x,y,w,134,()=>{if(t[3]=='biz')bizT=t[4];openUI(t[3],t[4])})});
-  const n=S.news.length;if(n){const x=x0+8+w*2-14,y=y0+159;X.fillStyle='#e5604a';X.beginPath();X.arc(x,y,12,0,7);X.fill();txt(n,x,y+.5,15,'#fff')}
+  const w=(w0-14)/4;T.forEach((t,i)=>{const x=x0+10+i%4*w,y=y0+10+(i>3)*140;tap(x,y,w-6,134,()=>{pan(x,y,w-6,134,t[5],14,2.2);imc(icon(t[2],64),x+(w-6)/2,y+40);(WORDS&&WORDS['t:'+t[0]]?word('t:'+t[0],x+(w-6)/2,y+88,36,19,'#6b4a3a',w-16):txt(t[0],x+(w-6)/2,y+88,25,'#7a4a32','c','#fffaf0'));txt(t[1],x+(w-6)/2,y+114,12.5,'#8a6a54')},()=>{if(t[3]=='biz')bizT=t[4];openUI(t[3],t[4])})});
+  const n=S.news.length;if(n){const x=x0+10+w*2-18,y=y0+164;X.fillStyle='#e5604a';X.beginPath();X.arc(x,y,12,0,7);X.fill();txt(n,x,y+.5,15,'#fff')}
   chefDraw(RR-70,376,216);button(RR-140,378,140,54,'睡到天亮',sleep,'#7f7fa6',20)}
 
 /* 营业中途退出也不丢进度：每隔几秒记下大厅和灶台的状态，回来接着玩 */
-function saveRun(){if(S.phase!='open')return;const sh=[...S.shelf,...crew.flatMap(w=>w.carry.map(o=>o.d))],keep=['g','st','p','pm','seat','tag','again','dish','stars','line','pay','paid','t','ret','nag','chg'];
-  S.run={clock,today,rush,sh,seen:[...seenToday],dirty:[...dirty].map(d=>d?1:0),cust:cust.filter(c=>c.st!='out').map(c=>({...Object.fromEntries(keep.map(k=>[k,c[k]])),r:c.r.id})),jobs:jobs.map(j=>j&&{r:j.r.id,qty:j.qty,i:j.i,sc:j.sc,bad:j.bad,p:j.s.st.t=='cook'?j.s.p:0})}}
-function loadRun(){const q=S.run;if(!q)return false;clock=q.clock;today=Object.assign(newDay(),q.today);rush=q.rush;S.shelf=q.sh;seenToday=new Set(q.seen);dirty=q.dirty;queue=[];closing=0;spawnT=2;cat=null;catT=60;setCrew();
-  cust=q.cust.map(c=>({...c,P:PEOPLE[c.g],r:R[c.r],st:c.st=='in'?'wait':c.st,mood:'idle',say:'',sayT:0,x:seatX(c.seat),y:176,qt:0,claim:null}));cur=0;jobs=[];q.jobs.forEach((o,k)=>{if(!o)return;const j=jobs[k]={r:R[o.r],qty:o.qty,i:o.i-1,sc:o.sc,bad:o.bad,s:null};next(j);if(o.p)j.s.p=o.p});return true}
+function saveRun(){if(S.phase=='dawn'){S.run=jobs.some(j=>j)?{dawn:1,jobs:packJobs()}:null;return}if(S.phase!='open')return;const sh=[...S.shelf,...crew.flatMap(w=>w.carry.map(o=>o.d))],keep=['g','st','p','pm','seat','tag','again','dish','stars','line','pay','paid','t','ret','nag','chg'];
+  S.run={clock,today,rush,sh,seen:[...seenToday],dirty:[...dirty].map(d=>d?1:0),cust:cust.filter(c=>c.st!='out').map(c=>({...Object.fromEntries(keep.map(k=>[k,c[k]])),r:c.r.id})),q:queue.map(c=>({g:c.g,r:c.r.id,p:c.p,pm:c.pm,tag:c.tag,ret:c.ret})),jobs:packJobs()}}
+const packJobs=()=>Array.from(jobs,j=>j&&{r:j.r.id,qty:j.qty,i:j.i,sc:j.sc,bad:j.bad,ck:j.s.st.t=='cook'?{p:j.s.p,h:j.s.h,hm:j.s.hm,ht:j.s.ht,sn:j.s.sn}:null});
+const openJobs=L0=>{cur=0;jobs=[];(L0||[]).forEach((o,k)=>{if(!o)return;const j=jobs[k]={r:R[o.r],qty:o.qty,i:o.i-1,sc:o.sc,bad:o.bad,s:null};next(j);if(o.ck)Object.assign(j.s,o.ck)})};
+function loadRun(){const q=S.run;if(!q)return false;if(q.dawn){openJobs(q.jobs);return true}clock=q.clock;today=Object.assign(newDay(),q.today);rush=q.rush;S.shelf=q.sh;seenToday=new Set(q.seen);dirty=q.dirty;queue=[];closing=0;spawnT=2;cat=null;catT=60;setCrew();
+  cust=q.cust.map(c=>({...c,P:PEOPLE[c.g],r:R[c.r],st:c.st=='in'?'wait':c.st,mood:'idle',say:'',sayT:0,x:seatX(c.seat),y:176,qt:0,claim:null}));queue=(q.q||[]).map((c,i)=>({...c,P:PEOPLE[c.g],r:R[c.r],st:'queue',t:0,mood:'idle',say:'',sayT:0,nag:15,again:0,x:96+i*30,y:150,qt:0}));openJobs(q.jobs);return true}
 let runT=0;const runStep=dt=>{if((runT-=dt)<0){runT=4;save()}};
 
 /* ===== 玩法变化：同一类步骤，按食材 / 调料 / 锅具 / 菜系换不同手法 ===== */
@@ -1144,6 +1179,8 @@ function careNow(s){if(!s.care)return null;for(const c of s.care)if(!c.d&&s.p>=c
 const careScore=s=>s.care&&s.care.length?.87+.13*s.care.filter(c=>c.d).length/s.care.length:1;
 
 /* ===== 界面：商城 / 菜谱 / 经营 / 结算 ===== */
+/* 艺术字标签：有图用图，读屏和缺图时仍是文字 */
+const aw=(t,h=24)=>WORDS&&WORDS[t]?`<img class="aw" src="assets/words/${WORDS[t].f}" alt="${t.replace('t:','')}" style="height:${h}px">`:t.replace('t:','');
 const img=(id,c='')=>`<img class="${c}" src="${iconURL(id)}" alt="">`,PU={};
 const face=i=>META?PU[i]||(PU[i]=guestFace(i)):guestFace(i);
 const surge=()=>S.phase=='open'?1.3:1,cost1=id=>Math.ceil(FOOD[id][1]*surge());
@@ -1151,17 +1188,17 @@ let UI=null,tab='food',sel=null,cuiF='all',bizT='book';
 function openUI(n,a){UI=n;if(n=='shop'&&a)tab=a;if(n=='quick'||n=='sum')UIarg=a;paused=true;PT.clear();letGo();if(n=='book')S.news=[];SFX.tap();hush();render()}
 let UIarg;
 function closeUI(){menuFull=0;UI=null;lastUI=null;ui.innerHTML='';paused=mode!='play';last=performance.now();redraw=true;if(S.phase=='night'&&nclock>=NIGHT&&mode=='play')sleep()}
-function pay(c){if(S.coin<c){return false}S.coin-=c;today.buy+=c;SFX.buy();return true}
+function pay(c){if(S.coin<c){return false}S.coin-=c;S.nb=(S.nb||0)+c;SFX.buy();return true}
 function buy(id,n){const m=Math.min(n,stockCap()-have(id));if(m<=0)return false;const c=cost1(id)*m;if(!pay(c))return false;S.stock[id]=have(id)+m;return true}
 const packCost=(r,n)=>r.ings.reduce((s,i)=>s+cost1(i)*Math.max(0,Math.min(n,stockCap()-have(i))),0);
 const fillPlan=n=>{const need={};S.menu.forEach(id=>R[id].ings.forEach(i=>need[i]=Math.min(stockCap(),(need[i]||0)+n)));let c=0;const L=[];for(const i in need){const d=need[i]-have(i);if(d>0){L.push([i,d]);c+=d*cost1(i)}}return{c,L}};
-const hdr=(t,x='')=>`<header><h2>${t}</h2>${x}<span class="sp"></span><span class="coin">${S.coin}</span><button class="btn" data-a="close">关闭</button></header>`;
+const hdr=(t,x='')=>`<header><h2>${aw('t:'+t,30)}</h2>${x}<span class="sp"></span><span class="coin">${S.coin}</span><button class="btn" data-a="close">关闭</button></header>`;
 const V={
  shop(){const T=(S.phase=='open'?[['food','加急食材']]:[['food','食材'],['gear','厨具'],['seat','店面餐桌'],['decor','装潢'],['staff','服务员']]).map(([k,n])=>`<button class="tab ${tab==k?'on':''}" data-a="tab" data-v="${k}">${n}</button>`).join('');let b='';if(S.phase=='open')tab='food';
   if(tab=='food'){const f8=fillPlan(8);if(!sel||!R[sel])sel=S.menu[0]||S.open[0];const side=Object.entries(CUI).map(([k,n])=>{const L=REC.filter(r=>r.cu==k&&S.open.includes(r.id));return L.length?`<h3>${n}</h3>`+L.map(r=>`<button class="chip ${sel==r.id?'on':''}" data-a="sel" data-v="${r.id}">${img(r.id)}${r.n}<small>可做${canMake(r)}</small></button>`).join(''):''}).join('');const r=R[sel];
    b=`<div class="side scr" id="sd"><button class="chip ${sel=='*'?'on':''}" style="display:none"></button>${side}</div><div class="main scr" id="mn"><div class="row" style="margin-bottom:8px"><b style="font-weight:400;font-size:19px">${r.n}</b><small>卖 ¥${priceOf(r)}　成本 ¥${r.ings.reduce((s,i)=>s+cost1(i),0)}</small><span class="sp"></span>${[1,5,10].map(n=>`<button class="btn go" data-a="pack" data-v="${n}" ${packCost(r,n)>S.coin||!packCost(r,n)?'disabled':''}>整套×${n}　¥${packCost(r,n)}</button>`).join('')}</div>
    <div class="grid">${r.ings.map(i=>`<div class="card">${img(i)}<div><b>${FOOD[i][0]}</b><small>¥${cost1(i)}　库存 ${have(i)}/${stockCap()}</small></div><div class="r"><button class="btn" data-a="buy" data-v="${i}" data-n="5" ${cost1(i)>S.coin||have(i)>=stockCap()?'disabled':''}>+5</button></div></div>`).join('')}</div>
-   <p class="lbl">做这道菜要用的厨具</p><div class="row">${r.need.length?r.need.map(v=>{const g=v=='tako'?'tako_t':v,ok=S.gear[g];return`<div class="card" style="padding:3px 10px">${img(g).replace('<img','<img style="width:36px;height:36px"')}<b>${VES[v]||'寿司台'}</b>${ok?'<small class="ok">已有</small>':`<button class="btn go" data-a="gear" data-v="${g}" ${GEAR[g][2]>S.coin?'disabled':''}>买 ¥${GEAR[g][2]}</button>`}</div>`}).join(''):'<small>案板和菜刀就够了</small>'}<small>调料店里常备，不用进货</small></div>
+   <p class="lbl">做这道菜要用的厨具</p><div class="row">${r.need.length?r.need.map(v=>{const g=v=='tako'?'tako_t':v,ok=S.gear[g];return`<div class="card" style="padding:3px 10px">${img(g).replace('<img','<img style="width:36px;height:36px"')}<b>${VES[v]||'寿司台'}</b>${ok?'<small class="ok">已有</small>':S.phase=='open'?'<small class="no">打烊后再买</small>':`<button class="btn go" data-a="gear" data-v="${g}" ${GEAR[g][2]>S.coin?'disabled':''}>买 ¥${GEAR[g][2]}</button>`}</div>`}).join(''):'<small>案板和菜刀就够了</small>'}<small>调料店里常备，不用进货</small></div>
    <div class="row" style="margin-top:10px;background:#f3e3c0;border-radius:14px;padding:8px 12px"><span>按今日菜单，每道菜补够 8 份</span><span class="sp"></span><button class="btn gr" data-a="fill" ${!f8.c?'disabled':''}>${!f8.c?'都备齐了':S.coin<f8.c?`有多少补多少（共 ¥${f8.c}）`:`一键补货　¥${f8.c}`}</button></div>${surge()>1?'<p class="lbl no">营业中加急送货，价格贵一些</p>':''}</div>`}
   if(tab=='gear')b=`<div class="main scr wide" id="mn"><p class="lbl">灶具</p><div class="grid">${Object.entries(GEAR).map(([k,[n,d,c]])=>`<div class="card">${img(k)}<div><b>${n}</b><small>${d}</small></div><div class="r">${S.gear[k]?'<small class="ok">已有</small>':`<button class="btn go" data-a="gear" data-v="${k}" ${c>S.coin?'disabled':''}>¥${c}</button>`}</div></div>`).join('')}</div><p class="lbl">升级</p><div class="grid">${Object.entries(UPG).map(([k,u])=>{const l=S.up[k],m=l>=u.max;return`<div class="card">${img(u.ic)}<div><b>${u.n} ${l} 级</b><small>${m?u.d(l):'升级后：'+u.d(l+1)}</small></div><div class="r">${m?'<small class="ok">满级</small>':`<button class="btn go" data-a="up" data-v="${k}" ${u.c[l]>S.coin?'disabled':''}>¥${u.c[l]}</button>`}</div></div>`}).join('')}</div></div>`;
   if(tab=='seat'){const z=SIZE[S.size],n=SIZE[S.size+1],tc=TABC[S.tables+1],full=S.tables>=z.t,di=S.decor-1;b=`<div class="main scr" id="mn"><div class="plan" style="width:${(130+z.t*155)*.62}px">${Array.from({length:z.t},(_,i)=>`<span class="${i<S.tables?'':'emp'}">${i<S.tables?'<i></i><b></b><i></i>':'空位'}</span>`).join('')}</div><div class="grid" style="grid-template-columns:1fr 1fr"><div class="card">${img('seat')}<div><b>再买一张餐桌</b><small>现在 ${S.tables} 张桌，坐 ${S.tables*2} 位客人</small><small>${S.tables>=6?'桌子已经摆满全店':full?'这个店面放不下了，先扩店面':'一张桌子配两把椅子'}</small></div><div class="r">${tc&&!full?`<button class="btn go" data-a="table" ${tc>S.coin?'disabled':''}>¥${tc}</button>`:`<small>${S.tables>=6?'满了':'放不下'}</small>`}</div></div><div class="card"><div class="rm" style="width:84px;background-image:url(assets/hall/room-${S.decor}.webp);background-position:left"></div><div><b>扩大店面</b><small>现在「${z.n}」，最多放 ${z.t} 张桌</small><small>${n?`扩成「${n.n}」，能放 ${n.t} 张桌`:'已经是最大的店面'}</small></div><div class="r">${n?`<button class="btn go" data-a="size" ${n.c>S.coin?'disabled':''}>¥${n.c}</button>`:'<small class="ok">满级</small>'}</div></div></div><p class="lbl">店面越大，窗外能看到的风景越多，也能同时安排更多服务员（现在最多 ${DUTYMAX()} 人上班）。</p></div>`}
@@ -1174,13 +1211,13 @@ const V={
  biz(){const T=[['book','账本'],['rev','评价'],['guest','顾客']].map(([k,n])=>`<button class="tab ${bizT==k?'on':''}" data-a="biz" data-v="${k}">${n}</button>`).join('');let b='';const lv=level(),h=S.hist.slice(-14),mx=Math.max(1,...h.map(x=>x.inc));
   if(bizT=='book')b=`<div class="big"><div><b>Lv.${lv}</b><span>${TITLES[Math.min(6,lv/5|0)]}</span></div><div><b>${rating().toFixed(1)}</b><span>近期口碑（满分 5）</span></div><div><b>${S.served}</b><span>累计客人</span></div><div><b>${S.good}<small style="font-size:14px"> / ${S.bad}</small></b><span>好评 / 差评</span></div></div><p class="lbl">每日营业额　最高一天 ¥${S.best}</p>${h.length?`<div class="bars">${h.map(x=>`<i style="height:${Math.max(4,x.inc/mx*82)}%"><u>${x.inc}</u></i>`).join('')}</div><div class="days">${h.map(x=>`<span>${x.d}日</span>`).join('')}</div>`:'<p style="padding:20px;text-align:center">营业一天后，这里会有账本。</p>'}<p class="lbl">距离下一级还差 ${LV(lv+1)-S.exp} 点声望。好评 +2，普通和差评 +1，扩建、装潢、升级厨房也会加声望。</p><p class="lbl">回头客 ${regulars()} 位　当前客流 ${flow().toFixed(1)} 倍　${S.tables} 张桌 ${S.seats} 个座位　装潢「${DECOR[S.decor-1].n}」</p>`;
   if(bizT=='rev')b=S.revs.length?S.revs.slice(0,50).map(rev).join(''):'<p style="padding:40px;text-align:center">还没有评价，先开门营业吧。</p>';
-  if(bizT=='guest')b=`<p class="lbl">认识了 ${Object.keys(S.guests).length}/${PEOPLE.length} 位客人，给过好评的都会再来</p><div class="grid">${PEOPLE.map((p,i)=>{const g=S.guests[p.id];return`<div class="card ${g?'':'off'}">${g?`<img src="${face(i,g.last>=4?'happy':'idle')}" style="height:62px;object-fit:contain" alt="">`:'<span style="width:52px;text-align:center;font-size:28px">？</span>'}<div><b>${g?p.n:'神秘客人'}</b><small>${['街坊','上班族','讲究人','名流','贵客'][p.t]}${g?`　来过 ${g.v} 次`:p.t>1?`　装潢 ${NEEDD[p.t]} 级后出现`:''}</small>${g?`<small>${g.g?'回头客':'还没给过好评'}${g.fav?'，爱吃'+R[g.fav].n:''}</small>${p.line&&g.st?`<small class="ok">“${p.line.split('|')[g.st-1]}”</small>`:''}`:''}</div></div>`}).join('')}</div>`;
+  if(bizT=='guest')b=`<p class="lbl">认识了 ${Object.keys(S.guests).length}/${PEOPLE.length} 位客人，给过好评的都会再来</p><div class="grid">${PEOPLE.map((p,i)=>{const g=S.guests[p.id];return`<div class="card ${g?'':'off'}">${g?`<img src="${face(i,g.last>=4?'happy':'idle')}" style="height:62px;object-fit:contain" alt="">`:'<span style="width:52px;text-align:center;font-size:28px">？</span>'}<div><b>${g?p.n:'神秘客人'}</b><small>${['街坊','上班族','讲究人','名流','贵客'][p.t]}${g?`　来过 ${g.v} 次`:p.t>1?`　装潢 ${NEEDD[p.t]} 级后出现`:''}</small>${g?`<small>${g.g?'回头客':'还没给过好评'}${g.fav?'，爱吃'+R[g.fav].n:''}</small>${grpOf(p)?`<small class="ok">「${GRP[grpOf(p)]}」成员，已熟络 ${mates(grpOf(p)).filter(i=>S.guests[PEOPLE[i].id]?.g>0).length}/${mates(grpOf(p)).length}</small>`:''}${p.line&&g.st?`<small class="ok">“${p.line.split('|')[g.st-1]}”</small>`:''}`:''}</div></div>`}).join('')}</div>`;
   return`<div class="sheet">${hdr('经营情况',T)}<div class="main scr wide" id="mn">${b}</div></div>`},
  sum(){const{h,left,back,gift,off,t}=UIarg,lv=level();return`<div class="dim"></div><div class="pop lg"><h2>第 ${h.d} 天打烊啦</h2><div class="big" style="margin:0"><div><b>¥${h.inc}</b><span>今日营业额</span></div><div><b>¥${h.inc-h.buy-h.wage+back}</b><span>净赚（扣采购、升级、工资）</span></div><div><b>${h.n}</b><span>招待客人</span></div><div><b>${h.g} / ${h.b}</b><span>好评 / 差评</span></div></div><div class="scr" style="text-align:left;flex:1">${t.revs.slice(0,3).map(rev).join('')}</div>${h.wage||off.length?`<p>发了工资 ¥${h.wage}${off.length?`，<span class="no">${off.join('、')}没领到工资，明天不来了</span>`:''}</p>`:''}${left?`<p>剩下 ${left} 份菜分给了街坊，换回 ¥${back}</p>`:''}${gift?`<p class="no">房东奶奶塞来一个红包：¥${gift}，“丫头，别灰心！”</p>`:''}${S.news.length?`<p class="ok" style="font-size:17px">新菜谱：${S.news.map(i=>R[i].n).join('、')}</p>`:''}<div class="row"><span>Lv.${lv} ${TITLES[Math.min(6,lv/5|0)]}　口碑 ${rating().toFixed(1)}</span><button class="btn go" data-a="close">打烊，慢慢打理</button></div></div>`},
  quick(){const r=UIarg,m=r.ings.filter(i=>!have(i)),c=n=>m.reduce((s,i)=>s+cost1(i)*n,0);return`<div class="dim"></div><img class="pp" src="assets/hall/chef-shop.webp" alt=""><div class="pop"><h2>${r.n}缺食材</h2><div class="ing">${m.map(i=>`<div>${img(i)}${FOOD[i][0]}<br>¥${cost1(i)}</div>`).join('')}</div>${surge()>1?'<p class="lbl">营业中加急送货，价格贵三成</p>':''}<div class="row">${[1,3,6].map(n=>`<button class="btn go" data-a="q" data-v="${n}" ${c(n)>S.coin?'disabled':''}>各买 ${n} 份　¥${c(n)}</button>`).join('')}</div><div class="row"><button class="btn" data-a="close">先不买</button></div></div>`},
  pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p>${PERF.fps?`<p class="lbl">当前帧率 ${PERF.fps}</p>`:''}<div class="row"><button class="btn go" data-a="close">继续</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
  reset(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>重新开店？</h2><p>现在的存档会被清空，不能找回。</p><div class="row"><button class="btn" data-a="title">算了</button><button class="btn go" data-a="wipe">清空并重来</button></div></div>`},
- title(){return`<div id="title"><img class="hero" src="assets/hall/chef-title.webp" alt="汤大厨">${[['roujiamo','left:calc(var(--l) + 14px);bottom:0'],['burger','left:calc(var(--l) + 132px);bottom:-6px'],['paomo','left:calc(var(--l) + 250px);bottom:2px'],['duck_d','left:calc(var(--l) + 366px);bottom:-4px'],['sushi','right:calc(var(--r) + 6px);bottom:20px']].map(([d,p])=>`<img class="d" style="${p}" src="${iconURL(d)}" alt="">`).join('')}<h1>美女汤<br>大厨</h1><p>从巷口小摊，做到天下第一味</p>${typeof offMsg=='string'&&offMsg?`<small class="off">${offMsg}</small>`:''}<div class="row"><button class="btn go" data-a="play">${hasSave?`继续　第${S.day}天`:'开店！'}</button>${hasSave?'<button class="btn s" data-a="askreset">重新开始</button>':''}</div></div>`}};
+ title(){return`<div id="title"><img class="hero" src="assets/hall/chef-title.webp" alt="汤大厨">${[['roujiamo','left:calc(var(--l) + 14px);bottom:0'],['burger','left:calc(var(--l) + 132px);bottom:-6px'],['paomo','left:calc(var(--l) + 250px);bottom:2px'],['duck_d','left:calc(var(--l) + 366px);bottom:-4px'],['sushi','right:calc(var(--r) + 6px);bottom:20px']].map(([d,p])=>`<img class="d" style="${p}" src="${iconURL(d)}" alt="">`).join('')}<h1 class="${WORDS?'pic':''}">${WORDS?aw('美女汤大厨',214):'美女汤<br>大厨'}</h1><p>从巷口小摊，做到天下第一味</p>${typeof offMsg=='string'&&offMsg?`<small class="off">${offMsg}</small>`:''}<div class="row"><button class="btn go" data-a="play">${hasSave?aw('继续',34)+`<span>第${S.day}天</span>`:aw('开店',36)}</button>${hasSave?`<button class="btn s" data-a="askreset">${aw('重新开始',24)}</button>`:''}</div></div>`}};
 const rev=v=>{const p=PEOPLE[PID[v.g]];return`<div class="rev"><img src="${face(PID[v.g],v.s>=4?'happy':v.s<=2?'angry':'idle')}" alt=""><div><p>${v.t}</p><small><span class="st">${'★'.repeat(v.s)}${'☆'.repeat(5-v.s)}</span>　${p.n}　${R[v.d]?.n||''}　第${v.day}天</small></div></div>`};
 function render(){const k=['mn','sd'].map(i=>document.getElementById(i)?.scrollTop||0);ui.className=keep?'':UI==lastUI?'':'in';lastUI=UI;ui.innerHTML=(['shop','book','biz'].includes(UI)?'<div class="dim"></div>':'')+V[UI]();['mn','sd'].forEach((i,n)=>{const e=document.getElementById(i);if(e)e.scrollTop=keep?k[n]:0});keep=false}
 var offMsg;/* 升级后镜头推近大厅，让人看到变化 */
@@ -1189,19 +1226,20 @@ let keep=false,lastUI,menuFull=0;const re=()=>{keep=true;save();render()};
 const ACT={close:closeUI,tab(v){tab=v;render()},sel(v){sel=v;re()},cui(v){cuiF=v;render()},biz(v){bizT=v;render()},
  buy(v,n){let k=+n;while(k>0&&!buy(v,k))k--;re()},pack(n){const r=R[sel];r.ings.forEach(i=>buy(i,+n));re()},
  fill(){/* 一份一份轮流配齐整套，钱不够也能保证做得出菜 */const got={};let go=true;for(let k=0;k<8&&go;k++){go=false;for(const id of S.menu){const r=R[id],want=r.ings.filter(i=>{got[i]=(got[i]||0);return have(i)<Math.min(stockCap(),got[i]+1)}),c=want.reduce((s,i)=>s+cost1(i),0);if(c<=S.coin){want.forEach(i=>buy(i,1));r.ings.forEach(i=>got[i]++);go=true}}}re()},
- gear(v){if(pay(GEAR[v][2])){S.gear[v]=1;S.exp+=10;for(const id of S.open)if(okGear(R[id])&&R[id].need.some(x=>(x=='tako'?'tako_t':x)==v)&&S.menu.length<8&&!S.menu.includes(id))S.menu.push(id);SFX.open();checkUnlock()}re()},
+ gear(v){if(S.phase!='open'&&pay(GEAR[v][2])){S.gear[v]=1;S.exp+=10;for(const id of S.open)if(okGear(R[id])&&R[id].need.some(x=>(x=='tako'?'tako_t':x)==v)&&S.menu.length<8&&!S.menu.includes(id))S.menu.push(id);SFX.open();checkUnlock()}re()},
  up(v){const l=S.up[v];if(pay(UPG[v].c[l])){S.up[v]++;S.exp+=8*l;SFX.open();checkUnlock()}re()},
- table(){if(S.tables<SIZE[S.size].t&&pay(TABC[S.tables+1])){S.tables++;S.seats=S.tables*2;S.exp+=20;checkUnlock();show('多了一张新餐桌！')}else re()},size(){const n=SIZE[S.size+1];if(n&&pay(n.c)){S.size++;S.exp+=20*S.size;checkUnlock();show('店面变大啦！')}else re()},
- hire(v){if(pay(STAFF[v].fee)){S.staff[v]=1;if(S.duty.length<DUTYMAX())S.duty.push(v);S.exp+=10;SFX.open();setCrew();say(STAFF[v].line,'happy')}re()},duty(v){const i=S.duty.indexOf(v);if(i>=0){if(S.duty.length>1)S.duty.splice(i,1)}else if(onDuty().length<DUTYMAX())S.duty.push(v);SFX.tap();setCrew();re()},
- decor(){if(pay(DECOR[S.decor].c)){S.decor++;S.exp+=15*S.decor;checkUnlock();roomArt();paintBG();show('「'+DECOR[S.decor-1].n+'」焕然一新！')}else re()},
+ table(){if(S.tables<SIZE[S.size].t&&pay(TABC[S.tables+1])){S.tables++;S.seats=S.tables*2;S.exp+=20;checkUnlock();show('新餐桌！')}else re()},size(){const n=SIZE[S.size+1];if(n&&pay(n.c)){S.size++;S.exp+=20*S.size;checkUnlock();show('店面变大啦！')}else re()},
+ hire(v){if(pay(STAFF[v].fee)){S.staff[v]=1;if(S.duty.length<DUTYMAX())S.duty.push(v);S.exp+=10;SFX.open();setCrew();say(STAFF[v].line,'happy')}re()},duty(v){const i=S.duty.indexOf(v);if(i>=0){if(S.duty.length>1)S.duty.splice(i,1)}else{if(onDuty().length>=DUTYMAX())S.duty.shift();S.duty.push(v)}SFX.tap();setCrew();re()},
+ decor(){if(pay(DECOR[S.decor].c)){S.decor++;S.exp+=15*S.decor;checkUnlock();roomArt();paintBG();show('焕然一新！')}else re()},
  menu(v){const i=S.menu.indexOf(v);if(i>=0){if(S.menu.length>1)S.menu.splice(i,1)}else if(S.menu.length<8)S.menu.push(v);else{menuFull=1}SFX.tap();re()},
  togear(){tab='gear';UI='shop';render()},shop(){openUI('shop','food')},q(n){const r=UIarg;r.ings.filter(i=>!have(i)).forEach(i=>buy(i,+n));save();closeUI();if(freeSlot()>=0)start(r)},
  snd(){S.snd=S.snd?0:1;audio();mix();re()},mus(){S.mus=S.mus?0:1;audio();mix();re()},title(){save();mode='title';openUI('title')},askreset(){openUI('reset')},
- wipe(){S=fresh();hasSave=false;jobs=[];cust=[];try{localStorage.removeItem(KEY)}catch(e){}cur=0;clock=0;today=newDay();paintBG();ACT.play()},
- play(){audio();const cont=S.phase=='open';mode='play';closeUI();if(!cont)jobs=[];else if(!cust.length&&!jobs.length)loadRun()||(S.phase='dawn');if(S.day==1&&S.phase=='dawn'){say('我是汤大厨！点一道菜，先做几份备着吧～','happy',12,'greet')}else say('今天也要好好做饭！','happy')}};
+ wipe(){S=fresh();hasSave=false;jobs=[];cust=[];queue=[];dirty=[];crew=[];cat=null;HZ.on=0;HZ.t=0;roomArt();try{localStorage.removeItem(KEY)}catch(e){}cur=0;clock=0;today=newDay();paintBG();ACT.play()},
+ play(){audio();const cont=S.phase=='open';mode='play';closeUI();if(!jobs.some(j=>j)&&!cust.length&&!loadRun()&&cont)S.phase='dawn';if(!crew.length)setCrew();if(S.day==1&&S.phase=='dawn'){say('我是汤大厨！点一道菜，先做几份备着吧～','happy',12,'greet')}else say('今天也要好好做饭！','happy')}};
+ui.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){audio();SFX.tap()}});
 ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;audio();ACT[b.dataset.a](b.dataset.v,b.dataset.n)});
-/* 字体：先用系统字，加载好了再换成手写感字体 */
-{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap';l.crossOrigin='anonymous';l.onload=()=>{window.fontReady=true;if(window.PWA)document.fonts.load('16px "ZCOOL KuaiLe"',[...new Set(document.scripts[document.scripts.length-1].textContent.replace(/[^\u4e00-\u9fff0-9A-Za-z，。！？～…：、“”（）¥×]/g,''))].join('')).catch(()=>{});TX.clear();redraw=true};document.head.append(l)}
+/* 字体打包在游戏里，断网也能用 */
+document.fonts.load('20px "ZCOOL KuaiLe"','汤').then(()=>{TX.clear();redraw=true}).catch(()=>{});
 layout();addEventListener('resize',()=>{layout();UI&&render()});openUI('title');requestAnimationFrame(t=>{last=t;frame(t)});
 
 /* 离线版：缓存完成后标题页会提示；从浏览器打开时教怎么装到主屏幕 */
