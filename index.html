@@ -702,11 +702,15 @@ const app=$('#app'),bgC=$('#bg'),fgC=$('#fg'),ui=$('#ui'),tint=$('#tint');
 let X=fgC.getContext('2d'),W=956,H=440,SC=1,ROT=false,L=62,RR=894,offX=0,offY=0,redraw=true,capDPR=2.5;
 let ST={x:0,y:0,w:0,h:0},CX=0,CY=0;const KT={k:1,x:0,y:0},inK=f=>(...a)=>{const o=TF;TF=KT;try{return f(...a)}finally{TF=o}};
 /* iPhone 桌面图标版会把页面高度少算一截状态栏，内容被切、两头露白：竖屏铺满时直接用整块屏幕的尺寸 */
-function viewSize(){let vw=innerWidth,vh=innerHeight;const cs=getComputedStyle($('#probe')),top=parseFloat(cs.paddingTop)||0;if(navigator.standalone&&vh>vw&&top>0)vh=Math.max(vh,Math.max(screen.width,screen.height));for(const e of[document.documentElement,document.body])e.style.height=vh+'px';return[vw,vh]}
-let VS='';const relayout=()=>{const k=viewSize()+getComputedStyle($('#probe')).padding;if(k!=VS){layout();UI&&render()}};
-function layout(){let[vw,vh]=viewSize();VS=[vw,vh]+getComputedStyle($('#probe')).padding;ROT=vh>vw*1.05&&matchMedia('(pointer:coarse)').matches;if(ROT)[vw,vh]=[vh,vw];
+/* 桌面图标版＝页面从屏幕最顶端画起。苹果刚启动时常把安全边距报成 0、高度少报一截，所以用屏幕实际尺寸和保底边距 */
+const ICONED=()=>!!navigator.standalone;let INS=[0,0,0,0];
+function viewSize(){let vw=innerWidth,vh=innerHeight;const cs=getComputedStyle($('#probe')),n=k=>parseFloat(cs[k])||0;INS=[n('paddingTop'),n('paddingRight'),n('paddingBottom'),n('paddingLeft')];
+  if(ICONED()){const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),tall=b/a>1.9;if(vh>vw){vw=a;vh=b;if(tall){INS[0]=Math.max(INS[0],62);INS[2]=Math.max(INS[2],34)}}else{vw=Math.max(vw,b);vh=Math.max(vh,a);if(tall){INS[1]=Math.max(INS[1],62);INS[3]=Math.max(INS[3],62)}}}
+  for(const e of[document.documentElement,document.body]){if(e.style.height!=vh+'px')e.style.height=vh+'px';e.style.overflow=ICONED()?'visible':''}if(ICONED()&&(scrollX||scrollY))scrollTo(0,0);return[vw,vh]}
+let VS='';const relayout=()=>{const k=viewSize()+'|'+INS;if(k!=VS){layout();UI&&render()}};
+function layout(){let[vw,vh]=viewSize();VS=[vw,vh]+'|'+INS;ROT=vh>vw*1.05&&matchMedia('(pointer:coarse)').matches;if(ROT)[vw,vh]=[vh,vw];
   W=clamp(vw/vh*440,800,1000);SC=Math.min(vw/W,vh/440);const w=W*SC,h=440*SC;offX=(vw-w)/2;offY=(vh-h)/2;
-  const cs=getComputedStyle($('#probe')),n=k=>parseFloat(cs[k])||0;const sl=ROT?n('paddingTop'):n('paddingLeft'),sr=ROT?n('paddingBottom'):n('paddingRight');
+  const sl=ROT?INS[0]:INS[3],sr=ROT?INS[2]:INS[1];
   L=Math.max(14,(sl-offX)/SC);RR=W-Math.max(14,(sr-offX)/SC);
   app.style.cssText=ROT?`width:${vw}px;height:${vh}px;transform:translateX(${vh}px) rotate(90deg)`:`width:${vw}px;height:${vh}px`;
   $('#box').style.cssText=`left:${offX}px;top:${offY}px;width:${w}px;height:${h}px`;
@@ -1219,7 +1223,7 @@ const V={
   return`<div class="sheet">${hdr('经营情况',T)}<div class="main scr wide" id="mn">${b}</div></div>`},
  sum(){const{h,left,back,gift,off,t}=UIarg,lv=level();return`<div class="dim"></div><div class="pop lg"><h2>第 ${h.d} 天打烊啦</h2><div class="big" style="margin:0"><div><b>¥${h.inc}</b><span>今日营业额</span></div><div><b>¥${h.inc-h.buy-h.wage+back}</b><span>净赚（扣采购、升级、工资）</span></div><div><b>${h.n}</b><span>招待客人</span></div><div><b>${h.g} / ${h.b}</b><span>好评 / 差评</span></div></div><div class="scr" style="text-align:left;flex:1">${t.revs.slice(0,3).map(rev).join('')}</div>${h.wage||off.length?`<p>发了工资 ¥${h.wage}${off.length?`，<span class="no">${off.join('、')}没领到工资，明天不来了</span>`:''}</p>`:''}${left?`<p>剩下 ${left} 份菜分给了街坊，换回 ¥${back}</p>`:''}${gift?`<p class="no">房东奶奶塞来一个红包：¥${gift}，“丫头，别灰心！”</p>`:''}${S.news.length?`<p class="ok" style="font-size:17px">新菜谱：${S.news.map(i=>R[i].n).join('、')}</p>`:''}<div class="row"><span>Lv.${lv} ${TITLES[Math.min(6,lv/5|0)]}　口碑 ${rating().toFixed(1)}</span><button class="btn go" data-a="close">打烊，慢慢打理</button></div></div>`},
  quick(){const r=UIarg,m=r.ings.filter(i=>!have(i)),c=n=>m.reduce((s,i)=>s+cost1(i)*n,0);return`<div class="dim"></div><img class="pp" src="assets/hall/chef-shop.webp" alt=""><div class="pop"><h2>${r.n}缺食材</h2><div class="ing">${m.map(i=>`<div>${img(i)}${FOOD[i][0]}<br>¥${cost1(i)}</div>`).join('')}</div>${surge()>1?'<p class="lbl">营业中加急送货，价格贵三成</p>':''}<div class="row">${[1,3,6].map(n=>`<button class="btn go" data-a="q" data-v="${n}" ${c(n)>S.coin?'disabled':''}>各买 ${n} 份　¥${c(n)}</button>`).join('')}</div><div class="row"><button class="btn" data-a="close">先不买</button></div></div>`},
- pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p><p class="lbl">${PERF.fps?`帧率 ${PERF.fps}　`:''}屏幕 ${VS.replace(',','×').replace(/px/g,'')}　${typeof offMsg=='string'?offMsg:''}</p><div class="row"><button class="btn go" data-a="close">继续</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
+ pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p><p class="lbl">${PERF.fps?`帧率 ${PERF.fps}　`:''}屏幕 ${VS} 报 ${innerWidth},${innerHeight}　${typeof offMsg=='string'?offMsg:''}</p><div class="row"><button class="btn go" data-a="close">继续</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
  reset(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>重新开店？</h2><p>现在的存档会被清空，不能找回。</p><div class="row"><button class="btn" data-a="title">算了</button><button class="btn go" data-a="wipe">清空并重来</button></div></div>`},
  title(){return`<div id="title"><img class="hero" src="assets/hall/chef-title.webp" alt="汤大厨">${[['roujiamo','left:calc(var(--l) + 14px);bottom:0'],['burger','left:calc(var(--l) + 132px);bottom:-6px'],['paomo','left:calc(var(--l) + 250px);bottom:2px'],['duck_d','left:calc(var(--l) + 366px);bottom:-4px'],['sushi','right:calc(var(--r) + 6px);bottom:20px']].map(([d,p])=>`<img class="d" style="${p}" src="${iconURL(d)}" alt="">`).join('')}<h1 class="${WORDS?'pic':''}">${WORDS?aw('美女汤大厨',214):'美女汤<br>大厨'}</h1><p>从巷口小摊，做到天下第一味</p>${typeof offMsg=='string'&&offMsg?`<small class="off">${offMsg}</small>`:''}<div class="row"><button class="btn go" data-a="play">${hasSave?aw('继续',34)+`<span>第${S.day}天</span>`:aw('开店',36)}</button>${hasSave?`<button class="btn s" data-a="askreset">${aw('重新开始',24)}</button>`:''}</div></div>`}};
 const rev=v=>{const p=PEOPLE[PID[v.g]];return`<div class="rev"><img src="${face(PID[v.g],v.s>=4?'happy':v.s<=2?'angry':'idle')}" alt=""><div><p>${v.t}</p><small><span class="st">${'★'.repeat(v.s)}${'☆'.repeat(5-v.s)}</span>　${p.n}　${R[v.d]?.n||''}　第${v.day}天</small></div></div>`};
@@ -1244,7 +1248,7 @@ ui.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(b&
 ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;audio();ACT[b.dataset.a](b.dataset.v,b.dataset.n)});
 /* 字体打包在游戏里，断网也能用 */
 document.fonts.load('20px "ZCOOL KuaiLe"','汤').then(()=>{TX.clear();redraw=true}).catch(()=>{});
-layout();for(const e of['resize','orientationchange','pageshow'])addEventListener(e,relayout);visualViewport?.addEventListener('resize',relayout);for(const t of[200,700,1800])setTimeout(relayout,t);openUI('title');requestAnimationFrame(t=>{last=t;frame(t)});
+layout();for(const e of['resize','orientationchange','pageshow'])addEventListener(e,relayout);visualViewport?.addEventListener('resize',relayout);setInterval(relayout,700);openUI('title');requestAnimationFrame(t=>{last=t;frame(t)});
 
 /* 离线版：页面自己把素材存进手机并显示进度，断了下次接着存，全部存好才启用离线。
    iPhone 的桌面图标和 Safari 各存各的，所以图标版第一次也要联网打开 */
@@ -1257,6 +1261,6 @@ var OFFP=100;let offBusy=0;async function offline(){if(offBusy)return;offBusy=1;
     await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;navigator.storage?.persist?.().catch(()=>{});offSay(done)}
   catch(e){const r=await navigator.serviceWorker.getRegistration().catch(()=>0);offSay(r&&r.active?done:'离线素材还没存全，联网后会自动接着存');if(!(r&&r.active))setTimeout(offline,8000)}
   offBusy=0}
-if('serviceWorker'in navigator&&window.PWA){offline();addEventListener('online',offline)}
+if('serviceWorker'in navigator&&window.PWA){/* 新版下好后：在标题页就直接换上，正在玩就等下次 */if(navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(UI=='title')location.reload()});offline();addEventListener('online',offline)}
 
 </script></body></html>
