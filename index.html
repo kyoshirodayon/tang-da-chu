@@ -4,10 +4,10 @@
 <meta name="claude:search" content="横屏手机做饭经营游戏。玩家扮演女厨师汤大厨，切菜、调火候、放调料、摆盘，给客人上菜赚钱，再进货、扩建座位和升级装潢，慢慢解锁西安菜、中华名菜、日料和西餐共 65 道菜。奶油色手绘 Q 版画风，类似开罗经营游戏加做饭模拟器。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="美女汤大厨"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#f6dfb6"><script>window.PWA=1</script><style>@font-face{font-family:"ZCOOL KuaiLe";src:url(assets/font/kuaile.ttf);font-display:block}
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><meta name="robots" content="noindex"><meta name="theme-color" content="#ecdcbc"><script>window.PWA=1</script><style>@font-face{font-family:"ZCOOL KuaiLe";src:url(assets/font/kuaile.ttf);font-display:block}
 @font-face{font-family:Yen;src:local("ArialRoundedMTBold"),local("Arial Rounded MT Bold"),local("PingFangSC-Semibold"),local("Helvetica-Bold");unicode-range:U+A5,U+30-39}
 *{box-sizing:border-box;margin:0;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{height:100%;overflow:hidden;background:#e9d3aa;overscroll-behavior:none;position:fixed;inset:0;color-scheme:light}
+html,body{margin:0;height:100vh;overflow:hidden;background:#ecdcbc;overscroll-behavior:none;color-scheme:light}
 body{font:14px/1.4 Yen,"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;color:#6b4a3a}
 #probe{position:fixed;visibility:hidden;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #app{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -701,7 +701,10 @@ const SFX={tap:()=>play('tap'),chop:()=>play('chop'),good:()=>play('good'),perfe
 const app=$('#app'),bgC=$('#bg'),fgC=$('#fg'),ui=$('#ui'),tint=$('#tint');
 let X=fgC.getContext('2d'),W=956,H=440,SC=1,ROT=false,L=62,RR=894,offX=0,offY=0,redraw=true,capDPR=2.5;
 let ST={x:0,y:0,w:0,h:0},CX=0,CY=0;const KT={k:1,x:0,y:0},inK=f=>(...a)=>{const o=TF;TF=KT;try{return f(...a)}finally{TF=o}};
-function layout(){let vw=innerWidth,vh=innerHeight;ROT=vh>vw*1.05&&matchMedia('(pointer:coarse)').matches;if(ROT)[vw,vh]=[vh,vw];
+/* iPhone 桌面图标版会把页面高度少算一截状态栏，内容被切、两头露白：竖屏铺满时直接用整块屏幕的尺寸 */
+function viewSize(){let vw=innerWidth,vh=innerHeight;const cs=getComputedStyle($('#probe')),top=parseFloat(cs.paddingTop)||0;if(navigator.standalone&&vh>vw&&top>0)vh=Math.max(vh,Math.max(screen.width,screen.height));for(const e of[document.documentElement,document.body])e.style.height=vh+'px';return[vw,vh]}
+let VS='';const relayout=()=>{const k=viewSize()+getComputedStyle($('#probe')).padding;if(k!=VS){layout();UI&&render()}};
+function layout(){let[vw,vh]=viewSize();VS=[vw,vh]+getComputedStyle($('#probe')).padding;ROT=vh>vw*1.05&&matchMedia('(pointer:coarse)').matches;if(ROT)[vw,vh]=[vh,vw];
   W=clamp(vw/vh*440,800,1000);SC=Math.min(vw/W,vh/440);const w=W*SC,h=440*SC;offX=(vw-w)/2;offY=(vh-h)/2;
   const cs=getComputedStyle($('#probe')),n=k=>parseFloat(cs[k])||0;const sl=ROT?n('paddingTop'):n('paddingLeft'),sr=ROT?n('paddingBottom'):n('paddingRight');
   L=Math.max(14,(sl-offX)/SC);RR=W-Math.max(14,(sr-offX)/SC);
@@ -879,6 +882,7 @@ function speech(s,x,y,f){const l=wrapT(s,11),z=13,w=Math.max(...l.map(t=>t.lengt
 function hud(){const lv=level(),p=(S.exp-LV(lv))/(LV(lv+1)-LV(lv));pan(L,5,90,26,'#fff6e3',13,2);im(coinS(),L+4,7);txt(S.coin,L+28,18.5,S.coin>99999?12.5:15,'#b9782a','l');pan(L+96,5,62,26,'#fff6e3',13,2);im(starS(),L+99,7);txt(rating().toFixed(1),L+140,18.5,15,'#b9782a');
   pan(L+164,5,110,26,'#fff6e3',13,2);txt('Lv.'+lv,L+189,18.5,14);bar(L+212,14,54,8,p,'#a9c485');
   pan(W/2-70,5,140,26,'#fff6e3',13,2);const m=660+clock/DAY*600,hh=S.phase=='open'?`${m/60|0}:${String(m%60/10|0)}0`:S.phase=='night'?(m=>`打烊 ${m/60|0}:${String(m%60/10|0)}0`)(1260+Math.min(.99,nclock/NIGHT)*180):'早上备菜';txt(`第${S.day}天 ${clock>=DAY&&S.phase=='open'?'打烊中':hh}`,W/2,18.5,14.5,rush?'#e5604a':'#6b4a3a');
+  if(window.OFFP<100){pan(W/2+82,6,92,24,'#dfe6c8',12,2);txt('离线素材 '+OFFP+'%',W/2+128,18.5,11.5,'#5f7a4c')}
   const b=(i,s,f)=>{const x=RR-54-i*60;button(x,3,54,30,s,f,'#d9a76a',13,'#6b4a3a')};b(0,'暂停',()=>openUI('pause'));b(1,'经营',()=>openUI('biz'));b(2,'菜谱',()=>openUI('book'))}
 function stoves(){for(let i=0;i<4;i++){const[x,y]=slotXY(i),j=jobs[i],on=i==cur,lk=i>=S.up.stove;tap(x,y,82,70,()=>{pan(x,y,82,70,lk?'#d9c7a4':on?'#fff2cf':'#f3e3c2',13,on?3.4:2.2);if(lk){X.globalAlpha=.3;imc(icon('stove',34),x+41,y+28);X.globalAlpha=1;txt('待添灶',x+41,y+56,12,'#a48a68');return}
    if(!j){imc(icon('stove',40),x+41,y+28);txt('空闲',x+41,y+57,13,'#a08068')}else{const s=j.s,st=s.st;if(st.t=='cook'){const T=st.T,w=WIN(),u=s.p/T,r=s.p>=T,o=s.p>T+w,cr=careNow(s);imc(icon(st.v,38),x+41,y+23+(r?Math.sin(time*14)*2:0));bar(x+10,y+43,62,7,r?1:u,o?'#e5604a':r?'#8fb06c':'#f0c05f');txt(o?'要糊了！':r?'好了！':cr?cr.lb+'！':`${Math.ceil((T-s.p)/(st.heat?SPD[s.h]/SPD[st.heat]:1))}秒`,x+41,y+59,13,o||cr?'#e5604a':r?'#6f8f4c':'#8a6a54')}
@@ -893,7 +897,7 @@ function side(){const w=138,x=RR-w,j=jobs[cur],y0=138;if(j){pan(x,y0,w,92,'#fffa
   {const T=sayT>0?.8:1;FL.sc=(FL.sc||1)+(T-(FL.sc||1))*.16;X.save();X.translate(x+w-69,446);X.scale(FL.sc,FL.sc);chefDraw(0,0,196);X.restore()}if(sayT>0){const l=wrapT(chefSay,9).slice(0,3),h=l.length*17+11,bw=Math.max(...l.map(t=>t.length))*13+18,bx=Math.min(RR-bw,x+(w-bw)/2);pan(bx,y0+100,bw,h,'#fffaf0',11,2);l.forEach((t,i)=>txt(t,bx+bw/2,y0+100+14+i*17,13))}}
 
 /* ===== 触控：每根手指独立，可边炒菜边上菜 ===== */
-const PT=new Map();const loc=e=>{let x=e.clientX,y=e.clientY;if(ROT)[x,y]=[y,innerWidth-x];return{x:(x-offX)/SC,y:(y-offY)/SC}};
+const PT=new Map();const loc=e=>{let x=e.clientX,y=e.clientY;if(ROT)[x,y]=[y,+VS.split(',')[0]-x];return{x:(x-offX)/SC,y:(y-offY)/SC}};
 const inStage=p=>p.x>L+90&&p.x<RR-146&&p.y>138&&p.y<440,sp=p=>({x:p.x/KT.k,y:p.y/KT.k});
 fgC.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(paused)return;try{fgC.setPointerCapture(e.pointerId)}catch(_){}const p=loc(e);p.stage=false;p.x0=p.x;p.y0=p.y;PT.set(e.pointerId,p);if(HZ.on){p.pan=true;return}for(let i=hits.length-6;i>=0;i-=6){if(p.x>=hits[i]&&p.x<=hits[i]+hits[i+2]&&p.y>=hits[i+1]&&p.y<=hits[i+1]+hits[i+3]){if(hits[i+5]){p.b=hits.slice(i,i+5);PR.x=hits[i];PR.y=hits[i+1];PR.on=1;PR.t=0;SFX.tap();navigator.vibrate&&navigator.vibrate(8)}else hits[i+4]();return}}
   if(HZ.on){p.pan=true;return}const j=jobs[cur];if(j&&S.phase!='night'&&inStage(p)){p.stage=true;const T=SX(j.s);if(T.down&&j.s.lock<=0)inK(()=>T.down(j.s,j,sp(p)))()}});
@@ -1215,7 +1219,7 @@ const V={
   return`<div class="sheet">${hdr('经营情况',T)}<div class="main scr wide" id="mn">${b}</div></div>`},
  sum(){const{h,left,back,gift,off,t}=UIarg,lv=level();return`<div class="dim"></div><div class="pop lg"><h2>第 ${h.d} 天打烊啦</h2><div class="big" style="margin:0"><div><b>¥${h.inc}</b><span>今日营业额</span></div><div><b>¥${h.inc-h.buy-h.wage+back}</b><span>净赚（扣采购、升级、工资）</span></div><div><b>${h.n}</b><span>招待客人</span></div><div><b>${h.g} / ${h.b}</b><span>好评 / 差评</span></div></div><div class="scr" style="text-align:left;flex:1">${t.revs.slice(0,3).map(rev).join('')}</div>${h.wage||off.length?`<p>发了工资 ¥${h.wage}${off.length?`，<span class="no">${off.join('、')}没领到工资，明天不来了</span>`:''}</p>`:''}${left?`<p>剩下 ${left} 份菜分给了街坊，换回 ¥${back}</p>`:''}${gift?`<p class="no">房东奶奶塞来一个红包：¥${gift}，“丫头，别灰心！”</p>`:''}${S.news.length?`<p class="ok" style="font-size:17px">新菜谱：${S.news.map(i=>R[i].n).join('、')}</p>`:''}<div class="row"><span>Lv.${lv} ${TITLES[Math.min(6,lv/5|0)]}　口碑 ${rating().toFixed(1)}</span><button class="btn go" data-a="close">打烊，慢慢打理</button></div></div>`},
  quick(){const r=UIarg,m=r.ings.filter(i=>!have(i)),c=n=>m.reduce((s,i)=>s+cost1(i)*n,0);return`<div class="dim"></div><img class="pp" src="assets/hall/chef-shop.webp" alt=""><div class="pop"><h2>${r.n}缺食材</h2><div class="ing">${m.map(i=>`<div>${img(i)}${FOOD[i][0]}<br>¥${cost1(i)}</div>`).join('')}</div>${surge()>1?'<p class="lbl">营业中加急送货，价格贵三成</p>':''}<div class="row">${[1,3,6].map(n=>`<button class="btn go" data-a="q" data-v="${n}" ${c(n)>S.coin?'disabled':''}>各买 ${n} 份　¥${c(n)}</button>`).join('')}</div><div class="row"><button class="btn" data-a="close">先不买</button></div></div>`},
- pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p>${PERF.fps?`<p class="lbl">当前帧率 ${PERF.fps}</p>`:''}<div class="row"><button class="btn go" data-a="close">继续</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
+ pause(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>休息一下</h2><p>${pick(TIPS)}</p><p class="lbl">${PERF.fps?`帧率 ${PERF.fps}　`:''}屏幕 ${VS.replace(',','×').replace(/px/g,'')}　${typeof offMsg=='string'?offMsg:''}</p><div class="row"><button class="btn go" data-a="close">继续</button><button class="btn" data-a="mus">音乐：${S.mus?'开':'关'}</button><button class="btn" data-a="snd">音效：${S.snd?'开':'关'}</button></div><div class="row"><button class="btn gr" data-a="shop">${S.phase=='open'?'加急进货':'去商城'}</button><button class="btn" data-a="title">回到标题</button></div></div>`},
  reset(){return`<div class="dim"></div><div class="pop" style="width:400px"><h2>重新开店？</h2><p>现在的存档会被清空，不能找回。</p><div class="row"><button class="btn" data-a="title">算了</button><button class="btn go" data-a="wipe">清空并重来</button></div></div>`},
  title(){return`<div id="title"><img class="hero" src="assets/hall/chef-title.webp" alt="汤大厨">${[['roujiamo','left:calc(var(--l) + 14px);bottom:0'],['burger','left:calc(var(--l) + 132px);bottom:-6px'],['paomo','left:calc(var(--l) + 250px);bottom:2px'],['duck_d','left:calc(var(--l) + 366px);bottom:-4px'],['sushi','right:calc(var(--r) + 6px);bottom:20px']].map(([d,p])=>`<img class="d" style="${p}" src="${iconURL(d)}" alt="">`).join('')}<h1 class="${WORDS?'pic':''}">${WORDS?aw('美女汤大厨',214):'美女汤<br>大厨'}</h1><p>从巷口小摊，做到天下第一味</p>${typeof offMsg=='string'&&offMsg?`<small class="off">${offMsg}</small>`:''}<div class="row"><button class="btn go" data-a="play">${hasSave?aw('继续',34)+`<span>第${S.day}天</span>`:aw('开店',36)}</button>${hasSave?`<button class="btn s" data-a="askreset">${aw('重新开始',24)}</button>`:''}</div></div>`}};
 const rev=v=>{const p=PEOPLE[PID[v.g]];return`<div class="rev"><img src="${face(PID[v.g],v.s>=4?'happy':v.s<=2?'angry':'idle')}" alt=""><div><p>${v.t}</p><small><span class="st">${'★'.repeat(v.s)}${'☆'.repeat(5-v.s)}</span>　${p.n}　${R[v.d]?.n||''}　第${v.day}天</small></div></div>`};
@@ -1240,10 +1244,19 @@ ui.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-a]');if(b&
 ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;audio();ACT[b.dataset.a](b.dataset.v,b.dataset.n)});
 /* 字体打包在游戏里，断网也能用 */
 document.fonts.load('20px "ZCOOL KuaiLe"','汤').then(()=>{TX.clear();redraw=true}).catch(()=>{});
-layout();addEventListener('resize',()=>{layout();UI&&render()});openUI('title');requestAnimationFrame(t=>{last=t;frame(t)});
+layout();for(const e of['resize','orientationchange','pageshow'])addEventListener(e,relayout);visualViewport?.addEventListener('resize',relayout);for(const t of[200,700,1800])setTimeout(relayout,t);openUI('title');requestAnimationFrame(t=>{last=t;frame(t)});
 
-/* 离线版：缓存完成后标题页会提示；从浏览器打开时教怎么装到主屏幕 */
-offMsg='';const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-if('serviceWorker'in navigator&&window.PWA){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{navigator.serviceWorker.addEventListener('message',e=>{if(e.data.cached>=e.data.total){offMsg=standalone()?'已可离线游玩':'离线素材已存好。点浏览器的“分享”，再点“添加到主屏幕”';UI=='title'&&render()}});r.active.postMessage('ready?')}).catch(()=>{});navigator.storage?.persist?.().catch?.(()=>{})}
+/* 离线版：页面自己把素材存进手机并显示进度，断了下次接着存，全部存好才启用离线。
+   iPhone 的桌面图标和 Safari 各存各的，所以图标版第一次也要联网打开 */
+offMsg='';const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches;
+function offSay(s){if(s==offMsg)return;const was=!!offMsg;offMsg=s;const e=document.querySelector('.off');if(e)e.textContent=s;else if(UI=='title'&&!was)render()}
+var OFFP=100;let offBusy=0;async function offline(){if(offBusy)return;offBusy=1;const done=standalone()?'已可离线游玩，断网也能打开':'在 Safari 里点“分享”→“添加到主屏幕”，再联网打开一次图标';
+  try{const m=await(await fetch('files.json',{cache:'no-store'})).json(),c=await caches.open('tdc-'+m.v),q=[...m.files],N=q.length;let n=0,bad=0;
+    const go=async()=>{for(let f;f=q.shift();){if(!await c.match(f))for(let k=0;;k++){try{const r=await fetch(new Request(f,{cache:'reload'}));if(!r.ok)throw r.status;await c.put(f,r);break}catch(e){if(k>2){bad++;break}await new Promise(r=>setTimeout(r,700*(k+1)))}}n++;OFFP=Math.floor(n/N*100);offSay(`正在存离线素材 ${Math.floor(n/N*100)}%，先别关、别断网`)}};
+    await Promise.all([1,2,3,4].map(go));if(bad)throw'bad';
+    await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;navigator.storage?.persist?.().catch(()=>{});offSay(done)}
+  catch(e){const r=await navigator.serviceWorker.getRegistration().catch(()=>0);offSay(r&&r.active?done:'离线素材还没存全，联网后会自动接着存');if(!(r&&r.active))setTimeout(offline,8000)}
+  offBusy=0}
+if('serviceWorker'in navigator&&window.PWA){offline();addEventListener('online',offline)}
 
 </script></body></html>
