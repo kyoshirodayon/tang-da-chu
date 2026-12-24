@@ -889,7 +889,7 @@ button.yd-seed:active{transform:scale(.96)}.yd-seed.dk{background:#efe3ca}.yd-se
 #title .hero{width:352px;margin-left:-172px}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-24 16:11';
+<script>const BUILD='12-24 16:50';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -1572,7 +1572,7 @@ function viewSize(){let vw=innerWidth,vh=innerHeight;const cs=getComputedStyle($
   for(const e of[document.documentElement,document.body]){if(e.style.height!=vh+'px')e.style.height=vh+'px';e.style.overflow=ICONED()?'visible':''}if(ICONED()&&(scrollX||scrollY))scrollTo(0,0);return[vw,vh]}
 let VS='';const relayout=()=>{const k=viewSize()+'|'+INS;if(k!=VS){layout();UI&&render()}};
 function layout(){const[vw,vh]=viewSize();VS=[vw,vh]+'|'+INS;W=440;HH=clamp(440*vh/vw,780,1000);SC=Math.min(vw/W,vh/HH);const w=W*SC,h=HH*SC;offX=(vw-w)/2;offY=(vh-h)/2;
-  TP=Math.max(8,(INS[0]-offY)/SC);BP=Math.max(10,(INS[2]-offY)/SC-12);L=12;RR=W-12;
+  {/* 时间栏那条：苹果会拿最顶上的颜色铺一层半透明底，没有木框就成了白边 */const e=$('#edge'),on=INS[0]>=20;e.style.display=on?'block':'none';e.style.height=(INS[0]-4)+'px'}TP=Math.max(8,(INS[0]-offY)/SC);BP=Math.max(10,(INS[2]-offY)/SC-12);L=12;RR=W-12;
   app.style.cssText=`width:${vw}px;height:${vh}px`;$('#box').style.cssText=`left:${offX}px;top:${offY}px;width:${w}px;height:${h}px`;
   const nd=clamp(Math.min(capDPR,window.devicePixelRatio||1)*SC,1,3);if(Math.abs(nd-DPR)>.01){DPR=nd;SPR.clear();TX.clear()}
   for(const c of[bgC,fgC]){c.width=Math.round(W*DPR);c.height=Math.round(HH*DPR)}
@@ -1628,8 +1628,8 @@ const next=inK((j,sc,bad)=>{if(j.hp||j.full)return;if(sc!=null){j.sc.push([sc,WT
   j.i++;const st=j.r.steps[j.i];if(!st){finish(j);return}if((st.t=='pick'||st.t=='chop')&&canSkip(j.r)){j.sc.push([Math.min(.92,mkOf(j.r.id).q),WT[st.t]]);j.skip=1;return next(j)}
   const s=j.s={st,t:0,lock:.28},mk=machFor(st);if(mk){Object.assign(s,{vk:'auto',m:mk,p:0,T:mTime(mk,st),q:MQ[mLv(mk)]});return}s.vk=variant(st,j);const T=SX(s);T.init&&T.init(s,j)});
 /* 催过的菜做好后先停在灶上，等她点“上菜”才摆到出餐口。久了没点，汤大厨自己端过去，客人不会干等 */
-function serve(j){if(!j||!j.s.rdy)return;SFX.good();navigator.vibrate&&navigator.vibrate(12);j.s.rdy=0;finish(j)}
-const finish=inK(j=>{let a=0,b=0;for(const[s,w]of j.sc){a+=s*w;b+=w}let q=a/b;if(j.mech||j.skip||j.full)q=Math.min(q,.92);if(!j.full&&!j.hp)learn(j,q);for(let i=0;i<j.qty;i++)S.shelf.push({id:j.r.id,q,age:0,bad:j.bad});const quiet=j.hp||j.full&&j.full.me;const k=jobs.indexOf(j);jobs[k]=null;
+function serve(j){if(!j||!j.s.rdy)return;SFX.good();navigator.vibrate&&navigator.vibrate(12);j.s.rdy=0;if(j.full){j.sc=[[j.full.q,1]];j.bad=j.full.bad}finish(j)}
+const finish=inK(j=>{let a=0,b=0;for(const[s,w]of j.sc){a+=s*w;b+=w}let q=a/b;if(!Number.isFinite(q))q=.8;/* 分数缺了也不能让收入变成 NaN */if(j.mech||j.skip||j.full)q=Math.min(q,.92);if(!j.full&&!j.hp)learn(j,q);for(let i=0;i<j.qty;i++)S.shelf.push({id:j.r.id,q,age:0,bad:j.bad});const quiet=j.hp||j.full&&j.full.me;const k=jobs.indexOf(j);jobs[k]=null;
   SH[j.r.id]=1;const g=q>=.93?'神级料理！':q>=.8?'色香味俱全':q>=.62?'家常水准':'有点翻车…';if(cur==k){if(!quiet)pop(g,CX,CY-30,q>=.8?'#e5806a':'#8a7a86',30);fly(icon(j.r.id,90),CX,CY,(L+60)/KT.k,(112+DY)/KT.k,.5)}if(!quiet)q>=.8?SFX.ding():SFX.bad();
   if(!quiet)say(q>=.93?`${j.r.n}，完美出品！`:q>=.8?'闻着就好香～':q>=.62?'嗯，还能更好！':'这盘……下次一定行！',q>=.8?'happy':q<.62?'sad':'idle',3);
   if(q>=.93)burst(CX,CY,26,['#f7cf62','#ee8a80','#a9bf9c','#fff0c0'],190);
@@ -1857,7 +1857,7 @@ function order(c){const m=S.menu.map(i=>R[i]).filter(okGear),E=ev();const mx=Mat
 const fr=d=>{const f=[70,100,140,200][S.up.warmer-1];return d.age<f?1:Math.max(.55,1-(d.age-f)/110*.45)};
 const gst=id=>S.guests[id]||(S.guests[id]={v:0,g:0,last:0,due:0,st:0});
 /* 菜送到桌上：根据做得怎样、凉没凉、等了多久打分 */
-function eat(c,d,charm,w0){const r=R[d.id],f=fr(d),q=d.q*f;c.p=Math.min(c.pm,c.p+c.pm*charm*.015);const w=c.p/c.pm;let s=q*5+.12+(w>.6?.35:w<.22?-.7:0)-(c.P.t==2?.1:0);let oops=false;if(w0){const a=STAFF[w0.id];oops=!a.inf&&Math.random()<(5-a.care)*.035*(1+2.2*(1-w0.sta))}if(oops)s-=1.4;s=clamp(Math.round(s),1,5);
+function eat(c,d,charm,w0){if(!Number.isFinite(d.q))d.q=.8;if(!Number.isFinite(d.age))d.age=0;const r=R[d.id],f=fr(d),q=d.q*f;c.p=Math.min(c.pm,c.p+c.pm*charm*.015);const w=c.p/c.pm;let s=q*5+.12+(w>.6?.35:w<.22?-.7:0)-(c.P.t==2?.1:0);let oops=false;if(w0){const a=STAFF[w0.id];oops=!a.inf&&Math.random()<(5-a.care)*.035*(1+2.2*(1-w0.sta))}if(oops)s-=1.4;s=clamp(Math.round(s),1,5);
   let cat;if(oops)cat='oops';else if(d.q<.76&&d.bad)cat=d.bad.k;else if(f<.8)cat='cold';else if(w<.2)cat='slow';else if(q>.9)cat=Math.random()<.3?r.cu:Math.random()<.25&&w>.75?'fast':'perfect';else if(q>.74)cat=Math.random()<.2&&w>.75?'fast':'good';else cat='ok';
   if(['oops','cold','slow'].includes(cat)||(d.q<.76&&d.bad))s=Math.min(s,cat=='slow'?4:d.q>.68?4:3);let line=pick(cat=='oops'?OOPS:SAY[cat]).replaceAll('{d}',r.n).replaceAll('{s}',d.bad?.s||'调料');const G=gst(c.P.id);if(s>=4&&c.P.line&&G.st<3){line=c.P.line.split('|')[G.st];G.st++}
   G.v++;G.last=s;if(s>=4){G.g++;grpCheck(c.P);G.due=S.day+1+(Math.random()<.4?1:0);G.fav=r.id}
@@ -2196,6 +2196,18 @@ for(const e of['pointerup','pointercancel'])addEventListener(e,prsOff);document.
 let spentT=-9999;ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;/* 刚花过钱的半秒内不再响应，连点不会误买下一件 */const now=performance.now();if(now-spentT<600)return;if(/^(up|table|size|mach|gear|decor|hire|hhire|rmbuy|streetOpen|streetUp|streetPick|dressbuy|in[12].*(buy|Buy).*)$/.test(b.dataset.a))spentT=now;const fst=!AC||AC.state!='running';audio();fst?SFX.tap():SFX.up();const{a,v,n}=b.dataset;ACT[a](v,n);prsUp(a,v)});
 /* 字体打包在游戏里，断网也能用 */
 document.fonts.load('20px "ZCOOL KuaiLe"','汤').then(()=>{TX.clear();redraw=true}).catch(()=>{});
+/* 12-24 16:11 那版点“上菜”会把收入、金币、口碑算成 NaN（存下来是 null）。打开时补回来：原存档先另存一份再动 */
+function fixNaN(){const ok=Number.isFinite,ru=S.run,av=()=>{const m=S.menu.map(i=>R[i]).filter(Boolean);return m.length?Math.round(m.reduce((a,r)=>a+priceOf(r),0)/m.length):20},bad=!ok(S.coin)||!ok(S.best)||S.revs.some(v=>!ok(v.s))||S.hist.some(h=>!ok(h.inc))||ru&&ru.today&&(!ok(ru.today.inc)||!ok(ru.today.tip))||ru&&((ru.sh||[]).some(d=>!ok(d.q))||(ru.cust||[]).some(c=>c.st=='eat'&&!ok(c.pay)));if(!bad)return 0;
+  try{localStorage.getItem(KEY+'-bak')||localStorage.setItem(KEY+'-bak',localStorage.getItem(KEY)||'')}catch(e){}
+  const p=av();S.revs=S.revs.filter(v=>ok(v.s));for(const h of S.hist){if(!ok(h.inc))h.inc=Math.round((h.n||0)*p);for(const k of['buy','up','oth','wage','g','b','m'])if(!ok(h[k]))h[k]=0;if(!ok(h.r))h.r=+rating().toFixed(1)}
+  for(const k in S.guests){const g=S.guests[k];if(!ok(g.last))g.last=4}
+  let ti=0;if(ru){const t=ru.today;if(t){if(!ok(t.inc))t.inc=Math.round((t.n||0)*p);if(!ok(t.tip))t.tip=0;t.revs=(t.revs||[]).filter(v=>ok(v.s));ti=t.inc}for(const d of ru.sh||[])if(!ok(d.q))d.q=.8;for(const c of ru.cust||[])if(c.st=='eat'){if(!ok(c.stars))c.stars=4;if(!ok(c.pay))c.pay=R[c.r]?priceOf(R[c.r]):p}}
+  if(!ok(S.best))S.best=Math.max(0,...S.hist.map(h=>h.inc));if(!ok(S.buzz))S.buzz=0;
+  {/* 坏掉的金币再加减几次会变成 0 或很小的数，所以只要这份存档坏过就核一遍，只补不扣。按账本倒推：开店的钱＋每天进账－买食材和工资－已经添置的东西；怎么算都不少于最近三天的收入 */
+    const sum=(a,n)=>a.slice(0,n).reduce((x,y)=>x+(y||0),0);let c=120+ti+S.hist.reduce((a,h)=>a+h.inc+h.oth-h.buy-h.wage,0);for(const k in UPG)c-=sum(UPG[k].c,S.up[k]);for(const k in GEAR)if(S.gear[k])c-=GEAR[k][2]||0;for(let i=1;i<=S.tables;i++)c-=TABC[i]||0;for(let i=1;i<=S.size;i++)c-=SIZE[i].c||0;for(let i=1;i<S.decor;i++)c-=DECOR[i].c||0;for(const k in STAFF)if(S.staff[k])c-=STAFF[k].fee;for(const k in S.help)if(S.help[k])c-=helpInfo(k).fee;for(const k in MACH)c-=sum(MACH[k].c.slice(S.gifts&&['cut','noodle','mixer'].includes(k)?1:0),mLv(k)-(S.gifts&&['cut','noodle','mixer'].includes(k)?1:0));
+    S.coin=Math.round(Math.max(ok(S.coin)?S.coin:0,ok(c)?c:0,S.hist.slice(-3).reduce((a,h)=>a+h.inc,0),300))}
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return 1}
+fixNaN();
 /* 菜谱、商城里的小图趁空一张张备好，打开时不用一口气画六十多张 */
 setTimeout(function warmI(){const id=UI!='book'&&!FDI.d?0:[...S.open,...REC.map(r=>r.id),...Object.keys(FOOD),...Object.keys(GEAR)].find(i=>!URLS[i]);if(id===undefined)return;if(id)try{iconURL(id)}catch(e){URLS[id]=URLS[id]||''}setTimeout(warmI,id?45:400)},2500);
 layout();for(const e of['resize','orientationchange','pageshow'])addEventListener(e,relayout);visualViewport?.addEventListener('resize',relayout);setInterval(relayout,700);openUI('title');requestAnimationFrame(t=>{last=t;frame(t)});
