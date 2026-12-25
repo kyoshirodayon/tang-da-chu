@@ -1332,7 +1332,7 @@ button.plz-p:before{content:"";position:absolute;left:calc(-38px*var(--k));botto
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-26 00:12';
+<script>const BUILD='12-26 02:12';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -2004,16 +2004,33 @@ function checkUnlock(){for(const r of REC)if(!S.open.includes(r.id)&&condInfo(r)
 /* ===== 声音：音效 / 音乐 / 环境声三条轨道 ===== */
 const SND={chop:.9,stir:.6,mix:.6,dough:.7,plate:.7,bell:.6,door:.45,coin:.55,tap:.5,good:.55,perfect:.6,bad:.55,angry:.5,whoosh:.5,upgrade:.6,pour:.7,shake:.6,hotoil:.7,sizzle:0,boil:0,crowd:0};
 let AC,busS,busM,bgm;const BUF={},NORM={},LOOP={},lastPlay={};
-for(const n in SND)if(n!='tap')BUF[n]=fetch(n=='chop'?'assets/audio/chop1.wav':`assets/audio/${n}.mp3`).then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
 /* 素材响度统一：单次音效按峰值，循环声按平均响度 */
 function level01(b,lp){const d=b.getChannelData(0);let p=0,q=0;for(let i=0;i<d.length;i+=3){const v=Math.abs(d[i]);if(v>p)p=v;q+=v*v}const r=Math.sqrt(q/(d.length/3));return Math.min(14,lp?Math.min(.09/(r||1),.8/(p||1)):.75/(p||1))}
 /* 按钮声用代码现做：原来的 tap.mp3 录得太轻，几乎听不见。按下“嗒”一声，松手轻轻弹起 */
 function tapBuf(f0,f1,d,ns){const r=AC.sampleRate,n=r*d|0,b=AC.createBuffer(1,n,r),a=b.getChannelData(0);let ph=0;for(let i=0;i<n;i++){const u=i/n,t=i/r;ph+=6.2832*(f1+(f0-f1)*Math.exp(-t*60))/r;a[i]=(Math.sin(ph)*.8+Math.sin(ph*2.01)*.18)*Math.exp(-u*5.5)*Math.min(1,t*1500)+(Math.random()*2-1)*ns*Math.exp(-t*900)}return b}
-function audio(){if(AC){AC.state!='running'&&AC.resume().catch(()=>{});return}
+/* 声音要能自己缓过来：苹果在切出去、来电话、放别的声音以后会把网页的声音停掉，有时说是“在放”其实一直哑着。
+   所以离开过、放不出来、或者时钟不走了，就记下来（auBad），等她下一次点屏幕时整套重新接上（跟刚打开游戏一样）。苹果只认点按，别的时候接不上 */
+let auBad=0,auHid=0,auAt=-9999,auCk=-1,auSt=0;
+const auLoops={},auSes=()=>{try{navigator.audioSession.type=S.snd||S.mus?'playback':'auto'}catch(e){}},auWait=t=>new Promise(r=>setTimeout(r,t));
+/* 取文件、解开都多试几次；解到一半换了新的一套也不会丢 */
+const auGet=async u=>{for(let i=0;i<5;i++){try{const r=await fetch(u);if(r.ok)return await r.arrayBuffer();if(r.status==404)return null}catch(e){}await auWait(700*(i+1))}return null};
+const auDec=async b=>{if(!b)return null;for(let i=0;i<4;i++){try{if(AC)return await AC.decodeAudioData(b.slice(0))}catch(e){}await auWait(400*(i+1))}return null};
+for(const n in SND)if(n!='tap')BUF[n]=auGet(n=='chop'?'assets/audio/chop1.wav':`assets/audio/${n}.mp3`);
+function auLoop(n){const L=auLoops[n],b=BUF[n];if(!AC||!L||!(b instanceof AudioBuffer))return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;if(L.e){s.loopStart=L.e;s.loopEnd=b.duration-L.e}g.gain.value=0;s.connect(g).connect(busS);s.start(0,L.r?Math.random()*b.duration:0);LOOP[n]={g,v:0}}
+function auNew(){const old=AC,om=muA;auBad=0;auCk=-1;auSt=0;auAt=performance.now();auSes();
   try{AC=new(window.AudioContext||webkitAudioContext)();const lim=AC.createDynamicsCompressor();lim.threshold.value=-8;lim.ratio.value=6;lim.connect(AC.destination);
-    busS=AC.createGain();busM=AC.createGain();busS.connect(lim);busM.connect(lim);BUF.tap=tapBuf(620,250,.09,.25);BUF.tup=tapBuf(900,640,.06,.05);NORM.tap=NORM.tup=1;SND.tup=.3;mix();
-    for(const n in SND)BUF[n].then&&BUF[n].then(b=>b&&AC.decodeAudioData(b)).then(b=>{if(!b)return;BUF[n]=b;NORM[n]=level01(b,SND[n]==0);if(SND[n]==0){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;s.loopStart=.05;s.loopEnd=b.duration-.05;g.gain.value=0;s.connect(g).connect(busS);s.start();LOOP[n]={g,v:0}}}).catch(()=>{});
-    muInit()}catch(e){AC=null}}
+    busS=AC.createGain();busM=AC.createGain();busS.connect(lim);busM.connect(lim);BUF.tap=tapBuf(620,250,.09,.25);BUF.tup=tapBuf(900,640,.06,.05);NORM.tap=NORM.tup=1;SND.tup=.3;for(const n in LOOP)delete LOOP[n];for(const n in lastPlay)delete lastPlay[n];for(const n in auLoops)auLoop(n);
+    muInit();mix();AC.state!='running'&&AC.resume().catch(()=>{})}catch(e){AC=null;auBad=1}
+  if(om)for(const m of om)try{m.e.pause();m.e.removeAttribute('src');m.e.load()}catch(e){}
+  if(old)try{old.close().catch(()=>{})}catch(e){}}
+let auOn=0;function audio(){if(AC){AC.state!='running'&&AC.resume().catch(()=>{});return}
+  auNew();if(auOn||!AC)return;auOn=1;for(const n in SND)BUF[n]&&BUF[n].then&&BUF[n].then(auDec).then(b=>{if(!b)return;BUF[n]=b;NORM[n]=level01(b,SND[n]==0);if(SND[n]==0){auLoops[n]={e:.05};auLoop(n)}}).catch(()=>{})}
+/* 每次点屏幕都看一眼 */
+const auTap=()=>{if(!AC)return;if(auBad&&performance.now()-auAt>1200)return auNew();if(AC.state!='running')AC.resume().catch(()=>{});if(S.mus&&bgm&&bgm.paused)bgm.play().catch(()=>{})};
+for(const n of['touchend','click'])addEventListener(n,auTap,{capture:true,passive:true});
+const auHide=()=>{auHid=auHid||performance.now()},auBack=()=>{if(auHid&&performance.now()-auHid>1500)auBad=1;auHid=0;if(AC){AC.state!='running'&&AC.resume().catch(()=>{});mix()}};
+addEventListener('pagehide',auHide);addEventListener('pageshow',auBack);
+setInterval(()=>{if(!AC||document.hidden)return;const t=AC.currentTime;if(t==auCk){if(++auSt>2)auBad=1}else auSt=0;auCk=t},900);
 /* 滑块按平方换算，听感更均匀；白天音乐略退后，让做菜声更清楚 */
 function mix(){if(!AC)return;const t=AC.currentTime;busS.gain.setTargetAtTime(S.snd?.9:0,t,.05);busM.gain.setTargetAtTime(S.mus?(S.phase=='open'?.26:.36):0,t,.4);if(bgm)S.mus?bgm.paused&&bgm.play().catch(()=>{}):bgm.pause()}
 function play(n,v=1,r=0){if(!AC||!S.snd||!(BUF[n]instanceof AudioBuffer))return;const t=AC.currentTime;if(t-(lastPlay[n]||-1)<.045)return;lastPlay[n]=t;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=BUF[n];s.playbackRate.value=1+r+rnd(-.05,.05);g.gain.value=SND[n]*NORM[n]*v*rnd(.88,1);s.connect(g).connect(busS);s.start();return{stop(){const t=AC.currentTime;g.gain.setTargetAtTime(0,t,.05);s.stop(t+.3)}}}
@@ -2267,7 +2284,7 @@ fgC.addEventListener('pointerdown',e=>{e.preventDefault();audio();if(paused)retu
 fgC.addEventListener('pointermove',e=>{const p=PT.get(e.pointerId);if(!p)return;const n=loc(e),dx=n.x-p.x,dy=n.y-p.y;p.x=n.x;p.y=n.y;if(p.pan){if(Math.abs(n.x-p.x0)>6)HZ.tch=time;HZ.cam-=dx/HTF.k;return}if(!p.stage)return;const j=jobs[cur];if(j){const T=SX(j.s);T.move&&j.s.lock<=0&&inK(()=>T.move(j.s,j,sp(p),dx/KT.k,dy/KT.k))()}});
 const up=e=>{const p=PT.get(e.pointerId);PT.delete(e.pointerId);if(p&&p.b){PR.on=0;PR.t=0;const b=p.b,q=loc(e);if(e.type=='pointerup'&&!paused&&q.x>=b[0]-14&&q.x<=b[0]+b[2]+14&&q.y>=b[1]-14&&q.y<=b[1]+b[3]+14){SFX.up();b[4]()}return}if(p&&p.pan&&e.type=='pointerup'&&Math.hypot(p.x-p.x0,p.y-p.y0)<9&&!paused){for(let i=hits.length-6;i>=0;i-=6)if(p.x>=hits[i]&&p.x<=hits[i]+hits[i+2]&&p.y>=hits[i+1]&&p.y<=hits[i+1]+hits[i+3]){hits[i+4]();break}return}if(p&&p.stage){const j=jobs[cur];if(j){const T=SX(j.s);T.rel&&inK(()=>T.rel(j.s,j))()}}};fgC.addEventListener('pointerup',up);fgC.addEventListener('pointercancel',up);
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.scr'))e.preventDefault()},{passive:false});document.addEventListener('gesturestart',e=>e.preventDefault());document.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(document.hidden){bgm&&bgm.pause();save();if(mode=='play'&&!paused&&S.phase=='open')openUI('pause')}else{audio();mix()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){auHide();bgm&&bgm.pause();save();if(mode=='play'&&!paused&&S.phase=='open')openUI('pause')}else auBack()});
 /* 帧循环：按真实时间推进，刷新率多高都一样快；掉帧时自动降低画布清晰度 */
 let last=0,PERF={n:0,ms:0,max:0,dt:[],fps:0},slow=0;
 function frame(t){requestAnimationFrame(frame);const raw=t-last;last=t;const dt=Math.min(.05,raw/1000);if(paused)nightStep(dt);if(paused&&!redraw){return}redraw=false;const a=performance.now();if(!paused)update(dt);else time+=dt;try{draw()}catch(e){/* 画错一帧也不能卡死：还原画布继续 */TF=TF0;layout();if((frame.er=(frame.er||0)+1)>40&&jobs[cur]&&mode=='play'){frame.er=0;const j=jobs[cur];j.r.steps[j.i+1]?next(j,.8):finish(j)}}const m=performance.now()-a;PERF.n++;PERF.ms+=m;PERF.max=Math.max(PERF.max,m);
@@ -2719,7 +2736,7 @@ const ACT={ver(){verOn=verOn?0:1;re()},close:closeUI,tab(v){tab=v;render()},sel(
  decor(){if(pay(DECOR[S.decor].c)){emit('did','decor',1);S.decor++;S.exp+=15*S.decor;checkUnlock();roomArt();paintBG();show('焕然一新！')}else re()},
  menu(v){const i=S.menu.indexOf(v);if(i>=0){if(S.menu.length>1){S.menu.splice(i,1);emit('did','menu',1)}}else if(S.menu.length<8){S.menu.push(v);emit('did','menu',1)}else{menuFull=1}re()},
  togear(){tab='gear';UI='shop';render()},shop(){openUI('shop','food')},q(n){const r=UIarg;r.ings.filter(i=>!have(i)).forEach(i=>buy(i,+n));save();closeUI();if(freeSlot()>=0)start(r)},
- snd(){S.snd=S.snd?0:1;audio();mix();re()},calm(){S.calm=S.calm?0:1;re()},chef(){S.chef=S.chef?0:1;say(S.chef?'交给我，照单做菜，你管店就好':'好，这次你来掌勺！','happy',4);UI?re():save()},mus(){S.mus=S.mus?0:1;audio();mix();re()},title(){save();mode='title';openUI('title')},askreset(){openUI('reset')},
+ snd(){S.snd=S.snd?0:1;AC?auNew():audio();re()},calm(){S.calm=S.calm?0:1;re()},chef(){S.chef=S.chef?0:1;say(S.chef?'交给我，照单做菜，你管店就好':'好，这次你来掌勺！','happy',4);UI?re():save()},mus(){S.mus=S.mus?0:1;AC?auNew():audio();re()},title(){save();mode='title';openUI('title')},askreset(){openUI('reset')},
  wipe(){S=fresh();hasSave=false;jobs=[];cust=[];queue=[];dirty=[];crew=[];cat=null;roomArt();try{localStorage.removeItem(KEY)}catch(e){}cur=0;clock=0;today=newDay();paintBG();dressApplyWorn();ACT.play()},
  play(){audio();const cont=S.phase=='open';mode='play';closeUI();if(!jobs.some(j=>j)&&!cust.length&&!loadRun()&&cont)S.phase='dawn';if(!crew.length)setCrew();if(S.day==1&&S.phase=='dawn'){say(S.chef?'我是汤大厨！开门吧，客人点什么我就做什么～':'我是汤大厨！点一道菜，先做几份备着吧～','happy',12,'greet')}else if(!S.flx)say('今天也要好好开店！','happy');if(S.flx){say(`小花都换成钱啦，一共 ¥${S.flx.c}`,'happy',9,'greet');delete S.flx;save()}if(!S.yd&&S.day>1&&ydGate('yard'))yardHint()}};
 /* 按下：缩下去、变暗、出声、冒一圈水花；松手弹回来。页面重画了也能在新按钮上接着弹 */
@@ -6665,8 +6682,7 @@ on('dawn',rlOff);setInterval(()=>{if(rlR&&!document.getElementById('rl')){rlR=nu
 const FX2={kick:.95,snare:.75,taiko:.9,rim:.6,cash:.5,place:.6,rustle:.5,chime:.5,cast:.6,bite:.7,reel:.5,splash:.7,cheer:.5,applause:.55,bugle:.45,card:.6,shuffle:.55,chip:.55,ring:.6,spool:.5,shaker:.6,snip:.6,shutter:.6,page:.55,water:.55,pluck:.6,hammer:.6,meow:.45,bark:.4,moo:.45,cluck:.5,baa:.45,bubble:.55,heart:.45,levelup:.5,slide:.45,match:.5,sleep:.4,pethi:.55,petlove:.5,petsad:.45,petyay:.55,petsleep:.4,petmunch:.5,eggtap:.6,eggwob:.55,eggcrack:.6,hatch:.55,scrub:.5,ball:.55,whistle:.45,news:.55,stamp:.6,curtain:.55,curtopen:.55,hanger:.55,heels:.5,invite:.5,clink:.55,wrap:.55,farewell:.5},
  FXO={tap:'tap',tup:'tup',coin:'coin',plate:'plate',dough:'dough',mix:'mix',good:'good',bad:'bad',perfect:'perfect'},FXL=['gallop','wind','night','birds','fire'];
 {const A=audio;let on=0;audio=function(){A();if(!AC||on)return;on=1;
-  const get=(n,k,v,lp)=>fetch(`assets/audio/fx-${n}.m4a`).then(r=>r.ok?r.arrayBuffer():null).then(b=>b&&AC.decodeAudioData(b)).then(b=>{if(!b)return;BUF[k]=b;if(v!=null)SND[k]=v;NORM[k]=level01(b,lp);
-    if(lp){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=b;s.loop=true;g.gain.value=0;s.connect(g).connect(busS);s.start(0,Math.random()*b.duration);LOOP[k]={g,v:0}}}).catch(()=>{});
+  const get=(n,k,v,lp)=>auGet(`assets/audio/fx-${n}.m4a`).then(auDec).then(b=>{if(!b)return;BUF[k]=b;if(v!=null)SND[k]=v;NORM[k]=level01(b,lp);if(lp){auLoops[k]={r:1};auLoop(k)}}).catch(()=>{});
   setTimeout(()=>{for(const n in FXO)get(n,FXO[n],null,0);for(const n in FX2)get(n,'x_'+n,FX2[n],0);for(const n of FXL)get(n,'x_'+n,0,1)},600)}}
 /* 有新声就放新声，还没下好就退回旧的 */
 const sxf=(n,old,v=1,r=0)=>{if(BUF['x_'+n]instanceof AudioBuffer)return play('x_'+n,v,r);old&&SFX[old]&&SFX[old]()};
@@ -7964,12 +7980,12 @@ for(const k in NIT)if(V[k]){const f=V[k];V[k]=()=>{const h=f();queueMicrotask(ni
 
 /* ===== 配乐：每个地方有自己的曲子（assets/audio/bgm/*.m4a），换地方时淡出淡入 =====
    两个播放器轮流用。苹果只许在第一次点按里放开的播放器出声，所以两个都在 audio() 里建好并各放一下 */
-let muA=null,muI=0,muK='',muT=0;
+let muA=null,muI=0,muK='',muT=0,muNo=0;
 const muPage={yard:'yard',ranch:'yard',room:'room',dress:'room',life:'room',street:'street',inn:'street',quest:'',story:'dawn',visit:'room'},muPlz={fish:'fish',race:'race',park:'park',kite:'park',bar:'bar',stage:'stage',market:'street',booth:'stage'};
 function muWant(){if(mode=='title')return'title';if(UI=='qscene'||UI=='bonds')return'feast';if(UI=='plaza'&&plzAt=='cloth')return csShow&&csShow.st=='run'?'stage':'room';if(UI=='plaza')return muPlz[plzAt]||'street';if(UI&&muPage[UI])return muPage[UI];if(S.phase=='night')return'night';if(S.phase=='dawn')return'dawn';if(rush)return'rush';return S.day%2?'open':'old'}
 const muSrc=k=>k=='old'?'assets/audio/bgm.mp3':`assets/audio/bgm/${k}.m4a`;
-function muInit(){muA=[0,1].map(()=>{const e=new Audio();e.loop=true;e.preload='auto';const g=AC.createGain();g.gain.value=0;AC.createMediaElementSource(e).connect(g).connect(busM);return{e,g,k:''}});/* 两个都要在这次点按里放一下，之后才能随时切换 */const k0=muWant();muA.forEach((m,i)=>{m.k=i?k0:'night';m.e.src=muSrc(m.k);m.e.play().then(()=>{if(muI!=i||!S.mus)m.e.pause()}).catch(()=>{})});bgm=muA[1].e;muI=1;muK=S.mus?k0:'';if(S.mus)muA[1].g.gain.setTargetAtTime(1,AC.currentTime,.3)}
-function muGo(now){if(!muA||!S.mus||document.hidden)return;const k=muWant();if(k==muK)return;muK=k;const a=muA[muI],b=muA[1-muI],t=AC.currentTime;muI=1-muI;bgm=b.e;if(b.k!=k){b.k=k;b.e.src=muSrc(k)}a.g.gain.setTargetAtTime(0,t,now?.05:.45);b.g.gain.cancelScheduledValues(t);b.g.gain.setTargetAtTime(1,t+(now?0:.25),now?.1:.6);b.e.play().catch(()=>{muK=''});clearTimeout(muT);muT=setTimeout(()=>{if(muA[1-muI]===a)a.e.pause()},2600)}
+function muInit(){muA=[0,1].map(()=>{const e=new Audio();e.loop=true;e.preload='auto';const g=AC.createGain();g.gain.value=0;AC.createMediaElementSource(e).connect(g).connect(busM);return{e,g,k:''}});/* 两个都要在这次点按里放一下，之后才能随时切换 */const k0=muWant();muA.forEach((m,i)=>{m.k=i?k0:'night';m.e.src=muSrc(m.k);m.e.play().then(()=>{if(muA&&muA[i]!==m)return;if(muI!=i||!S.mus)m.e.pause()}).catch(()=>{if(muA&&muA[i]===m)auBad=1})});bgm=muA[1].e;muI=1;muK=S.mus?k0:'';if(S.mus)muA[1].g.gain.setTargetAtTime(1,AC.currentTime,.3)}
+function muGo(now){if(!muA||!S.mus||document.hidden)return;const k=muWant();if(k==muK)return;muK=k;const a=muA[muI],b=muA[1-muI],t=AC.currentTime;muI=1-muI;bgm=b.e;if(b.k!=k){b.k=k;b.e.src=muSrc(k)}a.g.gain.setTargetAtTime(0,t,now?.05:.45);b.g.gain.cancelScheduledValues(t);b.g.gain.setTargetAtTime(1,t+(now?0:.25),now?.1:.6);b.e.play().catch(()=>{muK='';if(++muNo>3){muNo=0;auBad=1}});clearTimeout(muT);muT=setTimeout(()=>{if(muA[1-muI]===a)a.e.pause()},2600)}
 setInterval(()=>{if(AC&&muA&&AC.state=='running')muGo()},700);
 
 </script></body></html>
