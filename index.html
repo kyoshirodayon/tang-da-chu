@@ -1450,7 +1450,7 @@ gw-o.wk b{width:13px;height:14px;animation:gw-wk 2.4s linear var(--t) infinite;l
 :where(.gwa .gwm-ho>.fnp,.gwa .gwm-ho>.fnz){animation:gw-ho 2s ease-in-out 3;transform-origin:50% 100%}@keyframes gw-ho{12%{transform:scale(1.03,.96)}28%{transform:translateY(-7px)}44%{transform:scale(1.02,.98)}56%{transform:none}}
 .gwm-lt:before{content:"";position:absolute;left:50%;top:36%;width:190px;height:190px;margin:-95px;border-radius:50%;background:radial-gradient(#ffe39a99,#ffe39a00 68%);opacity:0;pointer-events:none}.gwa .gwm-lt:before{animation:gw-lt 3s ease-in-out 2}@keyframes gw-lt{50%{opacity:1}}
 /* 开礼盒 */
-#gwov .pop.gw-pop.bx{position:absolute;inset:0;width:auto;transform:none;translate:none;margin:0;border-image:none;max-height:none;background:none;border:0;box-shadow:none;padding:0;display:block;overflow:hidden;animation:none!important}#gwov .bx~*{display:none}#gwov:has(.bx) .dim{background:#3a2620d9}
+#gwov .pop.gw-pop.bx{position:absolute;inset:0;border-radius:0;width:auto;transform:none;translate:none;margin:0;border-image:none;max-height:none;background:none;border:0;box-shadow:none;padding:0;display:block;overflow:hidden;animation:none!important}#gwov .bx~*{display:none}#gwov:has(.bx) .dim{background:#3a2620d9}
 .gw-bx{position:absolute;left:50%;width:190px;height:190px;margin-left:-95px;top:calc(50% - 60px);background:url(assets/fun/gwbox.webp) 0 0/400% 100% no-repeat}.rd .gw-bx.b{animation:gw-bs .5s ease-in-out .25s 2}.gw-bx.l{top:calc(50% - 122px);transform-origin:50% 130%}.rd .gw-bx.l{animation:gw-bs .5s ease-in-out .25s 2}@keyframes gw-bs{20%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-5px)}80%{transform:rotate(-3deg)}}
 .op.rd .gw-bx.l{animation:gw-ld .7s cubic-bezier(.3,.7,.5,1) forwards}@keyframes gw-ld{to{transform:translate(150px,-330px) rotate(70deg);opacity:0}}.op.rd .gw-bx.b{animation:gw-bd .45s .25s ease-in forwards}@keyframes gw-bd{to{transform:translateY(90px) scale(.7);opacity:0}}
 .gw-rays,.gw-ring,.gw-out,.gw-cf{position:absolute;left:50%;top:calc(50% - 110px);width:0;height:0}.gw-rays i{position:absolute;width:620px;height:620px;left:-310px;top:-310px;border-radius:50%;background:repeating-conic-gradient(#ffe7a6 0 9deg,#0000 9deg 24deg);-webkit-mask:radial-gradient(#000 8%,#0000 68%);mask:radial-gradient(#000 8%,#0000 68%);opacity:0;transform:scale(.2)}.op .gw-rays i{animation:gw-ry .6s ease-out forwards,gw-tn 16s linear infinite}.op .gw-rays i+i{animation:gw-ry .8s ease-out forwards,gw-tn 24s linear infinite reverse;scale:.7}@keyframes gw-ry{to{opacity:.55;scale:1}}@keyframes gw-tn{from{transform:rotate(0)}to{transform:rotate(360deg)}}
@@ -1719,6 +1719,74 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .z-cha .plz-toast{top:calc(var(--t) + 164px)}
 .ld-duo>img{height:138px;width:auto}
 .z-cha:has(.ld-bt) .plz-toast{top:auto;bottom:105px;left:50%;padding-top:3px;padding-bottom:3px;max-width:calc(100% - 24px)}
+/* 每日撕历、许愿、看店本：整屏开在 gwOv 里（.bx.dd） */
+#gwov .pop.gw-pop.bx.dd{max-width:none;width:auto;color:#6b4a3a;overflow:hidden;background:#f3dcc0}
+#gwov .dd h2,#gwov .dd h3{margin:0;font-weight:400}#gwov .dd .btn{font-family:inherit}
+.dd-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.dd-bg.ok{opacity:1}
+.dd-ic{display:inline-block;background:url(assets/fun/dd-ic.webp) 0 0/200% 200%}.dd-w{display:inline-block;background:url(assets/fun/dd-w.webp) 0 0/800% 400% no-repeat}.dd-tk{display:inline-block;background:url(assets/card/x-ball.webp) 75% 0/500% 100% no-repeat}.dd-zi{object-fit:contain}.dd-fd{display:inline-block}.dd-fd img{width:100%;height:100%;object-fit:contain}
+.dd-wc{display:inline-block;width:calc(var(--z)*.84);height:calc(var(--z)*.84);border-radius:50%;box-sizing:border-box;border:2.4px solid #7a5240;background:#bfe0e6;position:relative;flex:none}.dd-wc:after{content:"";position:absolute;inset:16%;background:#fff3c4;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 61%,81% 98%,50% 76%,19% 98%,30% 61%,0 38%,38% 36%)}
+.dd-ht{display:inline-block;width:44px;height:40px;background:#e5806a;clip-path:path("M22 39C4 26 0 17 2 9C5 0 17 0 22 9C27 0 39 0 42 9C44 17 40 26 22 39Z")}
+.dd-tip{font-size:14.5px!important;color:#8a6a50;text-align:center;margin:0}
+.dd-him{display:inline-block;width:110px;height:150px}.dd-him .mc{display:block;width:100%;height:100%;background-repeat:no-repeat}
+
+/* ----- 撕历 ----- */
+.dd-wall{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#f6e3cc 0 34px,#f2dabd 34px 68px)}.dd-wall:after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--b) + 176px);background:#d9b48a;border-top:4px solid #7a5240}
+.dd-cal{position:absolute;left:50%;top:calc(var(--t) + 16px);width:348px;margin-left:-174px}.dd-rope{position:absolute;left:50%;top:-30px;width:120px;height:120px;margin-left:-60px;border:3px solid #a8764a;border-right-color:#0000;border-bottom-color:#0000;transform:rotate(45deg);box-sizing:border-box}
+.dd-bd{position:relative;background:#c98f5c;border:3px solid #7a5240;border-radius:20px;padding:8px 12px 14px;box-shadow:0 7px 0 #7a524033}
+.dd-hd{height:34px;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff6e3;font-size:20px;-webkit-text-stroke:4px #7a5240;paint-order:stroke fill}.dd-hd small{font-size:15px}
+.dd-st{position:relative;height:min(560px,calc(var(--H) - var(--t) - var(--b) - 316px))}.dd-ed{position:absolute;left:3px;right:3px;top:5px;bottom:-5px;background:#f3e4c6;border:2.4px solid #7a5240;border-radius:6px;z-index:-1}.dd-st{z-index:0}.dd-ed.b{left:6px;right:6px;top:9px;bottom:-9px;z-index:-2;background:#e9d6b2}
+.dd-un,.dd-pg{position:absolute;inset:0;background:#fffaf0;border:2.4px solid #7a5240;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.dd-pg{transform-origin:50% 0;transition:transform .25s cubic-bezier(.3,1.5,.5,1);touch-action:none;user-select:none;-webkit-user-select:none}.dd-pg.top{cursor:grab}
+.dd-pg.off{transform-origin:20% 0;animation:dd-off .85s cubic-bezier(.4,.1,.8,.6) forwards;pointer-events:none}@keyframes dd-off{0%{transform:rotate(0)}18%{transform:translateY(16px) rotate(7deg)}40%{transform:translate(18px,90px) rotate(-9deg)}100%{transform:translate(-90px,960px) rotate(26deg)}}
+.dd-pic{position:relative;flex:0 0 44%;border-bottom:2.4px solid #7a5240;background:#e8d7b6;pointer-events:none}.dd-pic:before{content:"";position:absolute;left:0;right:0;top:4px;height:3px;z-index:1;background:repeating-linear-gradient(90deg,#7a5240 0 5px,#0000 5px 12px);opacity:.45}
+.m11,.m0,.m1{background:#cfdfe6}.m2,.m3,.m4{background:#dbe5bf}.m5,.m6,.m7{background:#bfe0dc}
+.dd-pb{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:4px 16px 8px;pointer-events:none}
+.dd-dt{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}.dd-dt small{font-size:15px;color:#8a6a50}.dd-dt b{font-weight:400;font-size:76px;line-height:.98;color:#d9674f}.dd-dt span{text-align:right;font-size:17px}.dd-dt em{display:block;font-style:normal;color:#fff;background:#e5806a;border-radius:10px;padding:1px 9px;font-size:15px;margin-top:3px;width:max-content;margin-left:auto}
+#gwov .dd-say{font-size:19px;line-height:1.42;text-align:center;margin:0;color:#6b4a3a}
+.dd-yj{display:flex;flex-direction:column;gap:4px;font-size:15px}.dd-yj span{display:flex;gap:8px;align-items:center}.dd-yj i{flex:none;font-style:normal;color:#fff;background:#9db56e;border-radius:9px;padding:1px 9px;font-size:13.5px}.dd-yj .j{background:#c9a27c}
+.dd-him.peek{position:absolute;right:-34px;bottom:-26px;width:84px;height:116px;z-index:3;pointer-events:none}
+.dd-row{position:absolute;left:12px;right:12px;bottom:calc(var(--b) + 110px);display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dd-row span{position:relative;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 0 2px;background:#fff6e3;border:2.2px solid #b98a5e;border-radius:11px;box-sizing:border-box}.dd-row small{font-size:13px;color:#8a6a50}
+.dd-row .cur{background:#ffe9a8;border-color:#7a5240;animation:dd-hop 1.2s ease-in-out infinite}@keyframes dd-hop{50%{transform:translateY(-4px)}}.dd-row .lim,.dd-gr .lim{background:#ffdcc9;border-color:#d9674f}
+.dd-row .got>:first-child,.dd-gr .got>:first-child{opacity:.38}.dd-row .got:after,.dd-gr .got:after{content:"";position:absolute;left:50%;top:40%;width:22px;height:11px;border:solid #7f9f55;border-width:0 0 5px 5px;transform:translate(-50%,-70%) rotate(-45deg)}.done .got:last-of-type:after{animation:dd-in .3s}
+#gwov .dd-tear{position:absolute;left:50%;width:276px;margin-left:-138px;bottom:calc(var(--b) + 42px);height:58px;font-size:22px}.dd-day>.dd-tip{position:absolute;left:0;right:0;bottom:calc(var(--b) + 10px);color:#6b4a3a}
+.dd-gf{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}.dd-gf>small{background:#e5806a;color:#fff;font-size:15px;border-radius:12px;padding:2px 14px}.dd-gs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}.dd-gs span{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:112px;opacity:0;animation:dd-in .38s cubic-bezier(.3,1.6,.5,1) calc(.4s + var(--i)*.13s) forwards}.dd-gs img:not(.dd-zi){width:58px;height:58px;object-fit:contain}.dd-gs b{font-weight:400;font-size:17px}.zz .dd-zi{width:168px!important;height:168px!important}.zz .dd-gs span:first-child b{font-size:22px;color:#c9573f}
+@keyframes dd-in{from{opacity:0;transform:scale(.3) translateY(26px)}to{opacity:1;transform:none}}#gwov .dd-gf p{font-size:16px;text-align:center;color:#8a6a50}
+.dd-nx{border-top:2.4px dashed #cfae7c;padding:10px 12px;text-align:center}#gwov .dd-nx p{font-size:16.5px;margin:2px 0}.dd-nx b{font-weight:400;color:#c9573f}
+
+/* ----- 看店本 ----- */
+#gwov .pop.gw-pop.bx.dd-log{background:#f0b877}.dd-sc{position:absolute;left:0;right:0;top:0;height:calc(var(--t) + var(--sh));background:#f3cf9f;border-bottom:4px solid #7a5240;overflow:hidden}.dd-sc.s3{background:#5b5f86}
+.dd-ps{position:absolute;left:0;right:0;bottom:10px;height:206px;display:flex;align-items:flex-end;justify-content:center;gap:26px}.dd-ps .dd-him{width:142px;height:198px;animation:dd-br 2.6s ease-in-out infinite;transform-origin:50% 100%}.dd-g{height:176px;max-width:150px;object-fit:contain;object-position:50% 100%;animation:dd-br 2.2s ease-in-out -.8s infinite;transform-origin:50% 100%}@keyframes dd-br{50%{transform:scaleY(1.018)}}
+.dd-nt{position:absolute;left:22px;right:22px;top:calc(var(--t) + var(--sh) + 22px);background:#fffaf0;border:2.6px solid #7a5240;border-radius:12px;padding:22px 18px 12px;box-shadow:0 6px 0 #7a524033;animation:dd-nt .34s cubic-bezier(.3,1.4,.5,1)}@keyframes dd-nt{from{transform:translateY(60px) rotate(3deg);opacity:0}}
+.dd-pin{position:absolute;left:50%;top:-13px;width:22px;height:22px;margin-left:-13px;border-radius:50%;background:#e5806a;border:2.4px solid #7a5240}.dd-nt>small{color:#a8764a;font-size:15px}#gwov .dd-nt h2{font-size:23px;margin:2px 0 6px}#gwov .dd-nt p{font-size:18px;line-height:1.5}.dd-nt>em{display:block;text-align:right;font-style:normal;color:#a8764a;font-size:15px;margin-top:4px}
+#gwov .dd-me{color:#5f8a97;font-size:16.5px!important;margin-top:6px}
+.dd-lf{display:flex;align-items:center;gap:10px;margin-top:10px;padding:6px 12px;background:#fdeecb;border-radius:12px;width:max-content;max-width:100%;box-sizing:border-box}.dd-lf span{display:flex}.dd-lf img{width:42px;height:42px;object-fit:contain}.dd-lf b{font-weight:400;font-size:17px}
+.dd-bt{position:absolute;left:22px;right:22px;bottom:calc(var(--b) + 22px);display:flex;flex-direction:column;gap:10px}#gwov .dd-bt .btn{min-height:54px;font-size:19px}.dd-bt .dd-tip{color:#6b4a3a}
+
+/* ----- 许愿 ----- */
+#gwov .pop.gw-pop.bx.dd-well{background:linear-gradient(#9a97cf 52%,#a9b765 52%)}.dd-bg.w{object-position:50% 100%;height:calc(100% - 96px);inset:0 0 auto}.dd-well:before{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:#a9b765}
+.dd-tp{position:absolute;left:12px;right:12px;top:calc(var(--t) + 10px);display:flex;gap:8px;align-items:center;z-index:3}#gwov .dd-tp .btn{min-height:42px;font-size:17px}
+.dd-gw{position:absolute;left:50%;top:var(--wy);width:230px;height:70px;margin:-35px 0 0 -115px;border-radius:50%;background:radial-gradient(closest-side,#fff3c4e6,#fff3c400);opacity:0;pointer-events:none}.dd-gw.on{animation:dd-gw 1s ease-out}@keyframes dd-gw{20%{opacity:1;transform:scale(1.25)}100%{opacity:.5}}
+.dd{--sh:min(330px,calc(var(--H)*.355));--wy:calc((100% - 96px)*.565)}
+.dd-rise{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}.dd-drop{position:absolute;left:50%;top:var(--wy);width:30px;height:30px;margin:-15px;border-radius:50%;background:#f7cf62;border:3px solid #7a5240;animation:dd-drop .66s cubic-bezier(.4,0,.9,.6) forwards}@keyframes dd-drop{0%{transform:translate(90px,190px) scale(1.5)}45%{transform:translate(40px,-150px) scale(1.15) rotate(200deg);animation-timing-function:cubic-bezier(.5,0,1,1)}96%{opacity:1}100%{transform:translate(0,0) scale(.5) rotate(420deg);opacity:0}}
+.dd-it{position:absolute;left:50%;top:calc(var(--t) + 66px);width:var(--w);margin-left:calc(var(--w)/-2);display:flex;flex-direction:column;align-items:center;text-align:center;transform:translate(var(--x),var(--y));animation:dd-up .62s cubic-bezier(.25,1.2,.45,1)}@keyframes dd-up{from{transform:translate(0,var(--wd,420px)) scale(.2);opacity:.2}55%{opacity:1}}
+.dd-it u{text-decoration:none;height:62px;display:flex;align-items:center;justify-content:center}.dd-it u img:not(.dd-zi):not(.dd-gp){width:54px;height:54px;object-fit:contain}.dd-gp{height:66px;width:auto;max-width:62px;object-fit:contain}.dd-it b{font-weight:400;font-size:15px;line-height:1.2;color:#fffaf0;-webkit-text-stroke:4px #5b4a5e;paint-order:stroke fill}
+.dd-it em{position:absolute;right:2px;top:-6px;font-style:normal;font-size:12.5px;color:#fff;background:#e5806a;border:2px solid #fff6e3;border-radius:10px;padding:0 6px}.dd-it.nw u,.dd-it.z u{background:radial-gradient(closest-side,#fff3c4,#fff3c400);width:92px}
+.dd-low{position:absolute;left:14px;right:14px;bottom:calc(var(--b) + 14px);background:#fff6e3;border:2.6px solid #7a5240;border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;gap:9px;z-index:2}
+.dd-dots{display:flex;align-items:center;gap:6px;justify-content:center}.dd-dots i{width:15px;height:15px;border-radius:50%;border:2.2px solid #7a5240;background:#f0dfbd;box-sizing:border-box}.dd-dots .bg{width:23px;height:23px}.dd-dots .on{background:#f7cf62}.dd-dots small{font-size:14.5px;margin-left:5px;color:#8a6a50}
+#gwov .dd-q{font-size:17.5px;text-align:center;margin:0}#gwov .dd-q.say{font-size:19px;color:#a8563e}.dd-ck{font-weight:400;color:#c9573f}
+.dd-wk{display:grid;grid-template-columns:1fr 1fr;gap:9px}#gwov .dd-wk .btn{min-height:54px;font-size:18px;background:#d9ecef;padding:4px}#gwov .dd-wk .btn:nth-child(2){background:#fbe5a5}#gwov .dd-wk .btn:nth-child(3){background:#f9d5cd}#gwov .dd-wk .btn:nth-child(4){background:#dfe8bf}#gwov .dd-bb{min-height:42px;font-size:16px}
+#gwov .dd-fs{font-size:15.5px;text-align:center;margin:0;color:#8a6a50}.dd-fs b{font-weight:400;color:#c9573f;margin-right:8px}.dd-r2{display:flex;gap:8px;flex-wrap:wrap}#gwov .dd-r2 .btn{flex:1;min-height:50px;font-size:17px;padding:4px 8px}#gwov .dd-r2 .btn:first-child:nth-last-child(3){flex-basis:100%}
+
+/* ----- 本子 ----- */
+#gwov .pop.gw-pop.bx.dd-bk{background:#b98a5e}.dd-bk .dd-bk{position:absolute;left:12px;right:12px;top:calc(var(--t) + 8px);bottom:calc(var(--b) + 10px);display:flex;flex-direction:column}
+.dd-tb{display:flex;gap:6px;padding:0 10px}.dd-tb button{position:relative;flex:1;height:46px;font:inherit;font-size:18px;color:#6b4a3a;background:#ecd3a8;border:2.6px solid #7a5240;border-bottom:0;border-radius:14px 14px 0 0}.dd-tb .on{background:#fffaf0;height:50px;margin-bottom:-3px;z-index:1}
+.dd-bb1{flex:1;min-height:0;background:#fffaf0;border:2.6px solid #7a5240;border-radius:14px;padding:14px 12px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}.dd-bb1>*{flex:none}#gwov .dd-bb1 h3{font-size:19px;text-align:center}#gwov .dd-cl{min-height:52px;font-size:19px;margin-top:10px}
+.dd-gr{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.dd-gr button{position:relative;height:86px;padding:6px 0 3px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font:inherit;color:inherit;background:#fff6e3;border:2.2px solid #cfae7c;border-radius:11px}.dd-gr small{font-size:13px;color:#8a6a50}.dd-gr .cur{background:#ffe9a8;border-color:#7a5240}
+.dd-one .dd-pg{position:relative;inset:auto;height:450px;margin:0 auto 12px;width:316px;touch-action:auto}.dd-one .row{margin-top:12px;display:flex;gap:8px}.dd-one .row .btn{flex:1;min-height:48px}
+.dd-lr{display:flex;gap:10px;padding:10px;background:#fff6e3;border:2.2px solid #cfae7c;border-radius:13px}.dd-lr>img,.dd-him.s{flex:none;width:54px;height:54px;object-fit:contain}.dd-him.s{width:44px;height:62px}.dd-lr>div{min-width:0;flex:1}.dd-lr small{font-size:13.5px;color:#a8764a}.dd-lr b{display:block;font-weight:400;font-size:18px}#gwov .dd-lr p{font-size:16px;line-height:1.42}#gwov .dd-em{text-align:center;padding:60px 20px}
+.dd-gp1{border:2.2px solid #cfae7c;border-radius:14px;background:#fff6e3;padding:8px}.dd-gp1.all{background:#fdeebf;border-color:#b98a5e}#gwov .dd-gp1 h3{font-size:17px;text-align:left}.dd-gp1 h3 small{color:#a8764a;margin-left:8px;font-size:14px}.dd-gp1>div{display:grid;grid-template-columns:repeat(4,1fr) 1.15fr;gap:4px;align-items:start}.dd-gp1 button,.dd-gp1 span{font:inherit;color:inherit;background:none;border:0;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:2px}.dd-gp1 small{font-size:12.5px;line-height:1.15;text-align:center}.dd-gp1 .non>i{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:24px;color:#b99b74;background:#efe0c0}.dd-gp1 span{border-left:2px dashed #cfae7c}.dd-gp1 span.non .dd-zi{opacity:.42}
+@media(prefers-reduced-motion:reduce){.dd *{animation-duration:.01s!important;animation-delay:0s!important}.dd-row .cur,.dd-ps *{animation:none!important}}
+.dd-lk{font:inherit;font-size:16px;color:#a8563e;background:none;border:0;border-bottom:2px dashed #a8563e;padding:0 4px;line-height:1.3}
 /* 一张纸条 */
 #gwov:has(.zn) .dim{background:none}#gwov .pop.gw-pop.bx.zn{overflow:visible;border-radius:0}
 .zn-sc{position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,#6b4733b8,#35221be0 78%);box-shadow:0 0 0 900px #35221be0;animation:zn-fd .5s both}@keyframes zn-fd{from{opacity:0}}
@@ -1795,7 +1863,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-28 03:01';
+<script>const BUILD='12-28 03:15';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -2573,7 +2641,7 @@ function flSwap(){const n=Number.isFinite(S.fl)?Math.floor(S.fl):0;if(n>0){const
 
 /* ===== 存档 ===== */
 const KEY='tangdachu-v1',$=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
-const fresh=()=>({slip:null,cha:null,fate:null,dq:null,nbr:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
+const fresh=()=>({slip:null,dly:null,cha:null,fate:null,dq:null,nbr:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
   stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],job:null,fest:null,sec:null,sea:null,vip:null,mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1,mach:{},moff:{},help:{},hduty:[],mk:{},easy:1,calm:1,chef:1,gifts:0,fl:0,yd:null,rm:null,story:null,street:null,life:null,dress:null,inn:null});
 let S=fresh(),hasSave=false;
 /* 老街坊的进度以前跟“买食材花了多少”用了同一个名字，打烊、进货时被清掉。每天打烊的账本和自动留的备份里还夹着没清之前的样子，能找到的都合起来，每位取走得最远的那次 */
@@ -3492,7 +3560,7 @@ function ydPaint(){if(!ydOn()||!document.getElementById('yd'))return;const y=ydF
     const s=ydSet('yd-s'+i,q.c?`<span>${ydFood(q.c)}<small>换</small></span>`:'');s.style.display=q.c?'':'none'});
   const a=Math.floor(y.j.a),full=a>=Math.floor(ydRate()*8);ydSet('yd-jarl',a<1?'攒小费中':`${full?'满啦 ':''}¥${a}`).classList.toggle('hot',a>=ydRate());document.getElementById('yd-jar').className=a>=ydRate()?'hop':'';
   const t=y.t,tw=ydCanTree(y,now);ydSet('yd-tree',t.c>=3?ydImg(6).repeat(4):'');ydSet('yd-treel',t.c>=3?'柿子熟啦':tw?`<i class="yd-drop"></i>浇水 ${t.c}/3`:`${t.c}/3　${ydClk(t.w-now)}`).classList.toggle('hot',t.c>=3||tw);
-  const wr=y.w<=now;ydSet('yd-well',wr?'<i class="yh-coin"></i>'.repeat(3):'');ydSet('yd-welll',wr?'可以许愿':ydClk(y.w-now)).classList.toggle('hot',wr);
+  const wr=y.w<=now;ydSet('yd-well',wr?'<i class="yh-coin"></i>'.repeat(3):'');ydSet('yd-welll',wr?'可以许愿':ddS().c?`许愿币 ${ddS().c}`:ydClk(y.w-now)).classList.toggle('hot',wr);
   ydPondPaint(y,now);
   for(const[k,v]of[['jar',a>=ydRate()],['tree',t.c>=3||tw],['bed',ripe||ydFree(y).length],['well',wr],['pond',y.f.d<S.day]])document.getElementById('yd-d-'+k).style.display=v?'':'none';
   if(ydRanch()){let d=false;try{d=ydGate('ranch')&&typeof ranchReady=='function'&&ranchReady()}catch(e){}for(const k of['yd-rd','yd-d-ranch']){const e=document.getElementById(k);if(e)e.style.display=d?'':'none'}}
@@ -3574,11 +3642,7 @@ Object.assign(ACT,{go(v){if(!ydGate(v)){const e=[...ui.querySelectorAll('.yh-bar
  ydjar(){const j=ydFix().j,a=Math.floor(j.a),at=ydMid('jar');if(a<1){ydPop('小费慢慢攒着呢',at,-20);return}j.a-=a;ydCoin(a,at);ydPop(`小费 +¥${a}`,at,-30);SFX.coin();ydDone()},
  ydtree(){const y=ydFix(),t=y.t,now=Date.now(),at=ydMid('tree');if(t.c>=3){t.c=0;const g=ydGive('persimmon',4,at);ydPop(`${g}，金币 +${ydPay(4,at,150)}`,at,-10);emit('did','tree',1);SFX.perfect()}
   else if(ydCanTree(y,now)){t.c++;t.w=now+YD_TREET;ydCan(at);sxf('water','pour');ydPop(t.c>=3?'结柿子啦！':`再浇 ${3-t.c} 次就结果`,at,-10)}else{ydPop(`喝饱啦，${Math.ceil((t.w-now)/YD_MIN)} 分钟后再浇`,at,-10);return}ydDone()},
- ydwell(){const y=ydFix(),now=Date.now(),at=ydMid('well');if(y.w>now){ydPop(`${Math.ceil((y.w-now)/YD_MIN)} 分钟后再来许愿`,at,0);return}y.w=now+YD_WISHT;emit('did','well',1);const r=Math.random();let s;
-  if(r<.6)s=`金币 +${ydPay(3+(Math.random()*4|0),at)}`
-  else if(r<.85){const P=[...new Set(S.menu.flatMap(m=>R[m]?R[m].ings:[]))].filter(i=>FOOD[i]&&FOOD[i][1]<=40).sort((a,b)=>have(a)-have(b)).slice(0,5),a=pick(P.length?P:YD_SEED);s=ydGive(a,3,at);const b=pick(P.filter(i=>i!=a));if(b)s+='、'+ydGive(b,2,at,200)}
-  else{const n=Math.round(rnd(30,60)+(S.best||0)*.05);ydCoin(n,at);s=`金币 +${n}`}
-  SFX.perfect();ydToast(`${pick(YD_SAY)}<br><span class="yd-ok">${s}</span>`,5000);ydDone()},
+ /* 许愿井点开是一整屏，在 daily.js（ACT.ydwell） */
  ydpond(){if(ydScoop())return;const k=ydPd++%YD_DUCK.length;SFX.pour();ydPop(YD_DUCK[k],ydMid('pond'),-30);const e=document.querySelector(`.yd-pond .dk${k%2?'.b':''}`);e&&e.animate&&e.animate([{transform:'none'},{transform:'translateY(-9px) rotate(-7deg)'},{transform:'none'}],{duration:420})},
  ydleaf(v){const e=document.querySelector('.yd-leaf.'+v);if(!e)return;const r=e.offsetLeft+e.offsetWidth/2,t=e.offsetTop;if(v=='b'){SFX.tap(.3);ydPop(YD_FROG[ydPd++%YD_FROG.length],[r,t],-14);e.firstChild.animate&&e.firstChild.animate([{transform:'none'},{transform:'translate(-16px,-30px) scale(1.05,.95)',offset:.45},{transform:'translate(-24px,0)',offset:.8},{transform:'none'}],{duration:760,easing:'ease-out'})}else{SFX.shake();ydPop(YD_LEAF[ydPd++%YD_LEAF.length],[r,t],-14);e.firstChild.animate&&e.firstChild.animate([{transform:'none'},{transform:'rotate(-9deg)'},{transform:'rotate(7deg)'},{transform:'none'}],{duration:520})}},
  ydall(){let k=0;const y=ydFix();for(let i=0;i<YD_N;i++)if(ydReap(i,k*90))k++;if(y.t.c>=3)ACT.ydtree();if(y.j.a>=1)ACT.ydjar();if(k){sxf('pluck','good');ydDone()}},
@@ -4637,6 +4701,283 @@ const LDTD=['这桌是我摆的，摆了一个早上，你慢点拆。','我把�
 const LDN=['月饼 豆包 山楂 粽子 千层 小笼 麻花 寿桃 麻团 豆腐 红薯 芝麻 桂花 瓜子 橄榄 酥饼','陶壶 长壶 盖碗 折扇 红灯 鸟笼 三弦 醒木 铜铃 纸伞 木凳 蓝书 铜镜 算盘 砚台 炭炉','山茶 玉兰 菊花 牵牛 荷叶 荷花 柿子 葡萄 枫叶 银杏 竹子 松果 仙人 茉莉 蘑菇 向日','金鱼 青蛙 蜻蜓 螃蟹 蝴蝶 蜗牛 鸭子 乌龟 银鱼 蝌蚪 瓢虫 蜜蜂 河虾 翠鸟 珍珠 蚱蜢','太阳 月亮 白云 雨滴 雪花 彩虹 闪电 星星 风筝 柳枝 橡果 浪花 雨云 鞭炮 雪人 清风','厨帽 筷子 热汤 钥匙 围巾 眼镜 车票 雨靴 铅笔 皮箱 木鸭 花猫 萝卜 信封 相机 雨伞'].map(s=>s.split(' '));
 /* 陶壶能把茶温热，铜铃能把绑着、盖着的牌全放开 */
 const LDPOT=16,LDBELL=24;
+
+/* ===== 撕历、许愿、看店本的内容（12-28） =====
+   画面和规则在 daily.js。名字都以 DD 开头，存档 S.dly
+   图：story/dd-m0~11 每月一张画｜story/dd-s0~3 看店的背景｜fun/dd-well 井边｜fun/dd-w 井底的小东西 8×4｜fun/dd-ic 日历、字条、木桶、本子｜plaza/prize-292~323 送的摆件
+   节气的日子、农历节日用表查，断网也对，表到 2036 年，过了就只写星期 */
+const DDJQ='小寒 大寒 立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至'.split(' '),DDJB=[4,20,3,18,5,20,4,19,5,20,5,21,6,22,7,22,7,22,8,23,7,22,6,21];
+const DDJD={2026:'101000110100110101000011',2027:'101111111110111111000011',2028:'201100000000000000000000',2029:'100000010100100101000010',2030:'101000110100110101000011',2031:'101111111110111111000011',2032:'201100000000000000000000',2033:'100000010100100101000010',2034:'101000110100110101000011',2035:'101111110110110111000011',2036:'201100000000000000000000'};
+const DDLD={2026:'a216 b217 c303 d619 e819 f925 g1018 h126 i210',2027:'a205 b206 c220 d609 e808 f915 g1008 h115 i130',2028:'a125 b126 c209 d528 e826 f1003 g1026 h104 i119',2029:'a212 b213 c227 d616 e816 f922 g1016 h122 i206',2030:'a202 b203 c217 d605 e805 f912 g1005 h111 i126',2031:'a122 b123 c206 d624 e824 f1001 g1024 h101 i116',2032:'a210 b211 c225 d612 e812 f919 g1012 h120 i204',2033:'a130 b131 c214 d601 e801 f908 g1001 h108 i123',2034:'a218 b219 c305 d620 e820 f927 g1020 h127 i211',2035:'a207 b208 c222 d610 e810 f916 g1009 h116 i131',2036:'a127 b128 c211 d530 e828 f1004 g1027 h105 i120'};
+/* 过节那天的一页：[节名, 他写的话] */
+const DDFE={a:['除夕','今天这页我多写一行：饺子我包，丑的算我的，你挑好看的吃。'],b:['春节','新年好。头一碗汤是你的，头一句话也是你的。'],c:['元宵节','汤圆煮好了。破皮的那几个我已经处理掉了，味道不错。'],d:['端午节','粽叶洗了三遍。咸的甜的都包了，咱家不吵这个架。'],e:['七夕节','听说今天鹊桥上很挤。我们不去，我们家没有河。'],f:['中秋节','月饼切成两半，大的那半有点歪，歪的那半给你。'],g:['重阳节','爬楼梯也算登高。二楼风景挺好，我看过了，你在。'],h:['腊八节','粥里放了八样，有一样我忘了是什么，吃到告诉我。'],i:['小年','灶台擦亮了，糖瓜也备好了，让灶王爷多说咱们几句好的。'],
+ '101':['元旦','新的一年，第一页归你撕。后面还有好多，不急。'],'214':['情人节','花我没买，我怕你说贵。……好吧买了，在水桶里。'],'308':['妇女节','今天碗归我洗。平时也归我，今天洗得更响一点。'],'312':['植树节','后院那棵柿子树，我给它敬了个礼。'],'401':['愚人节','今天冰箱里的布丁是真的。真的。'],'501':['劳动节','劳动节，锅也放一天假，它说不用，它喜欢上班。'],'601':['儿童节','给你留了一根棒棒糖。大人也过，我说的。'],'910':['教师节','教我做第一道菜的人，今天请坐上座。对，就是你。'],'1001':['国庆节','街上挂满了小旗子，巷口那面是我挂的，歪的也是。'],'1031':['万圣夜','门口有人敲门要糖，我数了数，有一个是大人。'],'1224':['平安夜','苹果洗好了，削成了兔子，看着像土豆，别说破。'],'1225':['圣诞节','袜子挂好了。里面鼓鼓的那只，你先看那只。'],'1231':['跨年夜','最后一页了。今年辛苦啦，汤在锅里，人在家里。']};
+const DDJS=['手冷就揣我兜里，左边那个，右边破了个洞。','最冷的时候到了，被窝也到了最好的时候。','听说春天今天开始，我出门看了，它还在路上。','下的是小雨，伞我放门口了，黄的那把不漏。','打雷了别怕，那是虫子的闹钟。','今天白天和晚上一样长，咱俩也一人一半。','青团买了两个，你先挑，剩下那个正好也是我想吃的。','雨生百谷，也生蘑菇，后院墙角长了三朵，别吃。','夏天来报到了，我把凉席擦了，它咯吱笑了一声。','麦子长到一半，刚刚好。日子也不用太满。','地里忙，店里也忙，忙里给你切了半个瓜。','今天白天最长，可以多看你一会儿。','扇子找着了，在冰箱后头，怪不得它凉快。','热成这样，连影子都想躲进屋里。绿豆汤冰着呢。','树叶还没黄，风已经先变了口气。','暑气要走了，走得慢，一步三回头。','早上窗台上有露水，我写了个字，你没起来它就干了。','又是一人一半的日子。大的那半归你。','露水凉了，出门加件外套，挂在门后那件。','柿子快红了，我每天数一遍，昨天少了一个，我怀疑鸟。','冬天来了，砂锅又可以上班了。','天气预报说下雪，它每年都说，我每年都信。','真冷了。你坐炉子边那张椅子，我把它焐热了。','今天夜最长，正好多睡会儿。饺子在锅里，不许说不饿。'];
+/* 平常日子他写的话，照着顺序一天一句，全写完才从头来 */
+const DDSAY=`早上第一壶水是给你烧的，第二壶是因为第一壶烧干了。
+我把盐罐和糖罐换了位置，然后忘了换没换。
+今天要是累，就把活儿留给我，把凳子留给你。
+巷口的猫认识我了，见我就叫，它可能以为我叫喵。
+昨晚做梦在找你，醒了发现你压着我胳膊。
+新买的抹布很吸水，我擦完桌子，桌子都渴了。
+你昨天笑了四次，第三次最好看，因为我讲的。
+窗台那盆葱开花了，它可能忘了自己是葱。
+今天碗架我重新摆过，大的在下面，小的在上面，你的在最好拿的地方。
+有客人问我你平时凶不凶，我说凶，凶得可好了。
+我学会一种新的叠餐巾法，叠出来像船，也像鞋。
+晴天，被子晒出去了，晚上睡的是太阳。
+你的发圈我在汤勺挂钩上找到的，不问了，它有它的理由。
+今天只有一件要紧事，按时吃饭。
+楼梯第三级会响，我查了，它就是想跟你打个招呼。
+早饭给你留了，在锅里，锅在灶上，我在门口。
+昨天算账多出两块钱，数了三遍还是多，就当是咱们运气好。
+你切菜的声音我在外头听得出来，别人切没有那个拍子。
+我把门铃擦了，它今天叫得特别响，别吓着。
+下回你想发呆，叫上我，我发呆发得挺好。
+那只缺口的碗没扔，缺口朝外，就像在笑。
+今天的风往北吹，烟囱里的香味都送给北边那条街了。
+你说随便吃点，我买了七样，随便挑。
+橱柜最上面那层我够得着，你需要的时候喊我，不需要也可以喊。
+拖鞋一只在床底，一只在门口，它们可能吵架了。
+有人夸汤好喝，我说是我老婆炖的，我说得比他夸得还大声。
+昨晚的月亮很圆，我想叫醒你，后来想想，明天还有。
+我给炒锅起了个名字，不告诉你，怕你笑。
+今天把日历挂正了，昨天它歪着，日子也过得挺好。
+你爱喝的那种茶还剩三包，我已经去买了，这会儿应该在回来的路上。
+灯泡换了一个亮一点的，这样你找东西就不用问我在哪儿了，还是可以问。
+我数过，从灶台到你坐的地方，是七步。
+今天的面揉过头了，它现在比我有劲。
+听见你哼歌了，调子跑出去又自己跑回来，挺厉害。
+下雨天生意慢，正好把说到一半的话说完。
+袜子我给你配好对了，剩一只没有伴，我陪它坐了会儿。
+今天起得早，看见送奶的、扫街的，还有一个遛弯的鹅。
+存钱罐又沉了一点，它走路都有声音了。
+你夸我那句，我记在本子上了，写得有点大。
+店门口的影子到中午最短，那时候你就该歇会儿。
+昨天那道菜咸了，客人没说，我喝了三杯水。
+剥蒜的时候想了一件大事，剥完就忘了，蒜在碗里。
+你要是找不着我，我就在有响动的那边。
+今天不想努力也行，汤自己会滚。
+给你留了橘子，剥好的，丝也摘了，剩一瓣是我尝的。
+墙上那道铅笔印，是上回比谁高画的，我踮脚了，现在坦白。
+围裙的带子我缝过了，针脚很结实，长得不好看。
+今天要是有人问你怎么这么高兴，你就说秘密。
+我刚学了句外国话，意思是再来一碗。
+冰箱里那块蛋糕写着你的名字，写得不太像，心意是像的。
+有一只麻雀天天来吃米粒，我算它一位熟客。
+你睡着的时候会皱眉头，我拿手指头给你抹平了。
+今天把伞都修好了，等下雨。等得还有点着急。
+老样子，你掌勺，我端盘，谁也别抢。
+昨天路过花摊，花都看我，我说改天，今天就是改天。
+你的茶杯我每次洗两遍，一遍洗干净，一遍是顺手。
+楼上的窗我开了条缝，让屋子也喘口气。
+今天适合穿软一点的鞋。
+门口的垫子翻了个面，新的那面写着什么，进门的人才知道。
+你说过的那家店，我记着呢，哪天关门早，咱们去。
+晾衣绳上咱俩的衣服挨着，风一吹，它们先牵上手了。
+我把闹钟往前拨了五分钟，这五分钟专门用来赖床。
+红豆泡上了，明天的事，今天先甜一半。
+今天的云像一口锅，边上还有个把儿。
+要是有人惹你，你就进厨房，我出去跟他聊天气，聊到他走。
+你写的菜单贴歪了，我没动，客人都歪着头看，挺可爱的。
+家里的钥匙我配了一把新的，旧的那把留着，它认路。
+昨晚打烊以后，我把椅子一把一把推回去，像送人回家。
+今天的汤可以多炖一会儿，人也可以多坐一会儿。
+有个小孩问我是不是大厨，我指了指你，他就只看你了。
+柜子里翻出一张旧车票，想不起去哪儿，只想起旁边坐的是你。
+我决定今天不叹气，忍不住就改成吹口哨。
+手上那道小口子好了没有？今天切菜的活儿归机器。
+地扫了，水烧了，等你下楼。
+有样东西我藏好了，藏得太好，现在我也在找。
+你昨天说想吃的，我听见了，就是没出声，怕你改主意。
+这页撕下来可以折飞机，我试过，飞得到灶台。
+今天的太阳照到第三张桌子，那张先留给你坐一会儿。
+老街那边有人吹笛子，吹得不好，一直在吹，我挺佩服他。
+想你的时候我就擦杯子，咱家杯子特别亮。
+鸡蛋买了三十个，回来还是三十个，这趟我走得很慢。
+天凉了，汤碗先拿热水烫一遍，喝到最后一口也是暖的。
+今天认识了一个新词，回来路上念，到家忘了，长得挺好看的。
+你坐着算账的时候，猫也坐着，我不敢说话，怕你们俩都抬头。
+下午犯困的话，柜台底下有枕头，别说是我放的。
+我把咱们的照片擦了擦，你还是那样，我也没变丑。
+想吃什么就说，不想说就指一下。
+今天店里要是冷清，就当是包场，咱俩包的。
+水龙头不滴了，修的时候它喷了我一脸，算是扯平。
+咸菜坛子又满了，它一满我就觉得日子稳当。
+你脱下来的围巾有股桂花味，我闻了一下，就一下。
+昨天有人吃完不走，说屋里暖和，我又给他添了杯茶。
+我想好了，老了以后还坐靠窗那张，你先坐，我去端。
+今天别太赶，锅会等你，我也会。
+新月亮细得像指甲，剪下来的那种。
+你教我的那道菜，我做了一遍，锅说它记错人了。
+街上开始卖烤红薯了，我排队的时候前面有四个人，后面是冬天。
+有时候半夜醒了，听见你在，就又睡了。
+今天要记得喝水，我画了三道线在你杯子上，喝到哪儿看哪儿。
+昨天剩的那点面，我捏了两个小人，蒸完胖了，更像了。
+门帘洗过了，掀起来有肥皂味。
+买菜多走了一条街，那条街的狗比较和气。
+我把你爱坐的那把椅子加了个垫子，别人坐上去我会咳嗽。
+今天不管赚多少，都算赚到了。
+听广播说明天也不错，那今天就先用掉。
+楼下那位老先生教我下棋，我赢了，他说他让的，他可能是真的让。
+灶台边的油渍我擦掉了，留了一块像小熊的。
+你系围裙的时候总绕两圈，我数过，每天都是两圈。
+有些话白天忙，忘了说，就写在这儿了：今天也喜欢。
+冰箱贴掉了一个，捡起来贴在更高的地方，它现在看得比较远。
+今天出太阳，把木勺都拿出去晒晒，它们排队躺着，可舒服了。
+想起刚开店那会儿，咱俩站在门口数路过的人，数到三就笑了。
+新米到了，打开袋子像打开一阵风。
+你说耳朵热是有人念叨，那应该是我，我负责。
+那盏灯老闪，我以为坏了，原来是在眨眼。
+今天给锅底刮了灰，它轻了，菜也快了，它不说，我替它说。
+昨晚下过雨，巷子像刚洗过的盘子。
+你给我留的那半个包子，我吃出来了，是好的那半。
+今天如果有一点点好，就记在这页背面，我晚上看。
+小时候以为大人什么都会，现在知道了，大人有人一起慢慢学。
+桂花糖做好了，封了六瓶，五瓶够了，一瓶我们偷吃。
+晚上关灯前我会回头看一眼，桌子椅子都在，你也在，才关。
+店里那只钟快了三分钟，我没调，这样咱们每天能多出三分钟。
+跟鱼摊的人讲价，讲着讲着他送我一把葱，我也不知道谁赢了。
+今天穿那件软的毛衣，袖口有我补的那个，它最像家里人。
+你冲客人笑的时候，我在后面也跟着笑，他们不知道，你现在知道了。
+泡菜明天能吃，今天只能看。
+有人在留言本上画了我们俩，把我画高了，我没拦着。
+打翻了一碗面粉，厨房下了一小场雪。
+我把周末想做的事列了一张单子，第一条是你，后面还没想好。
+早上的豆浆有点烫，跟着我念，呼。
+昨天你走在前面，我踩着你的影子走了一路，没踩疼吧。
+今天的运气我替你试过了，抽到一根很直的面条。
+有个客人问咱们会不会吵架，我说会，吵完他就看见我在洗锅了。
+这张纸本来想写一首诗，写了四遍都像菜单，那就：今天有汤，今天有你。
+隔壁送来一碗饺子，碗要还，还的时候不能空着，你看装点什么。
+收音机里放的那首歌你会唱，我只会唱你会唱的那几句。
+棉花被弹过了，新得像云，晚上记得抓牢，别飘走。
+今天我来开门，你多睡一会儿，就一会儿，太久我会想你。
+你做菜我洗锅，这句话听着像分工，其实像情话。
+锅盖上的水珠一颗颗往下跑，我赌左边那颗赢，它赢了。
+我把好的那双筷子放在你那边了，每次都是，你可能没发现。
+墙角的梯子收好了，上次你站上面摘灯笼，我在底下腿软。
+明天的事写在明天那页，今天这页只有一件事：开心一点点就够了。
+买了两根冰棍，走到家剩两根棍，下次买三根。
+你靠着我睡着那天，我肩膀麻了，没动，那是我干过最稳当的活儿。
+花盆底下压着备用钥匙，这事全街都知道了，咱们换一盆吧。
+今天要是下雪，我就去门口站着，等你说一声快进来。
+我数了数剩下的日历，还厚着呢，慢慢撕。
+昨天学你颠勺，菜飞出去两片，找到一片。
+你手边那杯水是温的，我刚换的，现在喝正好。
+傍晚的光照在碗柜上，像有人给它刷了一层蜜。
+今天我负责记性，你负责高兴。
+有几颗星星很早就出来了，跟咱们一样，喜欢先到先准备。
+老锅又裂了一道细纹，我摸了摸，它还能干，它说的。
+今天你可以挑三拣四，我都在。
+这一本快撕完了，新的一本我已经买好，藏在你找得到的地方。`.split('\n');
+/* 今天适合、今天先别，各抽一样 */
+const DDYI='多喝一碗汤|把窗打开|睡回笼觉|夸人|被夸|买一把花|原谅那只猫|少说两句，多吃两口|把椅子搬到太阳底下|数一数存钱罐|给旧朋友写信|试一道新菜|早点打烊|多放一勺糖|洗头|散步不带目的|理一理抽屉|答应别人一件小事|唱歌，跑调也算|把好碗拿出来用|牵手|绕远路回家|晒被子|给花浇水|吃热的|午睡二十分钟|买不需要但好看的东西|把心事说一半|坐靠窗的位子|认错，声音小一点也行|跟邻居打招呼|在锅边偷尝一口'.split('|'),
+ DDJI='空着肚子想事情|跟葱生气|减肥|边走边叹气|把话憋到明天|跟鹅对视|数别人的碗|熬夜|洗完澡吹风|说自己不行|饿着哄别人|假装没听见夸奖|往汤里加第二遍盐|翻旧账|穿湿袜子|跟秤较劲|一个人搬重东西|把伞忘在店里|说随便|在被窝里算账|舍不得用新围裙|替明天发愁|跟剩菜讲情面|催汤|催人|把甜的藏起来不说|光着脚踩厨房地砖|跟猫抢椅子|答应三件事以上|吃太快|对镜子叹气|把好话留到以后'.split('|');
+
+/* 撕历的六本：名字、封面颜色、四样限定（第 7、14、21、28 页） */
+const DDBK=[['热乎早饭','#e5806a'],['猫在日历上','#e3a75f'],['下雨也好','#7fa8b5'],['出门走走','#b98a5e'],['抬头看','#7d84ab'],['花都开了','#94ad72']];
+/* 二十八页里每页后面有什么：f 菜篮子（几样）｜w 许愿币｜g 扭蛋券｜c 零钱（几份）｜p 特殊道具｜z 限定 */
+const DDPG='f3 w1 p:ap c6 f4 g1 z0 w1 p:tea f4 p:cand w2 g1 z1 p:box w1 f4 p:luck c8 w2 z2 f5 p:fert w1 p:tk g1 w3 z3'.split(' ');
+/* 送的摆件，编号从 292 起：[名字, 一句话, 宽, 高宽比, 种类 f 地上 6 墙上 3 地毯, 怎么动] 前 24 件是撕历的，后 8 件是井里的 */
+const DDF=[
+ ['松饼小夜灯','最上面那只小鸡睡得很沉，黄油化了也不知道。',78,1.47,'f','lt star'],['水煮蛋小夜灯','半夜看见它，会有点饿。',62,1.51,'f','lt star'],['锅铲风铃','风一来，厨房就开始聊天。',62,1.28,'6','hs note'],['旧日历书架','撕剩下的都在这儿，日子可以存起来。',110,1.0,'f','br leaf'],
+ ['睡在日历上的猫','它压着的那天，谁也撕不走。',88,0.85,'f','br zz'],['跳舞猫音乐盒','只会这一支舞，跳得谁也比不上。',76,1.47,'f','ro note'],['摇尾巴的钟','尾巴比指针准。',62,1.47,'6','hs note'],['有白猫的窗台','它看外面，你看它。',112,0.94,'6','br star'],
+ ['三把伞的伞筒','三把，总有一把是多带给别人的。',62,1.75,'f','ro bub'],['雨靴花盆','左脚种雏菊，右脚也是。',84,1.01,'f','sk leaf'],['会下雨的云灯','只下灯光，不湿地板。',92,1.18,'6','lt bub'],['红伞和雨窗','画里那个人还没到家，快了。',84,1.02,'6','hs bub'],
+ ['旧皮箱床头柜','每一层都去过不同的地方。',84,1.21,'f','br leaf'],['没写字的明信片墙','先空着，去了再写。',112,0.83,'6','hs leaf'],['绕圈的小火车','没有终点站，它也不着急。',118,0.67,'f','ho steam'],['热气球吊灯','坐得下两个人，得挨着。',78,1.66,'6','ho wind'],
+ ['铜望远镜','对着隔壁屋顶，能看见一只打哈欠的猫。',88,1.14,'f','ro star'],['月亮小船灯','船上那位已经睡着了，请轻一点路过。',96,1.07,'f','lt star'],['会转的小星星仪','最小的那颗总想超车。',88,1.09,'f','ro star'],['一罐纸星星','拆开每颗都写着字，舍不得拆。',62,1.33,'f','br star'],
+ ['推着走的花车','推到哪儿，哪儿就是春天。',138,0.9,'f','sk pet'],['蜂巢小灯','两只蜜蜂值夜班。',66,0.88,'6','lt fly'],['喷壶小喷泉','它一直在浇一朵不存在的花。',98,1.06,'f','br bub'],['开满花的秋千架','坐上去的人，头发里都会带一瓣走。',150,0.94,'f','sk pet'],
+ ['戴王冠的小猪罐','投一枚进去，它会假装没吃饱。',80,1.14,'f','br star'],['失物柜','都等着人来认。等到了也别急着走。',92,1.09,'f','br star'],['小石头一家','最上面那颗是老幺，头上的芽最高。',72,1.43,'f','sk leaf'],['碎玻璃拼的灯','碎过的东西，亮起来最好看。',66,1.35,'f','lt star'],
+ ['小木马','没有人骑的时候，它自己晃。',104,0.95,'f','ro heart'],['知更鸟的信箱','信都寄到了，鸟说它只是坐坐。',74,1.41,'f','br heart'],['装着月亮的小井','往里看，月亮也在看你。',92,1.1,'f','lt star'],['蛋糕小城堡','门是饼干的，回家要先忍住。',98,1.05,'f','ho star']];
+DDF.forEach((f,i)=>{FURN['z'+(292+i)]={n:f[0],c:'prize',s:i<24?['奶油','童话','海边','复古','星空','森系'][i>>2]:'童话',w:f[2],h:Math.round(f[2]*f[3]),p:0,t:f[4],fx:'hug',z:292+i,sm:f[2]<80&&f[4]=='f'?1:0}});
+setTimeout(()=>{if(typeof GWMV!='undefined')DDF.forEach((f,i)=>{GWMV['z'+(292+i)]=f[5]})});
+
+/* 井底的小东西：八组，每组四样 [名字, 一句话]；凑齐一组送一件摆件（DDF 第 24+组号 件） */
+const DDWG=['别人的硬币','走丢的东西','会看人的石头','亮晶晶','旧玩具','没寄出去的','天上掉的','厨房里的'];
+const DDWI=[['磨旧的爱心币','两面都是心，猜正反永远猜对。'],['缺一口的金币','有人咬过，看是不是真的。是真的。'],['带太阳的银币','扔下来那天，天气应该不错。'],['系着缎带的三枚','三个人许的同一个愿。'],
+ ['单只耳环','另一只大概也在找它。'],['少条腿的眼镜','戴上看什么都歪一点，挺有意思。'],['心形把手的钥匙','不知道开哪扇门，先收着。'],['蓝毛线手套','右手的。左手那只可能还戴着。'],
+ ['心形石头','不是人磨的，水磨了很久。'],['有洞的石头','从洞里看出去，天是圆的。'],['笑脸石头','它先笑的。'],['星星石头','五个角都不扎手，好脾气。'],
+ ['蓝玻璃珠','里面有一阵风，停住了。'],['瓶塞','瓶子漂走了，它想留下。'],['绿玻璃片','海把它含了很多年。'],['水晶纽扣','哪件衣服少了它，一定很想它。'],
+ ['小木鸭','漂上来的时候头朝着你。'],['布老鼠','缝了三回，尾巴是后来接的。'],['铁皮青蛙','上了弦还会跳，跳得比真的认真。'],['陶土小马','指头印还在肚子上。'],
+ ['纸船','折船的纸上有半句话，看不清了。'],['没贴邮票的信','收信人写着“你”。'],['画着心的半张纸','另外半张，也许在另一口井里。'],['浅蓝蝴蝶结','系得很好看，掉下来的时候也没散。'],
+ ['一小片月亮','昨晚缺的那块，原来在这儿。'],['一瓶萤火虫','不用喂，听见笑声会更亮。'],['一包星星渣','擦星星的人扫下来的。'],['晒不干的露水','中午也在，它可能不知道自己该走了。'],
+ ['挖耳勺大的木勺','量盐用刚好，给蚂蚁喝汤也刚好。'],['星星糖','泡了这么久也没化，它舍不得。'],['指甲盖小锅','炒得下一颗葱花。'],['笑眯眯的马卡龙','瓷做的，不能吃。已经有人试过了。']];
+/* 许愿的四种说法：[编号, 按钮上的字, 井怎么答] */
+const DDWK=[['eat','想吃好的',['井底咕噜了一声，它也饿了。','冰箱的门自己响了一下。','听见了，今天不委屈肚子。','闻一闻，水里好像有葱香。']],['coin','想要零花',['叮叮当当，井在翻口袋。','它说钱不多，都给你。','别人丢的愿望，零头归你。','数好了再走，井不找零。']],['see','想见个人',['水面晃了晃，晃出一张脸。','你念叨的那位，耳朵正热着呢。','井替你捎了句话，走水路。','有人在路上打了个喷嚏。']],['any','随便，你看着办',['井最喜欢这种客人。','那它就不客气了，乱给了啊。','它闭着眼睛摸的，摸到什么算什么。','井说，随便是最难做的一道菜。']]];
+const DDBIG=['第七次啦，井把压箱底的都捧上来了！','今天水涨得高，好东西自己浮上来了！','井说：老主顾，这回多给。','咕咚，咕咚，咕咚，停不下来了！'];
+
+/* ===== 看店本：她不在的时候，好老公记下来的 =====
+   每件：[什么时候 m 早 r 午后 d 傍晚 n 夜里 x 都行, 谁（空格隔开几位里挑一位认识的，hub 是只有他自己）, 标题, 他怎么记的, 留下什么, 他的样子, 问她的事]
+   {g} 换成名字。留下：f:菜 c 零钱 h 好感 w 许愿币 p:道具
+   问她的事：[[选项, 下回翻本子看到的后来, 给什么],…] */
+const DDEV=[
+['m','lishen','葱比人先到','{g}天没亮就来敲门，说葱新鲜，放下就走。我追出去道谢，她已经在跟第三家说话了。','f:scallion','wave'],
+['m','wang sunshu','借一把椅子','{g}说走到半路腿酸，在门口坐了一会儿，看了会儿云。走的时候把椅子擦了，比我擦得干净。','c','tea'],
+['m','ahuang','有人替我看门','我去倒垃圾，回来{g}坐在门口，坐得笔直。给它半根香肠，它先看了看里面，好像在问你在不在。','h','wave'],
+['m','niuniu tiantian','一朵小红花','{g}今天得了朵小红花，说要贴给做饭最好吃的人。你不在，贴在你围裙上了，别洗掉。','w','shy'],
+['m','rider','走错门的包子','{g}送来一笼包子，不是我们订的。打了三个电话，那边说送你们吧。很好吃，给你留了四个，三个，两个。','f:pork','shy',[['剩下的也给他吃','他真吃了。第二天门口多了一笼，字条上写：这回是订的。','f:pork'],['给我留着','两个都留着，拿碗扣好，碗上压了块砖，怕自己。','f:egg']]],
+['m','gugu','等冰块','{g}一早来问有没有冰。给了一碗，抱着坐在台阶上，抱到化了，说谢谢，很凉快。','c','yawn'],
+['m','huahua','给灯起名字','{g}说咱家门口那盏灯叫“慢慢”。我喊了一声慢慢，它闪了一下。可能是接触不好。','h','wave'],
+['m','xiaobai','太阳的位子','{g}在窗边坐了一早上，太阳挪一点，它挪一点，最后挪到了门外。桌上留了一根很白的毛。','w','tea'],
+['m','dazhuang','帮忙搬米','米袋子刚到，{g}正好路过，一手一袋，还问有没有第三袋。没有，他有点失望。','f:rice','wave'],
+['m','hub','日历被风翻了','早上开窗，风把日历翻到了下个月。我一页一页翻回来，今天还是今天，放心。','w','yawn'],
+['m','kaka','一起发呆','{g}在门口站着不动，我以为出事了，过去一看，在发呆。我陪着站了十分钟，舒服。','h','tea'],
+['m','lin','忘在桌上的书','{g}赶着去上课，书落下了。里头夹着一片葱当书签，我没动。',"h",'idle',[['给他送过去','跑到校门口正好打铃。{g}接过书先看葱还在不在，在。','h'],['放在柜台等他来','放学就来了，坐下吃了碗饭，把书看完才走。','c']]],
+['m','mianmian','萝卜换汤','{g}抱来三根萝卜，说想换一碗汤，不要肉。我说不用换，它把萝卜放下就跑，跑得好快。','f:carrot','wave'],
+['m','zhou','夜班下班','{g}下夜班，进门第一句是有没有不用嚼的。给盛了碗粥，喝完趴着睡了二十分钟，我把门铃包上了布。','h','tea'],
+['r','doudou','门口的弹珠','{g}的弹珠滚进来了，我们俩趴地上找，找到两颗弹珠、一枚硬币，还有你上个月丢的发夹。','c','shy'],
+['r','ajie','没讲完的笑话','{g}讲笑话，讲到一半自己笑得说不下去，走了。我现在很难受，你碰见了替我问问后面。','c','idle',[['去问后面是什么','{g}说，后面他也忘了，就记得很好笑。我们俩又笑了一回。','h'],['你自己编一个结尾','我编的是：最后饺子说，我有馅儿。{g}听完说，比原来的好。','w']]],
+['r','huahua emma','墙上多了幅画','{g}说墙空着可惜，画了张小的，画的是你的背影，锅铲比人大。我拿胶带贴了，歪了一点。','w','wave'],
+['r','chen','三点的会','{g}说来躲一个会，点了杯茶。三点整手机响，他看了一眼，把手机扣过去，又要了一碗面。','c','tea'],
+['r','orange','少了一条鱼','案板上本来有两条鱼。{g}在窗台上舔爪子，不看我。我也没问，都是熟客。','f:fish','idle',[['算了，记它账上','本子上现在写着：{g}，欠鱼一条。它今天叼来一片很完整的树叶，应该算还了。','h'],['给它留个专门的碗','碗摆在后门，画了条鱼。现在来了三只，两只我不认识。','w']]],
+['r','mimi xiaoya','拍了八十张照片','{g}来拍照，碗转了八个方向。最后一张都没用，说还是凉了以后光最好看。面坨了，照样吃完。','c','shy'],
+['r','laoshan','油泼的那一声','{g}要亲自听油泼面那一声响，站到灶边来了。滋啦一声，他闭着眼睛点头，说这就对了。','f:chili','wave'],
+['r','laopao','论掰馍','{g}在店里教两位客人掰馍，要黄豆大。掰到后来全店都在掰，没人说话，像下小雨。','f:bun','tea'],
+['r','jack','寄不出去的明信片','{g}想寄张明信片，不知道自己下一站在哪儿，就先寄放在咱们这儿。写的是：汤很好，人也很好。','w','wave',[['帮他贴在墙上','贴上以后，隔壁桌的人也写了一张。现在墙上有五张了，地址都是这儿。','w'],['替他收好，等他回来','收在茶罐后面。他路过的时候问，还在吗？我说在，他就又走了，挺高兴的。','h']]],
+['r','yun','借锅','{g}来借最大那口锅，说家里来了十二个人。傍晚还回来，锅擦得能照人，里面放着四个红鸡蛋。','f:egg','wave'],
+['r','sakura','很轻的关门声','{g}走的时候关门特别轻，我都没听见。桌上碗筷摆得整整齐齐，底下压着折好的小纸鹤。','w','idle'],
+['r','shiba','同行来看看','{g}说只是路过，坐下把菜单看了两遍，问汤里是不是放了那个。我说哪个，他说没什么，汪。','c','tea'],
+['r','juanjuan','数睡着了','{g}等位的时候数羊，把旁边三位也数睡着了。店里安静了半个钟头，我踮着脚走路。','h','yawn'],
+['r','maomao','晒热的石头','{g}送来一块在坡上晒热的石头，说揣着暖手。我给你放在口袋里了，现在应该凉了，心意热过。','w','shy'],
+['r','hub','下雨，五把伞','下午下大雨，我把五把伞都借出去了，自己冲到对面买酱油。跑得很快，还是淋湿了，酱油没湿。','w','yawn'],
+['r','hub','修好了第四条腿','靠墙那桌一直晃，我垫了张纸，又垫了张纸，最后发现是地不平。现在桌子平了，地还没有。','c','idle'],
+['r','blogger','给个独家','{g}要采访我，问你平时在家什么样。我说很好。追问哪里好，我想了半天，说到锅都糊了。','c','shy',[['下次不许乱说','标题出来了：《汤馆男主人拒绝透露》。底下有人问，他是不是脸红了。是。','c'],['那你说了什么','我说，你尝汤的时候会先吹三下。就这句，她登了，好多人说自己也吹三下。','h']]],
+['r','jianta','九十度','{g}吃完饭朝厨房鞠了一躬，起身时撞着吊灯，又朝吊灯鞠了一躬。','f:rice','wave'],
+['r','tuantuan','门口一捆竹子','{g}送来一捆竹子，说很嫩。我炒了一盘，自己吃的，牙有点累。剩下的做了根晾衣杆。','c','idle'],
+['r','oldchef','尝了一口就放下','{g}进厨房尝了口汤，放下勺子，不说话。我手心都出汗了。他说，火小一点。走的时候又盛了一碗。','p:tk','shy'],
+['r','boss','不用找了','{g}吃了碗凉皮，放下一张大的，说不用找。我追出去找给他，他站在路口，说很多年没人追着给他找钱了。','c','wave',[['找得对，咱不占便宜','他把找的钱换成了一兜橘子拎回来，说这下扯平。橘子很甜。','f:lemon'],['请他下次带朋友来','带来了，四个人，都点凉皮。没谈生意，光说小时候。','h']]],
+['d','xiaotang','窗台的花喝水了','{g}说窗台那盆花渴了，自己找了杯子浇。浇完还跟它说了两句，我没听清，花应该听清了。','h','tea'],
+['d','azhe','练习说一句话','{g}在门口走来走去，问他干嘛，说在练习点菜。练了五遍，进来还是说，跟上次一样。','c','wave',[['下次先给他端上来','他一坐下菜就到了。眼镜起了一层雾，说了句谢谢，很清楚。','h'],['让他慢慢练','今天他点了个新菜，声音不大，点完自己愣住了，然后笑了。','h']]],
+['d','star','帽子压得很低','有位客人帽子压得很低，吃完在餐巾上写了几个音符。我没认出来，是隔壁桌的手抖才让我明白的。','w','idle'],
+['d','fox','红裙子和辣椒油','{g}的裙子溅上一滴辣椒油。我吓坏了，她看了看，在那滴旁边又点了一滴，说，现在是花纹了。','c','shy'],
+['d','duchess','擦亮的勺子','{g}检查了每一把勺子，说第七把不够亮。我擦了，她拿它照了照羽毛，点头。','c','idle'],
+['d','lulu','说好只吃三口','{g}说只吃三口。我数了，第三口吃了很久，然后说，刚才那个不算。','c','shy'],
+['d','otter','海上带回来的','{g}靠岸了，桶里有条大的，说这条脾气好，不挣扎。还说等你在的时候，再讲抓它的那段。','f:shrimp','wave',[['让他现在就讲','他从傍晚讲到打烊，鱼越讲越大，最后比船大。大家都没走。','h'],['等我回来一起听','他忍住了，憋得喝了三杯水。说下回一定要坐满人才讲。','c']]],
+['d','sunshu wang','一局没下完的棋','{g}和隔壁老先生下棋，下到天黑看不清了，说明天接着来，谁也不许动。棋盘还在三号桌，我绕着走。','h','tea',[['棋盘就留在那儿','第二天接着下，下完了，和棋。两个人都说自己让了一步。','h'],['拍个照，收起来','照片里糊了一颗棋。他们为那颗棋争了一下午，挺开心的。','c']]],
+['d','niuniu doudou','藏在桌子底下','收桌子的时候，发现{g}在桌子底下。说在玩捉迷藏，藏了一个钟头。我问谁找你，说，还没有告诉别人。','w','shy'],
+['d','hu','写了又划掉','{g}坐着写评论，写一行划一行。走的时候纸落下了，只剩两个字没划掉：还来。','c','wave'],
+['d','qing','等人的位子','{g}坐在老位子上，点了两碗，一碗推到对面。过了会儿，对面真坐下来一个人。我没过去加水。','h','tea'],
+['d','tiger','本大王来过','{g}来巡街，在门口吼了一声，说罩着咱们。吼完问，今天有没有肉。','f:beef','wave'],
+['d','hub','卖完了最后一份','今天最后一份让一个赶路的吃了，后面还来了一位，我把自己的晚饭给他了。没事，我吃了你藏的饼干。','w','yawn',[['饼干不是藏给你的','我知道。我又买了一包，放回原来的地方，还多放了一包，算利息。','w'],['饼干就是给你留的','我就知道。下次你可以在上面写我的名字，写小一点。','w']]],
+['d','hub','有人学你说话','门口两个小孩过家家，一个当你，叉着腰说，汤不够热，端回来。学得真像，我差点就去热汤了。','w','shy'],
+['d','mike','踩着拍子端菜','{g}戴着耳机进来，全身都在抖。我端菜过去，端着端着也踩上拍子了，汤一滴没洒。','c','wave'],
+['n','hub','打烊以后','椅子都推回去了，灯关了三盏，留了门口那盏。猫进来转了一圈，看你不在，也走了。','w','yawn'],
+['n','hub','半夜的敲门声','夜里有人敲门，开门没有人，地上放着一碗还热的汤圆，三颗。我吃了一颗，剩下的给你留着。','w','idle',[['是谁送的？','我守了一晚，两点多看见了，是棉被一样大的一只白鹅，放下碗就走，走得很威风。','c'],['碗还回去，别空着','我装了几块糖放在门口，早上碗没了，地上有一根竹蜻蜓。','w']]],
+['n','rider zhou','最后一单','{g}过了十二点才来，说有没有吃的，什么都行。我煮了面，窝了两个蛋。吃完靠着椅子坐了会儿，说活过来了。','h','tea'],
+['n','star jack','门口的歌','夜里有人坐在台阶上小声弹琴，我没开门，坐在门里头听。弹完那边说了声晚安，我也说了声。','w','tea'],
+['n','fox xiaobai maomao','屋顶上有脚步','屋顶上哒哒哒走了一夜。早上看，瓦片上摆着三颗野果，排成一排，中间那颗最大。','f:lemon','yawn'],
+['n','dragon','下了一小场雨','后院只有咱家那块下了雨，下了五分钟，菜都喝饱了。云走之前停了一下，像在找碗。','p:fert','wave',[['下回给它留碗汤','汤放在井沿上，早上碗空了，碗底有一颗很圆的水珠，怎么晃都不散。','w'],['对着天说声谢谢','我说了。后半夜打了一声雷，很轻，像不好意思。','w']]],
+['n','princess','偷跑出来的人','半夜来了位披着大斗篷的，斗篷底下是双绣花鞋。吃了两碗馄饨，走的时候问，明天门还开吗。我说天天开。','c','wave'],
+['n','hub','写给你的','本来想记点事，今天什么事也没有。没有事也记一下：今天没有事，有点想你。','w','shy'],
+['n','hub','星星掉井里了','我去打水，看见井里有颗星星，捞了半天捞不着，抬头一看它在天上。水打回来了，挺亮的。','w','yawn'],
+['n','otter gugu','冰柜旁边','{g}来问能不能在冰柜旁边坐坐，家里太热。坐到天亮，把冰柜里的鱼按大小排好了队。','f:salmon','idle'],
+['x','xiaoya','新头绳','{g}在门口转了三圈，等我说新头绳好看。我说锅好香。她又转了三圈，我说头绳好看。','h','shy'],
+['x','xiaotang lishen','帮我补了围裙','我围裙上的洞，{g}看见了，坐下就给我补，补成了一片叶子。你看见别问是谁补的，我说了是{g}。','h','wave'],
+['x','ajie rider','有人问路','外地来的客人问路，{g}指了东边，我指了西边。那位谢过我们俩，往南走了。','c','idle'],
+['x','hub','数了一遍碗','四十八只碗，数出来四十九只。多的那只画着小鱼，不知道谁家的，先让它住下。','w','yawn',[['在门口贴张纸条','纸条贴出去，来了五个人认，都说不是。小鱼碗现在归你了，它自己选的。','c'],['拿来给我盛汤','洗过了。它盛汤的时候，鱼看着像在游。','w']]]
+];
+/* 她走开没多久就回来、什么也没发生时，他随口的一句 */
+const DDIDLE=['你刚走一会儿，锅问我你去哪儿了。','没什么事，我把杯子又擦了一遍。','外头路过一只鹅，没进来。','我看了会儿门口，你就回来了。'];
 
 /* ===== 老街坊的小游戏：出题的部分（12-27，妻子嫌任务没意思，要每人有自己的玩法） =====
    只管规则和出题，不碰页面，node 里也能跑（tools/test/ng_lv.js 会把每一关都解一遍）。画面在 ngplay.js。
@@ -10204,7 +10545,7 @@ on('dawn',rlOff);setInterval(()=>{if(rlR&&!document.getElementById('rl')){rlR=nu
 /* ===== 第二批音效（12-25）：每种动作一种声音，不再互相借用 =====
    文件在 web/assets/audio/fx-名字.m4a（tools/sfx_pack.py 从 assets/raw/sfx 的 wav 裁好、压好）。音量在 FX2；L 开头的是环境循环声。
    老名字（tap coin plate dough mix good bad perfect）有新录音就换新的，没有就用原来的 */
-const FX2={ldok1:.5,ldok2:.5,ldok3:.5,ldok4:.5,ldok5:.5,ldok6:.5,ldhe:.4,ldpick:.45,ldno:.45,ldtie:.45,ldopen:.4,ldhint:.45,ldbell:.45,ldclap:.6,ldshuf:.5,ldwin:.5,nbbox:.5,nbhi:.5,nbok:.5,nbpick:.5,nbup:.5,ngbell:.5,ngbird:.35,ngbrush:.4,ngbump:.5,ngburn:.45,ngcrack:.5,ngdig:.5,ngdone:.5,ngfind:.5,ngfire:.5,ngflip:.5,nggear:.5,nghome:.5,ngjam:.5,ngleaf:.4,nglit:.5,nglose:.5,ngmirror:.5,ngno:.45,ngout:.5,ngpluck:.5,ngput:.5,ngroad:.35,ngrock:.5,ngstar:.5,ngtick:.35,ngup:.45,ngwake:.5,ngwin:.5,ngwing:.45,ngwood:.5,nbpick:.6,nbhi:.45,nbok:.5,nbup:.55,nbbox:.6,gwget:.55,gwbuild:.5,gwdone:.55,gwteach:.55,seapick:.5,seasplash:.55,seanet:.5,seanut:.6,seaprick:.5,searoll:.45,seapat:.55,seaturn:.5,vpdoor:.55,vptea:.5,vpvase:.5,vpwarm:.45,vpgift:.55,fefire:.4,felamp:.5,fepop:.6,femarch:.45,feyum:.6,fewhis:.4,jbpin:.65,jbrank:.5,scfind:.55,scrust:.5,scdoor:.55,scsnore:.45,scwake:.5,kick:.95,snare:.75,taiko:.9,rim:.6,cash:.5,place:.6,rustle:.5,chime:.5,cast:.6,bite:.7,reel:.5,splash:.7,cheer:.5,applause:.55,bugle:.45,card:.6,shuffle:.55,chip:.55,ring:.6,spool:.5,shaker:.6,snip:.6,shutter:.6,page:.55,water:.55,pluck:.6,hammer:.6,meow:.45,bark:.4,moo:.45,cluck:.5,baa:.45,bubble:.55,heart:.45,levelup:.5,slide:.45,match:.5,sleep:.4,pethi:.55,petlove:.5,petsad:.45,petyay:.55,petsleep:.4,petmunch:.5,eggtap:.6,eggwob:.55,eggcrack:.6,hatch:.55,scrub:.5,ball:.55,whistle:.45,news:.55,stamp:.6,curtain:.55,curtopen:.55,hanger:.55,heels:.5,invite:.5,clink:.55,wrap:.55,farewell:.5},
+const FX2={ddopen:.45,ddrip0:.25,ddtear:.6,ddget:.45,ddbig:.5,ddpage:.45,ddpen:.4,ddwell:.45,ddtoss:.45,ddplop:.6,ddup1:.42,ddup2:.42,ddup3:.42,ddup4:.42,ddup5:.42,ddnew:.45,ldok1:.5,ldok2:.5,ldok3:.5,ldok4:.5,ldok5:.5,ldok6:.5,ldhe:.4,ldpick:.45,ldno:.45,ldtie:.45,ldopen:.4,ldhint:.45,ldbell:.45,ldclap:.6,ldshuf:.5,ldwin:.5,nbbox:.5,nbhi:.5,nbok:.5,nbpick:.5,nbup:.5,ngbell:.5,ngbird:.35,ngbrush:.4,ngbump:.5,ngburn:.45,ngcrack:.5,ngdig:.5,ngdone:.5,ngfind:.5,ngfire:.5,ngflip:.5,nggear:.5,nghome:.5,ngjam:.5,ngleaf:.4,nglit:.5,nglose:.5,ngmirror:.5,ngno:.45,ngout:.5,ngpluck:.5,ngput:.5,ngroad:.35,ngrock:.5,ngstar:.5,ngtick:.35,ngup:.45,ngwake:.5,ngwin:.5,ngwing:.45,ngwood:.5,nbpick:.6,nbhi:.45,nbok:.5,nbup:.55,nbbox:.6,gwget:.55,gwbuild:.5,gwdone:.55,gwteach:.55,seapick:.5,seasplash:.55,seanet:.5,seanut:.6,seaprick:.5,searoll:.45,seapat:.55,seaturn:.5,vpdoor:.55,vptea:.5,vpvase:.5,vpwarm:.45,vpgift:.55,fefire:.4,felamp:.5,fepop:.6,femarch:.45,feyum:.6,fewhis:.4,jbpin:.65,jbrank:.5,scfind:.55,scrust:.5,scdoor:.55,scsnore:.45,scwake:.5,kick:.95,snare:.75,taiko:.9,rim:.6,cash:.5,place:.6,rustle:.5,chime:.5,cast:.6,bite:.7,reel:.5,splash:.7,cheer:.5,applause:.55,bugle:.45,card:.6,shuffle:.55,chip:.55,ring:.6,spool:.5,shaker:.6,snip:.6,shutter:.6,page:.55,water:.55,pluck:.6,hammer:.6,meow:.45,bark:.4,moo:.45,cluck:.5,baa:.45,bubble:.55,heart:.45,levelup:.5,slide:.45,match:.5,sleep:.4,pethi:.55,petlove:.5,petsad:.45,petyay:.55,petsleep:.4,petmunch:.5,eggtap:.6,eggwob:.55,eggcrack:.6,hatch:.55,scrub:.5,ball:.55,whistle:.45,news:.55,stamp:.6,curtain:.55,curtopen:.55,hanger:.55,heels:.5,invite:.5,clink:.55,wrap:.55,farewell:.5},
  FXO={tap:'tap',tup:'tup',coin:'coin',plate:'plate',dough:'dough',mix:'mix',good:'good',bad:'bad',perfect:'perfect'},FXL=['gallop','wind','night','birds','fire'];
 {const A=audio;let on=0;audio=function(){A();if(!AC||on)return;on=1;
   const get=(n,k,v,lp)=>auGet(`assets/audio/fx-${n}.m4a`).then(auDec).then(b=>{if(!b)return;BUF[k]=b;if(v!=null)SND[k]=v;NORM[k]=level01(b,lp);if(lp){auLoops[k]={r:1};auLoop(k)}}).catch(()=>{});
@@ -13695,7 +14036,7 @@ const gwItN=k=>{const i=gwBxO1(k);return k[0]=='f'?FURN[i].n:k[0]=='w'?RMWL[i].n
  gwItU=k=>{const i=gwBxO1(k);return k[0]=='f'?[gwUrl(i)]:k[0]=='h'?[`assets/pet/hat${i>15?2:''}.webp`]:k[0]=='d'?[`assets/dress/f${i}.webp`,`assets/dress/k${i}.webp`]:[]},
  gwItH=(k,w,h)=>{const i=gwBxO1(k);if(k[0]=='f')return gwPic(i,w,h);if(k[0]=='w'||k[0]=='r')return`<span class="gw-sw" style="width:${Math.min(w,h*.9)}px;height:${h*.9}px;${fnSwatch((k[0]=='w'?RMWL:RMFR)[i])}"></span>`;if(k[0]=='h')return petFig('yay',{z:Math.min(w,h)*.9,h:+i});
   const c=(s,p)=>`<i style="display:inline-block;width:${h*.6}px;height:${h*.9}px;background:url(assets/dress/${s}${i}.webp) ${p*100/3}% 0/400% 100% no-repeat"></i>`;return`<span class="gw-dr">${c('f',0)}${c('k',2)}</span>`},
- gwItF=k=>{const i=gwBxO1(k);if(k[0]=='f'){const f=FURN[i];return f.a?gwFrom(f.a):f.z>237?'老街坊送的':f.z>199?'客人往后的日子里留给你的':f.z>27?'贵客留下的谢礼':f.z>23?'当季玩法的奖品':'周末庆典的奖品'}if(k[0]=='h')return PTH[i][2]+'，送的';if(k[0]=='d')return`主线第 ${GWDCH[i]} 章送的，他也有一身`;return'成就「'+qGiftName((k[0]=='w'?RMWL:RMFR)[i].a)+'」送的'},
+ gwItF=k=>{const i=gwBxO1(k);if(k[0]=='f'){const f=FURN[i];return f.a?gwFrom(f.a):f.z>291&&f.z<324?f.z<316?`撕历第 ${(f.z-292>>2)+1} 本里夹着的`:'许愿井送的，一组四样都凑齐了':f.z>237?'老街坊送的':f.z>199?'客人往后的日子里留给你的':f.z>27?'贵客留下的谢礼':f.z>23?'当季玩法的奖品':'周末庆典的奖品'}if(k[0]=='h')return PTH[i][2]+'，送的';if(k[0]=='d')return`主线第 ${GWDCH[i]} 章送的，他也有一身`;return'成就「'+qGiftName((k[0]=='w'?RMWL:RMFR)[i].a)+'」送的'},
  gwFrom=a=>a[1]!=':'?`成就「${qGiftName(a)}」送的`:a[0]=='g'?gwP(a.slice(2))[2]+'的收藏':a[0]=='t'?`成就「${gwOf(a)}」送的`:gwOf(a)+'送的',
  GWTO={f:'去摆上',w:'去贴上',r:'去铺上',h:'去戴上',d:'去穿上'},GWWH={f:'在二楼“我的”里，摆着会自己动',w:'在二楼“墙和地”里',r:'在二楼“墙和地”里',h:'在小伙伴的“打扮”里换，走一步晃一下',d:'在衣柜里，走路时衣摆会飘'};
 const gwBxP=(i,c)=>`<i class="gw-bx ${c}" style="background-position:${i*100/3}% 0"></i>`,gwOwnN=()=>gwLimOwn().length+gwS().rn.i;
@@ -15923,6 +16264,190 @@ function ngIntro(){const t=nbS();if(t.gi)return;t.gi=1;save();sxf('nbhi','good')
 let ngInQ=0;setInterval(()=>{if(mode!='play'||UI&&UI!='street'||document.hidden||S.phase=='open'||ngInQ||gdK||!qOpen('street')||!S.nbr||gwBusy())return;const t=nbS();if(t.gi||!t.in||!NB.some((b,i)=>ngOpen(i)))return;ngInQ=1;const f=()=>{ngInQ=0;ngIntro()};f.any=1;gwPush(f)},1900);
 'clock star,ro leaf,br heart,sk wind,br star,ho note,ro wind,ro star,br star'.split(',').forEach((m,i)=>{GWMV['z'+(265+i)]=m.replace('clock','br')});
 
+/* ===== 每日撕历、许愿、看店本（12-28） =====
+   内容在 dailydata.js，样式 daily.css，声音 tools/dd_sfx.py。都开在最上面那层小窗（gwOv）里，按钮走 gwDo 的 dd。
+   撕历：手机上的日子每天撕一页，每页夹着小礼物；28 页一本，第 7、14、21、28 页是限定摆件。漏了哪天都不要紧，页数接着上回的来，不清零也不催
+   许愿：点井口开一整屏，挑一种说法，捞上来一大把：每次都有钱、有菜、有一样井底的小东西；七次一回大的，必有没见过的
+   看店本：她不在的时候好老公记下来的事，隔 25 分钟以上才有，最多攒四件；有的问她怎么办，下回能看到后来
+   存档 S.dly：d 上回撕的日子 20261228｜pg 每页撕在哪天（按次序，第 n 本是第 28n 页起）｜gt 每页实际拿到什么（文字）
+     c 许愿币｜wn 许过几次｜wd 离大的那次还有几格（0~6）｜ow 井底小东西各有几个（32 格）｜gl 亮晶晶｜wy 今天（手机日子）{d 哪天,p 道具,t 扭蛋券,s 想见人}｜ws 送过的整组（按位）
+     l 最后在的时刻｜q 还没看的 [{i 第几件,g 谁,t 时刻,f 选了第几个（有就是后来）}]｜f 等着有后来的 [{i,g,o}]｜sn 看过的编号｜lg 本子 [{i,g,t,f,o 选了什么}]｜ed 哪天｜en 那天记了几件 */
+const DDPN=28,DDGAP=25*6e4,DDLOG=40;
+const ddNum=(v,d=0)=>Number.isFinite(v)?Math.max(0,Math.floor(v)):d,ddObj=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},ddArr=v=>Array.isArray(v)?v:[];
+const ddKey=(t=new Date())=>t.getFullYear()*1e4+(t.getMonth()+1)*100+t.getDate(),ddDate=k=>new Date(k/1e4|0,(k/100|0)%100-1,k%100,12);
+let ddGood=null;
+function ddS(){let s=S.dly;if(!s||typeof s!='object'||Array.isArray(s))s=S.dly={};if(ddGood===s)return s;
+  const ev=x=>{x=ddObj(x);if(!DDEV[x.i]||typeof x.g!='string')return null;const e={i:x.i,g:x.g,t:ddNum(x.t)};if(ddOpt(x.i,x.f))e.f=x.f;if(ddOpt(x.i,x.o))e.o=x.o;return e};
+  s.pg=ddArr(s.pg).map(v=>ddNum(v)).filter(v=>v>20200000);s.gt=ddArr(s.gt).map(v=>typeof v=='string'?v:'');s.d=ddNum(s.d,s.pg[s.pg.length-1]||0);
+  s.c=Math.min(99,ddNum(s.c));s.wn=ddNum(s.wn);s.wd=ddNum(s.wd)%7;const o=ddArr(s.ow);s.ow=DDWI.map((_,i)=>ddNum(o[i]));s.gl=ddNum(s.gl);s.ws=ddNum(s.ws)&255;
+  const w=ddObj(s.wy);s.wy={d:ddNum(w.d),p:ddNum(w.p),t:ddNum(w.t),s:ddNum(w.s)};
+  s.l=ddNum(s.l);s.q=ddArr(s.q).map(ev).filter(Boolean).slice(-4);s.f=ddArr(s.f).map(x=>{x=ddObj(x);return ddOpt(x.i,x.o)&&typeof x.g=='string'?{i:x.i,g:x.g,o:x.o}:null}).filter(Boolean).slice(-6);
+  s.sn=[...new Set(ddArr(s.sn))].filter(i=>DDEV[i]);s.lg=ddArr(s.lg).map(ev).filter(Boolean).slice(-DDLOG);s.ed=ddNum(s.ed);s.en=ddNum(s.en);ddGood=s;return s}
+const ddOpt=(i,o)=>Number.isInteger(o)&&!!DDEV[i]&&!!DDEV[i][6]&&!!DDEV[i][6][o];
+/* 今天能不能撕。手机时钟被调回去过：把上回的日子挪到今天，明天照常 */
+function ddCan(){const s=ddS(),k=ddKey();if(s.d>k){s.d=k;save()}return k>s.d}
+
+/* ----- 日子：节气、节日 ----- */
+function ddFest(k){const y=k/1e4|0,md=k%1e4,p=x=>x.length>4||!/^\d/.test(x);if(DDFE[md])return DDFE[md];const L=(DDLD[y]||'').split(' ').find(x=>+x.slice(1)==md);if(L&&p(L)&&DDFE[L[0]])return DDFE[L[0]];
+  /* 节气只借那天的话，不写名字 */const J=DDJD[y];if(J)for(let i=0;i<24;i++)if((i>>1)+1==(md/100|0)&&DDJB[i]+ +J[i]==md%100)return['',DDJS[i]];return null}
+const DDWK7='日一二三四五六';
+/* 第 n 页（从 0 数）撕在 k 这一天，上面写什么 */
+function ddPage(n,k){const f=ddFest(k),d=ddDate(k),h=lifeHash('yi'+k),a=DDYI[h%DDYI.length],b=DDJI[(h>>>9)%DDJI.length];return{m:d.getMonth(),d:d.getDate(),w:'星期'+DDWK7[d.getDay()],y:d.getFullYear(),f:f?f[0]:'',s:f?f[1]:DDSAY[(n*61+7)%DDSAY.length],a,b}}
+
+/* ----- 每页夹着什么 ----- */
+const ddTk=()=>typeof gcTick=='function'&&typeof gcShow=='function'&&!!gcShow();
+/* 限定摆件送完六本以后，那几页换成一大把 */
+function ddGift(n){const g=DDPG[n%DDPN],b=n/DDPN|0;if(g[0]=='z'&&b>=DDBK.length)return['c12','p:cand','c16','p:tk'][g[1]];if(g[0]=='g'&&!ddTk())return'w3';return g}
+const ddZ=n=>(n/DDPN|0)*4+ +DDPG[n%DDPN][1];
+const ddCoin=n=>giftN(Math.max(n*6,flCoin(n)));
+/* 图标和名字 */
+const ddWc=(z=40)=>`<i class="dd-wc" style="--z:${z}px"></i>`,ddIc=(i,z=40)=>`<i class="dd-ic" style="width:${z}px;height:${z}px;background-position:${i%2*100}% ${(i>>1)*100}%"></i>`,ddW=(i,z=48)=>`<i class="dd-w" style="width:${z}px;height:${z}px;background-position:${i%8*100/7}% ${(i>>3)*100/3}%"></i>`,
+  ddTkI=(z=40)=>`<i class="dd-tk" style="width:${z}px;height:${z}px"></i>`,ddCo=(z=40)=>`<i class="yh-coin" style="width:${z*.8}px;height:${z*.8}px"></i>`,ddZi=(i,z=40)=>`<img class="dd-zi" style="width:${z}px;height:${z}px" src="assets/plaza/prize-${292+i}.webp" alt="" onerror="this.style.visibility='hidden'">`;
+function ddGi(n,z=40){const g=ddGift(n);return g[0]=='f'?`<i class="dd-fd" style="width:${z}px;height:${z}px">${img('fridge')}</i>`:g[0]=='w'?ddWc(z):g[0]=='c'?ddCo(z):g[0]=='g'?ddTkI(z):g[0]=='p'?gwIc(g.slice(2),z):ddZi(ddZ(n),z)}
+function ddGn(n){const g=ddGift(n),k=+g.slice(1);return g[0]=='f'?'一篮菜':g[0]=='w'?`许愿币 ×${k}`:g[0]=='c'?'一包零钱':g[0]=='g'?`扭蛋券 ×${k}`:g[0]=='p'?GWIT[g.slice(2)][0]:DDF[ddZ(n)][0]}
+/* 菜：挑菜单上缺得多的，冰箱放得下几份放几份，放不下的折成钱（最便宜的那批，折不出多少） */
+function ddFoods(kinds,n){const I=L=>[...new Set(L.flatMap(m=>R[m]?R[m].ings:[]))].filter(i=>FOOD[i]&&FOOD[i][1]<=40),fit=L=>L.filter(i=>have(i)+n<=stockCap());let P=fit(I(S.menu));/* 菜单上的都满了，就拿别的菜要用的 */if(P.length<kinds)P=[...new Set([...P,...fit(I(S.open)),...fit(YD_SEED)])];if(P.length<kinds)P=[...new Set([...P,...I(S.menu),...YD_SEED])];const A=P.sort((a,b)=>have(a)-have(b)).slice(0,kinds+3).sort(()=>Math.random()-.5).slice(0,kinds);return A.map(i=>ddFood(i,n))}
+function ddFood(id,n){const m=clamp(stockCap()-have(id),0,n);if(m){S.stock[id]=have(id)+m;return{h:img(id),t:`${FOOD[id][0]} +${m}`}}const c=giftN(Math.max(flCoin(.5),Math.ceil(n*FOOD[id][1]*.6)));ddPay(c);return{h:img(id),t:`${FOOD[id][0]}放满了，换 ¥${c}`}}
+function ddPay(c){S.coin+=c;S.ni=(S.ni||0)+c;return{h:ddCo(48),t:`金币 +${c}`}}
+const ddWcn=n=>{const s=ddS();s.c=Math.min(99,s.c+n);return{h:ddWc(48),t:`许愿币 +${n}`}},ddTick=n=>{if(ddTk()){gcTick(n);return{h:ddTkI(48),t:`扭蛋券 +${n}`}}return ddWcn(n)},ddProp=k=>({h:gwIc(k,52),t:gwProp(k)});
+/* 发第 n 页的礼物，返回要亮出来的几样 */
+function ddGive(n){const g=ddGift(n),k=+g.slice(1);if(g[0]=='f')return ddFoods(Math.min(4,k),4);if(g[0]=='w')return[ddWcn(k)];if(g[0]=='c')return[ddPay(ddCoin(k))];if(g[0]=='g')return[ddTick(k)];if(g[0]=='p')return[ddProp(g.slice(2))];
+  const z=ddZ(n);ftGive(292+z);return[{h:ddZi(z,120),t:DDF[z][0],s:DDF[z][1],z:1},ddWcn(1)]}
+
+/* ----- 小窗：盖在正事上时，店先停一停 ----- */
+let ddOn='',ddHeld=0,ddT=0,ddR=null,ddBt='day',ddRe=-1;
+function ddShow(k,h){ddOn=k;if(!UI&&mode=='play'&&!paused){paused=true;ddHeld=1}clearTimeout(ddT);gwOv(h,'bx dd dd-'+k)}
+{const O=gwShut;gwShut=function(){O();if(ddOn){ddOn='';clearTimeout(ddT);if(ddHeld&&!UI&&mode=='play'){paused=false;last=performance.now()}ddHeld=0;redraw=true;if(ydOn())ydPaint()}}}
+/* 主线的横条别压在整屏的小窗上：小窗开着就先收着，合上了再滑下来（刚滑下来就开了小窗的，也再来一回） */
+let ddTip=null,ddTipT=-1e9,ddTipL=null;const ddFull=()=>!!(gwEl&&gwEl.classList.contains('on')&&gwEl.querySelector('.bx'));
+{const O=mqTip;mqTip=function(r){if(ddFull()||ddTip){ddTip=r;return}ddTipL=r;ddTipT=performance.now();O(r)};
+setInterval(()=>{if(ddFull()){if(performance.now()-ddTipT<3500){ddTipT=-1e9;ddTip=ddTipL;const e=document.getElementById('mqtip');if(e)e.className=''}}else if(ddTip){const r=ddTip;ddTip=null;mqTip(r)}},80)}
+const ddEl=s=>ddOn&&gwEl?gwEl.querySelector(s):null;
+/* 图没下到也不空着：先铺底色，下到了再淡入 */
+const ddBg=(u,c='')=>`<img class="dd-bg ${c}" src="${u}" alt="" onload="this.classList.add('ok')" onerror="this.remove()">`;
+/* 刚进游戏时客人的图还在下，先是简笔的样子，下好了换上 */
+setInterval(()=>{if(ddOn&&gwEl)for(const e of gwEl.querySelectorAll('[data-p]')){const u=plzImg(e.dataset.p,'st');if(e.getAttribute('src')!=u)e.src=u}},400);
+const ddHim=(p,c='')=>`<span class="dd-him ${c}">${meHim('',p)}</span>`;
+
+/* ===== 撕历 ===== */
+const ddLeft=n=>{for(let i=n;;i++)if(DDPG[i%DDPN][0]=='z')return i-n+1};
+function ddSheet(n,k,c=''){const p=ddPage(n,k);return`<div class="dd-pg ${c}"><div class="dd-pic m${p.m}">${ddBg(`assets/story/dd-m${p.m}.webp`)}</div><div class="dd-pb"><div class="dd-dt"><small>${p.y}<br>${p.m+1} 月</small><b>${p.d}</b><span>${p.w}${p.f?`<em>${p.f}</em>`:''}</span></div><p class="dd-say">${p.s}</p><div class="dd-yj"><span><i>今天适合</i>${p.a}</span><span><i class="j">今天先别</i>${p.b}</span></div></div></div>`}
+/* 这一周七格：撕过的盖章，今天的跳一跳，后面有什么都看得见 */
+function ddRow(n,now){const w=(n/7|0)*7;return`<div class="dd-row">${Array.from({length:7},(_,i)=>{const q=w+i,z=DDPG[q%DDPN][0]=='z';return`<span class="${q<now?'got':q==now?'cur':''}${z?' lim':''}">${ddGi(q,z?44:32)}<small>${q%DDPN+1}</small></span>`}).join('')}</div>`}
+function ddDay(){const s=ddS(),n=s.pg.length,k=ddKey();sxf('ddopen','open');
+  ddShow('day',`<div class="dd-wall"></div><div class="dd-cal"><i class="dd-rope"></i><div class="dd-bd"><div class="dd-hd">${DDBK[(n/DDPN|0)%DDBK.length][0]}<small>第 ${n%DDPN+1} 页</small></div><div class="dd-st"><div class="dd-un"></div><i class="dd-ed"></i><i class="dd-ed b"></i>${ddSheet(n,k,'top')}</div></div>${ddHim('wave','peek')}</div>${ddRow(n,n)}<button class="btn go dd-tear" data-g="dd|tear">撕下今天这页</button><p class="dd-tip">往下拉也能撕</p>`);
+  const e=ddEl('.dd-pg.top');let y0=0,x0=0,dy=0,on=0;if(!e)return;
+  e.addEventListener('pointerdown',v=>{on=1;y0=v.clientY;x0=v.clientX;dy=0;e.style.transition='none';try{e.setPointerCapture(v.pointerId)}catch(_){}sxf('ddrip0','tup')});
+  e.addEventListener('pointermove',v=>{if(!on)return;const q=e.getBoundingClientRect().width/e.offsetWidth||1;dy=Math.max(0,(v.clientY-y0)/q);const dx=(v.clientX-x0)/q;e.style.transform=`translateY(${dy*.5}px) rotate(${clamp(dx*.05,-9,9)+dy*.03}deg) scaleY(${1+Math.min(dy,120)*.0006})`;if(dy>120){on=0;ddTear()}});
+  const up=()=>{if(!on)return;on=0;e.style.transition='';e.style.transform=''};e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up)}
+function ddTear(){if(ddOn!='day'||!ddCan())return;const s=ddS(),n=s.pg.length,k=ddKey(),e=ddEl('.dd-pg.top'),u=ddEl('.dd-un');if(!e||!u)return;
+  /* 先记进存档再演 */let G=[];s.d=k;s.pg.push(k);try{G=ddGive(n)}catch(x){console.error('dd',x)}s.gt[n]=G.map(g=>g.t).join('、');save();emit('did','daytear',1);
+  sxf('ddtear','shake');const z=G.find(g=>g.z);e.classList.add('off');e.style.transition='';e.style.transform='';const lf=ddLeft(n+1),nx=n+1;
+  u.innerHTML=`<div class="dd-gf ${z?'zz':''}"><small>${z?'限定':'这页夹着'}</small><div class="dd-gs">${G.map((g,i)=>`<span style="--i:${i}">${g.h}<b>${g.t}</b></span>`).join('')}</div>${z?`<p>${z.s}</p>`:''}</div><div class="dd-nx"><p>明天夹着 <b>${ddGn(nx)}</b></p><p>${lf>1||DDPG[nx%DDPN][0]!='z'?`再撕 ${lf} 页：<b>${ddZ(nx+lf-1)<DDF.length-8?DDF[ddZ(nx+lf-1)][0]:'一份大的'}</b>`:'明天这份是限定的'}</p></div>`;
+  const r=ddEl('.dd-row');if(r)r.outerHTML=ddRow(n,n+1).replace('class="dd-row"','class="dd-row done"');const b=ddEl('.dd-tear'),t=ddEl('.dd-tip');if(t)t.textContent=(n+1)%DDPN==0?'这一本撕完啦，明天换一本新的':'哪天没来也不要紧，页数都给你留着';
+  if(b){b.dataset.g='x';b.textContent='收下'}if(t&&s.q.length)t.innerHTML=`<button class="dd-lk" data-g="dd|log">他记了 ${s.q.length} 件店里的事，翻翻看</button>`;setTimeout(()=>{sxf(z?'ddbig':'ddget','perfect')},420);setTimeout(()=>e.remove(),900)}
+
+/* ===== 看店本 ===== */
+const ddPart=h=>h<5||h>20?'n':h<11?'m':h<17?'r':'d',ddClk=t=>{const h=new Date(t).getHours(),m=new Date(t).getMinutes();return(h<5?'后半夜':h<8?'一大早':h<11?'上午':h<13?'中午':h<17?'下午':h<19?'傍晚':'晚上')+(h%12||12)+'点'+(m<15?'':m<45?'半':'多')};
+const ddMet=g=>g=='hub'||PID[g]!=null&&!!S.guests[g]&&ddNum(S.guests[g].v)>0&&!(typeof ftAway=='function'&&ftAway(g));
+/* 她走开了 gap 毫秒：排几件事 */
+function ddAway(gap,now=Date.now()){const s=ddS(),k=ddKey(new Date(now));if(s.ed!=k){s.ed=k;s.en=0}if(!(gap>=DDGAP)||S.day<2)return 0;
+  const hr=gap/36e5;let n=Math.min(hr>20?4:hr>8?3:hr>3?2:1,4-s.q.length,8-s.en),k0=0;const T=Array.from({length:Math.max(0,n)},()=>now-gap*(.12+Math.random()*.8)).sort((a,b)=>a-b);
+  for(const t of T){/* 上回问过她的，先讲后来 */const f=s.f.shift();if(f){s.q.push({i:f.i,g:f.g,t,f:f.o});s.en++;k0++;continue}
+    const p=ddPart(new Date(t).getHours()),ok=(i,w)=>!s.q.some(q=>q.i==i)&&(w||DDEV[i][0]==p||DDEV[i][0]=='x')&&DDEV[i][1].split(' ').some(ddMet);
+    const all=DDEV.map((_,i)=>i);let L=all.filter(i=>!s.sn.includes(i)&&ok(i));if(!L.length){/* 这个时辰的都看过了，从头再来 */s.sn=s.sn.filter(i=>!ok(i));L=all.filter(i=>ok(i))}if(!L.length)continue;
+    /* 有客人的先来，光他自己的留着垫底 */const G=L.filter(i=>DDEV[i][1]!='hub'),i=pick(G.length&&Math.random()<.75?G:L),g=pick(DDEV[i][1].split(' ').filter(ddMet));s.sn.push(i);s.q.push({i,g,t});s.en++;k0++}
+  return k0}
+const ddTx=(s,g)=>s.replace(/\{g\}/g,g=='hub'?'他':lifeEsc(lifeNm(g)));
+/* 留下的东西 */
+function ddLoot(g,who){if(!g)return null;if(g[0]=='f')return FOOD[g.slice(2)]?ddFood(g.slice(2),2):ddFoods(1,2)[0];if(g=='c')return ddPay(ddCoin(2));if(g=='w')return ddWcn(1);if(g=='h'){if(who=='hub')return ddWcn(1);const t=lifeAdd(who,1);return{h:'<i class="dd-ht"></i>',t:t||`${lifeNm(who)} 好感 +1`}}return ddProp(g.slice(2))}
+let ddC=null;
+function ddLogNext(){const s=ddS();if(!s.q.length)return ddLogEnd();const q=s.q.shift(),E=DDEV[q.i],f=q.f!=null,o=f?E[6][q.f]:null,L=ddLoot(f?o[2]:E[4],q.g);s.lg.push(q);if(s.lg.length>DDLOG)s.lg.shift();save();emit('did','visits',1);ddC=q;
+  const h=new Date(q.t).getHours(),sc={m:0,r:1,d:2,n:3}[E[0]=='x'?ddPart(h):E[0]],g=q.g!='hub'?plzImg(q.g,'st'):'';
+  ddShow('log',`<div class="dd-sc s${sc}">${ddBg(`assets/story/dd-s${sc}.webp`)}<div class="dd-ps">${ddHim(E[5])}${g?`<img class="dd-g" data-p="${q.g}" src="${g}" alt="">`:''}</div></div><div class="dd-nt"><i class="dd-pin"></i><small>${ddClk(q.t)}${f?'　后来':''}</small><h2>${E[2]}</h2><p>${ddTx(f?o[1]:E[3],q.g)}</p>${L?`<div class="dd-lf"><span>${L.h}</span><b>${L.t}</b></div>`:''}<em>好老公记的</em></div><div class="dd-bt">${!f&&E[6]?E[6].map((c,i)=>`<button class="btn ${i?'':'go'}" data-g="dd|ans|${i}">${c[0]}</button>`).join(''):`<button class="btn go" data-g="dd|log">${s.q.length?`翻下一页（还有 ${s.q.length} 件）`:'知道啦'}</button>`}</div>`);sxf('ddpage','up')}
+function ddAns(i){const s=ddS(),q=ddC;if(!q||!ddOpt(q.i,i)||q.o!=null)return;q.o=i;s.f.push({i:q.i,g:q.g,o:i});if(s.f.length>6)s.f.shift();save();sxf('ddpen','good');const b=ddEl('.dd-bt'),n=ddEl('.dd-nt>em');if(n)n.outerHTML=`<p class="dd-me">你写：${DDEV[q.i][6][i][0]}</p>`;if(b)b.innerHTML=`<p class="dd-tip">他照着去办了，下回翻本子能看到后来</p><button class="btn go" data-g="dd|log">${s.q.length?`翻下一页（还有 ${s.q.length} 件）`:'合上'}</button>`}
+function ddLogEnd(){ddC=null;gwShut()}
+
+/* ===== 许愿 ===== */
+/* 今天（手机日子）的上限，防着一直刷 */
+function ddWy(){const s=ddS(),k=ddKey();if(s.wy.d!=k)s.wy={d:k,p:0,t:0,s:0};return s.wy}
+const ddOwn=()=>ddS().ow.filter(n=>n>0).length,ddPropK=()=>{const r=Math.random();return r<.05?'tk':r<.1&&typeof gwRn=='function'&&gwRn()?'plan':pick(['tea','ap','box','luck','fert','cand'])};
+/* 许一次：东西当场都进存档，返回要一样样浮上来的 */
+function ddWish(k){const s=ddS(),y=ddWy(),big=s.wd==6,o=[];s.wn++;s.wd=(s.wd+1)%7;
+  const c=flPay((k=='coin'?6:3)+(big?4:0)+Math.random()*2);let c2=0,mn=(k=='coin'?24:12)*(big?2:1);if(c<mn){c2=mn-c;S.coin+=c2;S.ni=(S.ni||0)+c2}o.push({h:ddCo(48),t:`金币 +${c+c2}`});
+  const F=ddFoods(k=='eat'?4:big?3:2,k=='eat'||big?3:2);o.push(...F);
+  if(k=='see'){const L=PEOPLE.filter(p=>ddMet(p.id)).map(p=>p.id);if(L.length){const w=pick(L),n=y.s<6?2:1;y.s++;const t=lifeAdd(w,n);o.push({h:`<img class="dd-gp" data-p="${w}" src="${plzImg(w,'st')}" alt="">`,t:t||`${lifeNm(w)} 好感 +${n}`})}}
+  /* 井底的小东西：有没有都会来一样，没见过的先来 */
+  const no=DDWI.map((_,i)=>i).filter(i=>!s.ow[i]),n0=DDWI.length-no.length,nw=no.length&&(big||n0<2||Math.random()<(n0<8?.5:n0<16?.3:n0<24?.2:.12)),i=nw?pick(no):pick(DDWI.map((_,i)=>i).filter(i=>s.ow[i]));s.ow[i]++;
+  o.push({h:ddW(i,64),t:DDWI[i][0],s:DDWI[i][1],nw:nw?1:0,w:1});
+  if(!nw){s.gl++;if(s.gl>=10){s.gl-=10;o.push({...ddProp(ddPropK()),s:'亮晶晶攒满十点换的'})}}
+  if(y.p<3&&Math.random()<(big?.6:k=='any'?.4:.18)){y.p++;o.push(ddProp(ddPropK()))}
+  if(y.t<1&&ddTk()&&Math.random()<(big?.25:.05)){y.t++;o.push(ddTick(1))}
+  if(big||Math.random()<.08)o.push(ddWcn(1));
+  /* 四样凑齐：送一件会动的摆件 */const g=i>>2;if(nw&&!(s.ws&1<<g)&&[0,1,2,3].every(j=>s.ow[g*4+j]>0)){s.ws|=1<<g;ftGive(316+g);o.push({h:ddZi(24+g,84),t:DDF[24+g][0],s:`「${DDWG[g]}」四样凑齐了`,z:1})}
+  return{o,big,say:big?pick(DDBIG):soulDeal('ddw'+k,DDWK.find(q=>q[0]==k)[2])}}
+const ddWait=()=>{const y=ydFix(),n=Date.now();return Math.max(0,y.w-n)};
+function ddDots(){const s=ddS();return`<div class="dd-dots">${Array.from({length:7},(_,i)=>`<i class="${i<s.wd?'on':''}${i==6?' bg':''}"></i>`).join('')}<small>${s.wd==6?'这一次是大的！':`再许 ${7-s.wd} 次来一回大的`}</small></div>`}
+function ddTop(){const s=ddS();return`<div class="dd-tp"><button class="btn" data-g="x">回院子</button><span class="sp"></span><span class="yh-pill">${ddCo(26)}<b>${Math.floor(S.coin)}</b></span><span class="yh-pill">${ddWc(26)}<b>${s.c}</b></span></div>`}
+function ddWell(){ddR=null;ddShow('well',`${ddBg('assets/fun/dd-well.webp','w')}<i class="dd-gw"></i><div class="dd-rise"></div>${ddTop()}<div class="dd-low"></div>`);sxf('ddwell','pour');ddLow()}
+/* 下半截：能许就给四种说法，等着就写还有多久 */
+function ddLow(){const e=ddEl('.dd-low');if(!e||ddR)return;const w=ddWait(),s=ddS(),ok=!w||s.c>0,b=`<button class="btn dd-bb" data-g="dd|bk|w">井底捞到的 ${ddOwn()}/${DDWI.length}</button>`;
+  e.innerHTML=ok?`${ddDots()}<p class="dd-q">${w?`井还要歇 <b class="dd-ck">${ydClk(w)}</b>，用一枚许愿币就不用等`:'对着井口说一句'}</p><div class="dd-wk">${DDWK.map(k=>`<button class="btn" data-g="dd|wish|${k[0]}">${k[1]}</button>`).join('')}</div>${b}`
+    :`${ddDots()}<p class="dd-q">井在歇着，<b class="dd-ck">${ydClk(w)}</b> 以后再来</p>${b}`;clearTimeout(ddT);if(w)ddT=setTimeout(ddTk1,1000)}
+function ddTk1(){if(ddOn!='well'||ddR)return;const w=ddWait(),c=ddEl('.dd-ck');if(!w||!c)return ddLow();c.textContent=ydClk(w);ddT=setTimeout(ddTk1,1000)}
+function ddDo(k){if(ddOn!='well'||ddR||!DDWK.some(q=>q[0]==k))return;const s=ddS(),y=ydFix(),w=ddWait();if(w){if(s.c<1)return ddLow();s.c--}else y.w=Date.now()+YD_WISHT;
+  let r;try{r=ddWish(k)}catch(x){console.error('dd',x);r={o:[ddPay(20)],big:0,say:''}}ddR={...r,n:0};emit('did','well',1);save();ddTopRe();const e=ddEl('.dd-low'),g=ddEl('.dd-gw');if(!e)return;
+  e.innerHTML=`<p class="dd-q say">${r.say}</p>`;const c=document.createElement('i');c.className='dd-drop';ddEl('.dd-rise').innerHTML='';ddEl('.dd-rise').appendChild(c);if(r.big)ddEl('.dd').classList.add('bigw');sxf('ddtoss','coin');
+  setTimeout(()=>{sxf('ddplop','pour');if(g){g.classList.remove('on');g.offsetWidth;g.classList.add('on')}},620);ddT=setTimeout(ddUp,r.big?1700:1250)}
+/* 一样一样浮上来 */
+function ddUp(){if(ddOn!='well'||!ddR)return;const R0=ddR,b=ddEl('.dd-rise');if(!b)return;if(R0.n>=R0.o.length)return ddDone();const i=R0.n++,g=R0.o[i],N=R0.o.length,c=N>6?4:3,rw=Math.ceil(N/c),r=i/c|0,ln=r==rw-1?N-r*c:c,e=document.createElement('span');
+  e.className='dd-it'+(g.nw?' nw':'')+(g.z?' z':'');e.style.cssText=`--x:${((i%c-(ln-1)/2)*(c==4?98:122)).toFixed(0)}px;--y:${r*104}px;--w:${c==4?96:118}px`;e.innerHTML=`<u>${g.h}</u><b>${g.t}</b>${g.nw?'<em>没见过的</em>':''}`;b.appendChild(e);sxf(g.z||g.nw?'ddnew':'ddup'+(1+i%5),'ding');ddT=setTimeout(ddUp,g.z||g.nw?620:R0.big?300:380)}
+function ddDone(){const e=ddEl('.dd-low'),r=ddR;if(!e||!r)return;ddR=null;save();const f=r.o.find(g=>g.w),z=r.o.find(g=>g.z),w=ddWait(),s=ddS();sxf(r.big?'ddbig':'ddget','perfect');
+  e.innerHTML=`<p class="dd-q say">${pick(YD_SAY)}</p><p class="dd-fs"><b>${(z||f).t}</b>${(z||f).s}</p>${ddDots()}<div class="dd-r2">${s.c>0?`<button class="btn go" data-g="dd|again">再许一次（许愿币 ${s.c}）</button>`:''}<button class="btn" data-g="dd|bk|w">井底 ${ddOwn()}/${DDWI.length}</button><button class="btn ${s.c>0?'':'go'}" data-g="x">收好，回去</button></div>${w?`<p class="dd-tip">井歇 ${Math.ceil(w/6e4)} 分钟又能许</p>`:''}`;ddTopRe()}
+function ddTopRe(){const t=ddEl('.dd-tp');if(t)t.outerHTML=ddTop()}
+
+/* ===== 本子：撕历、看店、井底三页 ===== */
+function ddBook(t){if(t)ddBt=t;const s=ddS(),n=s.pg.length;let h='';
+  if(ddBt=='day'){const b=ddCan()?n/DDPN|0:Math.max(0,n-1)/DDPN|0,p0=b*DDPN,cur=ddCan()?n:-1;
+    h=ddRe>=0&&s.pg[ddRe]?`<div class="dd-one">${ddSheet(ddRe,s.pg[ddRe])}<p class="dd-tip">那页夹着 ${s.gt[ddRe]||'一份小礼物'}</p><div class="row"><button class="btn" data-g="dd|re|${ddRe-1}" ${ddRe<1?'disabled':''}>前一页</button><button class="btn go" data-g="dd|re|-1">合上这页</button><button class="btn" data-g="dd|re|${ddRe+1}" ${ddRe>=n-1?'disabled':''}>后一页</button></div></div>`
+      :`<h3>第 ${b+1} 本　${DDBK[b%DDBK.length][0]}</h3><div class="dd-gr">${Array.from({length:DDPN},(_,i)=>{const q=p0+i,z=DDPG[i][0]=='z',g=q<n;return`<button class="${g?'got':q==cur?'cur':''}${z?' lim':''}" ${g?`data-g="dd|re|${q}"`:q==cur?'data-g="dd|day"':'disabled'}>${ddGi(q,z?46:30)}<small>${g?(s.pg[q]/100|0)%100+'/'+s.pg[q]%100:i+1}</small></button>`}).join('')}</div><p class="dd-tip">${cur>=0?'今天这页还没撕':`一共撕了 ${n} 页。撕过的点开能再看`}</p>${cur>=0?'<button class="btn go" data-g="dd|day">去撕今天的</button>':''}`}
+  else if(ddBt=='log'){const L=[...s.lg].reverse();h=`${s.q.length?`<button class="btn go" data-g="dd|log">还有 ${s.q.length} 件没看</button>`:''}${L.length?L.map(q=>{const E=DDEV[q.i],d=new Date(q.t),f=q.f!=null;return`<div class="dd-lr">${q.g=='hub'?ddHim('idle','s'):`<img src="${face(PID[q.g],'happy')}" alt="">`}<div><small>${d.getMonth()+1} 月 ${d.getDate()} 日　${ddClk(q.t)}${f?'　后来':''}</small><b>${E[2]}</b><p>${ddTx(f?E[6][q.f][1]:E[3],q.g)}</p>${q.o!=null?`<p class="dd-me">你写：${E[6][q.o][0]}</p>`:''}</div></div>`}).join(''):'<p class="dd-em">本子还是空的。你出去忙，回来他就有事跟你说。</p>'}`}
+  else h=`<p class="dd-tip">再捞到有过的会变亮晶晶，满十点换一样道具。现在 ${s.gl}/10</p>${DDWG.map((g,i)=>{const c=[0,1,2,3].filter(j=>s.ow[i*4+j]).length;return`<div class="dd-gp1 ${c==4?'all':''}"><h3>${g}<small>${c}/4</small></h3><div>${[0,1,2,3].map(j=>{const q=i*4+j,o=s.ow[q];return`<button ${o?`data-g="dd|wi|${q}"`:'disabled'} class="${o?'':'non'}">${o?ddW(q,54):'<i>?</i>'}<small>${o?DDWI[q][0]:'还在井底'}</small></button>`}).join('')}<span class="${c==4?'':'non'}">${ddZi(24+i,58)}<small>${DDF[24+i][0]}</small></span></div></div>`}).join('')}`;
+  ddShow('bk',`<div class="dd-bk"><div class="dd-tb">${[['day','撕历'],['log','看店本'],['w','井底']].map(([k,t])=>`<button class="${k==ddBt?'on':''}" data-g="dd|bk|${k}">${t}${k=='log'&&s.q.length||k=='day'&&ddCan()?'<i class="yh-dot"></i>':''}</button>`).join('')}</div><div class="dd-bb1 scr">${h}</div><button class="btn dd-cl" data-g="x">合上</button></div>`)}
+
+/* ----- 按钮 ----- */
+{const O=gwDo;gwDo=function(a,v,w,x){
+  if(a=='x'&&ddOn=='well'&&ddR){/* 还在往上浮：先等它浮完 */return}
+  if(a=='x'&&ddOn)return gwShut();/* 礼盒也用 .bx，别让它拦下来 */
+  if(a!='dd')return O(a,v,w,x);
+  if(v=='tear')return ddTear();if(v=='log')return ddLogNext();if(v=='ans')return ddAns(+w);if(v=='wish')return ddDo(w);if(v=='again')return ddWell();
+  if(v=='day')return ddCan()?ddDay():ddBook('day');if(v=='re'){ddRe=+w;sxf('ddpage','up');return ddBook('day')}if(v=='bk'){ddRe=-1;return ddBook(w)}
+  if(v=='wi'){const t=ddEl('.dd-tip');if(t){t.textContent=`${DDWI[+w][0]}：${DDWI[+w][1]}　捞到过 ${ddS().ow[+w]} 次`;const b=ddEl('.dd-bb1');b&&b.scrollTo({top:0,behavior:'smooth'})}}}}
+/* 许愿改成开一整屏；井边的牌子也认许愿币 */
+ACT.ydwell=()=>{if(!gwBusy())ddWell()};
+
+/* ===== 什么时候自己出来 ===== */
+let ddAsk=1,ddQuiet=0,ddNoteT=0,ddSeen=0;/* ddSeen：这次打开以后，看过别的页或小窗没有（有的日子让别的先出来） */
+/* 回来了：算算走开多久 */
+function ddBack(){if(mode!='play')return;const s=ddS(),n=Date.now(),g=s.l?n-s.l:0;s.l=n;if(g<0)return;if(g>=DDGAP){ddAway(g,n);ddAsk=1;ddNoteT=0;save()}}
+document.addEventListener('visibilitychange',()=>{if(mode!='play')return;if(document.hidden){ddS().l=Date.now();save()}else ddBack()});
+setInterval(()=>{if(mode!='play'||document.hidden)return;const s=ddS(),n=Date.now();if(UI&&UI!='pause'||gwBusy()&&!ddOn)ddSeen=1;if(n-s.l>=6e4||n<s.l)ddBack();else s.l=n;
+  if(!ddCan()&&!s.q.length){ddAsk=0;return}
+  if(S.day<2||UI&&UI!='pause'||kmBusy||gwBusy()||gdK||typeof ftP!='undefined'&&ftP||document.querySelector('#gd-lay.on,.sc-pop')){ddQuiet=0;return}
+  /* 正在营业：只在刚进来、刚回来的那一下出来，做着菜时不打断 */if(S.phase=='open'&&!UI&&!ddAsk)return;
+  /* 主线的新章先演完 */if(S.gw&&S.gw.mq&&S.gw.mq.sc)return;
+  /* 今天的还没撕：每日的小事和讲解排在后面 */if(ddCan()&&(ddSeen||ddKey()%1e4!=1229))mqW=gwQt=performance.now()+900;
+  /* 先让她看一眼店里。会自己翻开的只有撕历，看店本是一张字条挂着等她 */if(++ddQuiet<5)return;ddQuiet=0;if(ddCan()&&(ddSeen||ddKey()%1e4!=1229)){ddAsk=0;return ddDay()}ddAsk=0},300);
+
+/* ===== 店里墙上挂着：日历一直在，有事没看时夹一张字条 ===== */
+let ddImg=null;pic('assets/fun/dd-ic.webp',2,i=>{ddImg=i;redraw=true});
+function ddHall(){if(S.day<2)return;const s=ddS(),x=80,y=42,c=ddCan();X.save();
+  if(ddImg){const q=ddImg.width/2;X.drawImage(ddImg,0,0,q,q,x-23,y-25,46,46)}else pan(x-15,y-17,30,34,'#fff6e3',4,2);
+  X.fillStyle='#fffaf0';X.beginPath();X.arc(x,y+4,9.5,0,7);X.fill();txt(new Date().getDate(),x,y+4.5,14,'#a8563e','c');if(c){X.fillStyle='#e5604a';X.beginPath();X.arc(x+17,y-15,4.5,0,7);X.fill()}X.restore();
+  if(S.phase=='open')return;hit(x-26,y-28,52,56,()=>{if(gwBusy())return;SFX.open();ddCan()?ddDay():ddBook('day')});
+  if(s.q.length){if(!ddNoteT)ddNoteT=time+9;const nx=ptView(x+46,30),b=Math.sin(time*2.2)*2.5;if(ddImg){const q=ddImg.width/2;X.save();X.translate(nx,y-14);X.rotate(b*.03);X.drawImage(ddImg,q,0,q,q,-19,-6,38,38);X.restore()}else pan(nx-14,y-12,28,26,'#fff6e3',4,2);X.fillStyle='#e5604a';X.beginPath();X.arc(nx+15,y-8,7.5,0,7);X.fill();txt(s.q.length,nx+15,y-7.5,10.5,'#fff');hit(nx-24,y-24,48,54,()=>{if(gwBusy())return;ddLogNext()},1);if(time<ddNoteT)speech(s.q.length>1?`你不在，我记了 ${s.q.length} 件事`:'你不在的时候，有件事',nx+96,y-8,'#fff1c9')}}
+{const O=petHallDraw;petHallDraw=function(){try{ddHall()}catch(e){if(!ddHall.e){ddHall.e=1;console.error('dd',e)}}O()}}
+
 /* ===== 有人来叫她：每一种能玩的东西，她照平常过日子就会碰到 =====
    妻子不会知道“多了什么新玩法”，所以不出公告、不弹介绍：每天最多一次，熟客或好老公站在店门口，点他，他说两句，跟着走就到了地方。
    碰过的不再来；没理的隔几天换个人、换句话再来，一直到她碰过为止。
@@ -15949,7 +16474,7 @@ const DQ=[
   ['maomao','草原那头有声音','我晒太阳的坡底下就是牧场。它们冲我叫，我又不会喂。你会吧？'],
   ['niuniu','羊咩咩咩咩','爷爷说牧场的羊等着吃饭饭！我可以站旁边看，我不吵。'],
   ['hub','牧场的门没锁','我路过牧场，它们一只只都把头伸出来看我，看完发现不是你，又缩回去了。去一趟？']]},
- {id:'well',did:'well',on:()=>qOpen('yard'),go:dqYard('ydwell'),at:'[data-a=ydwell]',t:'点井口，丢一枚进去，许个愿。',w:[
+ {id:'well',did:'well',on:()=>qOpen('yard'),go:dqYard('ydwell'),at:'[data-a=ydwell]',t:'点井口，挑一句话说给它听。',w:[
   ['huahua','井里有月亮','我听见你家后院的井咕咚了一声。书里写过，井会咕咚，就是在问你有没有愿望。'],
   ['xiaotang','捡到一枚硬币','地上捡的，问了一圈没人认。我想来想去，丢进你家那口井最合适，你来许愿。'],
   ['hub','口袋里剩一枚','裤兜里翻出个硬币，花又花不出去。后院那口井，你去许一个？别告诉我许的什么。']]},
@@ -16141,7 +16666,7 @@ const DQ=[
   ['hub','手伸出来我看看','我就知道，又起了个泡。厨具那边有台机器，切菜揉面它来，你站旁边指挥。']]}
 ];
 /* 不用专门来叫的（开店天天在做，或者自己会找上门）：meetcheck 照着这里放行 */
-const DQNO='serve menu stove matego take cdball cdstar cdup water stock market table gear decor cloth bed bond wed photo badge shopup runway annual bar booth fish kite park race stage serve kitchen wedding wdprep guest';
+const DQNO='serve menu stove matego take cdball cdstar cdup water stock market table gear decor cloth bed bond wed photo badge shopup runway annual bar booth fish kite park race stage serve kitchen wedding wdprep guest daytear visits';
 
 /* ----- 存档 ----- */
 let dqGood=null;const dqO=v=>{const o={};if(v&&typeof v=='object'&&!Array.isArray(v))for(const k in v)if(DQI[k]&&Number.isFinite(+v[k]))o[k]=Math.max(0,Math.floor(+v[k]));return o},DQI={};DQ.forEach(q=>DQI[q.id]=q);
