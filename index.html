@@ -1420,7 +1420,7 @@ button.plz-p:before{content:"";position:absolute;left:calc(-38px*var(--k));botto
 #gwov{display:none;z-index:420;transform-origin:0 0}#gwov.on{display:block;position:absolute;left:0;top:0;pointer-events:auto}#gwov .dim{position:absolute;inset:0}#gwov.nw .pop{animation:kami-pop .22s cubic-bezier(.3,1.4,.5,1)}
 .pop.gw-pop{width:min(408px,calc(100% - 24px));box-sizing:border-box;padding:16px 14px;gap:9px;max-height:calc(100% - var(--t,0px) - var(--b,0px) - 40px);overflow-y:auto}.gw-pop>*{flex:none}.gw-pop p{font-size:16.5px;line-height:1.45;margin:0}.gw-pop .lbl{font-size:14px;margin:0}.gw-pop>.btn,.gw-pop .row>.btn{min-height:50px;font-size:18px}.gw-pop .row{display:flex;gap:9px;flex-wrap:nowrap}.gw-pop .row>.btn{flex:1}
 .gw-ic{display:inline-block;background:url(assets/fun/gwit.webp) 0 0/400% 200% no-repeat;flex:none}.gw-pop>.gw-ic{align-self:center}
-.gw-pc{display:inline-block;position:relative}.gw-pc .fnp{display:block;width:100%;height:100%}
+.gw-pc{display:inline-block;position:relative}.gw-pc .fnp,.gw-pc .fnz{display:block;width:100%;height:100%}
 .gw-big{display:flex;align-items:center;justify-content:center;height:184px;background:#fffdf5;border:2.4px solid #d3b88e;border-radius:18px}
 .gw-ph{position:relative;height:236px;border:5px solid #fffdf5;outline:2.4px solid #7a5240;border-radius:6px;background:#f3d9a8 50% 60%/cover;overflow:hidden;margin:3px}.gw-at{position:absolute}.gw-at.gw-dc{width:104px;height:104px}.gw-at .idp{display:block;width:100%;height:100%}.gw-ph .mc{position:absolute;bottom:-6px;height:158px}.gw-ph .gw-him{left:27%}.gw-ph .gw-her{right:25%}
 .gw-hd{display:flex;align-items:center;gap:10px;text-align:left}.gw-hd img{width:66px;height:88px;object-fit:contain;flex:none}.gw-hd h2{margin:0}
@@ -1675,6 +1675,14 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .nb-lp>.row{display:flex;gap:9px;width:100%;flex:none}.nb-lp>.row .btn{flex:1;min-height:50px}
 @media(prefers-reduced-motion:reduce){.ng-c,.ng-st i.on,.ng-in span,.ng-s.p{animation:none!important}}
 #gwov .pop.gw-pop.bx.ng-p{max-width:none}
+/* 有人来叫她 */
+.pop.dq{padding:18px 16px 16px}
+.dq-t{display:flex;align-items:flex-end;gap:10px;text-align:left}
+.dq-p{flex:0 0 112px;height:150px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+.dq-p>*{max-width:112px!important;max-height:150px!important;width:auto;height:150px;object-fit:contain;object-position:bottom;position:static!important}
+.dq-b{flex:1;min-width:0;background:#fffaf0;border:2.4px solid #7a5240;border-radius:18px;padding:12px 14px;margin-bottom:18px}
+.dq-b b{display:block;color:#a8764a;font-size:15px;margin-bottom:4px}
+.dq-b p{margin:0;font-size:17px;line-height:1.55;color:#6b4a3a}
 /* ===== 竖屏总排版：--t 顶上摄像头要让开的高度，--b 底下横条，--l/--r 左右边，--H 画面高 ===== */
 .sheet{top:calc(var(--t) + 2px);bottom:calc(var(--b) + 2px);left:8px;right:8px}
 .sheet>header{flex-wrap:wrap;gap:7px 6px;padding:8px 10px}.sheet>header .hdt{display:flex;gap:6px;order:5;width:100%}.sheet>header .hdt .tab{flex:1;padding:5px 2px;min-height:44px}
@@ -1731,7 +1739,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-27 16:57';
+<script>const BUILD='12-27 18:15';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -2509,7 +2517,7 @@ function flSwap(){const n=Number.isFinite(S.fl)?Math.floor(S.fl):0;if(n>0){const
 
 /* ===== 存档 ===== */
 const KEY='tangdachu-v1',$=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
-const fresh=()=>({fate:null,nb:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
+const fresh=()=>({fate:null,dq:null,nb:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
   stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],job:null,fest:null,sec:null,sea:null,vip:null,mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1,mach:{},moff:{},help:{},hduty:[],mk:{},easy:1,calm:1,chef:1,gifts:0,fl:0,yd:null,rm:null,story:null,street:null,life:null,dress:null,inn:null});
 let S=fresh(),hasSave=false;
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;if(j.fl==null)S.calm=1;/* 12-24 起悠闲模式默认开，旧存档也开一次 */if(!j.mk){S.mk={};for(const i in S.made)S.mk[i]={n:S.made[i],q:.82}}for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(j.fl==null)for(const i in S.staff){if(S.staff[i]&&!S.duty.includes(i)&&S.duty.length<Math.min(4,S.size+1))S.duty.push(i)}if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
@@ -3024,7 +3032,7 @@ const scr=(x,y)=>({x:HTF.x+x*HTF.k,y:HTF.y+y*HTF.k});
 const roomW=()=>Math.max(HW(),HZ.rect?HZ.rect.w/HZ.rect.h*190:0);
 function hallCam(dt){const r=HZ.rect={x:0,y:LY.hall,w:SQ==2?KL-10:W,h:LY.hh},k=r.h/190,half=r.w/k/2,w=Math.max(HW(),half*2),lo=Math.min(half,w/2),hi=Math.max(w-half,w/2);
   /* 没人拖时慢慢左右看；她拖过以后停 6 秒 */
-  if(time-(HZ.tch??-9)>6){/* 有人碰面聊天时，镜头转过去看 */let n=0,sx=0;for(const c of cust)if(c.talk){n++;sx+=c.x}const t=n?sx/n-16:w/2+Math.sin(time*.25)*Math.max(0,w/2-half),v=(n?170:60)*dt;HZ.cam+=clamp(t-HZ.cam,-v,v)}HZ.cam=clamp(HZ.cam,lo,hi);HTF.k=k;HTF.x=r.x+r.w/2-HZ.cam*k;HTF.y=r.y}
+  if(time-(HZ.tch??-9)>6){/* 有人碰面聊天时，镜头转过去看 */let n=0,sx=0;for(const c of cust)if(c.talk){n++;sx+=c.x}const t=n?sx/n-16:/* 有人在门口等她：镜头停在他那边 */dqCam()??w/2+Math.sin(time*.25)*Math.max(0,w/2-half),v=(n?170:60)*dt;HZ.cam+=clamp(t-HZ.cam,-v,v)}HZ.cam=clamp(HZ.cam,lo,hi);HTF.k=k;HTF.x=r.x+r.w/2-HZ.cam*k;HTF.y=r.y}
 /* 各装潢窗玻璃的位置（占房间宽高的比例），按时间染上正午、下午、黄昏、夜色 */
 const GLASS=[[],[['r',.33,.14,.107,.32]],[['r',.314,.14,.061,.33],['r',.711,.14,.066,.33]],[['c',.601,.445,.06]],[['h',.61,.375,.056,.26]],[['c',.587,.395,.066]],[['c',.306,.397,.044],['c',.534,.397,.044],['c',.77,.397,.044]],[['r',.458,.1,.166,.43],['r',.366,.1,.058,.43],['r',.658,.1,.058,.43]],[['r',.018,.27,.03,.38],['r',.062,.27,.03,.38]],[['r',.432,.1,.153,.55],['r',.213,.17,.077,.46],['r',.735,.17,.077,.46]]];
 const SKYT=[[0,[255,255,255]],[.18,[255,255,255]],[.42,[255,236,190]],[.6,[255,196,130]],[.74,[246,128,92]],[.86,[112,104,160]],[1,[72,82,138]]];
@@ -4521,7 +4529,7 @@ const ngMwin=(L,p)=>p.length==L.n*L.n&&p[p.length-1]==L.at[L.at.length-1];
 
 /* ---------- 麦婆婆：看火烤面包 ----------
    格子数、要烤几个、几种面包、多快、柴火掉多快、要不要翻面、最多能糊几个、多少秒 */
-const NGB=[[3,5,1,.75,0,0,3,60],[4,7,2,.8,0,0,3,60],[4,8,2,.88,.6,0,3,62],[4,9,3,.92,.7,0,3,70],[5,11,3,.95,.8,0,3,72],[4,8,2,.9,.6,1,3,70],[5,10,3,.95,.7,1,3,70],[5,12,3,1.02,.8,1,3,72],[6,14,3,1.05,.8,0,3,72],[6,14,4,1.05,.9,1,3,75],[6,15,4,1.1,.9,1,3,78],[6,16,4,1.16,1,1,3,78],[6,17,4,1.2,1,1,3,82],[6,18,4,1.25,1.1,1,3,85],[6,20,4,1.3,1.1,1,3,90]];
+const NGB=[[3,5,1,1,0,0,3,60],[4,7,2,.95,0,0,3,60],[4,8,2,.95,.6,0,3,62],[4,9,3,.92,.7,0,3,70],[5,11,3,.95,.8,0,3,72],[4,8,2,.9,.6,1,3,70],[5,10,3,.95,.7,1,3,70],[5,12,3,1.02,.8,1,3,72],[6,14,3,1.05,.8,0,3,72],[6,14,4,1.05,.9,1,3,75],[6,15,4,1.1,.9,1,3,78],[6,16,4,1.16,1,1,3,78],[6,17,4,1.2,1,1,3,82],[6,18,4,1.25,1.1,1,3,85],[6,20,4,1.3,1.1,1,3,90]];
 const NGBT=[/* 几秒到金黄；金黄能撑几秒 */[9,5],[12,5],[6.5,3.6],[8,4]];
 function ngBread(l,s=0){const[sl,n,k,v,f,fl,b,t]=NGB[ngL(l,s)],r=ngR(2,l,s),q=[];let last=-1;for(let i=0;i<n+b;i++){let c=ngI(r,k);if(c==last&&r()<.5)c=(c+1)%k;q.push(last=c)}return{sl,n,k,v,f,fl,b,t,q}}
 /* 一只面包：u 0~1 生到金黄，1~2 金黄到糊。fire 0~1 */
@@ -10807,7 +10815,7 @@ function npMake(){const n=npS();if(!npOn()||n.d==S.day)return;const A=[],Y=S.day
   /* 闲话补齐四条 */
   let L=NPF.map((_,i)=>i).filter(i=>!n.u.includes(i)&&(!NPF[i][3]||qOpen(NPF[i][3])));if(L.length<4){n.u=[];L=NPF.map((_,i)=>i).filter(i=>!NPF[i][3]||qOpen(NPF[i][3]))}A.sort((x,y)=>y.p-x.p);const N=A.slice(0,4);while(N.length<4&&L.length){const f=L.filter(i=>!N.some(x=>x.k==NPF[i][0])),i=pick(f.length?f:L);L.splice(L.indexOf(i),1);n.u.push(i);N.push({k:NPF[i][0],t:NPF[i][1],b:NPF[i][2]})}
   {const U=new Set();for(const x of N){if(U.has(x.k)&&x.k==8)x.k=[1,7,13].find(k=>!U.has(k)&&!N.some(q=>q.k==k))??x.k;U.add(x.k)}}n.it=N.map(({k,t,b})=>({k,t,b}));n.w=S.ev||'sun';
-  const G=Object.keys(NPGO).filter(k=>qOpen(k)&&(k!='bar'));n.go=mkBig()&&G.includes('market')?'market':G.length?G[(S.day*7+(S.day/G.length|0)+1)%G.length]:'';
+  let G=Object.keys(NPGO).filter(k=>qOpen(k)&&(k!='bar'));/* 先指没去过的地方（meet.js） */try{const U=G.filter(k=>dqU(k));if(U.length)G=U}catch(e){}n.go=mkBig()&&G.includes('market')?'market':G.length?G[(S.day*7+(S.day/G.length|0)+1)%G.length]:'';
   n.q=npAsk();n.d=S.day;n.rd=0;n.c={};save()}
 /* 猜一猜：今天打烊时揭晓 */
 function npAsk(){const h=S.hist[S.hist.length-1],T=['n','t','i'],k=T[S.day%3];
@@ -13217,6 +13225,8 @@ const gwCandH=()=>{const L=PEOPLE.filter(p=>p.sea==null&&gwN(S.guests[p.id]&&S.g
 
 /* ----- 小窗：盖在最上面，自己管自己的按钮 ----- */
 let gwEl=null,gwQ=[],gwQt=0,gwCur='';
+/* 弹窗开着时屏幕高矮变了（地址栏出来、收起）：跟着后面的页一起缩放，不然下面的按钮会被切掉 */
+for(const d of[80,450])addEventListener('resize',()=>setTimeout(()=>{if(gwEl&&gwEl.classList.contains('on')&&gwEl.style.cssText!=ui.style.cssText)gwEl.style.cssText=ui.style.cssText},d));
 function gwOv(h,cls=''){gwCur=h;if(!gwEl){gwEl=document.createElement('div');gwEl.id='gwov';$('#box').appendChild(gwEl);gwEl.addEventListener('pointerdown',e=>{e.stopPropagation();audio()});
     gwEl.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const now=performance.now();if(now-gwOv.t<260)return;gwOv.t=now;SFX.tap();const[a,...v]=b.dataset.g.split('|');gwDo(a,...v)})}
   const o=gwEl.querySelector('.scr'),y=o?o.scrollTop:0,had=gwEl.classList.contains('on');gwEl.style.cssText=ui.style.cssText;gwEl.className='on '+(had?'':'nw');gwEl.innerHTML=`<div class="dim" data-g="x"></div><div class="pop gw-pop ${cls}">${h}</div>`;const n=gwEl.querySelector('.scr');if(n&&had)n.scrollTop=y}
@@ -15277,7 +15287,7 @@ function nbItems(C,t){nbIh=[];if(C.e>.35)return;for(const p of nbSpots()){if(p.n
 {const O=plTapItem;plTapItem=function(i){if(i.k[0]=='n'&&i.k[1]=='k')return plRz(i.d)>=1&&nbTalk(+i.k.slice(2));return O(i)}}
 {const O=plTap;plTap=function(p,h0){if(plCam().e<=.35){let b=null,bd=1e9;for(const h of nbIh){const d=Math.hypot(p.x-h.x,p.y-h.y);if(d<h.r&&d<bd){bd=d;b=h}}if(b){spentT=performance.now()-200;return nbPick(b)}}O(p,h0)}}
 {const O=stStart;stStart=function(){nbSee={};nbGr=null;O()}}
-function nbPick(h){const{T,j,g}=h.p;if(T.q.f>>j&1||T.q.n>=g.n)return;T.q.f|=1<<j;T.q.n++;nbGot={x:h.x,y:h.y,i:g.i,t:performance.now()/1000};sxf('nbpick','good');buzz&&buzz(8);save();const n=T.q.n,b=NB[T.i];stToast(n>=g.n?`${NBT[g.i]}齐了，去还给${b.n}吧`:`捡到${NBT[g.i]}　${n}/${g.n}`,n>=g.n?3400:1800);if(n>=g.n)setTimeout(()=>SFX.good(),260)}
+function nbPick(h){const{T,j,g}=h.p;if(T.q.f>>j&1||T.q.n>=g.n)return;T.q.f|=1<<j;T.q.n++;nbGot={x:h.x,y:h.y,i:g.i,t:performance.now()/1000};sxf('nbpick','good');buzz&&buzz(8);save();const n=T.q.n,b=NB[T.i];stToast(n>=g.n?`${NBT[g.i]}齐了，拿去给${b.n}吧`:`捡到${NBT[g.i]}　${n}/${g.n}`,n>=g.n?3400:1800);if(n>=g.n)setTimeout(()=>SFX.good(),260)}
 
 /* ----- 做事计数 ----- */
 on('did',(k,n)=>{if(!S.nb)return;let up=0;NB.forEach((b,i)=>{if(!nbLand(b))return;const T=nbTask(i);if(!T||!T.q.o||T.g.k!='do'||T.g.e!=k||T.q.n>=T.g.n)return;T.q.n=Math.min(T.g.n,T.q.n+(n>0?n|0:1));up=1;if(T.q.n>=T.g.n)nbTell(b)});if(up)save()});
@@ -15379,8 +15389,8 @@ const NGN=['拼齿轮','送信小路','看火烤面包','小心挖','转镜子',
 const NGH=[
  [['把下面的齿轮拖到木钉上。挨着的齿轮会咬住，一个带一个转起来'],['旁边两个齿轮转的方向是反的。箭头指哪边，那只齿轮就要往哪边转'],['大齿轮占的地方大，上下左右都不能挨着东西，只跟斜对角的小齿轮咬。生锈的钉子不能用']],
  [['从邮筒出发，手指按住往前拖，画出一条路'],['每一格都要走到，一格也不能漏，也不能走第二遍'],['门牌要按 1、2、3 的顺序到，最后一家也是最后一格。树篱过不去。走错了，点一下走过的格子就退回去']],
- [['点一下空的格子，把下一只面团放进去'],['烤到金黄、冒星星的时候点一下，端出来。早了没熟，晚了就糊'],['火小了烤得慢，点右下角的柴火添一把。有箭头的时候点一下，给面包翻个面']],
- [['点一格挖一铲。挖开的空地上写着数字：它周围八格里，有几格埋着东西'],['上面画着这回埋了哪几样、多大。用数字猜它们躺在哪儿'],['大铁锹一次挖四格，可是会碰坏宝贝。全找到以后，用手指把土刷掉']],
+ [['点一下空的格子，把下一只面团放进去'],['烤到金黄、冒星星的时候点一下，端出来。早了没熟，晚了就糊'],['再往后，火会变小，点右下角的柴火添一把；面包上冒箭头，就点一下翻个面']],
+ [['点一格挖一铲。挖开的空地上写着数字：它周围八格里，有几格埋着东西'],['上面画着这回埋了哪几样、多大。用数字猜它们躺在哪儿'],['全找到以后，用手指把土刷掉。第 4 关起有大铁锹，一次挖四格，可是会碰坏宝贝']],
  [['灯塔的光一直往前走，碰到镜子就拐弯。点一下镜子，它就转个方向'],['浅色的是半透镜，光会分成两道，一道拐弯，一道接着走'],['有同样颜色圆点的两面镜子连着，转一面，另一面也跟着转。礁石会挡住光，让每条船都亮起来']],
  [['点一根树枝，最外面的小鸟就准备飞，再点一根树枝，它就飞过去'],['只能落在一样的小鸟旁边，或者空的树枝上。一根最多站四只'],['同一种凑齐四只就一起飞回家。飞错了可以退，退几步都行']],
  [['手指按住，气球往上飞；松开，慢慢往下落'],['捡星星，躲开乌云、乌鸦和风筝。碰三下就得降落'],['会吹气的云能把气球推开。捡到火罐，补一颗心']],
@@ -15407,10 +15417,13 @@ const ngRR=(x,a,b,w,h,r,f,s,l=2)=>{x.beginPath();x.roundRect(a,b,w,h,r);if(f){x.
 let NGFT='sans-serif',ngP=null,ngRaf=0;
 /* 开一局：g 第几位，l 第几关（15 = 随便来一局），o：{st 从剧情里来} */
 function ngStart(g,l,o={}){const free=l>=NGLV,s=free?(o.seed||S.day*100+(ngG(g).w%97)+1):0,L=NGEN[g](free?NGLV:l,s);if(!L)return qNote('这一关还没摆好，换一关吧');
-  NGFT=getComputedStyle(document.body).fontFamily;cancelAnimationFrame(ngRaf);const Q=ngP={g,l,s,L,o,t:0,hp:0,hints:0,end:0,fx:[],say:'',st:0,c:null};nbQ=null;nbGr=null;ngPaint(Q);NGG1[g].init(Q);ngSay(Q,0);ngLoop(Q);
+  NGFT=getComputedStyle(document.body).fontFamily;cancelAnimationFrame(ngRaf);const Q=ngP={g,l,s,L,o,t:0,hp:0,hints:0,end:0,fx:[],say:'',st:0,c:null};nbQ=null;nbGr=null;ngPaint(Q);NGG1[g].init(Q);ngSay(Q,0,Q.s0);ngLoop(Q);
   if(!(nbS().gh>>g&1))ngHow(1);return Q}
 const NGA1=['ding','xin','mai','gong','deng','shu','fei','mian'];
-function ngPaint(Q){const b=NB[Q.g],hh=HH-TP-BP,bh=hh-54-124,k=Math.min((W-12)/440,bh/660);Q.k=k;const c5=ngDone(Q.g)>0||Q.l>0;
+const ngK=()=>Math.min((W-12)/440,(HH-TP-BP-54-124)/660);
+/* 玩到一半屏幕高矮变了（地址栏出来、收起）：只改盘子大小，局面不动 */
+function ngFit(Q){const k=ngK();if(Math.abs(k-Q.k)<.002)return;Q.k=k;const e=document.querySelector('#gwov .ng-b'),a=document.querySelector('#gwov .ng');if(e){e.style.width=440*k+'px';e.style.height=660*k+'px'}if(a)a.style.padding=`${TP}px 0 ${BP}px`}
+function ngPaint(Q){const b=NB[Q.g],k=ngK();Q.k=k;const c5=ngDone(Q.g)>0||Q.l>0;
   gwOv(`<div class="ng" style="--c:${b.col};padding:${TP}px 0 ${BP}px"><header><button class="btn" data-g="ng|out">回去</button><b>${NGN[Q.g]}<small>${Q.l<NGLV?`第 ${Q.l+1} 关`:'随便来一局'}</small></b><button class="btn" data-g="ng|how">怎么玩</button></header>
   <div class="ng-b" style="width:${440*k}px;height:${660*k}px;background-image:url(assets/fun/nb-b-${b.id}.webp)"><canvas></canvas></div>
   <footer><i class="ng-f">${nbArt(b,0)}</i><p class="ng-s"></p><div><button class="btn" data-g="ng|hint">帮我一把</button><button class="btn" data-g="ng|again">重来</button></div></footer><div class="ng-ov"></div></div>`,'bx ng-p');
@@ -15420,18 +15433,18 @@ function ngPaint(Q){const b=NB[Q.g],hh=HH-TP-BP,bh=hh-54-124,k=Math.min((W-12)/4
   c.addEventListener('pointermove',e=>{if(e.pointerId!=id||ngP!=Q)return;const G=NGG1[Q.g];if(!Q.end&&G.mv)G.mv(Q,P(e))});
   const U=e=>{if(e.pointerId!=id)return;id=null;if(ngP!=Q)return;const G=NGG1[Q.g];if(G.up)G.up(Q,e.type=='pointercancel'?null:P(e))};c.addEventListener('pointerup',U);c.addEventListener('pointercancel',U);c.addEventListener('lostpointercapture',U)}
 function ngSay(Q,k,s){const e=document.querySelector('#gwov .ng-s');Q.say=s||pick(NGS1[Q.g][k]);if(e){e.textContent=Q.say;e.classList.remove('p');e.offsetWidth;e.classList.add('p')}const f=document.querySelector('#gwov .ng-f .nb-p');if(f){const p=k==2?2:k==3?3:k==1?1:0;f.style.backgroundPosition=`${p%2*100}% ${(p>>1)*100}%`}}
-function ngLoop(Q){let last=0;const run=t=>{if(ngP!=Q)return;if(!Q.c.isConnected){ngP=null;return}ngRaf=requestAnimationFrame(run);const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(document.hidden)return;ngTick(Q,dt)};ngRaf=requestAnimationFrame(run)}
+function ngLoop(Q){let last=0;const run=t=>{if(ngP!=Q)return;if(!Q.c.isConnected){ngPay(Q);ngP=null;return}ngRaf=requestAnimationFrame(run);const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(document.hidden)return;ngFit(Q);ngTick(Q,dt)};ngRaf=requestAnimationFrame(run)}
 /* 图到齐了再开始；等太久或者没网就先用圆点 */
 const NGND=[['ding'],['xin'],['mai'],['gong'],['deng'],['shu'],['fei'],['mian','mian2']];
 function ngTick(Q,dt){const G=NGG1[Q.g],x=Q.x;if(!Q.rd){Q.wtt=(Q.wtt||0)+dt;const A=NGND[Q.g].map(n=>ngPic(n));if(Q.g==6)A.push(ngPic('fei','b'));if(A.every(Boolean)||A.some(a=>a===null&&Q.wtt>.6)||Q.wtt>5||typeof NGT0!='undefined')Q.rd=1;else{x.clearRect(0,0,440,660);if(Q.wtt>.25){ngRR(x,130,300,180,52,20,'#fff6e3','#7a5240',2.4);ngTx(x,'正在摆好'+'…'.repeat(1+Q.wtt*2%2|0),220,327,19)}return}}Q.t+=dt;if(!Q.how&&!Q.stop)G.step&&G.step(Q,dt);x.clearRect(0,0,440,660);try{G.draw(x,Q)}catch(e){if(!Q.er){Q.er=1;console.error('ng',e)}}
   for(const p of Q.fx){p.t+=dt;const u=p.t/p.l;if(u<0||u>=1)continue;x.save();x.globalAlpha=1-u*u;if(p.s){ngTx(x,p.s,p.x,p.y-u*34,p.z||22,p.c||'#a8541e')}else{x.translate(p.x+p.vx*p.t,p.y+p.vy*p.t+120*p.t*p.t);x.rotate(p.t*5);x.fillStyle=p.c;x.strokeStyle='#7a5240';x.lineWidth=1.2;x.beginPath();for(let j=0;j<10;j++){const r=j%2?3.4:8;x.lineTo(Math.cos(j*Math.PI/5)*r,Math.sin(j*Math.PI/5)*r)}x.closePath();x.fill();x.stroke()}x.restore()}Q.fx=Q.fx.filter(p=>p.t<p.l);
   if(Q.end>0){Q.end-=dt;if(Q.end<=0){Q.end=-1;Q.won?ngWin(Q):ngLose(Q)}}}
 const ngPop=(Q,x,y,s,c)=>Q.fx.push({x,y,s,c,t:0,l:1.1,z:21}),ngStar=(Q,x,y,n=8)=>{for(let i=0;i<n;i++){const a=i/n*6.3;Q.fx.push({x,y,vx:Math.cos(a)*90,vy:Math.sin(a)*90-60,c:['#f7cf62','#fff3c4','#f0a58f'][i%3],t:0,l:.8+Math.random()*.3})}};
-function ngFinish(Q,won,star,wait=1.1){if(Q.end)return;Q.end=wait;Q.won=won;Q.star=clamp(star,1,3);Q.drag=null;sxf(won?'ngwin':'nglose',won?'perfect':'bad');ngSay(Q,won?2:3)}
+function ngFinish(Q,won,star,wait=1.1){if(Q.end)return;Q.end=wait;Q.won=won;Q.star=clamp(star,1,3);Q.drag=null;sxf(won?'ngwin':'nglose',won?'perfect':'bad');ngSay(Q,won?2:3,won?'':Q.s3)}
 /* 帮过几回忙，最多还能拿几颗星 */
 const ngHs=Q=>Q.hints<1?3:Q.hints<2?2:1;
 /* ----- 赢了：先记账 ----- */
-function ngWin(Q){const{g,l,star}=Q,b=NB[g],t=nbS(),r=ngG(g),free=l>=NGLV,first=!free&&!r.s[l],best=!free&&star>r.s[l],W={coin:0,st:0,G:[],P:[]};r.w=Math.min(99999,r.w+1);r.f=0;if(!free)r.s[l]=Math.max(r.s[l],star);
+function ngWin(Q){if(Q.paid)return;Q.paid=1;const{g,l,star}=Q,b=NB[g],t=nbS(),r=ngG(g),free=l>=NGLV,first=!free&&!r.s[l],best=!free&&star>r.s[l],W={coin:0,st:0,G:[],P:[]};r.w=Math.min(99999,r.w+1);r.f=0;if(!free)r.s[l]=Math.max(r.s[l],star);
   if(first){W.coin=flCoin(1);W.st=1;if(l%5==4)W.P.push(gwProp(gwRot(g+l)))}else if(free&&r.d!=S.day){r.d=S.day;W.coin=flCoin(1)}
   if(Q.o.dg&&t.dg!=S.day){t.dg=S.day;W.st+=1;W.P.push(gwProp(gwRot(S.day+g)))}
   if(W.st)W.G=nbStamp(W.st);if(!r.t&&ngDone(g)>=NGLV){r.t=1;ftGive(265+g);W.G.push(265+g);W.tr=1}if(!t.gt&&NB.every((_,i)=>ngG(i).t)){t.gt=1;ftGive(273);W.G.push(273)}
@@ -15471,7 +15484,7 @@ const NGG1=[
   if(dg){x.save();x.shadowColor='#5a3a2a55';x.shadowBlur=8;x.shadowOffsetY=6;this.gear(x,dg.p[0],dg.p[1]-34,z,dg.t==2,Q.a*.3,dg.t==2?S2:S1,1);x.restore()}},
  hint(Q){const L=Q.L;for(const c in L.sol){if(Q.B[c]==L.sol[c])continue;const T=L.sol[c];/* 挡着的先收回来 */for(const k of Object.keys(Q.B).map(Number))if(!Q.lock.has(k)&&L.sol[k]!=Q.B[k])delete Q.B[k];if(!ngGfit(L,Q.B,+c,T))continue;Q.B[c]=T;Q.lock.add(+c);if(T==1)L.sm--;else L.bg--;const[u,v]=this.xy(Q,+c);ngStar(Q,u,v,6);sxf('nggear','ding');this.run(Q,1);return 1}return 0},
  how(x,i,t){const S1=['#e9c06a','#f3d48b','#fbf1da'],S2=['#dba05f','#e9bb80','#fbf1da'],G=['#a9c77f','#c9dda3','#fbf1da'],z=52;if(i==0){const u=(t%2.6)/2.6,d=Math.min(1,u*1.8),on=d>=1;this.gear(x,60,60,z,0,on?t*2:0,S1,1);this.gear(x,112+(1-d)*50,60+(1-d)*44,z,0,on?-t*2+Math.PI/10:.3,S1,1);if(on)this.gear(x,164,60,z,0,t*2,G);else this.gear(x,164,60,z,0,0,['#b9c3b4','#d3dacb','#fbf1da']);ngFin(x,112+(1-d)*50,74+(1-d)*44,!on)}
-  if(i==1){[0,1,2].forEach(k=>{this.gear(x,68+k*z,72,z,0,(k%2?-1:1)*t*2+(k%2?Math.PI/10:0),k%2?S1:G,1);x.save();x.translate(68+k*z,72);x.scale(k%2?-1:1,1);x.strokeStyle='#8a5a3c';x.lineWidth=3.5;x.beginPath();x.arc(0,0,37,-2.3,-.8);x.stroke();x.fillStyle='#8a5a3c';x.beginPath();x.moveTo(33,-20);x.lineTo(19,-24);x.lineTo(30,-34);x.fill();x.restore()})}
+  if(i==1){[0,1,2].forEach(k=>{this.gear(x,68+k*z,72,z,0,(k%2?-1:1)*t*2+(k%2?Math.PI/10:0),k%2?S1:G,1);x.save();x.translate(68+k*z,72);x.scale(k%2?-1:1,1);x.strokeStyle='#8a5a3c';x.lineWidth=3.5;x.beginPath();x.arc(0,0,38,-2.05,-1.2);x.stroke();x.fillStyle='#8a5a3c';x.beginPath();x.moveTo(24,-30);x.lineTo(9,-28);x.lineTo(15,-42);x.fill();x.restore()})}
   if(i==2){const f=Math.PI/4;this.gear(x,82,84,44,1,t*.9,S2,1);this.gear(x,126,40,44,0,-t*.9*1.8+.14,S1,1);ngDraw(x,'ding',5,3,186,72,46);x.strokeStyle='#d9503a';x.lineWidth=4;x.beginPath();x.moveTo(170,56);x.lineTo(202,88);x.moveTo(202,56);x.lineTo(170,88);x.stroke()}}},
 /* ---------- 1 送信小路 ---------- */
 {init(Q){const n=Q.L.n;Q.z=Math.min(70,376/n);Q.ox=220-(n-1)*Q.z/2;Q.oy=338-(n-1)*Q.z/2;Q.p=[Q.L.at[0]];Q.vis=[...Q.p];Q.w=0},
@@ -15495,9 +15508,9 @@ const NGG1=[
 {init(Q){const L=Q.L,s=L.sl;Q.sl=Array(s).fill(null);Q.q=L.q.slice();Q.fire=L.f?.8:1;Q.good=Q.bad=Q.pf=0;Q.tm=L.t;Q.wt=0;const row=s<5?[Math.ceil(s/2),s>>1]:[3,s-3];Q.pos=[];[0,1].forEach(r=>{const n=s==3?(r?1:2):row[r];for(let i=0;i<n;i++)Q.pos.push([220+(i-(n-1)/2)*(n>2?118:142),r?394:246])});Q.hot=L.f?Q.pos.length-1:-1;const k=ngG(Q.g).f;Q.ez=Q.l<NGLV&&k>1?.8:1},
  step(Q,dt){if(Q.end||!Q.st)return;const L=Q.L;Q.tm-=dt;Q.wt=Math.max(0,Q.wt-dt);if(L.f&&!Q.wt){const o=Q.fire;Q.fire=Math.max(0,Q.fire-dt*.052*L.f);if(o>.25&&Q.fire<=.25){ngSay(Q,3,'火小了，添把柴！');sxf('ngfire','tap')}}
   Q.sl.forEach((o,i)=>{if(!o)return;const w=ngBsee(o);if(o.fa>0)o.fa=Math.max(0,o.fa-dt*3);if(Q.wt&&o.u>=1.05&&o.u<1.95)return;ngBstep(L,o,dt*Q.ez*(Q.wt?1.15:1),Q.fire,i==Q.hot);const n=ngBsee(o);if(n!=w){if(n==2)sxf('ngdone','ding',.8);if(n==3){sxf('ngburn','bad');ngPop(Q,...Q.pos[i],'糊了','#6b4a3a')}}});
-  if(Q.good>=L.n)return ngFinish(Q,1,Math.min(ngHs(Q),Q.bad<1&&Q.pf>=L.n*.5?3:Q.bad<2?2:1),1.2);if(Q.bad>L.b){Q.why='糊得有点多';return ngFinish(Q,0,1,.9)}if(Q.tm<=0){Q.why='天黑了，没烤完';return ngFinish(Q,0,1,.6)}},
+  if(Q.good>=L.n)return ngFinish(Q,1,Math.min(ngHs(Q),Q.bad<1&&Q.pf>=L.n*.5?3:Q.bad<2?2:1),1.2);if(Q.bad>L.b){Q.why='糊得有点多';return ngFinish(Q,0,1,.9)}if(Q.tm<=0){Q.why='天黑了，没烤完';Q.s3=Q.bad?'':'一个没糊，就是手慢了些。空着的格子都放上，再来一炉。';return ngFinish(Q,0,1,.6)}},
  dn(Q,p){const L=Q.L;if(p[0]>332&&p[1]>520&&L.f){if(Q.fire<.97){Q.fire=Math.min(1,Q.fire+.34);Q.wd=Q.t;sxf('ngwood','tap')}return}let i=-1,d=62;Q.pos.forEach((q,k)=>{const e=Math.hypot(p[0]-q[0],p[1]-q[1]);if(e<d){d=e;i=k}});if(i<0)return;const o=Q.sl[i],q=Q.pos[i];if(!o){if(!Q.q.length)return;Q.sl[i]={k:Q.q.shift(),u:0,t:Q.t};sxf('ngput','dough');return}
-  if(o.u<.92){if(L.fl&&!o.fl&&o.u>.34){o.fl=1;o.fa=1;sxf('ngflip','tap');return}o.w=Q.t;sxf('ngno','tap');if(Q.t-(Q.sy||-9)>2){Q.sy=Q.t;ngSay(Q,3,pick(['还白着呢，别急。','再等等，皮还没鼓起来。']))}return}
+  if(o.u<.92){if(L.fl&&!o.fl&&o.u>.34){o.fl=1;o.fa=1;sxf('ngflip','tap');return}o.w=Q.t;sxf('ngno','tap');if(Q.t-(Q.sy||-9)>2){Q.sy=Q.t;ngSay(Q,3,o.u>.62?'快了快了，等它冒星星。':pick(['还白着呢，别急。','再等等，皮还没鼓起来。']))}return}
   Q.sl[i]=null;if(o.u>=2){Q.bad++;sxf('ngno','tap');ngSay(Q,3);return}const pf=o.u>=1&&o.u<1.55&&(!L.fl||o.fl);Q.good++;if(pf)Q.pf++;ngPop(Q,q[0],q[1]-20,pf?'刚刚好！':o.u<1?'还行':'有点深',pf?'#b0641a':'#8a6a50');if(pf)ngStar(Q,q[0],q[1],6);sxf('ngout','good');buzz(8);if(L.n-Q.good==1)ngSay(Q,4)},
  loaf(x,k,u,a,b,z,o={}){const T=[[.0,0],[.42,1],[.95,2],[1.55,2],[1.95,3]];const s=u<.42?0:u<1?1:u<2?2:3,nx=Math.min(3,s+1),f=s==0?clamp((u-.2)/.22,0,1):s==1?clamp((u-.72)/.28,0,1):s==2?clamp((u-1.7)/.3,0,1)*.6:0;const P=1+.12*clamp(u/.6,0,1)-.06,q={fx:o.fx||1,sy:P};if(!ngDraw(x,'mai',k*4+s,4,a,b,z,q))return;if(f>0)ngDraw(x,'mai',k*4+nx,4,a,b,z,{...q,a:f})},
  draw(x,Q){const L=Q.L,t=Q.t,s0=Q.pos.length>4?124:136;/* 炉膛里的火光 */x.save();const g=.12+.2*Q.fire+Math.sin(t*7)*.02;x.fillStyle=`rgba(240,140,60,${g})`;x.beginPath();x.ellipse(220,478,176,46,0,0,7);x.fill();x.restore();for(let i=0;i<9;i++){const u=70+i*37,h=(10+30*Q.fire)*(.7+.3*Math.sin(t*9+i*2.1));if(L.f||1){x.fillStyle=i%2?'#f0a04a':'#f7cf62';x.beginPath();x.moveTo(u-13,490);x.quadraticCurveTo(u-12,490-h*.7,u+Math.sin(t*6+i)*4,490-h);x.quadraticCurveTo(u+12,490-h*.6,u+13,490);x.closePath();x.fill()}}
@@ -15507,7 +15520,7 @@ const NGG1=[
    if(o.u>=1&&o.u<2){/* 还能等多久 */const r=1-(o.u-1);x.lineWidth=7;x.strokeStyle='#5a3a2a88';x.beginPath();x.arc(a+42,b-34,12,0,7);x.stroke();x.lineWidth=5;x.strokeStyle=r>.45?'#f7cf62':'#e5604a';x.beginPath();x.arc(a+42,b-34,12,-1.57,-1.57+6.283*r);x.stroke();const k=(t*1.6+i*.3)%1;x.save();x.translate(a-36+k*8,b-34-k*10);x.rotate(k);x.globalAlpha=Math.sin(k*3.14);x.fillStyle='#fff3c4';x.beginPath();for(let j=0;j<8;j++){const R=j%2?3:9;x.lineTo(Math.cos(j*.785)*R,Math.sin(j*.785)*R)}x.fill();x.restore()}
    else if(o.u>=2){x.fillStyle='#8a7a70';for(let k=0;k<3;k++){const v=(t*.7+k/3)%1;x.globalAlpha=.5*(1-v);x.beginPath();x.arc(a+Math.sin(v*6+k)*8,b-30-v*40,6+v*9,0,7);x.fill()}x.globalAlpha=1}
    else if(L.fl&&!o.fl&&o.u>.34){const k=1+Math.sin(t*8)*.08;x.save();x.translate(a+40,b-36);x.scale(k,k);x.fillStyle='#fff6e3';x.strokeStyle='#7a5240';x.lineWidth=2.2;x.beginPath();x.arc(0,0,17,0,7);x.fill();x.stroke();x.strokeStyle='#c4702e';x.lineWidth=3.4;x.beginPath();x.arc(0,0,8.5,-2.6,1.6);x.stroke();x.fillStyle='#c4702e';x.beginPath();x.moveTo(-8,6);x.lineTo(5,3);x.lineTo(3,14);x.fill();x.restore()}});
-  /* 上面：烤好几只 */ngRR(x,36,30,368,46,23,'#fff6e3','#7a5240',2.4);ngTx(x,`烤好 ${Q.good}/${L.n}`,104,54,20);ngTx(x,`糊了 ${Q.bad}/${L.b}`,220,54,18,Q.bad?'#b8432f':'#8a6a50');ngTx(x,`${Math.max(0,Math.ceil(Q.tm))} 秒`,344,54,20,Q.tm<12?'#b8432f':'#5b4032');
+  /* 上面：烤好几只 */ngRR(x,36,30,368,46,23,'#fff6e3','#7a5240',2.4);ngTx(x,`烤好 ${Q.good}/${L.n}`,104,54,20);ngTx(x,Q.bad>=L.b?'不能再糊了':`还能糊 ${L.b-Q.bad} 只`,220,54,18,Q.bad?'#b8432f':'#8a6a50');ngTx(x,`${Math.max(0,Math.ceil(Q.tm))} 秒`,344,54,20,Q.tm<12?'#b8432f':'#5b4032');
   /* 案板上排队的面团 */ngRR(x,22,544,300,102,16,'#e3b57c','#7a5240',2.6);ngRR(x,30,552,84,86,12,'#f6dcae','#a87a4c',2);Q.q.slice(0,4).forEach((k,i)=>this.loaf(x,k,0,i?152+(i-1)*54:72,595,i?54:84));if(!Q.q.length)ngTx(x,'都下炉了',172,596,18,'#7a5240');else if(Q.q.length>4)ngTx(x,'+'+(Q.q.length-4),306,628,15,'#7a5240');
   if(L.f){ngRR(x,334,544,88,102,16,Q.fire<.3&&Math.sin(t*8)>0?'#ffd9a0':'#fff6e3','#7a5240',2.6);const d=Q.wd&&t-Q.wd<.25?5:0;x.save();x.translate(378,586+d);[[-14,10,.25],[14,10,-.25],[0,0,.05]].forEach(([a,b,r])=>{x.save();x.translate(a,b);x.rotate(r+1.57);ngRR(x,-7,-24,14,48,6,'#b07d50','#7a5240',2);x.fillStyle='#e6c08e';x.beginPath();x.arc(0,-20,5,0,7);x.fill();x.stroke();x.restore()});x.restore();ngRR(x,344,622,68,14,7,'#f3e3c0','#7a5240',1.8);const w=64*Q.fire;if(w>6)ngRR(x,346,624,w,10,5,Q.fire<.3?'#e5604a':'#f0a04a')}},
  hint(Q){Q.wt=9;Q.fire=1;Q.st=1;sxf('ngwood','good');return 1},
@@ -15555,7 +15568,7 @@ const NGG1=[
  how(x,i,t){x.fillStyle='#4f7f8c';x.beginPath();x.roundRect(4,2,232,126,14);x.fill();const on=(t%3)>1.4,a=on?1:-1,L1=p=>{for(const[w,c]of[[12,'#ffe39a55'],[4,'#fffbe6']]){x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.beginPath();p.forEach((q,k)=>k?x.lineTo(...q):x.moveTo(...q));x.stroke()}},M=(u,v,a,s,d)=>{x.save();x.translate(u,v);x.fillStyle='#8a6a55';x.beginPath();x.arc(0,0,17,0,7);x.fill();if(d){x.fillStyle=d;x.beginPath();x.arc(0,15,5,0,7);x.fill()}x.rotate(a*Math.PI/4);ngRR(x,-19,-5,38,10,4,s?'#bfe3e6cc':'#f4fbff','#4a4a5a',2);x.restore()};
   if(i==0){L1(on?[[20,40],[110,40],[110,120]]:[[20,40],[110,40],[110,4]]);M(110,40,a);ngDraw(x,'deng',on?0:4,3,110,100,46);ngFin(x,120,46,(t%3)>1.2&&(t%3)<1.7)}if(i==1){L1([[20,40],[90,40],[210,40]]);L1([[90,40],[90,110]]);M(90,40,1,1);ngDraw(x,'deng',1,3,204,40,46);ngDraw(x,'deng',2,3,90,100,46)}if(i==2){x.strokeStyle='#f0a58f';x.setLineDash([3,7]);x.lineWidth=2;x.beginPath();x.moveTo(60,60);x.lineTo(130,60);x.stroke();x.setLineDash([]);M(60,60,a,0,'#f0a58f');M(130,60,-a,0,'#f0a58f');ngDraw(x,'deng',8,3,200,62,56);ngFin(x,66,66,(t%3)>1.2&&(t%3)<1.7)}}},
 /* ---------- 5 小鸟回枝 ---------- */
-{init(Q){const L=Q.L;let id=0;Q.b=L.b.map((a,i)=>a.map((k,j)=>({k,id:id++,h:L.hid&&j<a.length-1&&(id*7+i)%5<3?1:0})));Q.n=Q.b.length;const R=Math.ceil(Q.n/2);Q.sp=Math.min(104,490/R);Q.y0=132+(490-Q.sp*R)/2;Q.sel=-1;Q.un=[];Q.fly=[];Q.home=0;Q.P={};this.lay(Q);for(const a of Q.b)for(const o of a){o.x=o.tx;o.y=o.ty;o.a=1}},
+{init(Q){const L=Q.L;let id=0;Q.b=L.b.map((a,i)=>a.map((k,j)=>({k,id:id++,h:L.hid&&j<a.length-1&&(id*7+i)%5<3?1:0})));Q.n=Q.b.length;const R=Math.ceil(Q.n/2);Q.sp=Math.min(104,490/R);Q.y0=132+(490-Q.sp*R)/2;Q.sel=-1;Q.un=[];Q.fly=[];Q.home=0;Q.P={};this.lay(Q);for(const a of Q.b)for(const o of a){o.x=o.tx;o.y=o.ty;o.a=1}if(L.hid)Q.s0='有几只躲在叶子底下。外面的飞走了，才看得见是谁。'},
  at(Q,i,j){const r=i>>1,l=i%2==0,y=Q.y0+r*Q.sp+Q.sp*.55;return[l?34+j*44:406-j*44,y-25,l?1:-1]},
  lay(Q){Q.b.forEach((a,i)=>a.forEach((o,j)=>{const p=this.at(Q,i,j);if(o.tx!=p[0]||o.ty!=p[1]){o.sx=o.x;o.sy=o.y;o.tx=p[0];o.ty=p[1];o.a=0;o.d=o.dl||0}o.f=p[2]}))},
  br(Q,p){const r=Math.floor((p[1]-Q.y0+4)/Q.sp),i=r*2+(p[0]<220?0:1);return r<0||i>=Q.n||i<0?-1:i},
@@ -15614,20 +15627,286 @@ const NGIC=[['ding',2,3],['xin',8,3],['mai',2,4],['gong',4,3],['deng',0,3],['shu
 
 /* ----- 小游戏一览、选关 ----- */
 function ngAll(){const t=nbS();const n=NB.reduce((a,_,i)=>a+ngDone(i),0),dg=ngDaily();
-  gwOv(`<h2>街坊小游戏</h2>${dg<0?'':`<button class="ng-dg ${t.dg==S.day?'off':''}" data-g="ng|dg">${nbFace(NB[dg])}<span><b>今日一局：${NGN[dg]}</b><small>${t.dg==S.day?'今天的已经领过了，明天换一位':'过了送街坊印和一件小道具'}</small></span></button>`}<div class="nb-ls scr">${NB.map((b,i)=>{const o=ngOpen(i),d=ngDone(i);return`<button class="ng-m ${o?'':'off'}" data-g="ng|menu|${i}" ${o?'':'disabled'} style="--c:${b.col}">${ngFace(i)}<div><b>${NGN[i]}</b><em>${b.n}</em><p>${o?NGQ[i]:nbLand(b)?`先去跟${b.n}打个招呼`:`${PLZD[nbZi(b)].n}做完第 ${PLCH[b.z]} 章升起`}</p>${o?`<s><i style="width:${d/NGLV*100}%"></i></s><small>${d}/15 关　★ ${ngSum(i)}/45</small>`:''}</div></button>`}).join('')}</div><button class="btn" data-g="nb|list">回老街坊</button>`,'nb-lp')}
+  gwOv(`<h2>街坊小游戏</h2>${dg<0?'':`<button class="ng-dg ${t.dg==S.day?'off':''}" data-g="ng|dg">${nbFace(NB[dg])}<span><b>今日一局：${NGN[dg]}</b><small>${t.dg==S.day?'今天的已经领过了，明天换一位':'过了送街坊印和一件小道具'}</small></span></button>`}<div class="nb-ls scr">${NB.map((b,i)=>{const o=ngOpen(i),d=ngDone(i);return`<button class="ng-m ${o?'':'off'}" data-g="${o||!nbLand(b)?'ng|menu|'+i:'nb|to|'+i}" ${o||nbLand(b)?'':'disabled'} style="--c:${b.col}">${ngFace(i)}<div><b>${NGN[i]}</b><em>${b.n}</em><p>${o?NGQ[i]:nbLand(b)?`先去跟${b.n}打个招呼`:`${PLZD[nbZi(b)].n}做完第 ${PLCH[b.z]} 章升起`}</p>${o?`<s><i style="width:${d/NGLV*100}%"></i></s><small>${d}/15 关　★ ${ngSum(i)}/45</small>`:''}</div></button>`}).join('')}</div><button class="btn" data-g="nb|list">回老街坊</button>`,'nb-lp')}
 const ngDaily=()=>{const L=NB.map((_,i)=>i).filter(i=>ngOpen(i)&&ngDone(i)>0);return L.length?L[S.day%L.length]:-1};
 function ngMenu(g){if(!ngOpen(g))return ngAll();const b=NB[g],r=ngG(g),nx=ngNext(g);gwOv(`<div class="nb-st sm" style="--c:${b.col}">${nbPlace(b,nbStg(b),'bg')}${nbArt(b,1)}</div><div class="nb-bd"><h2>${NGN[g]}</h2><p>${NGQ[g]}</p><div class="ng-g">${r.s.map((v,i)=>`<button class="${v?'ok':i==nx?'nx':'no'}" data-g="ng|go|${g}|${i}" ${v||i<=nx?'':'disabled'} aria-label="第 ${i+1} 关"><b>${i+1}</b><small>${v?'★'.repeat(v)+'<u>'+'★'.repeat(3-v)+'</u>':i==nx?'就这关':'　'}</small></button>`).join('')}</div><p class="lbl">${r.t?`「${NBF[27+g][0]}」已经送到你家了`:`15 关都过了，送你「${NBF[27+g][0]}」`}</p><div class="row"><button class="btn" data-g="ng|all">别的小游戏</button><button class="btn go" data-g="ng|go|${g}|${nx}">${nx<NGLV?`开始第 ${nx+1} 关`:'随便来一局'}</button></div></div>`,'nb-dlg')}
-function ngOut(){const Q=ngP;ngP=null;cancelAnimationFrame(ngRaf);if(Q&&Q.o.st!=null){const T=nbTask(Q.o.st);return T&&T.q.o?nbGoal(Q.o.st):gwShut()};if(Q)return Q.o.dg?ngAll():ngMenu(Q.g);gwShut()}
-{const O=gwDo;gwDo=function(a,v,w,x){if(a!='ng'){if(a=='nb'||a=='x')ngP=null;return O(a,v,w,x)}const Q=ngP;
+/* 赢了还在放烟花就点“回去”“重来”：先把这关记上，别白玩 */
+const ngPay=Q=>Q&&Q.end&&Q.won&&!Q.paid?(ngWin(Q),1):0;
+function ngOut(){const Q=ngP;if(ngPay(Q))return;ngP=null;cancelAnimationFrame(ngRaf);if(Q&&Q.o.st!=null){const T=nbTask(Q.o.st);return T&&T.q.o?nbGoal(Q.o.st):gwShut()};if(Q)return Q.o.dg?ngAll():ngMenu(Q.g);gwShut()}
+{const O=gwDo;gwDo=function(a,v,w,x){if(a!='ng'){if(a=='nb'||a=='x'){ngPay(ngP);ngP=null}return O(a,v,w,x)}const Q=ngP;
   if(v=='out')return ngOut();if(v=='all'){ngP=null;return ngAll()}if(v=='menu'){ngP=null;return ngMenu(+w)}if(v=='go')return void ngStart(+w,+x,Q&&Q.g==+w&&Q.o.st!=null?{st:Q.o.st}:{});if(v=='dg'){const g=ngDaily();return g<0?ngAll():void ngStart(g,NGLV,{dg:1,seed:S.day*13+g+1})}if(v=='st'){const n=ngNext(+w);return void ngStart(+w,n,{st:x==null?+w:+x})}
   if(!Q)return;if(v=='how'){if(Q.end)return;return ngHow()}if(v=='hw'){Q.hi+=+w;if(Q.hi>=NGH[Q.g].length){Q.how=0;nbS().gh|=1<<Q.g;save();const o=document.querySelector('#gwov .ng-ov');o.className='ng-ov';o.innerHTML='';return}Q.hi=Math.max(0,Q.hi);return ngHowP()}
-  if(v=='again')return void ngStart(Q.g,Q.l,{...Q.o,seed:Q.s||undefined});if(v=='hint'){if(Q.end||Q.how)return;if(NGG1[Q.g].hint(Q)){Q.hints++;Q.st=1;if(!Q.end)ngSay(Q,1)}return}
+  if(v=='again')return ngPay(Q)?undefined:void ngStart(Q.g,Q.l,{...Q.o,seed:Q.s||undefined});if(v=='hint'){if(Q.end||Q.how)return;if(NGG1[Q.g].hint(Q)){Q.hints++;Q.st=1;if(!Q.end)ngSay(Q,1)}return}
   if(v=='skip'){if(ngG(Q.g).f<3||!Q.end)return;Q.star=1;Q.won=1;ngSay(Q,2,'来，我替你收个尾。');return ngWin(Q)}}}
 
 /* 告诉她有小游戏了：老街坊介绍过、见过至少一位以后，在街上说一次 */
-function ngIntro(){const t=nbS();if(t.gi)return;t.gi=1;save();sxf('nbhi','good');const f=NB.findIndex((b,i)=>ngOpen(i));gwOv(`<h2>老街坊有新玩法了</h2><div class="ng-in">${NGN.map((n,i)=>`<span style="animation-delay:${i*.08}s">${ngFace(i)}<small>${n}</small></span>`).join('')}</div><p>每人一个自己的小游戏，各 15 关。</p><p>他们托你办的事也改了：不光是跑腿，要陪他们一起动手。你以前走到哪一步，现在还在哪一步。</p><button class="btn go" data-g="ng|menu|${Math.max(0,f)}">先试试${NGN[Math.max(0,f)]}</button><button class="btn" data-g="nb|list">看看谁在等我</button>`,'nb-hi')}
+function ngIntro(){const t=nbS();if(t.gi)return;t.gi=1;save();sxf('nbhi','good');const f=NB.findIndex((b,i)=>ngOpen(i)),old=NB.some(b=>t.q[b.id].s>0);gwOv(`<h2>${old?'老街坊有新玩法了':'老街坊都有个小游戏'}</h2><div class="ng-in">${NGN.map((n,i)=>`<span style="animation-delay:${i*.08}s">${ngFace(i)}<small>${n}</small></span>`).join('')}</div><p>每人一个自己的小游戏，各 15 关。</p><p>${old?'他们托你办的事也改了：不光是跑腿，要陪他们一起动手。你以前走到哪一步，现在还在哪一步。':'跟谁打过招呼，就能玩谁的。点下面的“老街坊”，随时都能来。'}</p><button class="btn go" data-g="ng|menu|${Math.max(0,f)}">先试试${NGN[Math.max(0,f)]}</button><button class="btn" data-g="nb|list">看看谁在等我</button>`,'nb-hi')}
 let ngInQ=0;setInterval(()=>{if(mode!='play'||UI&&UI!='street'||document.hidden||S.phase=='open'||ngInQ||gdK||!qOpen('street')||!S.nb||gwBusy())return;const t=nbS();if(t.gi||!t.in||!NB.some((b,i)=>ngOpen(i)))return;ngInQ=1;const f=()=>{ngInQ=0;ngIntro()};f.any=1;gwPush(f)},1900);
 'clock star,ro leaf,br heart,sk wind,br star,ho note,ro wind,ro star,br star'.split(',').forEach((m,i)=>{GWMV['z'+(265+i)]=m.replace('clock','br')});
+
+/* ===== 有人来叫她：每一种能玩的东西，她照平常过日子就会碰到 =====
+   妻子不会知道“多了什么新玩法”，所以不出公告、不弹介绍：每天最多一次，熟客或好老公站在店门口，点他，他说两句，跟着走就到了地方。
+   碰过的不再来；没理的隔几天换个人、换句话再来，一直到她碰过为止。
+   ★ 以后每加一样能玩的，都要在 DQ 里登记一条（python3 tools/meetcheck.py 会查漏）：
+     id 编号｜did 做了会喊的名字（hook.js 的 emit('did',…)，空格隔开，任一做过就算碰过）｜gd 介绍页的名字（GUIDES）｜pl 设施的名字（PLZ_IN，能一起去的才写）
+     on 现在能不能玩｜hit 老存档没记数时怎么看出她玩过｜go 去哪儿（qGo 的写法，或一个函数）｜at 到了圈哪个按钮｜t 圈的时候说的一句
+     w 谁来叫：['客人编号','头上冒的话','点开以后说的话']，最后一条写 hub（好老公），保证总有人能来
+   存档 S.dq：v {编号:1} 碰过的｜n {编号:来叫过几次}｜x {编号:哪天起可以再来}｜d 今天是哪天排的｜k 今天叫什么｜w 今天谁来｜i 第几句｜s 0 还站着 1 答过了｜g 连着几天没点他 */
+const dqInn=(f,sel)=>()=>{const i=stFix().s.findIndex((q,i)=>i<6&&q.lv>0&&(!f||f(i)));if(i<0)return qGo('street');ACT.innGo(''+i)};
+const dqShop=()=>S.street&&Array.isArray(S.street.s)&&S.street.s.some((q,i)=>i<6&&q&&q.lv>0),dqPl=k=>{try{return plzObj(plzObj(S.plaza)[k])}catch(e){return{}}},dqHas=o=>!!o&&typeof o=='object'&&Object.keys(o).length>0;
+/* 去星球上找一户邻居／一块空地／一间空铺 */
+const dqStreet=f=>()=>{qGo('street');const go=n=>{if(UI!='street')return n<10&&setTimeout(()=>go(n+1),300);setTimeout(()=>{if(UI!='street')return;const i=f();if(i){plZT=0;plGoS(i.s)}},700)};go(0)};
+/* 后院比屏幕宽：先把要点的那样挪到眼前 */
+const dqYard=a=>()=>{qGo('yard');setTimeout(()=>{const e=ui.querySelector(`[data-a=${a}]`);if(UI=='yard'&&e)e.scrollIntoView({block:'nearest',inline:'center'})},700)};
+const dqLotOpen=()=>PLLOT.filter(i=>plOpen(i.d)),dqHome=i=>{const h=plS().ho[i.lot];return h&&h.id&&h.id.length?h:null};
+const DQ=[
+ {id:'yard',did:'sow harvest',on:()=>qOpen('yard'),hit:()=>S.yd&&Array.isArray(S.yd.p)&&S.yd.p.some(p=>p&&p.c),go:dqYard('ydbed'),at:'[data-a=ydbed]',t:'点一块空地，挑一样种子。',w:[
+  ['lishen','我带了种子','婶儿抓了把种子搁兜里，走到你后院一看，地还空着。走，趁土松，种下去。'],
+  ['mianmian','那个……地','我在篱笆外面看过了。你家的土，软软的，萝卜会喜欢住。要不要……种一点？'],
+  ['hub','后院那块地','地我翻过了，石头也捡干净了。种什么你定，我负责拎水。']]},
+ {id:'ranch',did:'feed take animal',on:()=>qOpen('ranch'),go:'ranch',at:'[data-a=rnShop]',t:'想养谁，点这里挑。喂过了，它们会留东西给你。',w:[
+  ['maomao','草原那头有声音','我晒太阳的坡底下就是牧场。它们冲我叫，我又不会喂。你会吧？'],
+  ['niuniu','羊咩咩咩咩','爷爷说牧场的羊等着吃饭饭！我可以站旁边看，我不吵。'],
+  ['hub','牧场的门没锁','我路过牧场，它们一只只都把头伸出来看我，看完发现不是你，又缩回去了。去一趟？']]},
+ {id:'well',did:'well',on:()=>qOpen('yard'),go:dqYard('ydwell'),at:'[data-a=ydwell]',t:'点井口，丢一枚进去，许个愿。',w:[
+  ['huahua','井里有月亮','我听见你家后院的井咕咚了一声。书里写过，井会咕咚，就是在问你有没有愿望。'],
+  ['xiaotang','捡到一枚硬币','地上捡的，问了一圈没人认。我想来想去，丢进你家那口井最合适，你来许愿。'],
+  ['hub','口袋里剩一枚','裤兜里翻出个硬币，花又花不出去。后院那口井，你去许一个？别告诉我许的什么。']]},
+ {id:'tree',did:'tree',on:()=>qOpen('yard')&&S.yd&&S.yd.t&&S.yd.t.c>=3,go:dqYard('ydtree'),at:'[data-a=ydtree]',t:'果子熟了，点树就能摘。',w:[
+  ['doudou','树上有线索','报告！你家后院那棵树，果子变颜色了！再不摘，嫌疑鸟就要动手了！'],
+  ['hub','柿子红了','后院那棵树红了好几个。我够得着，但我想着还是你来摘。']]},
+ {id:'room',did:'furn furnbuy',gd:'room',on:()=>qOpen('room'),hit:()=>S.rm&&dqHas(S.rm.own),go:'room',at:'[data-a=rmpick]',t:'点一件，先摆摆看，喜欢再买。',w:[
+  ['xiaobai','楼上，是空的','我抬头看见你家二楼的窗，里面空空的。空着也很好。不过放一样东西，影子就有地方待了。'],
+  ['chen','我那儿有图册','我卖办公桌椅的，家里用的也懂一点。你楼上那屋，先放一件，后面就知道缺什么了。'],
+  ['hub','说话有回音','我在楼上打了个喷嚏，墙跟着打了一个。咱们上去添件家具吧。']]},
+ {id:'life',did:'invite pair',gd:'',on:()=>qOpen('life')&&regulars()>2,go:'life',at:'[data-a=lifeinvm]',t:'点“邀请”，挑一位，明天他准来。',w:[
+  ['lin','我想问一下','我明天想来，又怕没位子……你那个本子上，可以先写名字的，对吧？写谁都行。'],
+  ['ajie','给我留个座呗','我跑车没准点，回回来都怕赶不上。你那本子能提前请人，你翻翻，想请谁请谁，我不挑理！'],
+  ['hub','想见谁就写谁','你昨天念叨的那位，好几天没来了。本子在柜台上，点“邀请”，他明天就到。']]},
+ {id:'story',did:'story',on:()=>S.day>1,go:'story',at:'',t:'今天的事都记在这儿，点开一件看看。',w:[
+  ['huahua','巷子里出事了','没有坏事！是小事。小事才好看呢，我书里全是小事。你那本子上写了，去翻翻。'],
+  ['hub','街坊讲了件事','刚才买葱，听街坊讲了半件事，后半件我没好意思问。本子上有，咱们看看。']]},
+ {id:'news',did:'news',gd:'news',on:()=>S.day>1,go:'news',at:'',t:'',w:[
+  ['orange','我坐在报纸上','这张纸暖和，我坐过了。现在给你。上面写的什么，我不识字，你念。'],
+  ['hub','报纸还没拆','今天的报纸我没先看，折痕都给你留着呢。']]},
+ {id:'pet',did:'pet',gd:'egg pet',on:()=>petCome(),hit:()=>S.pet&&(S.pet.b>0||S.pet.e>0),go:'pet',at:'',t:'把手放上去，暖一暖它。',w:[
+  ['ahuang','汪！有蛋！','我巡到你家后院，草堆里有颗蛋！我没叼！我守了好一会儿，它动了一下，我也动了一下！'],
+  ['doudou','紧急情况','后院草堆，发现圆形物体一个，带斑点，还是温的！侦探社判断，里面有人！'],
+  ['hub','草堆里有颗蛋','我去后院收衣服，草堆里躺着颗蛋。我拿围裙盖上了。你去摸摸，它好像认手。']]},
+ {id:'petpal',did:'petpal',gd:'petlife',on:()=>petOut()&&dqHas(petS().fr),go:()=>{ptMode='';ptTab='fr';qGo('pet')},at:'[data-a=pgFr]',t:'见过面的都在这儿，点一位，约它出来玩。',w:[
+  ['ahuang','我想跟它玩','你家那个圆滚滚的，早上隔着门跟我碰了鼻子！它有朋友了没有？本子上“朋友”那页，你点开看看！'],
+  ['zhou','路上碰见一只','下班路上看见两只小的隔着马路对望，谁也没过去。你家那只，也该约个伴儿了。'],
+  ['hub','它在门口张望','咱家那只蹲门口半天了，看别家的走过去，尾巴尖儿动一下。给它约个朋友吧。']]},
+ {id:'street',did:'shopopen',gd:'street',on:()=>qOpen('street')&&S.street&&Array.isArray(S.street.s)&&S.street.s.some((q,i)=>i<6&&q.lv<1&&stNeed(i).ok&&S.coin>=ST_SHOP[i].c),hit:dqShop,go:dqStreet(()=>{const i=stFix().s.findIndex((q,i)=>i<6&&q.lv<1&&stNeed(i).ok&&S.coin>=ST_SHOP[i].c);return PLI.find(p=>p.k=='shop'+i)}),at:'',t:'就是这间空铺，点房子就能开张。',w:[
+  ['laopao','那间铺子空着','我卖馍天天打那儿过，门板都让我靠亮了。空着多可惜！你去瞅一眼，瞅一眼又不要钱！'],
+  ['hub','钥匙借来了','星球上那间空铺，房东把钥匙给我了，说先看后谈。窗户朝南。']]},
+ {id:'craft',did:'craft',on:()=>qOpen('street')&&dqShop(),go:dqInn(),at:'[data-a=innWork]',t:'点“动手做”，今天这份你来。',w:[
+  ['sakura','想看你做','店里的点心，我每次都吃完了才想起来没有看。今天你做的时候，我可以站在旁边吗？'],
+  ['jianta','手艺人之间','我捏饭团，你开分店，我们都是用手吃饭的！今天店里那份，你亲自来，我给你鞠躬！'],
+  ['hub','围裙给你带着','分店那边说，客人老问老板什么时候露一手。围裙我搭胳膊上了，走。']]},
+ {id:'shopdeco',did:'shopdeco sphire',gd:'innsk',on:()=>qOpen('street')&&dqShop(),go:dqInn(),at:'[data-a=innSk]',t:'点“装修”，墙、地板、摆件都能换。',w:[
+  ['emma','那面墙，太安静','我画你的分店，画到墙，没有东西画。你给它一点东西，好不好？随便什么，凑合的也行。'],
+  ['mimi','底子好，没打扮','你那家分店啊，就跟素着脸出门一样，底子是真好。进去点“装修”，我帮你盯着配色。'],
+  ['hub','分店的墙','咱们自己店里挂了那么多，分店那边还光着。去给它也挑一件，省得它说你偏心。']]},
+ {id:'link',did:'link',gd:'link',on:()=>qOpen('street')&&S.street&&Array.isArray(S.street.s)&&S.street.s.filter(q=>q&&q.lv>0).length>1,go:dqInn(),at:'#lk-b',t:'点“联名”，两家店合做一样新的。',w:[
+  ['yun','两家凑一样','我听两边的师傅都念叨过，说想跟对面合做一样吃的，又都不肯先开口。你去说，他们准应。'],
+  ['blogger','给个独家行吗','我吃了你两家店，走出来嘴里混一块儿了，绝了！真的，让他们合做一样，我开头都想好了。'],
+  ['hub','两边师傅吵起来了','吵的是谁的皮配谁的馅。我听着像是想一块儿做。你去点个头。']]},
+ {id:'fish',did:'fish',gd:'fish',pl:'fish',on:()=>qOpen('fish'),go:'plaza:fish',at:'',t:'按住水面瞄准，松手就抛出去。',w:[
+  ['sunshu','竿我带了两根','河边那块石头，我坐了三年，旁边一直空着一块。今天水清，你坐那块。不急，鱼也不急。'],
+  ['otter','今天浪小','跑船的话你得信，今天这水，鱼都浮在上头打盹呢！钓竿我扛着，你空手来就行。'],
+  ['hub','我挖了蚯蚓','装在一个罐子里，别当茶叶打开。去河边坐会儿？钓不着也行。']]},
+ {id:'market',did:'sell',gd:'market',pl:'market',on:()=>qOpen('market')&&mkSellL().length>0,go:'plaza:market',at:'[data-a=mkOpen]',t:'点“我来摆摊”，吃不完的菜拿来卖。',w:[
+  ['lishen','我旁边空个摊位','秤我都给你校好了。你冰箱里吃不完的那些，搬来卖了，比放蔫了强。吆喝我帮你起头。'],
+  ['mianmian','隔壁……没有人','我的萝卜摊旁边，空了一个位子。你要是来卖菜，我就……不用一个人看着人群了。'],
+  ['hub','冰箱关不上门','菜囤多了，门得拿腿顶着。拿去集市支个摊吧，我收钱，你吆喝。换过来也行。']]},
+ {id:'match',did:'match',gd:'match',pl:'market',on:()=>qOpen('market'),go:'plaza:market',at:'[data-a=mtGo]',t:'点“理货”，一样的菜连成三个就装筐。',w:[
+  ['lishen','菜混一块儿了','卸货的小子手快，青的红的倒一筐里了。你眼神好，来帮婶儿归归类，理顺了心里舒坦。'],
+  ['xiaobai','它们没有排好','早市的筐里，土豆挨着番茄，番茄挨着葱。我站了一会儿，走不开。你也来排一排吧。'],
+  ['hub','早市缺个理货的','三个一样的凑一排就能装筐，我试了试，手慢，被请到旁边喝茶了。你去准行。']]},
+ {id:'park',did:'parktalk parkgift',gd:'park',pl:'park',on:()=>qOpen('park'),go:'plaza:park',at:'',t:'坐着歇脚的都能聊，点一位。',w:[
+  ['kaka','那边有长椅','公园的长椅，今天晒了半天，温温的。坐下去，就不想起来。你坐过没有？没有就慢慢走过去。'],
+  ['ahuang','散步！散步！','公园里的人我都闻过了，都是你家客人！他们下了桌话可多了！快走，绳子我自己叼着！'],
+  ['hub','走两步？','你站了一天，换个地方站站。公园那边坐着好几位熟客，见着你肯定招手。']]},
+ {id:'booth',did:'booth',gd:'booth',pl:'booth',on:()=>qOpen('booth'),hit:()=>dqHas(dqPl('prize'))||dqPl('booth').g>0,go:'plaza:booth',at:'[data-a=btRing]',t:'套圈往上拖，再松手。',w:[
+  ['tiantian','那个大熊！','我套了三回都没套上，圈圈到它耳朵那儿就弹走了！你个子高，你来，我给你喊加油！'],
+  ['jack','我输给一个圈','走过那么多路，栽在一个竹圈上，传出去不好听。摊子还在，你替我赢回来，我在书里写你。'],
+  ['hub','有个小熊','摊子上有个熊，歪着头，我看它，它看我，圈往旁边飞。你手准，你来。']]},
+ {id:'goldfish',did:'',pl:'booth',on:()=>qOpen('booth'),hit:()=>dqPl('booth').g>0,go:'plaza:booth',at:'[data-a=btFish]',t:'点“捞金鱼”，网子要慢慢地抬。',w:[
+  ['gugu','水里有小红的','夜市那个大盆，我把脸贴上去看了好久，好凉快！里面的鱼不怕我。你来捞，我帮你扶盆！'],
+  ['niuniu','鱼鱼转圈圈','盆里有小金鱼，一个追一个！爷爷说纸网一湿就破破，要轻轻的，像摸小猫那样。'],
+  ['hub','纸网又破了一张','我说兜着边慢慢来，它说破就破。老板看我可怜，留了一张好的，给你用。']]},
+ {id:'roll',did:'',gd:'roll',pl:'booth',on:()=>qOpen('booth')&&typeof ACT.rlOpen=='function',hit:()=>dqPl('roll').lv>0,go:'plaza:booth',at:'[data-a=rlOpen]',t:'点“汤圆滚滚”，慢慢歪，滚进碗里。',w:[
+  ['tuantuan','圆的，会滚','夜市有个盘子，歪一下，汤圆就自己走。我看了一下午，一步没动，累着了。你去玩，我接着看。'],
+  ['doudou','汤圆逃跑了','目击报告，一颗汤圆从盘子左边逃到右边，前方还有冒热气的坑！需要一位手稳的大人！'],
+  ['hub','手得稳','摊子上新摆了个木盘，汤圆在里头滚。我端了这么多年盘子，头一回觉得端不平。你试试。']]},
+ {id:'stage',did:'stage',gd:'stage',pl:'stage',on:()=>qOpen('stage'),go:'plaza:stage',at:'[data-a=sgGo]',t:'挑一首，跟着拍子打。',w:[
+  ['laopao','鼓都落灰了','戏台上那面鼓，几天没响，街上走路都没个点儿！你去敲一通，我在底下给你叫好，我嗓门够！'],
+  ['mike','我数拍子','我教小孩运球都是一二三四，戏台那个鼓也是一二三四！你打，我给你数，数错了算我的。'],
+  ['hub','鼓槌我擦了','戏台今天没人排戏，鼓就摆在正中间。你上去敲一首，外套给我拿着。']]},
+ {id:'kite',did:'kite',gd:'kite',pl:'kite',on:()=>qOpen('kite'),go:'plaza:kite',at:'[data-a=ktGo]',t:'选一只，点“迎风跑起来”。',w:[
+  ['juanjuan','风在往坡上走','我跟着风走，走到坡顶，风没停，我停了。坡上有人放线，线那头好高。一起跟过去看看？'],
+  ['tiantian','风筝线够长吗','老师让写“天上有什么”，我想写我们放的风筝！得先放一个才能写，不然就是编的。'],
+  ['hub','起风了','晾的衣服刚才差点自己走了。这么好的风，不去坡上放个风筝，亏。']]},
+ {id:'race',did:'race',gd:'race',pl:'race',on:()=>qOpen('race'),go:'plaza:race',at:'.rc-ls',t:'挑一匹看着顺眼的。',w:[
+  ['laopao','有匹马瞅我','赛马场那匹栗色的，冲我打了个响鼻，肯定是认得我！去看一场，我请你吃烤红薯！'],
+  ['rider','今天不赶单','我天天让人催着跑，今天想看看别人跑。草原上六匹小马，我一匹都没押过，你帮我挑？'],
+  ['hub','三号那匹老回头','路过赛马场，三号跑着跑着回头看观众。我觉得它有想法。去看看？']]},
+ {id:'bar',did:'barchat',gd:'bar',pl:'bar',on:()=>qOpen('bar'),go:'plaza:bar',at:'#plz-act .plz-p:not(.wm-p):not(.plz-me)>img',t:'点一位，请他喝一杯，慢慢聊。',w:[
+  ['azhe','今天没加班','表做完了，第一次，经理也走了。我不知道下班了该去哪儿，听说月光区有个小酒吧，灯不太亮，刚好。'],
+  ['otter','那杯叫“三层浪”','酒吧那位给我调了一杯，名字还是我起的！一个人喝没人听我讲浪，你来，我从头讲。'],
+  ['hub','坐吧台那边','你给别人端了一天的汤，今天换别人给你端。坐靠里那个位子，我擦过了。']]},
+ {id:'bj',did:'bj',gd:'bj',pl:'bar',on:()=>qOpen('bar'),go:'plaza:bar',at:'[data-a=baSit]',t:'坐下来，押小点，图个乐。',w:[
+  ['jack','缺一个人','酒吧里头那张圆桌，三缺一，差的那位去车站了，跟我一样，说走没走成。你坐他那把椅子吧。'],
+  ['azhe','凑二十一','我天天做加法，头一回觉得加法好玩。牌加起来越靠近二十一越好，我算过，十六最难受。'],
+  ['hub','就玩两把','酒吧那张牌桌空着一把椅子。押最小的，输了算我洗碗，赢了也是我洗。']]},
+ {id:'cloth',did:'tryon',gd:'cloth',pl:'cloth',on:()=>qOpen('cloth'),hit:()=>dqPl('cloth').tr&&dqPl('cloth').tr.length>0,go:'plaza:cloth',at:'.cs-ms',t:'哪个展台都能点，试穿不要钱。',w:[
+  ['mimi','你先别动','这个光，这张脸，配这条围裙，我受不了了。云裳阁新挂了一排，你就去试，试完不买我也不说你。'],
+  ['xiaotang','我去买拖把','路上要经过云裳阁。上回我就是这么经过的，回来手里是条裙子。你陪我，帮我盯着点。'],
+  ['hub','那件像你','云裳阁橱窗里挂了一件，我站那儿看了一会儿，店里的人问我是不是要试。我说等人来试。']]},
+ {id:'runway',did:'runway',pl:'cloth',on:()=>qOpen('cloth'),go:'plaza:cloth',at:'[data-a=csShowO]',t:'挑三身，上台走一圈。',w:[
+  ['fox','台子搭好了','云裳阁里头有条长台，两边都是椅子，一直没人上去走。我替你听过了，那块板子踩着很好听。'],
+  ['emma','我想画走路','站着的人我画了很多，走着的没有。你在那个长台子上走一圈，慢一点，我的笔慢。'],
+  ['hub','我坐第一排','云裳阁能上台走一圈，我问过了，家属可以坐第一排。我手拍得响。']]},
+ {id:'style',did:'style',pl:'cloth',on:()=>qOpen('cloth'),go:'plaza:cloth',at:'[data-a=csAskO]',t:'点“帮人搭一身”，听他要什么，你来配。',w:[
+  ['lin','我不会穿衣服','不是那个意思！是……学校有活动，我衣柜里全是同一件。云裳阁可以请人帮忙搭，我想请你。'],
+  ['chen','下周见客户','我那条领带，下属说像菜单。你眼光好，去云裳阁帮人搭一身，搭谁都行，我站旁边学。'],
+  ['hub','有人在镜子前转圈','转了八圈了，还没定下来。你去帮他配一身吧，再转他要晕了。']]},
+ {id:'dress',did:'dress dressbuy',gd:'dress',on:()=>qOpen('dress'),go:'dress',at:'[data-a=dresspick]:not(.on)',t:'点一件先穿上看看。',w:[
+  ['yun','袖口开线了','你这袖子磨薄了，我两针就能给你补上。可话说回来，柜子里该有别的吧？打开让我瞧瞧。'],
+  ['hub','衣柜推不开','衣柜门卡住了，我使了点劲，里头掉出来一件你没穿过的。换上看看？']]},
+ {id:'photo',did:'photo',on:()=>qOpen('dress'),hit:()=>S.dress&&Array.isArray(S.dress.al)&&S.dress.al.length>0,go:()=>{qGo('dress');setTimeout(()=>UI=='dress'&&ACT.dresspg('photo'),600)},at:'[data-a=dressshot]',t:'挑好背景和相框，点这里拍一张。',w:[
+  ['xiaoya','我缺一张底稿','明信片想画你们俩，可你们老在动。拍张照吧，照片里的人不会突然去端菜。'],
+  ['blogger','光刚刚好','快，这个光撑不了多久！衣柜那边能拍照，你俩站一块儿就行，不用摆，摆了就假了。'],
+  ['hub','墙上缺一张','墙上全是客人的，就没有咱俩的。衣柜那边能拍，我把头发压下去了，应该能撑一会儿。']]},
+ {id:'guild',did:'odd badge',gd:'guild',pl:'guild',on:()=>qOpen('guild'),go:'plaza:guild',at:'.jb-ls',t:'街坊托的事贴在这儿，做完来交差。',w:[
+  ['dazhuang','单子贴满了','职业所那面墙，活计贴了三层！我接了搬家的，剩下的我干不来，要巧手的，我就想到你了。'],
+  ['shiba','我有枚徽章','职业所发的，没有特意戴出来，刚好别在这儿。你做的事比我多，那边墙上，也该有你的。'],
+  ['hub','老所长问起你','职业所那位老先生问我，你家那位的本事都记着呢，怎么不来领。我说我这就回去叫人。']]},
+ {id:'fest',did:'fest',gd:'fest',pl:'fest',lim:1,on:()=>qOpen('fest')&&feOn()&&feLeft()>0,go:'plaza:fest',at:'[data-a=feGo]',t:'点这里，这一场你来。',w:[
+  ['tiantian','那边挂彩旗了！','广场上好多人！妈妈说只有周末才有，过两天就收走了！我作业写完了，真的写完了，走嘛！'],
+  ['laopao','搭台子呢','广场那边锣都敲上了，我馍都不卖了！这热闹只赶周末，下礼拜就换别的了，赶紧的！'],
+  ['hub','周末了','广场那边灯笼都挂起来了，我帮着扶了会儿梯子。换双好走的鞋，咱们去转一圈。']]},
+ {id:'sea',did:'sea',gd:'sea',pl:'sea',on:()=>qOpen('sea'),go:'plaza:sea',at:'[data-a=zyGo]',t:'这一季只有这样玩，点它。',w:[
+  ['juanjuan','那边换了颜色','四季园的门，昨天还不是这个样子的。我本来跟着一片东西走，走着走着就到了。你也来跟一段。'],
+  ['maomao','园子里有好闻的','我鼻子比嘴老实。四季园那边飘过来一股味儿，就这几天有。你去，我跟在后头，我走得慢。'],
+  ['hub','过了这季就没了','四季园里现在能玩的，等换了季就撤了。我不是催你，我是自己想去，缺个伴。']]},
+ {id:'vip',did:'vip',gd:'vip',pl:'vip',lim:1,on:()=>qOpen('vip')&&!vpS().dn,go:'plaza:vip',at:'[data-a=vpGo]',t:'不用做菜，坐下陪他说说话。',w:[
+  ['hu','有位客人到了','留客居住进来一位，我见过，嘴不刁，话少。那地方不用你下厨，只要会招待。这个你比我强。'],
+  ['ajie','我拉来一位客人','从车站坐我的车来的，讲了五个笑话他才笑半个！住在留客居，说想见见你，你去吧，你比我会聊。'],
+  ['hub','留客居亮灯了','这礼拜来了位客人，不吃饭，就想找人坐坐。茶叶我包了一小包，你带过去。']]},
+ {id:'candy',did:'candy',gd:'inn6 cdplay',on:()=>qOpen('street'),hit:()=>S.candy&&(dqHas(S.candy.st)||S.candy.lv>1),go:()=>ACT.innGo('6'),at:'[data-a=innWork]',t:'点“动手做”进作坊，挑亮着的那个数字开做。',w:[
+  ['doudou','糖珠会排队','糖果店后面有条滑道，糖珠一颗跟一颗，三个一样的碰上，啪，就进罐子了！我看了六遍！'],
+  ['maomao','甜的，在那边','我带的蜂蜜吃完了。糖果店的门开着，谁都能进去做一锅，我爪子大，按不准，你按，我闻。'],
+  ['hub','一股焦糖味','糖果店今天熬糖，半条街都是甜的。里头的机器谁都能上手，你去打一锅，我在旁边捡掉的。']]},
+ {id:'secret',did:'secret',on:()=>qOpen('street'),hit:()=>S.sec&&dqHas(S.sec.f),go:'street',at:'.sc-go',t:'本子上记着线索，照着去星球上找，看见可疑的就点。',w:[
+  ['doudou','我有一本悬案','星球上有东西在动，我标了问号，一个都没破！秘密本上全是线索，这个案子交给你了，搭档。'],
+  ['orange','我知道，但不说','这颗星球上藏了东西。我全看见过，每天都看见。你翻翻那个本子，自己找，找着了我假装惊讶。'],
+  ['hub','路边那块石头','我昨天路过，它在左边，今天在右边。秘密本上好像写着。你眼睛尖，去看看。']]},
+ {id:'nb',did:'neighbor',on:()=>qOpen('street')&&S.planet&&dqHas(S.planet.seen),hit:()=>S.nb&&(S.nb.st>0||dqHas(S.nb.q)&&Object.values(S.nb.q).some(q=>q&&q.s>0)),go:'street',at:'.nb-go',t:'这几位一直守在星球上，点开看看谁在找你。',w:[
+  ['wang','有人托我带话','送了一辈子信，今天这封没有信封，是口信。星球上有几位老街坊，不下馆子，可一直念叨着你。'],
+  ['hub','有人给你留了门','星球上那几位老街坊，平时不出来吃饭。今天路过，有一位问我，你家那位什么时候来坐坐。']]},
+ {id:'ng',did:'neighborgame',on:()=>qOpen('street')&&S.nb&&NB.some((b,i)=>ngOpen(i)),go:()=>{qGo('street');const go=n=>{if(UI!='street'||kmBusy)return n<12&&setTimeout(()=>go(n+1),300);setTimeout(()=>{if(UI!='street'||gwBusy())return;const i=NB.findIndex((b,i)=>ngOpen(i));if(i>=0)ngMenu(i)},700)};go(0)},at:'',t:'',w:[
+  ['sunshu','手痒了','老街坊那儿有个小玩意，得一格一格对上。我对了一上午，差一格。你手比我轻，去给它收个尾。'],
+  ['tiantian','比作业好玩','老街坊那里有好玩的，过一关还有星星！我只能玩到吃饭，妈妈数到三我就得回家，你替我玩。'],
+  ['hub','帮个小忙','老街坊手里有样活儿，说难不难，得静下心来摆弄。我摆弄了两下，被赶去扫地了。你去。']]},
+ {id:'visit',did:'visit',gd:'visit',on:()=>qOpen('street')&&S.planet&&dqLotOpen().some(dqHome),go:dqStreet(()=>{const L=dqLotOpen().filter(dqHome);return L.find(i=>dqHome(i).id.some(q=>!whBusy(q)))||L[0]}),at:'',t:'点这家的门，进去坐坐。',w:[
+  ['xiaotang','顺路吗','新邻居的门牌我送过信，歪了一点点。他说随时来坐，这话他跟我讲的，可我听着是讲给你的。'],
+  ['hub','空手去不好','锅里还有半锅汤，我装了个罐子。隔壁那家搬来这么久，咱们还没进去坐过呢。']]},
+ {id:'movein',did:'movein',on:()=>qOpen('street')&&S.planet&&plCand().length>0&&S.coin>=plCost()&&dqLotOpen().some(i=>!dqHome(i)),hit:()=>S.planet&&dqHas(S.planet.ho),go:dqStreet(()=>dqLotOpen().find(i=>!dqHome(i))),at:'',t:'点这块空地，挑一位请他搬来。',w:[
+  ['jack','我看了块地','不是我要住。……也不一定。星球上有块空地，草长得挺平。你要是请人来住，那位肯定不走了。'],
+  ['lishen','那地空着招草','早市回来路过，那块空地草都到我膝盖了。你人缘好，谁跟你熟，就请谁搬来，热闹。'],
+  ['hub','晚上数了数窗户','亮着的没几扇。跟你熟的那几位，有人问过我房子的事。请一位搬来吧，空地有。']]},
+ {id:'matego',did:'',on:()=>qOpen('street')&&S.day>5,hit:()=>!!dqS().v.matego,go:'street',at:'#wm-b',t:'点“约人”，想跟谁走，就叫谁。',w:[
+  ['mianmian','下次，你叫我','上街的时候，我看见你旁边跟着人。我也想……但是我不敢先开口。你可以先叫我吗？'],
+  ['jack','有约没有','我这人没别的，就是有空。星球上逛，你喊谁谁跟着走，进哪家店都带着。随便喊，喊我也行。'],
+  ['hub','想带谁都行','上街不一定带我，街坊们也都盼着你叫呢。你点“约人”挑一个。当然，带我也行。']]},
+ {id:'mate',did:'mate',pl:'park',on:()=>qOpen('park'),go:'plaza:park',at:'.wm-chip',t:'点“一起”，两个人能玩的都在里头。',w:[
+  ['mike','两个人才行','投篮一个人能练，传球不行！公园里有两个人玩的，我一个人站了半天，像在等车。你来！'],
+  ['tiantian','一二三木头人','一个人玩不了，椅子不会动，老是它赢！公园里可以两个人玩，你来，我让你先。'],
+  ['hub','我也想玩','每回都是你玩我看着。公园那边有两个人一起的，今天算我一个。']]},
+ {id:'teach',did:'teach',on:()=>S.day>7&&(Object.keys(STAFF).some(k=>k!='a'&&S.staff[k])||dqHas(S.help)),go:()=>qGo(Object.keys(STAFF).some(k=>k!='a'&&S.staff[k])?'shop:staff':'shop:cook'),at:'[data-a=gwTr]',t:'点这里，一样一样地教他。',w:[
+  ['dazhuang','练，都是练的','我头一天搬家，摔了个花盆。你店里新来的那位，端盘子手抖，我看着眼熟。你教教他，一格一格来。'],
+  ['hub','他偷偷在练','打烊以后，店里那位拿空盘子来回走，数着步子。你教他两下吧，我教他只会学成我这样。']]},
+ {id:'hire',did:'hire',on:()=>S.day>6&&S.tables>1&&Object.keys(STAFF).some(k=>k!='a'&&STAFF[k].fee<=S.coin),hit:()=>Object.keys(STAFF).some(k=>k!='a'&&S.staff[k]),go:'shop:staff',at:'[data-a=hire]',t:'请一位来，端菜就不用他一个人跑了。',w:[
+  ['zhou','我看他走路','职业病，我看人走路。你家那位端菜，右脚落地重了。再请一个人吧，不然他要来我那儿坐着了。'],
+  ['hub','我没说累','就是刚才跟三号桌说“慢走”，他刚坐下。要不……再请一位？']]},
+ {id:'helper',did:'helper',on:()=>S.day>8&&S.up.stove>1&&Object.keys(COOKS).some(id=>PID[id]!=null&&ckCan(id)),hit:()=>dqHas(S.help),go:'shop:cook',at:'[data-a=hhire]:not(:disabled)',t:'挑一位来守灶，菜单上的他都会做。',w:[
+  ['jianta','灶台，空着一个','我数了，你有两个灶，手有两只，可是人只有一个！请一位帮厨吧，火候这种事，交给信得过的人！'],
+  ['hub','你锅铲都抡圆了','两口灶一起冒烟，你在中间转圈。熟客里有几位会做菜，请一位来守一口吧，你也能出门走走。']]},
+ {id:'renew',did:'renew',on:()=>gwRnOn()&&gwS().rn.i<6&&!!gwRn()&&(gwRn().pay?S.coin>=gwRn().pay:1),hit:()=>S.gw&&S.gw.rn&&(S.gw.rn.i>0||S.gw.rn.st>0),go:'gw:rn',at:'',t:'',w:[
+  ['wang','老街那块旧牌坊','我年轻时候从那底下骑车过，车铃一响，回声能送到街尾。现在它歪了。你要是肯修，我来扶梯子。'],
+  ['hub','老街那边又掉了块瓦','没砸着人。我捡起来放好了。那一片，咱们一处一处修，总能修完。去看看先修哪儿。']]},
+ {id:'hlook',did:'hlook',on:()=>S.day>9&&HLK.some(l=>l[3]<=S.coin),hit:()=>Array.isArray(S.hlk)&&S.hlk.length>0,go:()=>{hlF=HLREG[S.day%HLREG.length];qGo('shop:decor')},at:'[data-a=hlSee]',t:'点“看看”，整间大厅先换给你瞧，不买也行。',w:[
+  ['jack','像我去过的地方','我路过一家店，墙和灯都是远方的样子，坐下来以为自己又上路了。你这大厅，也能换成那样。'],
+  ['princess','能换一座宫殿吗','我只是问问。你的汤已经够好了，可是四面墙要是也换个样子，我大概会多坐一会儿。'],
+  ['hub','换个样子？','同样的墙看久了，客人进门头都不抬。装潢里有好些地方的样子，先看看，看又不花钱。']]},
+ {id:'coll',did:'',gd:'coll',on:()=>!!S.gw&&S.day>5,hit:()=>!!dqS().v.coll,go:'gw:coll',at:'.gw-c',t:'去过的地方都在攒印记，点一处看看还差几个。',w:[
+  ['xiaoya','我数过你的脚印','你去过的地方，每处都给你盖了个小印。我画画的人看见空格就难受，你去看看还差哪几个。'],
+  ['hub','本子里夹了东西','你常去的那几个地方，每回都给盖个章，我都替你收着。攒够了能换家具，还差几个，你看看。']]},
+ {id:'fate',did:'fate',gd:'fate',on:()=>qOpen('life')&&regulars()>7&&S.day>9&&!!ftWho(),hit:()=>S.fate&&dqHas(S.fate.q),go:'life',at:'[data-a=ftBk]',t:'点“往后”，听听他们后来想做什么。',w:[
+  ['wang','有人站在门外','不是我。是另外一位，走到你门口，又走开了，来回三趟。心里有事的人才这么走。你问问他。'],
+  ['hub','那位今天没说笑','就坐那儿搅汤，搅凉了才喝。我猜是有大事要定。“客人”那本子里有个“往后”，你翻翻。']]},
+ {id:'heart',did:'heart',on:()=>qOpen('life')&&S.life&&S.life.rel&&Object.values(S.life.rel).some(r=>r&&r.s>1&&r.s<4),hit:()=>Object.values(S.life.rel).some(r=>r&&r.s>3),go:()=>{lifeTab=lifeS().tab='rel';lifeSel='';qGo('life')},at:'.life-seg',t:'这里看得见谁跟谁走得近，点一对，帮他们一把。',w:[
+  ['lulu','你没看出来？','那两位坐对面，菜单拿反了都没发现。我就看这个最准。“关系”那页你翻翻，该推一把了。'],
+  ['hub','又把汤放凉了','角落那两位，说着说着就不吃了。我续了两回热水，都没看见我。你要不要帮帮忙。']]},
+ {id:'mach',did:'mach',on:()=>S.day>10&&Object.keys(MACH).some(k=>mLv(k)<1&&MACH[k].c[0]<=S.coin),hit:()=>Object.keys(MACH).some(k=>mLv(k)>0),go:'shop:gear',at:'[data-a=mach]',t:'添一台，那一步它替你做，想亲手做随时能关。',w:[
+  ['sunshu','齿轮我听得懂','修钟的耳朵。你切菜那下，跟昨天差了半拍，手酸了吧。“厨具”那儿有带齿轮的帮手，上了油，不喊累。'],
+  ['hub','手伸出来我看看','我就知道，又起了个泡。厨具那边有台机器，切菜揉面它来，你站旁边指挥。']]}
+];
+/* 不用专门来叫的（开店天天在做，或者自己会找上门）：meetcheck 照着这里放行 */
+const DQNO='serve menu stove matego take cdball cdstar cdup water stock market table gear decor cloth bed bond wed photo badge shopup runway annual bar booth fish kite park race stage serve kitchen wedding wdprep guest';
+
+/* ----- 存档 ----- */
+let dqGood=null;const dqO=v=>{const o={};if(v&&typeof v=='object'&&!Array.isArray(v))for(const k in v)if(DQI[k]&&Number.isFinite(+v[k]))o[k]=Math.max(0,Math.floor(+v[k]));return o},DQI={};DQ.forEach(q=>DQI[q.id]=q);
+function dqS(){let t=S.dq;if(!t||typeof t!='object'||Array.isArray(t))t=S.dq={};if(dqGood!==t){for(const k of['v','n','x'])t[k]=dqO(t[k]);for(const k of['d','i','s','g','a'])t[k]=Math.max(0,Math.floor(+t[k])||0);t.k=DQI[t.k]?t.k:'';t.w=t.w=='hub'||PID[t.w]!=null?t.w:'';if(!t.w)t.k='';dqGood=t;/* 老存档：她自己约过人的，不用再教 */if(!t.m){t.m=1;if(S.mate&&S.mate.n>0)t.v.matego=1}}return t}
+/* 碰过没有：碰过一次就永远记着 */
+function dqDone(q){const t=dqS();if(t.v[q.id])return true;let r=false;try{r=(q.did||'').split(' ').some(k=>k&&qC(k)>0)||!!(q.hit&&q.hit())}catch(e){}if(r)t.v[q.id]=1;return r}
+const dqOn=q=>{try{return!!q.on()}catch(e){return false}},dqU=k=>{const L=DQ.filter(q=>q.id==k||q.pl==k);return L.some(q=>q.id==k&&dqOn(q)&&!dqDone(q))};
+/* 主线这一章正要做的，主线自己会带，先不抢 */
+const dqMain=q=>{const C=qCur();if(!C)return false;const D=(q.did||'').split(' ').filter(Boolean);return C.l.some(g=>!qS().dn[g[0]]&&(D.includes(g[3])||(typeof q.go=='string'?q.go:q.id)==g[4]&&!/^(street|life|shop)/.test(q.go)))};
+
+/* ----- 今天谁来、叫她做什么 ----- */
+const dqCan=(id,q)=>id=='hub'||PID[id]!=null&&!!S.guests[id]&&S.guests[id].v>0&&!whBusy(id)&&(!q.pl||wmOk(id,q.pl));
+function dqPlan(){const t=dqS();if(t.d===S.day)return;const old=t.d;if(old&&t.k&&!t.s){/* 昨天站了一天没被点：第三天还是这一样，他自己开口；再不理就先换别的 */t.g=t.g>1?0:t.g+1;t.x[t.k]=S.day+(t.g>1?0:2)}t.d=S.day;t.s=0;t.i=0;t.a=0;
+  if(S.day<3||!mqS().in){t.k=t.w='';return}
+  const last=t.k,L=DQ.filter(q=>dqOn(q)&&!dqDone(q)&&!dqMain(q)&&(t.x[q.id]||0)<=S.day&&(t.g>1&&q.id==last||q.id!=last||DQ.length<2));
+  const sc=q=>(q.id==last&&t.g>1?-1e3:0)-(q.lim?50:0)+(t.n[q.id]||0)*40+DQ.indexOf(q)*.3+((S.day*7+DQ.indexOf(q)*13)%17)*.8;L.sort((a,b)=>sc(a)-sc(b));
+  const q=L[0];if(!q){t.k=t.w='';save();return}
+  const n=t.n[q.id]||0,W=q.w.map((w,i)=>i).filter(i=>dqCan(q.w[i][0],q)),G=W.filter(i=>q.w[i][0]!='hub'),A=[...G,...W.filter(i=>q.w[i][0]=='hub')];t.i=A[n%A.length];t.k=q.id;t.w=q.w[t.i][0];t.n[q.id]=n+1;t.x[q.id]=S.day+Math.min(12,3*2**Math.min(n,2));save()}
+/* 现在门口有没有人在等 */
+function dqNow(){if(S.phase=='open'||mode!='play')return null;const t=dqS();if(t.d!==S.day)dqPlan();if(!t.k||t.s)return null;const q=DQI[t.k];if(!q)return null;if(dqNow.t!==S.day+S.phase||time>dqNow.u||dqNow.u-time>3){dqNow.t=S.day+S.phase;dqNow.u=time+1.5;/* 她自己先去玩了，或者他临时有事 */dqNow.ok=!dqDone(q)&&dqOn(q)&&(t.w=='hub'||!whBusy(t.w)||S.phase=='night')}return dqNow.ok?q:null}
+const dqW=()=>{const t=dqS();return DQI[t.k].w[t.i]||DQI[t.k].w[0]};
+
+/* ----- 站在门口 ----- */
+/* 站哪儿：靠着门口，避开汤包、好老公和报纸；被挤着了才挪，挪的时候是走过去 */
+const dqAt={x:0,to:0,l:0,k:''};function dqSpot(){const g=dqAt,t=dqS(),dt=clamp(time-g.l,0,.1);g.l=time;const L=34,R=HW()-34,O=[...crew.map(c=>c.x),...(petOut()?[ptHall.x]:npNew()&&S.phase=='dawn'?[ptView(doorX()+150,70)]:[])],near=x=>Math.min(200,...O.map(o=>Math.abs(o-x)));
+  const k=S.day+t.k+S.phase,nw=g.k!=k;if(nw||g.to>R||near(g.to)<44&&time>(g.w||0)){let b=L,s=-1e9;for(let x=L;x<=R;x+=8){const v=Math.min(74,near(x))-Math.abs(x-doorX()-34)*.12;if(v>s){s=v;b=x}}g.to=b;g.w=time+4;if(nw)g.x=b;g.k=k}
+  const d=g.to-g.x;g.x=Math.abs(d)<=62*dt?g.to:g.x+Math.sign(d)*62*dt;return g.x}
+/* 镜头转到等她的人那边（hall.js 调用），没人就返回空 */
+function dqCam(){try{if(S.phase=='open'||!dqNow())return null;if(dqS().w!='hub')return dqAt.x||null;const c=crew.find(c=>c.id=='a');return c?c.x:null}catch(e){return null}}
+function dqDraw(){const q=dqNow();if(!q||typeof ftP!='undefined'&&ftP)return;const w=dqW(),h=w[0]=='hub',bob=Math.abs(Math.sin(time*2.4))*2.5;let x,y=188,H=92;
+  if(h){const c=crew.find(c=>c.id=='a');x=ptView(c?c.x:doorX()+40,78);H=112;whHn=Math.max(whHn,time+6);whHt=0}
+  else{x=dqSpot();const g=dqAt,mv=Math.abs(g.to-g.x)>2,f=(mv?walkFig({g:PID[w[0]],mv:1,face:g.to>g.x?1:-1,x:g.x}):{s:figure(PID[w[0]],'st').s,face:1});const fs=f.s;H=fs.h;shade(x,y,20);X.save();X.translate(x,y);X.scale(mv?f.face:1,1+Math.sin(time*2.4)*.012);X.drawImage(fs,-fs.w/2,-fs.h,fs.w,fs.h);X.restore()}
+  speech(w[1],x,y-H-16-bob,'#fff1c9');hit(x-52,y-H-46,104,H+50,()=>dqTalk())}
+{const O=petHallDraw;petHallDraw=function(){O();try{dqDraw()}catch(e){if(!dqDraw.e){dqDraw.e=1;console.error('dq',e)}}}}
+
+/* ----- 点开：说两句，走不走都行 ----- */
+function dqTalk(){const q=dqNow();if(!q)return;const w=dqW(),h=w[0]=='hub',go=q.pl&&wmOk(w[0],q.pl)&&(!wmId()||wmId()==w[0]);SFX.open();dqS().g=0;gwOv(`<div class="dq-t"><span class="dq-p">${tkPic(w[0],'wave')}</span><div class="dq-b"><b>${tkNm(w[0])}</b><p>${w[2]}</p></div></div><div class="row"><button class="btn" data-g="dqno">今天先不去</button><button class="btn go" data-g="dqgo">${go?'走，一起去':h?'好，去看看':'好，我去看看'}</button></div>`,'dq')}
+function dqGo(){const q=dqNow(),t=dqS();gwShut();if(!q)return;const w=t.w;t.s=1;/* 去了没玩成，过两天再来问 */t.x[q.id]=S.day+2;
+  if(q.pl&&!wmId()&&wmOk(w,q.pl)&&!whBusy(w)){const m=wmS();if(m.d!==S.day){m.at={};m.pl={};m.hs=[]}m.id=w;m.d=S.day;m.n++;emit('did','matego',1);sxf('invite','perfect')}
+  save();mqGT=performance.now();try{typeof q.go=='function'?q.go():qGo(q.go)}catch(e){console.error('dq',e);return}
+  if(q.at||q.t)mqAt(q.at,q.t)}
+{const O=gwDo;gwDo=function(a,...r){if(a=='dqgo')return dqGo();if(a=='dqno'){dqS().s=1;save();gwShut();SFX.come();return}return O(a,...r)}}
+/* 自己约过人、翻过收藏：记下来 */
+{const O=ACT.wmGo;ACT.wmGo=function(){const n=wmS().n;O.apply(this,arguments);if(wmS().n>n)dqS().v.matego=1}}
+/* 站了两天都没被看见：第三天他自己开口，只这一次 */
+setInterval(()=>{if(mode!='play'||document.hidden)return;const t=dqS();if(UI=='quest'&&qTab=='coll')t.v.coll=1;if(UI||S.phase=='open'||kmBusy||gdK||gwBusy()||sayT>0&&S.phase=='dawn'||gwQ.length){dqW.t=0;return}if(!dqNow()||t.g<2||t.a)return;if(!dqW.t)return void(dqW.t=performance.now());if(performance.now()-dqW.t<5000)return;t.a=1;save();dqTalk()},1000);
+on('dawn',()=>{try{dqPlan()}catch(e){console.error('dq',e)}});
+
+/* ----- 每天的心愿：三条里有一条，挑她还没碰过的 ----- */
+QDAY.push(['x1','去糖果店做一锅糖',1,'candy','gw:candy','street'],['x2','跟人一起玩一样',1,'mate','plaza:park','park'],['x3','去后院的井边许个愿',1,'well','yard','yard']);
+{const O=qPickDay;qPickDay=function(){const l=O();try{if(!S.q||l.length<3)return l;const C=S.q.c||{},no=g=>!(C[g[3]]>0)&&!DQ.some(q=>(q.did||'').split(' ').includes(g[3])&&S.dq&&S.dq.v&&S.dq.v[q.id]);if(l.some(i=>no(QDAY.find(g=>g[0]==i))))return l;const A=QDAY.filter(g=>g[3]!='pet'&&!l.includes(g[0])&&S.day>1&&(!g[5]||S.q.old||(S.q.ch||0)>=(QLOCK[g[5]]||0))&&no(g));if(A.length)l[2]=A[Math.random()*A.length|0][0]}catch(e){}return l}}
 
 /* ===== 大检查补上的东西：新地方的台词、两人的新动作、五样一起玩、能点的小东西 =====
    台词：assets/talk/fill.json（tools/fill_pack.py 从 talk 里的源稿打成），取到后并进 TALK。句子开头的 + 是有徽章才说，* 是八枚都有才说
