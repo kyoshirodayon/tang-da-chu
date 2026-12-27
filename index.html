@@ -1739,7 +1739,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-27 18:15';
+<script>const BUILD='12-27 20:56';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -2517,10 +2517,21 @@ function flSwap(){const n=Number.isFinite(S.fl)?Math.floor(S.fl):0;if(n>0){const
 
 /* ===== 存档 ===== */
 const KEY='tangdachu-v1',$=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
-const fresh=()=>({fate:null,dq:null,nb:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
+const fresh=()=>({fate:null,dq:null,nbr:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
   stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],job:null,fest:null,sec:null,sea:null,vip:null,mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1,mach:{},moff:{},help:{},hduty:[],mk:{},easy:1,calm:1,chef:1,gifts:0,fl:0,yd:null,rm:null,story:null,street:null,life:null,dress:null,inn:null});
 let S=fresh(),hasSave=false;
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;if(j.fl==null)S.calm=1;/* 12-24 起悠闲模式默认开，旧存档也开一次 */if(!j.mk){S.mk={};for(const i in S.made)S.mk[i]={n:S.made[i],q:.82}}for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(j.fl==null)for(const i in S.staff){if(S.staff[i]&&!S.duty.includes(i)&&S.duty.length<Math.min(4,S.size+1))S.duty.push(i)}if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
+/* 老街坊的进度以前跟“买食材花了多少”用了同一个名字，打烊、进货时被清掉。每天打烊的账本和自动留的备份里还夹着没清之前的样子，能找到的都合起来，每位取走得最远的那次 */
+function nbBack(S){const ob=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.q&&typeof v.q=='object',num=v=>Number.isFinite(+v)?Math.max(0,Math.floor(+v)):0,H=Array.isArray(S.hist)?S.hist:[],old=typeof S.nb=='string'||ob(S.nb)||H.some(h=>h&&(typeof h.buy=='string'||ob(h.buy)));
+  if(!(S.nbr&&typeof S.nbr=='object')&&old){const L=[S.nb,...H.map(h=>h&&h.buy).reverse()].filter(ob);
+    /* 备份里的：要跟现在是同一家店（账本对得上）才用 */for(const k of['day','1','2','3','4','5','6','old'])try{const s=localStorage.getItem(KEY+'-bk-'+k),j=s&&JSON.parse(s.slice(s.indexOf('\n')+1));if(!j||!Array.isArray(j.hist)||!j.hist.some(a=>H.some(b=>a.d===b.d&&a.inc===b.inc&&a.n===b.n)))continue;L.push(...[j.nb,...j.hist.map(h=>h&&h.buy).reverse()].filter(ob))}catch(e){}
+    const t=L.length?JSON.parse(JSON.stringify(L[0])):{q:{}},P=S.plaza&&S.plaza.prize||{},own=z=>P['p'+z]>0;t.in=1;if(!t.g||typeof t.g!='object')t.g={};if(!t.en||typeof t.en!='object')t.en={};
+    for(const o of L.slice(1)){for(const b in o.q){const x=o.q[b],y=t.q[b];if(!x)continue;if(!y||num(x.s)>num(y.s))t.q[b]={s:num(x.s),o:0,n:0,f:0,d:num(x.d),c:x.c,h:1,m:x.m};else if(x.h)y.h=1}
+      for(const b in o.g||{}){const x=o.g[b],y=t.g[b];if(!x||!Array.isArray(x.s))continue;if(!y||!Array.isArray(y.s)){t.g[b]=x;continue}y.s=Array.from({length:15},(_,i)=>Math.max(num(y.s[i]),num(x.s[i])));y.w=Math.max(num(y.w),num(x.w));if(x.t)y.t=1}
+      for(const b in o.en||{})t.en[b]=Math.max(num(t.en[b]),num(o.en[b]));for(const k of['st','ms','gi','gt','al'])t[k]=Math.max(num(t[k]),num(o[k]));t.gh=num(t.gh)|num(o.gh);t.d0=Math.min(num(t.d0)||S.day,num(o.d0)||S.day)}
+    /* 印章不少于走过的步数和过了的关；已经收到的礼物不再送第二回 */let n=0;for(const b in t.q){const s=num(t.q[b]&&t.q[b].s);n+=s+2*Math.floor(s/5)}for(const b in t.g)if(t.g[b]&&Array.isArray(t.g[b].s))n+=t.g[b].s.filter(v=>v>0).length;t.st=Math.max(num(t.st),n);while(own(254+num(t.ms))&&num(t.ms)<10)t.ms=num(t.ms)+1;
+    S.nbr=t}
+  if(typeof S.nb!='number'||!Number.isFinite(S.nb))S.nb=0;for(const h of H)if(h&&!Number.isFinite(h.buy))h.buy=0}
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;try{nbBack(S)}catch(e){S.nb=0}if(j.fl==null)S.calm=1;/* 12-24 起悠闲模式默认开，旧存档也开一次 */if(!j.mk){S.mk={};for(const i in S.made)S.mk[i]={n:S.made[i],q:.82}}for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(j.fl==null)for(const i in S.staff){if(S.staff[i]&&!S.duty.includes(i)&&S.duty.length<Math.min(4,S.size+1))S.duty.push(i)}if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
 if(hasSave)flSwap();/* 旧存档剩下的小花换成钱，只换一次 */
 function save(){if(bkOff)return;try{typeof saveRun=='function'&&mode=='play'&&saveRun();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hasSave=true}
 const level=()=>{let n=1;while(S.exp>=LV(n+1))n++;return n};
@@ -5108,7 +5119,7 @@ function storyReady(){try{return syNeed()||!!(storyFix().id&&storyFix().ch<0&&st
 function syLater(ms){clearTimeout(syWait);syWait=setTimeout(syTry,ms||900)}
 function syTry(){try{storyFix();if(!syNeed())return;
   if(S.day<2||mode!='play'||S.phase!='dawn')return;
-  if(UI){syLater();return}
+  if(UI||gwBusy()||gdK){syLater();return}/* 有小窗、有讲解时等一等，别叠在底下被一起关掉 */
   if(S.story.hide)return;
   const ev=syPickToday();S.story.id=ev.id;S.story.ch=-1;S.story.pend=S.day;syView='ev';syReplay=null;save();openUI('story')}catch(e){console.error('story',e)}}
 
@@ -13618,7 +13629,7 @@ function mqSeeH(i){const q=qS(),C=QCH[i],M=MQC[i],d=i<q.ch;return`<h2>第 ${i+1}
 
 /* ----- 带她过去，圈出要点的地方 ----- */
 function mqGo(){const g=mqGoal();if(!g)return openUI('quest');mqDo(g)}
-var mqGT=-1e6;/* 刚带她去哪儿的时刻：这几秒别的介绍不抢镜头 */function mqDo(g){mqGT=performance.now();/* 亲手做：直接送进最先开的那家店 */if(g[3]=='craft'&&g[4]=='street'&&qOpen('street')&&S.phase!='open'){const i=stFix().s.findIndex((q,i)=>q.lv>0&&i<6);if(i>=0){ACT.innGo(''+i);return mqAt('[data-a=innWork]','点“动手做”。')}}qGo(g[4]);if(/^[deg]1$/.test(g[0])||g[0]=='e5'&&g[3]==qShops||g[3]===qShops){const go=n=>{if(UI!='street'){if(n<8)setTimeout(()=>go(n+1),300);return}const i=stFix().s.findIndex((q,i)=>i<6&&q.lv<1);if(i<0)return;setTimeout(()=>{if(UI!='street')return;ACT.streetGo('shop'+i);mqAt('','走到这间空铺了，点房子就能开店。')},900)};return go(0)}/* 请人搬来：走到最近的空地 */if(g[0]=='l2'){/* 串门：走到最近一家有人在的 */setTimeout(()=>{if(UI!='street')return;const L=PLLOT.filter(i=>plOpen(i.d)&&plS().ho[i.lot]&&plS().ho[i.lot].id.length),i=L.find(i=>plS().ho[i.lot].id.some(q=>!whBusy(q)&&q!=wmId()))||L[0]||PLLOT.find(i=>plOpen(i.d));if(i){plZT=0;plGoS(i.s)}mqAt('',L.length?'点这家的门，进去坐坐。':'街上还没有邻居，先点空地，请好感够了的客人搬来。')},700);return}if(g[0]=='e7'||g[0]=='g7'||g[0]=='m4'){setTimeout(()=>{if(UI!='street')return;const i=PLLOT.find(i=>plOpen(i.d)&&!(plS().ho[i.lot]&&plS().ho[i.lot].id.length));if(i){plZT=0;plGoS(i.s)}mqAt('','点这块空地，熟到 3 颗心的客人会搬来住。')},700);return}const a=MQG[g[0]];if(a&&g[4]!='open'&&g[4]!='gw:rn'){if(g[0]=='h2'&&!Object.keys(STAFF).some(k=>k!='a'&&S.staff[k])&&!Object.keys(S.help).length)return mqAt('[data-a=hire]','先请一位员工，请来就能教了。');if(g[0]=='l4'&&hlF=='base'){hlF=HLREG[0];re()}if(g[0]=='b2'||g[0]=='j4'){const r=S.yd&&S.yd.p&&S.yd.p.some(q=>q&&q.c&&ydRipe(q));return mqAt(r?a[2]:'[data-a=ydbed]',r?'熟了！点“全收”，或者一块块点。':S.yd&&S.yd.p&&S.yd.p.some(q=>q&&q.c)?a[0]:'地空着呢，先点一块种下去，睡一觉就能收。')}if(g[0]=='f5'||g[0]=='g4'||g[0]=='k1'||g[0]=='k2'){lifeTab=lifeS().tab='rel';lifeSel='';if(UI=='life')lifeRe();const w=(g[0]=='g4'||g[0]=='k1')&&Object.keys(S.life.rel).some(k=>S.life.rel[k].s==4&&bdR(k).p>=BNEED[4]);return mqAt(w?'[data-a=lifeshow]':'.life-seg',w?'这两位等着办喜事呢，点进去就能办。':a[0])}if(g[0]!='l4'&&(g[0]=='f2'||g[0]=='g2'||g[4]=='shop:decor')){hlF='base';re()}if(g[0]=='a4'&&S.phase=='open')return mqAt(a[2],'点最下面这个，菜单上的一次补齐。营业中送货贵一点。');mqAt(a[2],a[0])}}
+var mqGT=-1e6;/* 刚带她去哪儿的时刻：这几秒别的介绍不抢镜头 */function mqDo(g){mqGT=performance.now();/* 亲手做：直接送进最先开的那家店 */if(g[3]=='craft'&&g[4]=='street'&&qOpen('street')&&S.phase!='open'){const i=stFix().s.findIndex((q,i)=>q.lv>0&&i<6);if(i>=0){ACT.innGo(''+i);return mqAt('[data-a=innWork]','点“动手做”。')}}qGo(g[4]);if(/^[dg]1$/.test(g[0])||g[0]=='e5'&&g[3]==qShops||g[3]===qShops){const go=n=>{if(UI!='street'){if(n<8)setTimeout(()=>go(n+1),300);return}const i=stFix().s.findIndex((q,i)=>i<6&&q.lv<1);if(i<0)return;setTimeout(()=>{if(UI!='street')return;ACT.streetGo('shop'+i);mqAt('','走到这间空铺了，点房子就能开店。')},900)};return go(0)}/* 请人搬来：走到最近的空地 */if(g[0]=='l2'){/* 串门：走到最近一家有人在的 */setTimeout(()=>{if(UI!='street')return;const L=PLLOT.filter(i=>plOpen(i.d)&&plS().ho[i.lot]&&plS().ho[i.lot].id.length),i=L.find(i=>plS().ho[i.lot].id.some(q=>!whBusy(q)&&q!=wmId()))||L[0]||PLLOT.find(i=>plOpen(i.d));if(i){plZT=0;plGoS(i.s)}mqAt('',L.length?'点这家的门，进去坐坐。':'街上还没有邻居，先点空地，请好感够了的客人搬来。')},700);return}if(g[0]=='e7'||g[0]=='g7'||g[0]=='m4'){setTimeout(()=>{if(UI!='street')return;const i=PLLOT.find(i=>plOpen(i.d)&&!(plS().ho[i.lot]&&plS().ho[i.lot].id.length));if(i){plZT=0;plGoS(i.s)}mqAt('','点这块空地，熟到 3 颗心的客人会搬来住。')},700);return}const a=MQG[g[0]];if(a&&g[4]!='open'&&g[4]!='gw:rn'){if(g[0]=='h2'&&!Object.keys(STAFF).some(k=>k!='a'&&S.staff[k])&&!Object.keys(S.help).length)return mqAt('[data-a=hire]','先请一位员工，请来就能教了。');if(g[0]=='l4'&&hlF=='base'){hlF=HLREG[0];re()}if(g[0]=='b2'||g[0]=='j4'){const r=S.yd&&S.yd.p&&S.yd.p.some(q=>q&&q.c&&ydRipe(q));return mqAt(r?a[2]:'[data-a=ydbed]',r?'熟了！点“全收”，或者一块块点。':S.yd&&S.yd.p&&S.yd.p.some(q=>q&&q.c)?a[0]:'地空着呢，先点一块种下去，睡一觉就能收。')}if(g[0]=='f5'||g[0]=='g4'||g[0]=='k1'||g[0]=='k2'){lifeTab=lifeS().tab='rel';lifeSel='';if(UI=='life')lifeRe();const w=(g[0]=='g4'||g[0]=='k1')&&Object.keys(S.life.rel).some(k=>S.life.rel[k].s==4&&bdR(k).p>=BNEED[4]);return mqAt(w?'[data-a=lifeshow]':'.life-seg',w?'这两位等着办喜事呢，点进去就能办。':a[0])}if(g[0]!='l4'&&(g[0]=='f2'||g[0]=='g2'||g[4]=='shop:decor')){hlF='base';re()}if(g[0]=='a4'&&S.phase=='open')return mqAt(a[2],'点最下面这个，菜单上的一次补齐。营业中送货贵一点。');mqAt(a[2],a[0])}}
 let mqAtE=null,mqAtN=0;function mqAtX(){if(mqAtE){clearTimeout(mqAtE._t);mqAtE.remove();mqAtE=null}}
 function mqAt(sel,t){mqAtX();let u=null,n=0;const me=++mqAtN,t0=performance.now(),go=()=>{if(me!=mqAtN)return;/* 有的地方要换两次画面才到，前两秒跟着走 */if(performance.now()-t0<2200)u=UI;if(!u||UI!=u)return;/* 这一页第一次来，先听完介绍再圈 */if(gdK||gwBusy()||kmBusy){if(n<90){n++;setTimeout(go,350)}return}let b=null;for(const s of(sel||'').split(',').filter(Boolean))if(b=gdBox(s))break;if(!b&&sel&&n<8){n++;return setTimeout(go,300)}/* 钱不够时按钮是灰的，直说 */if(b){const x=ui.querySelector(sel);if(x&&x.disabled&&/¥/.test(x.textContent)){const d=+x.textContent.replace(/.*?¥\s*(\d+).*/s,'$1')-S.coin;if(d>0)t=`还差 ¥${Math.ceil(d)}，先开门赚一点。`}}
     const e=mqAtE=document.createElement('div');e.className='gd-hint mq-at';e.style.cssText=ui.style.cssText;const low=b&&b[1]+b[3]/2>HH*.55;e.innerHTML=gdRing(b)+`<p style="top:${b?(low?b[1]-20:b[1]+b[3]+18):TP+118}px;${low?'translate:0 -100%':''}">${t}</p>`;$('#box').appendChild(e);const x=ev=>{if(performance.now()-e._s<500)return;removeEventListener('pointerdown',x,true);if(mqAtE==e)mqAtX();else e.remove()};e._s=performance.now();addEventListener('pointerdown',x,true);e._t=setTimeout(()=>{removeEventListener('pointerdown',x,true);if(mqAtE==e)mqAtX()},12e3)};setTimeout(go,900)}
@@ -15221,12 +15232,12 @@ const ttHold=(c,end)=>!!(lifeAct&&c.talk&&c.t<end+15);
 /* ===== 老街坊：八位一直守在老地方的人 =====
    每人站在星球上自己的地方，十五步的长线，一天办一步；每五步他的地方变一次样。走完以后，隔天还会托点小事。
    剧情和名单在 nbdata.js。在 planet.js 后面、fate.js 和 growlive.js 后面（要用礼盒小窗）
-   存档 S.nb：q {代号:{s 走到第几步,o 听过没有,n 办了几回,f 捡过哪几样,d 哪天能接下一步,c 最后一步选了什么,h 打过招呼}}
+   存档 S.nbr（12-27 晚以前叫 S.nb，跟“今天买食材花了多少”撞名，每次打烊、进货都会被清掉；旧的在 game.js 的 nbBack 里捡回来）：q {代号:{s 走到第几步,o 听过没有,n 办了几回,f 捡过哪几样,d 哪天能接下一步,c 最后一步选了什么,h 打过招呼}}
              st 街坊印｜ms 领到第几件｜er {d 哪天,l:[{i,k,o,n,f,x}]} 小差事｜en {代号:办过几件}｜d0 哪天认识的｜in 介绍过｜al 八条都走完 */
 const NBMX=15,NBOR=[0,2,3,1,4,5,6,7],NBZ=PLZD.map(d=>d.k),nbInt=(v,a,b)=>clamp(Number.isFinite(+v)?Math.floor(+v):a,a,b),nbPL=NB.map((b,i)=>PLI.find(p=>p.k=='nk'+i));
 let nbGood=null;
 const nbMm=m=>{const o={},s=scO(m);for(const k in s)if(+k>=0&&+k<NBMX&&[0,1,2].includes(s[k]))o[+k]=s[k];return o},nbWd=(L,q)=>(L||[]).map(x=>typeof x=='function'?x(q):x).filter(Boolean);/* 话里有的要看她以前怎么选 */
-function nbS(){let t=S.nb;if(t&&nbGood===t)return t;if(!t||typeof t!='object'||Array.isArray(t))t=S.nb={};const q=scO(t.q),Q={};
+function nbS(){let t=S.nbr;if(t&&nbGood===t)return t;if(!t||typeof t!='object'||Array.isArray(t))t=S.nbr={};const q=scO(t.q),Q={};
   for(const b of NB){const o=scO(q[b.id]),s=nbInt(o.s,0,NBMX);Q[b.id]={s,o:s<NBMX&&o.o?1:0,n:nbInt(o.n,0,99),f:nbInt(o.f,0,4095),d:nbInt(o.d,0,S.day+2),c:nbInt(o.c,-1,2),h:o.h||s?1:0,e:s>=NBMX&&o.e===0?0:1,p:nbInt(o.p,0,5),m:nbMm(o.m)}}
   /* 第二版的任务：正办着的那一步换过，就从头听一遍；老的已经办够了，直接算办好 */if(t.v!==2){for(const b of NB){const o=Q[b.id],k=NBXC[b.id][o.s];if(o.s<NBMX&&o.o&&k!=null){const L=b.s[o.s][1];if(k&&o.n>=k){o.p=Array.isArray(L)?L.length-1:0;o.n=99}else{o.o=0;o.n=0;o.p=0}o.f=0}}t.v=2}
   for(const b of NB){const o=Q[b.id],L=o.s<NBMX&&b.s[o.s][1];o.p=Array.isArray(L)?Math.min(o.p,L.length-1):0}
@@ -15290,7 +15301,7 @@ function nbItems(C,t){nbIh=[];if(C.e>.35)return;for(const p of nbSpots()){if(p.n
 function nbPick(h){const{T,j,g}=h.p;if(T.q.f>>j&1||T.q.n>=g.n)return;T.q.f|=1<<j;T.q.n++;nbGot={x:h.x,y:h.y,i:g.i,t:performance.now()/1000};sxf('nbpick','good');buzz&&buzz(8);save();const n=T.q.n,b=NB[T.i];stToast(n>=g.n?`${NBT[g.i]}齐了，拿去给${b.n}吧`:`捡到${NBT[g.i]}　${n}/${g.n}`,n>=g.n?3400:1800);if(n>=g.n)setTimeout(()=>SFX.good(),260)}
 
 /* ----- 做事计数 ----- */
-on('did',(k,n)=>{if(!S.nb)return;let up=0;NB.forEach((b,i)=>{if(!nbLand(b))return;const T=nbTask(i);if(!T||!T.q.o||T.g.k!='do'||T.g.e!=k||T.q.n>=T.g.n)return;T.q.n=Math.min(T.g.n,T.q.n+(n>0?n|0:1));up=1;if(T.q.n>=T.g.n)nbTell(b)});if(up)save()});
+on('did',(k,n)=>{if(!S.nbr)return;let up=0;NB.forEach((b,i)=>{if(!nbLand(b))return;const T=nbTask(i);if(!T||!T.q.o||T.g.k!='do'||T.g.e!=k||T.q.n>=T.g.n)return;T.q.n=Math.min(T.g.n,T.q.n+(n>0?n|0:1));up=1;if(T.q.n>=T.g.n)nbTell(b)});if(up)save()});
 const nbTell=b=>setTimeout(()=>{sxf('nbok','good');qNote(`${b.n}托的事办好了，回去说一声`)},1500);
 
 /* ----- 说话 ----- */
@@ -15384,7 +15395,7 @@ on('dawn',()=>{try{const t=nbS();nbEr();const n=npS();for(const b of NB){const q
 
 /* ===== 老街坊的小游戏：画面和手感（12-27） =====
    盘子固定 440×660，按屏幕缩放。出题和规则在 ngen.js。每个小游戏一组：init 开局｜step 每一帧｜draw 画｜dn mv up 手指｜hint 帮一把
-   存档 S.nb.g：{代号:{s:[15 关各几颗星],w 一共赢几局,f 这一关连输几回,t 得了奖杯,d 哪天领过随便来一局的赏钱}}，S.nb.dg 今日一局哪天做的 */
+   存档 S.nbr.g：{代号:{s:[15 关各几颗星],w 一共赢几局,f 这一关连输几回,t 得了奖杯,d 哪天领过随便来一局的赏钱}}，S.nbr.dg 今日一局哪天做的 */
 const NGN=['拼齿轮','送信小路','看火烤面包','小心挖','转镜子','小鸟回枝','开热气球','解星线'],NGQ=['一关一只坏钟，拼好齿轮让小鸟醒过来','一笔走完全街，按门牌把信送到','看着火候，烤得金黄就端出来','猜宝贝埋在哪，别把铲子用光','转动镜子，把光送到每条船上','同一种小鸟凑齐四只就飞回家','按住升高，松手下落，一路捡星星','拖开星星，让线都不打结'];
 const NGH=[
  [['把下面的齿轮拖到木钉上。挨着的齿轮会咬住，一个带一个转起来'],['旁边两个齿轮转的方向是反的。箭头指哪边，那只齿轮就要往哪边转'],['大齿轮占的地方大，上下左右都不能挨着东西，只跟斜对角的小齿轮咬。生锈的钉子不能用']],
@@ -15640,8 +15651,8 @@ function ngOut(){const Q=ngP;if(ngPay(Q))return;ngP=null;cancelAnimationFrame(ng
   if(v=='skip'){if(ngG(Q.g).f<3||!Q.end)return;Q.star=1;Q.won=1;ngSay(Q,2,'来，我替你收个尾。');return ngWin(Q)}}}
 
 /* 告诉她有小游戏了：老街坊介绍过、见过至少一位以后，在街上说一次 */
-function ngIntro(){const t=nbS();if(t.gi)return;t.gi=1;save();sxf('nbhi','good');const f=NB.findIndex((b,i)=>ngOpen(i)),old=NB.some(b=>t.q[b.id].s>0);gwOv(`<h2>${old?'老街坊有新玩法了':'老街坊都有个小游戏'}</h2><div class="ng-in">${NGN.map((n,i)=>`<span style="animation-delay:${i*.08}s">${ngFace(i)}<small>${n}</small></span>`).join('')}</div><p>每人一个自己的小游戏，各 15 关。</p><p>${old?'他们托你办的事也改了：不光是跑腿，要陪他们一起动手。你以前走到哪一步，现在还在哪一步。':'跟谁打过招呼，就能玩谁的。点下面的“老街坊”，随时都能来。'}</p><button class="btn go" data-g="ng|menu|${Math.max(0,f)}">先试试${NGN[Math.max(0,f)]}</button><button class="btn" data-g="nb|list">看看谁在等我</button>`,'nb-hi')}
-let ngInQ=0;setInterval(()=>{if(mode!='play'||UI&&UI!='street'||document.hidden||S.phase=='open'||ngInQ||gdK||!qOpen('street')||!S.nb||gwBusy())return;const t=nbS();if(t.gi||!t.in||!NB.some((b,i)=>ngOpen(i)))return;ngInQ=1;const f=()=>{ngInQ=0;ngIntro()};f.any=1;gwPush(f)},1900);
+function ngIntro(){const t=nbS();if(t.gi)return;t.gi=1;save();sxf('nbhi','good');const f=NB.findIndex((b,i)=>ngOpen(i)),old=NB.some(b=>t.q[b.id].s>0);gwOv(`<h2>老街坊手上都有活儿</h2><div class="ng-in">${NGN.map((n,i)=>`<span style="animation-delay:${i*.08}s">${ngFace(i)}<small>${n}</small></span>`).join('')}</div><p>每人一个自己的小游戏，各 15 关。</p><p>${old?'他们托你的事，有些得陪着一起动手。点下面的“老街坊”，随时都能去。':'跟谁打过招呼，就能玩谁的。点下面的“老街坊”，随时都能来。'}</p><button class="btn go" data-g="ng|menu|${Math.max(0,f)}">先试试${NGN[Math.max(0,f)]}</button><button class="btn" data-g="nb|list">看看谁在等我</button>`,'nb-hi')}
+let ngInQ=0;setInterval(()=>{if(mode!='play'||UI&&UI!='street'||document.hidden||S.phase=='open'||ngInQ||gdK||!qOpen('street')||!S.nbr||gwBusy())return;const t=nbS();if(t.gi||!t.in||!NB.some((b,i)=>ngOpen(i)))return;ngInQ=1;const f=()=>{ngInQ=0;ngIntro()};f.any=1;gwPush(f)},1900);
 'clock star,ro leaf,br heart,sk wind,br star,ho note,ro wind,ro star,br star'.split(',').forEach((m,i)=>{GWMV['z'+(265+i)]=m.replace('clock','br')});
 
 /* ===== 有人来叫她：每一种能玩的东西，她照平常过日子就会碰到 =====
@@ -15655,10 +15666,12 @@ let ngInQ=0;setInterval(()=>{if(mode!='play'||UI&&UI!='street'||document.hidden|
 const dqInn=(f,sel)=>()=>{const i=stFix().s.findIndex((q,i)=>i<6&&q.lv>0&&(!f||f(i)));if(i<0)return qGo('street');ACT.innGo(''+i)};
 const dqShop=()=>S.street&&Array.isArray(S.street.s)&&S.street.s.some((q,i)=>i<6&&q&&q.lv>0),dqPl=k=>{try{return plzObj(plzObj(S.plaza)[k])}catch(e){return{}}},dqHas=o=>!!o&&typeof o=='object'&&Object.keys(o).length>0;
 /* 去星球上找一户邻居／一块空地／一间空铺 */
-const dqStreet=f=>()=>{qGo('street');const go=n=>{if(UI!='street')return n<10&&setTimeout(()=>go(n+1),300);setTimeout(()=>{if(UI!='street')return;const i=f();if(i){plZT=0;plGoS(i.s)}},700)};go(0)};
+const dqStreet=f=>()=>{if(UI!='street')qGo('street');const go=n=>{if(UI!='street')return n<10&&setTimeout(()=>go(n+1),300);setTimeout(()=>{if(UI!='street')return;const i=f();if(i){plZT=0;plGoS(i.s)}},700)};go(0)};
 /* 后院比屏幕宽：先把要点的那样挪到眼前 */
 const dqYard=a=>()=>{qGo('yard');setTimeout(()=>{const e=ui.querySelector(`[data-a=${a}]`);if(UI=='yard'&&e)e.scrollIntoView({block:'nearest',inline:'center'})},700)};
 const dqLotOpen=()=>PLLOT.filter(i=>plOpen(i.d)),dqHome=i=>{const h=plS().ho[i.lot];return h&&h.id&&h.id.length?h:null};
+/* 走到正在翻新的那处 */
+const dqRn=dqStreet(()=>{const i=PLI.find(i=>i.k=='rn'+gwS().rn.i);return i&&plRz(i.d)>=1?i:null});
 const DQ=[
  {id:'yard',did:'sow harvest',on:()=>qOpen('yard'),hit:()=>S.yd&&Array.isArray(S.yd.p)&&S.yd.p.some(p=>p&&p.c),go:dqYard('ydbed'),at:'[data-a=ydbed]',t:'点一块空地，挑一样种子。',w:[
   ['lishen','我带了种子','婶儿抓了把种子搁兜里，走到你后院一看，地还空着。走，趁土松，种下去。'],
@@ -15683,7 +15696,7 @@ const DQ=[
   ['lin','我想问一下','我明天想来，又怕没位子……你那个本子上，可以先写名字的，对吧？写谁都行。'],
   ['ajie','给我留个座呗','我跑车没准点，回回来都怕赶不上。你那本子能提前请人，你翻翻，想请谁请谁，我不挑理！'],
   ['hub','想见谁就写谁','你昨天念叨的那位，好几天没来了。本子在柜台上，点“邀请”，他明天就到。']]},
- {id:'story',did:'story',on:()=>S.day>1,go:'story',at:'',t:'今天的事都记在这儿，点开一件看看。',w:[
+ {id:'story',did:'story',on:()=>S.day>1,go:'story',at:'',t:'',w:[
   ['huahua','巷子里出事了','没有坏事！是小事。小事才好看呢，我书里全是小事。你那本子上写了，去翻翻。'],
   ['hub','街坊讲了件事','刚才买葱，听街坊讲了半件事，后半件我没好意思问。本子上有，咱们看看。']]},
  {id:'news',did:'news',gd:'news',on:()=>S.day>1,go:'news',at:'',t:'',w:[
@@ -15760,7 +15773,7 @@ const DQ=[
   ['jack','缺一个人','酒吧里头那张圆桌，三缺一，差的那位去车站了，跟我一样，说走没走成。你坐他那把椅子吧。'],
   ['azhe','凑二十一','我天天做加法，头一回觉得加法好玩。牌加起来越靠近二十一越好，我算过，十六最难受。'],
   ['hub','就玩两把','酒吧那张牌桌空着一把椅子。押最小的，输了算我洗碗，赢了也是我洗。']]},
- {id:'cloth',did:'tryon',gd:'cloth',pl:'cloth',on:()=>qOpen('cloth'),hit:()=>dqPl('cloth').tr&&dqPl('cloth').tr.length>0,go:'plaza:cloth',at:'.cs-ms',t:'哪个展台都能点，试穿不要钱。',w:[
+ {id:'cloth',did:'tryon',gd:'cloth',pl:'cloth',on:()=>qOpen('cloth'),hit:()=>dqPl('cloth').tr&&dqPl('cloth').tr.length>0,go:'plaza:cloth',at:'',t:'哪个展台都能点，试穿不要钱。',w:[
   ['mimi','你先别动','这个光，这张脸，配这条围裙，我受不了了。云裳阁新挂了一排，你就去试，试完不买我也不说你。'],
   ['xiaotang','我去买拖把','路上要经过云裳阁。上回我就是这么经过的，回来手里是条裙子。你陪我，帮我盯着点。'],
   ['hub','那件像你','云裳阁橱窗里挂了一件，我站那儿看了一会儿，店里的人问我是不是要试。我说等人来试。']]},
@@ -15803,10 +15816,10 @@ const DQ=[
   ['doudou','我有一本悬案','星球上有东西在动，我标了问号，一个都没破！秘密本上全是线索，这个案子交给你了，搭档。'],
   ['orange','我知道，但不说','这颗星球上藏了东西。我全看见过，每天都看见。你翻翻那个本子，自己找，找着了我假装惊讶。'],
   ['hub','路边那块石头','我昨天路过，它在左边，今天在右边。秘密本上好像写着。你眼睛尖，去看看。']]},
- {id:'nb',did:'neighbor',on:()=>qOpen('street')&&S.planet&&dqHas(S.planet.seen),hit:()=>S.nb&&(S.nb.st>0||dqHas(S.nb.q)&&Object.values(S.nb.q).some(q=>q&&q.s>0)),go:'street',at:'.nb-go',t:'这几位一直守在星球上，点开看看谁在找你。',w:[
+ {id:'nb',did:'neighbor',on:()=>qOpen('street')&&S.planet&&dqHas(S.planet.seen),hit:()=>S.nbr&&(S.nbr.st>0||dqHas(S.nbr.q)&&Object.values(S.nbr.q).some(q=>q&&q.s>0)),go:'street',at:'.nb-go',t:'这几位一直守在星球上，点开看看谁在找你。',w:[
   ['wang','有人托我带话','送了一辈子信，今天这封没有信封，是口信。星球上有几位老街坊，不下馆子，可一直念叨着你。'],
   ['hub','有人给你留了门','星球上那几位老街坊，平时不出来吃饭。今天路过，有一位问我，你家那位什么时候来坐坐。']]},
- {id:'ng',did:'neighborgame',on:()=>qOpen('street')&&S.nb&&NB.some((b,i)=>ngOpen(i)),go:()=>{qGo('street');const go=n=>{if(UI!='street'||kmBusy)return n<12&&setTimeout(()=>go(n+1),300);setTimeout(()=>{if(UI!='street'||gwBusy())return;const i=NB.findIndex((b,i)=>ngOpen(i));if(i>=0)ngMenu(i)},700)};go(0)},at:'',t:'',w:[
+ {id:'ng',did:'neighborgame',on:()=>qOpen('street')&&S.nbr&&NB.some((b,i)=>ngOpen(i)),go:'street',then:()=>{const i=NB.findIndex((b,i)=>ngOpen(i));if(UI=='street'&&i>=0)ngMenu(i)},at:'',t:'',w:[
   ['sunshu','手痒了','老街坊那儿有个小玩意，得一格一格对上。我对了一上午，差一格。你手比我轻，去给它收个尾。'],
   ['tiantian','比作业好玩','老街坊那里有好玩的，过一关还有星星！我只能玩到吃饭，妈妈数到三我就得回家，你替我玩。'],
   ['hub','帮个小忙','老街坊手里有样活儿，说难不难，得静下心来摆弄。我摆弄了两下，被赶去扫地了。你去。']]},
@@ -15834,14 +15847,14 @@ const DQ=[
  {id:'helper',did:'helper',on:()=>S.day>8&&S.up.stove>1&&Object.keys(COOKS).some(id=>PID[id]!=null&&ckCan(id)),hit:()=>dqHas(S.help),go:'shop:cook',at:'[data-a=hhire]:not(:disabled)',t:'挑一位来守灶，菜单上的他都会做。',w:[
   ['jianta','灶台，空着一个','我数了，你有两个灶，手有两只，可是人只有一个！请一位帮厨吧，火候这种事，交给信得过的人！'],
   ['hub','你锅铲都抡圆了','两口灶一起冒烟，你在中间转圈。熟客里有几位会做菜，请一位来守一口吧，你也能出门走走。']]},
- {id:'renew',did:'renew',on:()=>gwRnOn()&&gwS().rn.i<6&&!!gwRn()&&(gwRn().pay?S.coin>=gwRn().pay:1),hit:()=>S.gw&&S.gw.rn&&(S.gw.rn.i>0||S.gw.rn.st>0),go:'gw:rn',at:'',t:'',w:[
+ {id:'renew',did:'renew',on:()=>gwRnOn()&&gwS().rn.i<6&&!!gwRn()&&(gwRn().pay?S.coin>=gwRn().pay:1),hit:()=>S.gw&&S.gw.rn&&(S.gw.rn.i>0||S.gw.rn.st>0),go:()=>dqRn(),then:()=>{if(UI=='street'&&gwRn())gwOv(gwRnH(gwS().rn.i),'ph')},at:'',t:'',w:[
   ['wang','老街那块旧牌坊','我年轻时候从那底下骑车过，车铃一响，回声能送到街尾。现在它歪了。你要是肯修，我来扶梯子。'],
   ['hub','老街那边又掉了块瓦','没砸着人。我捡起来放好了。那一片，咱们一处一处修，总能修完。去看看先修哪儿。']]},
- {id:'hlook',did:'hlook',on:()=>S.day>9&&HLK.some(l=>l[3]<=S.coin),hit:()=>Array.isArray(S.hlk)&&S.hlk.length>0,go:()=>{hlF=HLREG[S.day%HLREG.length];qGo('shop:decor')},at:'[data-a=hlSee]',t:'点“看看”，整间大厅先换给你瞧，不买也行。',w:[
+ {id:'hlook',did:'hlook',on:()=>S.day>9&&HLK.some(l=>l[3]<=S.coin),hit:()=>Array.isArray(S.hlk)&&S.hlk.length>0,go:()=>{hlF=HLREG[S.day%HLREG.length];qGo('shop:decor')},at:'[data-a=hlSee]',t:'点一下图，整间大厅先换给你瞧，不买也行。',w:[
   ['jack','像我去过的地方','我路过一家店，墙和灯都是远方的样子，坐下来以为自己又上路了。你这大厅，也能换成那样。'],
   ['princess','能换一座宫殿吗','我只是问问。你的汤已经够好了，可是四面墙要是也换个样子，我大概会多坐一会儿。'],
   ['hub','换个样子？','同样的墙看久了，客人进门头都不抬。装潢里有好些地方的样子，先看看，看又不花钱。']]},
- {id:'coll',did:'',gd:'coll',on:()=>!!S.gw&&S.day>5,hit:()=>!!dqS().v.coll,go:'gw:coll',at:'.gw-c',t:'去过的地方都在攒印记，点一处看看还差几个。',w:[
+ {id:'coll',did:'',gd:'coll',on:()=>!!S.gw&&S.day>5,hit:()=>!!dqS().v.coll,go:'gw:coll',at:'.gw-c',t:'去过的地方都在攒印记，还差几枚都写在这儿。',w:[
   ['xiaoya','我数过你的脚印','你去过的地方，每处都给你盖了个小印。我画画的人看见空格就难受，你去看看还差哪几个。'],
   ['hub','本子里夹了东西','你常去的那几个地方，每回都给盖个章，我都替你收着。攒够了能换家具，还差几个，你看看。']]},
  {id:'fate',did:'fate',gd:'fate',on:()=>qOpen('life')&&regulars()>7&&S.day>9&&!!ftWho(),hit:()=>S.fate&&dqHas(S.fate.q),go:'life',at:'[data-a=ftBk]',t:'点“往后”，听听他们后来想做什么。',w:[
@@ -15885,10 +15898,10 @@ const dqAt={x:0,to:0,l:0,k:''};function dqSpot(){const g=dqAt,t=dqS(),dt=clamp(t
   const d=g.to-g.x;g.x=Math.abs(d)<=62*dt?g.to:g.x+Math.sign(d)*62*dt;return g.x}
 /* 镜头转到等她的人那边（hall.js 调用），没人就返回空 */
 function dqCam(){try{if(S.phase=='open'||!dqNow())return null;if(dqS().w!='hub')return dqAt.x||null;const c=crew.find(c=>c.id=='a');return c?c.x:null}catch(e){return null}}
-function dqDraw(){const q=dqNow();if(!q||typeof ftP!='undefined'&&ftP)return;const w=dqW(),h=w[0]=='hub',bob=Math.abs(Math.sin(time*2.4))*2.5;let x,y=188,H=92;
-  if(h){const c=crew.find(c=>c.id=='a');x=ptView(c?c.x:doorX()+40,78);H=112;whHn=Math.max(whHn,time+6);whHt=0}
+function dqDraw(){const q=dqNow();if(!q||typeof ftP!='undefined'&&ftP)return;const w=dqW(),h=w[0]=='hub',bob=Math.abs(Math.sin(time*2.4))*2.5;let x,y=188,H=92,x1;
+  if(h){const c=crew.find(c=>c.id=='a');x1=c?c.x:doorX()+40;x=ptView(x1,78);H=112;whHn=Math.max(whHn,time+6);whHt=0}
   else{x=dqSpot();const g=dqAt,mv=Math.abs(g.to-g.x)>2,f=(mv?walkFig({g:PID[w[0]],mv:1,face:g.to>g.x?1:-1,x:g.x}):{s:figure(PID[w[0]],'st').s,face:1});const fs=f.s;H=fs.h;shade(x,y,20);X.save();X.translate(x,y);X.scale(mv?f.face:1,1+Math.sin(time*2.4)*.012);X.drawImage(fs,-fs.w/2,-fs.h,fs.w,fs.h);X.restore()}
-  speech(w[1],x,y-H-16-bob,'#fff1c9');hit(x-52,y-H-46,104,H+50,()=>dqTalk())}
+  speech(w[1],x,y-H-16-bob,'#fff1c9');/* 他站在屏幕边上时气泡会往里挪，气泡和人都要点得到 */if(x1==null)x1=x;hit(Math.min(x,x1)-52,y-H-46,Math.abs(x-x1)+104,H+50,()=>dqTalk())}
 {const O=petHallDraw;petHallDraw=function(){O();try{dqDraw()}catch(e){if(!dqDraw.e){dqDraw.e=1;console.error('dq',e)}}}}
 
 /* ----- 点开：说两句，走不走都行 ----- */
@@ -15896,7 +15909,11 @@ function dqTalk(){const q=dqNow();if(!q)return;const w=dqW(),h=w[0]=='hub',go=q.
 function dqGo(){const q=dqNow(),t=dqS();gwShut();if(!q)return;const w=t.w;t.s=1;/* 去了没玩成，过两天再来问 */t.x[q.id]=S.day+2;
   if(q.pl&&!wmId()&&wmOk(w,q.pl)&&!whBusy(w)){const m=wmS();if(m.d!==S.day){m.at={};m.pl={};m.hs=[]}m.id=w;m.d=S.day;m.n++;emit('did','matego',1);sxf('invite','perfect')}
   save();mqGT=performance.now();try{typeof q.go=='function'?q.go():qGo(q.go)}catch(e){console.error('dq',e);return}
-  if(q.at||q.t)mqAt(q.at,q.t)}
+  if(q.then)dqWait(q.then);else if(q.at||q.t)mqAt(q.at,q.t)}
+/* 头一回到这页会先讲解：等讲完再圈、再开小窗，不然刚圈出来就被讲解盖掉 */
+let dqTk=0;function dqWait(f){const t0=performance.now(),me=++dqTk;let u=null,ok=0;const go=()=>{const n=performance.now()-t0;if(me!=dqTk)return;/* 她自己走开了就算了 */if(n>3e3&&u&&UI!=u)return;if(n<3e3&&UI)u=UI;if(n>9e4||n>4e3&&!UI)return;const K=[UI,UI=='plaza'?plzAt:'',UI=='inn'?'inn'+innAt:'',UI?pageKey():''],nw=n<6e3&&K.some(k=>k&&GUIDES[k]&&!gdS()[k]);if(!UI||kmBusy||gdK||nw){ok=0;return setTimeout(go,200)}/* 换画面要一会儿，站稳了再说 */if(++ok<(n<1500?4:2))return setTimeout(go,200);if(gwBusy())return setTimeout(go,300);f()};setTimeout(go,500)}
+/* 主线“带我去做”也一样：头一回到那页，等讲完再圈 */
+{const O=mqAt;mqAt=function(s,t){mqAtX();dqWait(()=>O(s,t))}}
 {const O=gwDo;gwDo=function(a,...r){if(a=='dqgo')return dqGo();if(a=='dqno'){dqS().s=1;save();gwShut();SFX.come();return}return O(a,...r)}}
 /* 自己约过人、翻过收藏：记下来 */
 {const O=ACT.wmGo;ACT.wmGo=function(){const n=wmS().n;O.apply(this,arguments);if(wmS().n>n)dqS().v.matego=1}}
