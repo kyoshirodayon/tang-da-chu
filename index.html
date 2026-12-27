@@ -1505,7 +1505,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .mq-pg b{position:relative;width:132px;font-size:18px;line-height:1.5;color:#6b3f2a;text-align:center;text-shadow:0 0 6px #fff6df,0 0 6px #fff6df,0 0 6px #fff6df}
 .mq-pg small{display:block;font-size:13px;color:#a8764a}
 /* 小屏幕：往下还有话时，按钮也一直露着 */
-.mq-sc>.btn:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 6px #fff8e8}
+.mq-sc>.mq-pw,.mq-sc>.mq-yd{flex:0 1 auto;min-height:130px;overflow:hidden}.mq-sc>.btn:last-child{position:static}
 /* ===== 二楼两个人用家具 ===== */
 .rmj{isolation:isolate}
 .hm-l{position:absolute!important;left:0;top:0;width:100%;height:100%;pointer-events:none}.hm-l.bk{z-index:-1}
@@ -1863,7 +1863,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-28 03:15';
+<script>const BUILD='12-28 03:34';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
