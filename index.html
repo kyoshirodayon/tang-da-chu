@@ -1861,9 +1861,10 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .sq .sheet.sy-book{max-width:none}
 .sq2 #title p{left:27%}
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+/*合入:01*/.nt.inp{z-index:1500;inset:-700px -20px -400px}.nt.inp.nt-yard:not(.nts){inset:-160px 0 0}.nit .yd,.nit .yd-scr{background:#445889}.dsk .yd,.dsk .yd-scr{background:#c1b293}.nt.inp.nt-yard.o.n:not(.nts){background:linear-gradient(#5a649c 160px,#7f86b6 500px,#8e8fb4 860px)}.nt.inp.nts{inset:auto 0 auto 0;height:900px;overflow:visible}.nt.inp .nt-moon{left:var(--mx);right:auto;top:var(--my);margin-top:0}.nt.inp.nt-room.o.n:not(.nts){background:linear-gradient(#5a649c 700px,#7f86b6 1080px,#8e8fb4 1400px)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-28 03:34';
+<script>const BUILD='12-28 03:43';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -2622,6 +2623,8 @@ for(const k in FDT){pic('assets/food/'+k+'.webp',k=='d'?0:1,m=>{FDI[k]=m;clearTi
 const HOOKS={},on=(k,f)=>{(HOOKS[k]||(HOOKS[k]=[])).push(f)},emit=(k,...a)=>{for(const f of HOOKS[k]||[])try{f(...a)}catch(e){console.error(k,e)}};
 /* 页头标签：PAGES.push({k:'street',n:'小街',ready:()=>false}) 就会多一个标签 */
 const PAGES=[];
+/* 红点（12-28 用户嫌一直亮）：有事才亮，进去看过一眼，今天就不再亮。S.dotv {页面:看过的那天}。新页面的红点一律用 dotOn('名字',()=>有没有事) */
+const dotOn=(k,f)=>{try{return!(S.dotv&&S.dotv[k]===S.day)&&!!f()}catch(e){return false}},dotSeen=k=>{if(!S.dotv||typeof S.dotv!='object'||Array.isArray(S.dotv))S.dotv={};S.dotv[k]=S.day};
 /* ===== 做了什么就喊一声：emit('did','fish',1)。主线目标和每日心愿靠它数数（quest.js） =====
    引导词登记处：GUIDES.页面名=[{s:'主角说的一句话',at:'要指着的东西的选择器，可不写'}, …]，1～4 句，每句 24 字内。
    页面打开后叫 guideSee('页面名')：第一次来自动说，之后点“？”再看（guide.js）。画面右上或页头里放一个 guideBtn('页面名') 的“？”按钮 */
@@ -2934,7 +2937,7 @@ function hud(){const y=TP+4,m0=y+13.5,lv=level(),p=(S.exp-LV(lv))/(LV(lv+1)-LV(l
   pan(L+274,y,RR-L-274,26,'#fff6e3',13,2);const m=660+clock/DAY*600,hh=S.phase=='open'?`${m/60|0}:${String(m%60/10|0)}0`:S.phase=='night'?(m=>`打烊 ${m/60|0}:${String(m%60/10|0)}0`)(1260+Math.min(.99,nclock/NIGHT)*180):S.chef?'准备开门':'早上备菜';txt(`第${S.day}天 ${clock>=DAY&&S.phase=='open'?'打烊中':hh}`,(L+274+RR)/2,m0,14.5,rush?'#e5604a':'#6b4a3a');
   if(window.OFFP<100){pan(RR-100,LY.hall+6,92,24,'#dfe6c8',12,2);txt('离线素材 '+OFFP+'%',RR-54,LY.hall+18.5,11.5,'#5f7a4c')}
   if(typeof qBar=='function')qBar();
-  if((time*2|0)!=hud.t){hud.t=time*2|0;hud.d=yardReady()||roomReady()||PAGES.some(p=>p.k!='street'&&p.ready());hud.o=PAGES.some(p=>p.k=='street'&&p.ready())}
+  if((time*2|0)!=hud.t){hud.t=time*2|0;hud.d=dotOn('hud',hudDot);hud.o=PAGES.some(p=>p.k=='street'&&dotOn(p.k,()=>p.ready()))}
   const bw=(KR-KL-28)/5;[['出门','street','#e5806a'],['后院','yard','#9db592'],['菜谱','book','#d9a76a'],['经营','biz','#d9a76a'],['暂停','pause','#d9a76a']].forEach(([n,k,c],i)=>{const x=KL+i*(bw+7),no=!i&&(!qOpen('street')||outNo());if(no||i==1&&!qOpen('yard'))X.globalAlpha=.55;button(x,LY.nav,bw,46,'t:'+n,()=>{if(i||no)return openUI(k);kmGo('door',()=>openUI(k))},c,19);X.globalAlpha=1;if(i<2&&(i?hud.d&&qOpen('yard'):!no&&hud.o)){X.fillStyle='#e5604a';X.beginPath();X.arc(x+bw-5,LY.nav+4,6.5,0,7);X.fill()}})}
 function stoves(){for(let i=0;i<4;i++){const[x1,y1]=slotXY(i),x=0,y=0,j=jobs[i],on=i==cur,lk=i>=S.up.stove;withTF({k:.86,x:x1,y:y1},()=>tap(x,y,82,70,()=>{pan(x,y,82,70,lk?'#d9c7a4':on?'#fff2cf':'#f3e3c2',13,on?3.4:2.2);if(lk){X.globalAlpha=.3;imc(icon('stove',34),x+41,y+28);X.globalAlpha=1;txt('待添灶',x+41,y+56,12,'#a48a68');return}
    const hp=slotHelper(i);if(hp&&!j){cookPuppet(hp,x+34,y+50,.5);txt(ckWhy(),x+41,y+59,12,'#a08068')}else if(!j){imc(icon('stove',40),x+41,y+28);txt('空闲',x+41,y+57,13,'#a08068')}else if(j.s.rdy){imc(icon(j.r.id,44),x+41,y+25+Math.sin(time*9)*2);X.fillStyle='#e5806a';rr(x+8,y+45,66,21,10);txt('上菜！',x+41,y+56,14,'#fff')}else if(j.s.vk=='auto'){const s=j.s,m=s.m&&ART['m'+MACH[s.m].ic];if(j.hp){cookPuppet(j.hp,x+22,y+47,.46);imc(icon(j.r.id,32),x+58,y+26)}else if(m)imc(cut('ms'+s.m,m,[0,0,m.width,m.height],40,0),x+41+Math.sin(time*20),y+24);else imc(icon(j.r.id,42),x+41,y+25);bar(x+10,y+46,62,6,s.p/s.T,'#a9c485');txt(Math.max(1,Math.ceil(s.T-s.p))+'秒',x+41,y+60,12.5,'#6f8f4c')}else{const s=j.s,st=s.st;if(st.t=='cook'){const T=st.T,w=WIN(),u=s.p/T,r=s.p>=T,o=s.p>T+w,cr=careNow(s);imc(icon(st.v,38),x+41,y+23+(r?Math.sin(time*14)*2:0));bar(x+10,y+43,62,7,r?1:u,o?'#e5604a':r?'#8fb06c':'#f0c05f');txt(o?'要糊了！':r?'好了！':cr?cr.lb+'！':`${Math.ceil((T-s.p)/(st.heat?SPD[s.h]/SPD[st.heat]:1))}秒`,x+41,y+59,13,o||cr?'#e5604a':r?'#6f8f4c':'#8a6a54')}
@@ -3522,12 +3525,13 @@ const ydRate=()=>gwJar(),ydDur=c=>[2,2,4,7,12][clamp(FOOD[c][1],1,4)]*YD_MIN;
 const ydRipe=(q,now=Date.now())=>!!q.c&&(q.dy?S.day>=q.dy:q.e<=now);
 /* 没去过后院时，汤大厨会提一句 */
 const yardHint=()=>say('店后面有个小院子！点下面的“后院”，种菜不花钱','happy',9,'greet');on('dawn',()=>{if(!S.yd&&ydGate('yard'))yardHint()});
-const yardReady=()=>{if(!S.yd)return true;const y=ydFix(),n=Date.now();return y.t.c>=3||y.w<=n||y.j.a>=ydRate()||y.f.d<S.day||y.p.some(q=>ydRipe(q,n))};
+const hudDot=()=>{const y=S.yd&&ydFix();return!!y&&(y.t.c>=3||y.p.some(q=>ydRipe(q)))||PAGES.some(p=>['life','story'].includes(p.k)&&qOpen(p.k)&&dotOn(p.k,()=>p.ready()))||!!(S.pet&&!S.pet.b&&S.pet.e>2)};
+const yardReady=()=>{if(!S.yd)return true;const y=ydFix(),n=Date.now();return y.t.c>=3||y.f.d<S.day||y.p.some(q=>ydRipe(q,n))};
 
 /* 主线还没开放的页面：标签变灰，点了说明第几章开放 */
 const ydGate=k=>{try{return typeof qOpen!='function'||qOpen(k)!==false}catch(e){return true}},ydWhy=k=>typeof qWhy=='function'&&qWhy(k)||'再往后玩一点就开放';
 /* 各页共用的页头：上面一行是金币、“？”和关闭，下面一行是标签。底边高度写在 --yh */
-function yhead(which){const dot=f=>{try{return f()?'<i class="yh-dot"></i>':''}catch(e){return''}};const t=(k,n,f)=>{const lk=which!=k&&!ydGate(k);return`<button class="tab yh-tab ${which==k?'on':lk?'lk':''}" data-a="go" data-v="${k}">${n}${which==k||lk?'':dot(f)}</button>`};
+function yhead(which){dotSeen(which);if(which!='street')dotSeen('hud');const t=(k,n,f)=>{const lk=which!=k&&!ydGate(k);return`<button class="tab yh-tab ${which==k?'on':lk?'lk':''}" data-a="go" data-v="${k}">${n}${which==k||lk||!dotOn(k,f)?'':'<i class="yh-dot"></i>'}</button>`};
   return`<div class="yh-bar"><div class="yh-r1"><span class="yh-pill" id="yh-co"><i class="yh-coin"></i><b>${Math.floor(S.coin)}</b></span>${which=='yard'?`<button class="yh-pill yh-fr" id="yh-st" data-a="ydfr" aria-label="打开冰箱">${img('fridge')}冰箱</button>`:''}<span class="sp"></span>${gdBtn(which=='life'?pageKey()||which:which)}<button class="btn yh-tab" data-a="close">关闭</button></div><div class="yh-r2">${t('yard','后院',yardReady)}${t('room','二楼',()=>roomReady())}${PAGES.filter(p=>(p.k!='street'||which=='street')&&(p.k!='pet'||petCome()||petOut()))/* 出门走店门口 */.map(p=>t(p.k,p.n,p.ready)).join('')}</div></div>`}
 
 /* 底下一排：每样东西好没好一眼看到，点一下镜头就过去 */
@@ -3562,8 +3566,8 @@ function ydPaint(){if(!ydOn()||!document.getElementById('yd'))return;const y=ydF
   const t=y.t,tw=ydCanTree(y,now);ydSet('yd-tree',t.c>=3?ydImg(6).repeat(4):'');ydSet('yd-treel',t.c>=3?'柿子熟啦':tw?`<i class="yd-drop"></i>浇水 ${t.c}/3`:`${t.c}/3　${ydClk(t.w-now)}`).classList.toggle('hot',t.c>=3||tw);
   const wr=y.w<=now;ydSet('yd-well',wr?'<i class="yh-coin"></i>'.repeat(3):'');ydSet('yd-welll',wr?'可以许愿':ddS().c?`许愿币 ${ddS().c}`:ydClk(y.w-now)).classList.toggle('hot',wr);
   ydPondPaint(y,now);
-  for(const[k,v]of[['jar',a>=ydRate()],['tree',t.c>=3||tw],['bed',ripe||ydFree(y).length],['well',wr],['pond',y.f.d<S.day]])document.getElementById('yd-d-'+k).style.display=v?'':'none';
-  if(ydRanch()){let d=false;try{d=ydGate('ranch')&&typeof ranchReady=='function'&&ranchReady()}catch(e){}for(const k of['yd-rd','yd-d-ranch']){const e=document.getElementById(k);if(e)e.style.display=d?'':'none'}}
+  for(const[k,v]of[['jar',a>=ydRate()],['tree',t.c>=3],['bed',ripe],['well',wr],['pond',y.f.d<S.day]])document.getElementById('yd-d-'+k).style.display=v?'':'none';
+  if(ydRanch()){let d=false;try{d=ydGate('ranch')&&typeof ranchReady=='function'&&dotOn('ranch',ranchReady)}catch(e){}for(const k of['yd-rd','yd-d-ranch']){const e=document.getElementById(k);if(e)e.style.display=d?'':'none'}}
   const n=ripe+(a>=1?1:0)+(t.c>=3?1:0),A=ydSet('yd-all','<span>全收</span>'),B=ydSet('yd-wat','<span>全浇</span>');A.disabled=!n;B.disabled=!(dry||tw);A.classList.toggle('go',ripe>0||t.c>=3);B.classList.toggle('gr',!B.disabled);
   ydHead()}
 function ydPondPaint(y){const nw=y.f.d<S.day;ydSet('yd-pond',`<img class="dk" src="assets/ranch/duck-0.webp" alt=""><img class="dk b" src="assets/ranch/duck-0.webp" alt="">${nw?`<i class="yd-dr1">${YD_BOTTLE}</i>`:''}`);ydSet('yd-pondl',nw?'漂来东西啦':'荷花池').classList.toggle('hot',nw)}
@@ -6244,12 +6248,11 @@ function lifeClose(){try{const L=lifeS();
 on('dawn',lifeDawn);on('open',lifeOpen);on('seat',lifeSeat);on('paid',lifePaid);on('close',lifeClose);
 
 function lifeReady(){try{const L=S.life;if(!L||typeof L!='object'||Array.isArray(L))return!!(S.guests&&Object.keys(S.guests).length);
-  const wishes=Array.isArray(L.wishes)?L.wishes:[];if(wishes.some(w=>w&&!w.ok))return true;
+  const wishes=Array.isArray(L.wishes)?L.wishes:[];
   const rel=L.rel&&typeof L.rel=='object'?L.rel:{};if(Object.keys(rel).some(k=>rel[k]&&rel[k].q))return true;
   const got=L.got&&typeof L.got=='object'?L.got:{};let n=0;for(const k in got)if(got[k])n++;
   if(n>=(Math.max(0,Math.floor(+L.rw||0))+1)*8)return true;
-  const inv=L.invDay==S.day&&Array.isArray(L.inv)?L.inv:[];
-  return inv.length<3&&!!(S.guests&&Object.keys(S.guests).length)}catch(e){return false}}
+  return false}catch(e){return false}}
 
 const lifeHeartH=h=>`<span class="life-hs">${[1,2,3,4,5].map(i=>`<i class="${h>=i?'on':''}"></i>`).join('')}</span>`;
 const LIFE_PH='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';
@@ -6315,7 +6318,7 @@ function lifeShelf(){const L=lifeS(),n=PEOPLE.filter(p=>L.got[p.id]).length,need
   return`<p class="life-sum">纪念品 ${n}/${PEOPLE.length}　${n? (left?`再集 ${left} 件，有一份谢礼`:'这一档谢礼已经领过，再攒 8 件还有'):'还没有纪念品，升到 4 颗心就会送来'}</p><div class="life-grid life-shelf scr">${cells}</div>`}
 
 V.life=()=>{const L=lifeS();lifeTab=L.tab||lifeTab;lifeSort=L.sort;lifeWishAuto(L);lifeWishNew(L);L.dayW=S.day;
-  const tabs=[['ppl','客人'],['rel','关系'],['shelf','陈列架']].map(([k,n])=>`<button class="tab ${lifeTab==k?'on':''}" data-a="lifetab" data-v="${k}">${n}${k=='rel'&&lifeTab!='rel'&&typeof BNEED!='undefined'&&typeof wdCur=='function'&&!wdCur()&&Object.keys(L.rel).some(k=>L.rel[k].s==4&&!L.rel[k].q&&bdR(k).p>=BNEED[4])?'<i class="yh-dot"></i>':''}</button>`).join('');
+  const tabs=[['ppl','客人'],['rel','关系'],['shelf','陈列架']].map(([k,n])=>`<button class="tab ${lifeTab==k?'on':''}" data-a="lifetab" data-v="${k}">${n}${k=='rel'&&lifeTab!='rel'&&dotOn('life-rel',()=>1)&&typeof BNEED!='undefined'&&typeof wdCur=='function'&&!wdCur()&&Object.keys(L.rel).some(k=>L.rel[k].s==4&&!L.rel[k].q&&bdR(k).p>=BNEED[4])?'<i class="yh-dot"></i>':''}</button>`).join('');
   const invLeft=Math.max(0,3-L.inv.length);
   let body='';
   if(lifeTab=='ppl'){const A=lifeList();body=lifeInvM?`<div class="life-bar2"><button class="tab" data-a="lifeinvm">不选了</button><span>点头像选人，再点一下取消。<b id="life-invt">还能再选 ${lifeLeft()-lifeInvS.length} 位</b></span></div><div class="life-grid scr" id="life-grid">${[...A].sort((a,b)=>b.met-a.met).map(({p,h,met})=>{const bk=lifeBooked(p.id);return`<button class="life-av ${met?'':'off'} ${bk?'bk':''} ${lifeInvS.includes(p.id)?'pk':''}" data-a="lifeinvt" data-v="${p.id}">${lifeFace(p.id)}<b>${lifeEsc(met?p.n:'？？？')}</b>${lifeHeartH(h)}<small>${bk?'点一下取消':met?lifeEsc(lifeTp(p.id).n):'还没来过'}</small></button>`}).join('')}</div><button class="btn go life-invgo" id="life-invgo" data-a="lifeinvgo" ${lifeInvS.length?'':'disabled'}>${lifeInvS.length?`请他们明天来（${lifeInvS.length} 位）`:lifeLeft()?'点头像选人':'今天 3 位已经请满'}</button>`:`<div class="life-bar2"><button class="tab ${lifeSort?'on':''}" data-a="lifesort">${lifeSort?'按快升心':'按名单'}</button><span>今天还能请 ${invLeft} 位客人明天来</span></div>
@@ -6339,7 +6342,7 @@ function lifeRelUp(){const L=lifeS(),h=document.getElementById('life-relh');if(!
 /* 每对客人每天进一步，慢慢处出来 */
 function lifePace(r){if(r.d==S.day){lifeToast('今天聊得够久啦，明天再约');return false}r.d=S.day;return true}
 Object.assign(ACT,{
- lifetab(v){lifeInvM=0;lifeInvS=[];lifeTab=v;lifeS().tab=v;lifeSel='';lifeRe()},
+ lifetab(v){if(v=='rel')dotSeen('life-rel');lifeInvM=0;lifeInvS=[];lifeTab=v;lifeS().tab=v;lifeSel='';lifeRe()},
  lifesort(){lifeSort=lifeSort?0:1;lifeS().sort=lifeSort;lifeRe()},
  lifeinvm(){lifeInvM=lifeInvM&&lifeTab=='ppl'?0:1;lifeInvS=[];lifeTab='ppl';lifeS().tab='ppl';lifeSel='';lifeRe()},
  lifeinvt(v){if(!S.guests[v]){lifeToast('还没来过，先招待一次才能请');return}if(lifeBooked(v)){lifeInvNo(v);lifeRe();return}const i=lifeInvS.indexOf(v);if(i>=0)lifeInvS.splice(i,1);else if(lifeInvS.length>=lifeLeft()){lifeToast(lifeLeft()?`今天最多再请 ${lifeLeft()} 位，先点掉一位`:'今天 3 位已经请满，明天再请');return}else lifeInvS.push(v);lifeInvUp()},
@@ -13161,13 +13164,13 @@ Object.assign(ACT,{
  ftHr(v){if(FTI[v]==null||S.phase=='open'||!ftHas(v))return;ftGo(v,'book')},ftDr(v){const q=FTI[v]!=null&&ftQ(v);if(!q||q.n<4||!q.r)return;ftGo(v,'book',1)},
  ftNx(){ftNext()},ftPk(v){ftPick(v)},ftQuit(){ftOut()},ftOk(){const p=ftP;if(p&&performance.now()-p.T<500)return;ftOut()},
  ftCd(v,n){if(FTI[v]==null)return;ftCard(v,+n||0,'book')},ftTb(v){ftTab=v;ftRe()},
- ftBk(){ftTab=ftNew().length?'mail':'now';ftBook('life')},ftBkX(){const b=ftBk;ftBk='';ftFix();b?openUI(b):closeUI()},
+ ftBk(){dotSeen('ftbk');ftTab=ftNew().length?'mail':'now';ftBook('life')},ftBkX(){const b=ftBk;ftBk='';ftFix();b?openUI(b):closeUI()},
  ftOne(v){if(FTI[v]==null)return;if(ftHas(v)&&S.phase!='open')return ftGo(v,'life');ftTab='now';ftBook('life')}});
 /* 换页、换存档时，别把说到一半的带过去 */
 {const O=openUI;openUI=function(n,a){if(n!='fate'&&ftP)ftP=null;return O(n,a)}}
 
 /* ----- 接到别处：客人页多一个标签、客人卡片上写近况、平日的话、报纸 ----- */
-{const O=V.life;V.life=function(...a){return O(...a).replace('<button class="tab life-inv',`<button class="tab" data-a="ftBk">往后${ftWait()?'<i class="yh-dot"></i>':''}</button><button class="tab life-inv`)}}
+{const O=V.life;V.life=function(...a){return O(...a).replace('<button class="tab life-inv',`<button class="tab" data-a="ftBk">往后${dotOn('ftbk',ftWait)?'<i class="yh-dot"></i>':''}</button><button class="tab life-inv`)}}
 {const O=lifeCard;lifeCard=function(...a){const h=O(...a);if(!h||FTI[lifeSel]==null||!ftMet(lifeSel))return h;const id=lifeSel,q=ftQ(id),e=ftE(id),k=ftHas(id),f=ftF(id),
    s=e?`<p>${ftAway(id)?'这几天出门去了，过几天回来。':'如今'+syEsc(e.now)+'。'}</p>`:k?`<p>${f.ta}好像有话想跟你说。</p>`:q?`<p>${f.t}，说到一半，过两天接着说。</p>`:'';if(!s)return h;
    const b=k&&S.phase=='open'?'<p class="lbl">打烊后可以听</p>':`<button class="btn ${k?'go':''}" data-a="ftOne" data-v="${id}">${k?'听听看':'翻开“往后”'}</button>`;
@@ -13292,14 +13295,14 @@ let qTab='main';
 const qRow=(g,got,C)=>{const v=qProg(g),ok=v>=g[2];return`<div class="q-row ${got?'got':ok?'ok':''}"><i>${got?'✓':''}</i><div><b>${g[1]}</b><span class="q-bar"><u style="width:${v/g[2]*100}%"></u></span><small>${v}/${g[2]}　奖励 ¥${C}</small></div>${got?'<small class="ok">领过啦</small>':ok?`<button class="btn go" data-a="qGet" data-v="${g[0]}">领取</button>`:`<button class="btn" data-a="qGo" data-v="${g[4]}">带我去</button>`}</div>`};
 const lookName=n=>n>200?hlOf(n)[1]:n>100?LOOKS[n-101][1]:DECOR[n-1].n;
 /* 开机时 hall.js 就要用，必须写成 function，换成 const 的话换过装潢的存档会打不开 */function lookSrc(n){return n>200?`assets/hall/hl-${n-200}.webp`:n>100?`assets/hall/look-${n-100}.webp`:`assets/hall/room-${n}.webp`}
-V.quest=()=>{const q=qS(),C=qCur(),T=[['main','主线'],['day','心愿'],['coll','收藏'],['grow','成长'],['ach','成就'],['look','风格']].map(([k,n])=>`<button class="tab ${qTab==k?'on':''}" data-a="qTab" data-v="${k}">${n}${k=='main'&&C&&C.l.some(g=>!q.dn[g[0]]&&qDone(g))||k=='day'&&q.day.l.map(qDay).some(g=>g&&!q.day.g[g[0]]&&qDDone(g))||k=='ach'&&qAchNew()||k=='coll'&&gwDot()||k=='grow'&&(qLvGot()<level()||qPkLeft())?'<i class="yh-dot"></i>':''}</button>`).join('');let b='';
+V.quest=()=>{const q=qS(),C=qCur(),T=[['main','主线'],['day','心愿'],['coll','收藏'],['grow','成长'],['ach','成就'],['look','风格']].map(([k,n])=>`<button class="tab ${qTab==k?'on':''}" data-a="qTab" data-v="${k}">${n}${k=='main'&&C&&C.l.some(g=>!q.dn[g[0]]&&qDone(g))||k=='day'&&q.day.l.map(qDay).some(g=>g&&!q.day.g[g[0]]&&qDDone(g))||k=='ach'&&qAchNew()||k=='coll'&&qTab!='coll'&&dotOn('coll',gwDot)||k=='grow'&&(qLvGot()<level()||qPkLeft())?'<i class="yh-dot"></i>':''}</button>`).join('');let b='';
   if(qTab=='main')b=`<div class="q-road">${QCH.map((c,i)=>`<span class="${i<q.ch?'ok':i==q.ch?'on':''}">${i<q.ch?'✓':i+1}<em>${c.n}</em></span>`).join('')}</div>${C?`${qPicH('c'+(q.ch+1))}<h3>第 ${q.ch+1} 章　${C.n}</h3><p class="q-big">${C.big}</p>${C.l.map(g=>qRow(g,q.dn[g[0]],C.pay)).join('')}<p class="lbl">全部完成：¥${GWCHP[q.ch]}，${gwChT(q.ch)}${{2:14,4:19,5:22,6:23}[q.ch]?`，一套情侣装「${DRESS_C[{2:14,4:19,5:22,6:23}[q.ch]].n}」`:''}${q.ch<6?`，开放 ${C.o.join('、')}`:'，在整条街上办百桌宴'}</p>`:`${qPicH('end')}<h3>天下第一味</h3><p class="q-big">主线都走完啦。老街要翻新，十四处收藏也等着你</p><button class="btn" data-a="qEnd">再看一次百桌宴</button>`}`;
   if(qTab=='day')b=`<p class="q-big">每天几个小心愿，做完一个得一枚印章</p>${q.day.l.map(qDay).filter(Boolean).map(g=>qRow(g,q.day.g[g[0]],qDayPay())).join('')}<p class="lbl">已经攒了 ${q.st} 枚印章。睡一觉，明天换新的</p>`;
   if(qTab=='grow')b=qGrowH();if(qTab=='coll')b=gwCollH();
   if(qTab=='ach'){const N=qNear(),O=QACH.filter(qAOK);b=(O.length?`<h3>可以领啦</h3>${O.map(qARow).join('')}`:'')+(N.length?`<h3>就差一点点</h3>${N.map(qARow).join('')}`:'')+`<h3>全部成就</h3>${QACH.filter(a=>!O.includes(a)&&!N.includes(a)).map(qARow).join('')}`}
   if(qTab=='look')roomCvGo(),b=`<p class="q-big">大厅想换成什么样都行，不影响装潢的好处</p><div class="q-looks">${[...Array(S.decor).keys()].map(i=>i+1).concat(LOOKS.map((_,i)=>101+i),hlMine().map(n=>200+n)).map(n=>{const has=n<101||n>200||q.lk.includes(n),on=rLook()==n;return`<button class="${on?'on':''} ${has?'':'no'}" data-a="qLook" data-v="${n}" ${has?'':'disabled'}>${roomCv(n)}<b>${lookName(n)}</b><small>${on?'用着呢':has?'换上':(a=>a?`${a[1]}最后一档　${Math.min(qRaw(a),a[4][a[4].length-1])}/${a[4][a[4].length-1]}`:'')(QACH.find(a=>a[5]==n-100))}</small></button>`}).join('')}</div>`;
   return`<div class="dim"></div><div class="sheet q-sh">${hdr('目标',T)}<div class="main scr" id="mn">${b}</div></div>`};
-Object.assign(ACT,{qLv(){const q=qS(),g=qLvGot();if(g>=level())return;q.lv=g+1;const n=qPay(qLvPay(g+1)),p=gwLGo(g+1);SFX.perfect();save();UI&&re();qNote(`升到 ${g+1} 级，送你${p}，¥${n}`)},qTab(v){qTab=v;render()},qGo(v){qGo(v)},qGet(v){qClaim(v);if(UI=='quest')re()},qEnd(){qScene={i:6,n:0,end:1};openUI('qscene')},
+Object.assign(ACT,{qLv(){const q=qS(),g=qLvGot();if(g>=level())return;q.lv=g+1;const n=qPay(qLvPay(g+1)),p=gwLGo(g+1);SFX.perfect();save();UI&&re();qNote(`升到 ${g+1} 级，送你${p}，¥${n}`)},qTab(v){if(v=='coll')dotSeen('coll');qTab=v;render()},qGo(v){qGo(v)},qGet(v){qClaim(v);if(UI=='quest')re()},qEnd(){qScene={i:6,n:0,end:1};openUI('qscene')},
  qSceneOk(){const s=qScene;if(s&&s.i==6&&!s.end){qScene={i:6,n:0,end:1};SFX.open();render();return}qScene=null;closeUI();qT=0;const C=qCur();if(C)say('下一章：'+C.big,'happy',6)},
  qAch(v){const q=qS(),a=QACH.find(a=>a[0]==v);if(!a||!qAOK(a))return;const c=qACoin(a),lk=qLast(a);q.ach[v]=qTier(a)+1;if(lk){const n=100+a[5];if(!q.lk.includes(n))q.lk.push(n);S.look=n;roomArt();qNote(`拿到特殊装修「${LOOKS[a[5]-1][1]}」！大厅已经换上`)}else{qPay(c);const g=qGift(a[0],q.ach[v]);if(g)qGiftSync();const p=gwAGo(a[0],q.ach[v]);qNote(g?`${qGiftN(g)}送到二楼啦${p?'，还有'+p:''}，+¥${c}`:`${a[1]}　${p}　+¥${c}`)}SFX.perfect();save();UI&&re()},
  qPkGo(v){if(!qPkLeft()||!qPk3().includes(v))return;qS().pk[v]=perkOf(v)+1;SFX.perfect();save();qNote(`学会「${QPK[v][0]}」：${QPK[v][1]}`);UI&&re()},
@@ -13407,7 +13410,7 @@ const nitT=()=>S.phase=='night'?2:S.phase=='open'&&clock/DAY>.72?1:0;
 const NIT={yard:['.yd-scr',1,[]],ranch:['.rn-f',1,[]],room:['.rmw',0,[]],inn:['.inn-bg',0,[[50,24]]],plaza:['.plz-bg',1,[]]};
 const nitStars=Array.from({length:26},(_,i)=>`<i style="left:${(i*37.7+9)%98+1}%;top:${(i*23.3+4)%30+1}%;--d:${(i%7)*.4}s;--z:${1.6+(i*13%5)*.5}px"></i>`).join('');
 function nitPut(){const n=NIT[UI];document.body.classList.toggle('nit',nitT()==2);document.body.classList.toggle('dsk',nitT()==1);if(!n)return;const e=ui.querySelector(n[0]);ui.querySelectorAll('.nt').forEach(x=>x.remove());const t=nitT();if(!e||!t||UI=='plaza'&&(/^(bar|booth)$/.test(plzAt)||plzAt=='fest'&&!feK()))return;
-  const out=(n[1]||UI=='room'&&RMRM[rmAt].out)&&!(UI=='plaza'&&/^(bar|guild|cha)$/.test(plzAt)),c=(t==2?'n':'d')+(out?' o':' i')+' nt-'+UI,b=document.createElement('div'),d=document.createElement('div');b.className='nt '+c;d.className='nt nts '+c;d.innerHTML=(t==2&&out?`<b class="nt-moon"></b>${nitStars}`:'')+(t==2?n[2].map(([x,y])=>`<u style="left:${x}%;top:${y}%"></u>`).join(''):'');e.after(b,d)}
+  const out=(n[1]||UI=='room'&&RMRM[rmAt].out)&&!(UI=='plaza'&&/^(bar|guild|cha)$/.test(plzAt)),c=(t==2?'n':'d')+(out?' o':' i')+' nt-'+UI,b=document.createElement('div'),d=document.createElement('div');b.className='nt '+c;d.className='nt nts '+c;d.innerHTML=(t==2&&out?`<b class="nt-moon"></b>${nitStars}`:'')+(t==2?n[2].map(([x,y])=>`<u style="left:${x}%;top:${y}%"></u>`).join(''):'');/* 能拖着看的画面（院子、露台）：夜色、月亮、星星都放进画里，跟着画走，不跟镜头 */const w=UI=='yard'?e.querySelector('.yd-st'):UI=='room'&&out?e.querySelector('.rmz'):null;if(!w){e.after(b,d);return}b.classList.add('inp');d.classList.add('inp');w.append(b,d);const q=w.getBoundingClientRect(),u=ui.getBoundingClientRect(),z=q.width/w.offsetWidth||1;d.style.top=(u.top-q.top)/z+'px';d.style.setProperty('--mx',(UI=='yard'?560:470)+'px');d.style.setProperty('--my',(TP+(UI=='yard'?118:150))*SC/z+'px')}
 for(const k in NIT)if(V[k]){const f=V[k];V[k]=()=>{const h=f();queueMicrotask(nitPut);return h}}
 
 /* ===== 配乐：每个地方有自己的曲子（assets/audio/bgm/*.m4a），换地方时淡出淡入 =====
@@ -16935,4 +16938,8 @@ Object.assign(FX2,{bqcount:.6,bqgo:.6,bqpass:.5,bqstack:.42,bqtopple:.55,bqgone:
 /* 到了有约的地方，先把当天这两身的新动作图悄悄取来 */
 setInterval(()=>{if(mode!='play'||document.hidden||UI!='street'&&UI!='plaza')return;if(UI=='plaza'&&plzAt=='cha'){bqGet(`assets/dress/l${Math.min(BQMAX,meId())}.webp`);bqGet(`assets/dress/l${Math.min(BQMAX,meA())}.webp`)}bqGet(`assets/dress/n${Math.min(BQMAX,meId())}.webp`);if(wmId()=='hub')bqGet(`assets/dress/y${Math.min(BQMAX,meA())}.webp`)},5000);
 
+
+/*合入:01*/
+/* 走进哪一页都算看过那一页的红点 */
+{const O=openUI;openUI=function(n,a){O(n,a);if(UI==n)dotSeen(n)}}
 </script></body></html>
