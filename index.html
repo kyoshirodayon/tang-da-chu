@@ -754,11 +754,11 @@ button.yh-pill.yh-fr{font-family:inherit;cursor:pointer;box-shadow:0 3px 0 #7a52
 .nt i{margin-top:var(--t)}
 .nt u{position:absolute;width:360px;height:360px;margin:-180px;border-radius:50%;background:radial-gradient(#ffd98a88,#ffd98a00 68%)}
 .inn-st .nt,.plz-st .nt{inset:auto;left:-400px;right:-400px;top:-200px;bottom:-200px;z-index:0}.plz-st .nt .nt-moon{right:480px;top:216px}.plz-st .nt i{margin-top:200px}
-.nit .inn-p img,.nit .plz-p>img{filter:brightness(.86) saturate(.92)}
+.nit .inn-p img,.nit .plz-p>img,.nit .ld-hb>.ld-host,.nit .z-cha .bq-ht>i{filter:brightness(.86) saturate(.92)}
 /* 屏幕最顶端也跟着变暗 */
 .nit .yd:after,.nit .plz:after,.nit .inn:after{filter:brightness(.55) saturate(1.2) hue-rotate(8deg)}.nit .z-bar:after{filter:none}
 .nit .yd:after{filter:none;background:linear-gradient(#445889 calc(100% - 34px),#44588900)}.nit .st-lot .st-art{filter:brightness(1.2) saturate(1.1)}
-.nit .plz:not(.z-bar):not(.z-booth):not(.z-guild):not(.k0):after{filter:none;background:linear-gradient(#445889 0 calc(var(--t) - 2px),#44588900)}.nit .z-booth:after{filter:none}
+.nit .plz:not(.z-bar):not(.z-booth):not(.z-guild):not(.z-cha):not(.k0):after{filter:none;background:linear-gradient(#445889 0 calc(var(--t) - 2px),#44588900)}.nit .z-booth:after{filter:none}
 .dsk .yd:after{background:linear-gradient(#c1b293 calc(100% - 34px),#c1b29300)}
 .nt-room .nt-moon{margin-top:84px}
 /* 奶茶店 花店 面包房 */
@@ -1683,6 +1683,42 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .dq-b{flex:1;min-width:0;background:#fffaf0;border:2.4px solid #7a5240;border-radius:18px;padding:12px 14px;margin-bottom:18px}
 .dq-b b{display:block;color:#a8764a;font-size:15px;margin-bottom:4px}
 .dq-b p{margin:0;font-size:17px;line-height:1.55;color:#6b4a3a}
+/* 对对茶馆 */
+.z-cha{--vc:#f3e6cb}
+.ld-host{display:block;width:150px;height:172px;background:url(assets/fun/cha-host.webp) 0 0/200% 200% no-repeat}.ld-host.sm{width:92px;height:106px;position:absolute;right:6px;bottom:58px;pointer-events:none}.ld-host.md{width:120px;height:138px;margin:0 auto}
+.ld-hb{position:absolute;left:145px;top:262px;padding:0;z-index:60}.ld-hb .ld-hs{bottom:auto;top:-10px;left:75px;transform:translate(-50%,-100%);max-width:280px;width:max-content}
+.ld-pad{gap:7px}.ld-pad .btn{line-height:1.2}.ld-pad .btn small{display:block;font-size:13px;color:inherit;opacity:.85}.ld-go{min-height:58px;font-size:20px}.ld-new{background:#f7dc8a;animation:ld-nw 1.8s ease-in-out infinite}@keyframes ld-nw{50%{transform:scale(1.03)}}
+.ld-s{display:inline-block;width:20px;height:19px;vertical-align:-3px;background:#e6d6b8;clip-path:polygon(50% 0,63% 34%,100% 36%,71% 59%,82% 96%,50% 75%,18% 96%,29% 59%,0 36%,37% 34%)}.ld-s.on{background:#eeae3c}
+/* 桌子 */
+.ld-tbg{position:absolute;left:-98px;top:-126px;width:637px;height:956px;background:#a9b98c url(assets/fun/cha-tb.webp) 0 0/100% 100%}
+.ld-hud{position:absolute;left:10px;right:10px;top:8px;height:92px;background:#fff6e3;border:3px solid #7a5240;border-radius:20px;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px}.ld-hud>div{flex:1;min-width:0}.ld-hud p{display:flex;justify-content:space-between;align-items:center;font-size:17px}.ld-hud p b{font-weight:400}.ld-hud small{font-size:14px;color:#977862}
+.ld-cw{width:70px;height:66px}.ld-cup{width:100%;height:100%;overflow:visible}.ld-stm{animation:ld-stm 1.6s ease-in-out infinite;stroke:#cdb79a}.ld-cw.h1 .ld-stm{display:none}.ld-cw.h2 .ld-stm{opacity:.45}@keyframes ld-stm{50%{transform:translateY(-4px)}}
+.ld-bar{position:relative;height:15px;border:2.4px solid #7a5240;border-radius:9px;background:#dfe5df;overflow:hidden;margin:3px 0}.ld-bar i{position:absolute;inset:0;background:#e88b63;transform-origin:0 50%}.ld-bar u{position:absolute;top:0;bottom:0;width:2.4px;background:#7a5240}.ld-hud .ld-st{justify-content:flex-start;gap:3px}.ld-st small{margin-left:8px}
+.ld-hud.vs{justify-content:space-between;padding:6px 12px}.ld-hud.vs>span{display:flex;align-items:center;gap:8px;position:relative}.ld-hud.vs>span>b{font-weight:400;font-size:32px;min-width:40px;text-align:center}.ld-hud.vs em{font-style:normal;text-align:center;font-size:17px}.ld-hud.vs em small{display:block}.ld-me>b{color:#c05a48}.ld-he>b{color:#4e8494}.ld-hud .wm-fc,.ld-hud .ld-he>img{width:56px;height:58px;object-fit:contain}.ld-hud .wm-fc .mc{width:82px;height:100px}
+.ld-fs{bottom:auto!important;top:62px;left:auto!important;right:0;transform:none!important}
+.ld-bd{position:absolute;touch-action:none}.ld-t{position:absolute;left:0;top:0;width:var(--s);height:var(--h);padding:0;background:none;transition:transform .17s ease-in;touch-action:none}
+.ld-t:before{content:"";position:absolute;inset:1.5px 1.5px 1px;border-radius:9px;background:#fffaf0;border:2px solid #7a5240;box-shadow:inset 0 -5px 0 #e3cda3}
+.ld-t>i{position:absolute;left:5px;right:5px;top:4px;bottom:8px;margin:auto;height:calc(var(--s) - 10px);background-repeat:no-repeat;background-size:400% 400%}.ld-t>s{position:absolute;inset:0 0 5px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;color:#7a5240}.ld-t>u{display:none}
+.ld-t.sp:before{background:#fbe7b0}
+.ld-t.on{z-index:3}.ld-t.on:before{background:#ffd9a8;border-color:#c0503c;border-width:3px}.ld-t.on>i{animation:ld-on .5s ease-in-out infinite alternate}@keyframes ld-on{to{transform:scale(1.12)}}
+.ld-t.ht:before{background:#dcecb6;border-color:#6d9440;border-width:3px;animation:ld-ht .7s ease-in-out infinite alternate}@keyframes ld-ht{to{background:#fffaf0}}.ld-t.op:before{background:#cfe6ec;border-color:#4e8494;border-width:3px}
+.ld-t.cv>i,.ld-t.cv>s{display:none}.ld-t.cv:before{background:#b99a74 repeating-linear-gradient(45deg,#0000 0 6px,#a98760 6px 8px);box-shadow:inset 0 -5px 0 #95744f}
+.ld-t.lk>i{opacity:.5}.ld-t.lk>u{display:block;position:absolute;inset:2px 2px 3px;border-radius:8px;background:linear-gradient(#d4604c,#d4604c) 50% 0/6px 100% no-repeat,linear-gradient(#d4604c,#d4604c) 0 48%/100% 6px no-repeat}.ld-t.lk>u:after{content:"";position:absolute;left:50%;top:48%;width:15px;height:15px;margin:-8px;border-radius:50%;background:#d4604c;border:2px solid #7a3a30}
+.ld-t.no>i,.ld-t.no>u{animation:ld-no .26s}@keyframes ld-no{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}.ld-t.gone{pointer-events:none;z-index:4;animation:ld-gn .3s ease-in both}@keyframes ld-gn{30%{transform:var(--at) scale(1.12)}to{transform:var(--at) scale(.3);opacity:0}}
+.ld-ln{position:absolute;left:0;top:0;width:440px;height:800px;pointer-events:none;overflow:visible;z-index:8}.ld-ln path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ld-ln g{animation:ld-lf .42s ease-in both}@keyframes ld-lf{60%{opacity:1}to{opacity:0}}
+.ld-pf{position:absolute;z-index:9;pointer-events:none}.ld-pf i{position:absolute;width:9px;height:9px;margin:-5px;border-radius:50%;background:#f0c25e;border:1.6px solid #7a5240;animation:ld-pf .55s ease-out both;--x:0px;--y:-34px}.ld-pf i:nth-child(2){--x:32px;--y:-10px;background:#e5806a}.ld-pf i:nth-child(3){--x:20px;--y:27px}.ld-pf i:nth-child(4){--x:-20px;--y:27px;background:#a9c485}.ld-pf i:nth-child(5){--x:-32px;--y:-10px;background:#8fc2d1}@keyframes ld-pf{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
+.ld-bt{position:absolute;left:12px;right:12px;bottom:18px;display:flex;gap:8px}.ld-bt .btn{flex:1;min-height:56px;font-size:18px;line-height:1.15;padding:2px}.ld-bt small{display:block;font-size:13px;opacity:.85}
+/* 弹窗 */
+.ld-tb{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.ld-tb .tab{min-width:0;min-height:56px;padding:2px 0;font-size:14px;background:var(--c);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:2.2px solid #0000}.ld-tb .tab i{width:26px;height:26px;background-size:400% 400%}.ld-tb .off{opacity:.5}.ld-tb .on{border-color:#7a5240;background:var(--c);color:#5a3a2a}
+.ld-gr{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.ld-gr button{background:#fffdf5;border:2.4px solid #7a5240;border-radius:14px;min-height:62px;padding:2px;min-width:0}.ld-gr b{font-weight:400;font-size:21px;display:block;line-height:1.1}.ld-gr .off{opacity:.4}.ld-gr .nx{background:#ffe0b3}.ld-gr .ld-s{width:16px;height:15px}
+.ld-pz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ld-pz.two{grid-template-columns:1fr 1fr}.ld-pz span{background:#fffdf5;border:2.2px solid #e2cba0;border-radius:14px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;min-width:0}.ld-pz img{width:84px;height:78px;object-fit:contain}.ld-pz .no img{filter:grayscale(1);opacity:.45}.ld-pz b{font-weight:400;font-size:15px}.ld-pz small{font-size:13px;color:#977862;line-height:1.25}
+.ld-bl{display:flex;flex-direction:column;gap:7px;max-height:520px;overflow-y:auto}.ld-bl>div{background:#fffdf5;border:2.2px solid #e2cba0;border-left:9px solid var(--c);border-radius:14px;padding:6px 8px;text-align:left}.ld-bl b{font-weight:400;font-size:17px}.ld-bl>div>small{color:#977862;margin-left:8px;font-size:13px}.ld-bl span{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px}.ld-bl .btn{min-height:44px;font-size:15px;padding:2px}.ld-bl em{font-style:normal;font-size:13px;color:#977862;display:flex;align-items:center;justify-content:center;border:2px dashed #e2cba0;border-radius:12px;min-height:44px}
+.plz-pop>.ld-rd{position:relative;left:0;top:0}.ld-pi{height:236px;border-radius:16px;border:2.6px solid #7a5240;background:#efdfbf 50% 50%/cover}.ld-tx{font-size:18px;line-height:1.7;text-align:left;padding:0 4px;min-height:200px}.ld-tx span{animation:ld-tx .6s both}@keyframes ld-tx{from{opacity:0}}.ld-rd .ld-tx{padding-bottom:64px}.ld-rd .ld-host.sm{bottom:62px}
+.ld-fc{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.ld-fc button{background:#fffdf5;border:2.4px solid #7a5240;border-radius:16px;padding:6px 2px;min-width:0}.ld-fc img,.ld-fc .wm-fc{width:62px;height:64px;object-fit:contain;margin:0 auto;display:block}.ld-fc .wm-fc .mc{width:88px;height:108px}.ld-fc b{font-weight:400;font-size:15px;display:block;white-space:nowrap;overflow:hidden}.ld-fc small{font-size:13px;color:#977862}
+.ld-duo{display:flex;justify-content:center;align-items:flex-end;height:142px;gap:6px}.ld-duo .mc{position:static;width:140px;height:142px;transform:none}.ld-duo .ld-host.in{width:122px;height:140px}.ld-big .ld-s{width:42px;height:40px;margin:0 4px}.ld-gp{display:flex;align-items:center;gap:10px;background:#fffdf5;border:2.2px solid #8fb06c;border-radius:14px;padding:5px 10px;text-align:left}.ld-gp img{width:70px;height:66px;object-fit:contain}.ld-gp p{font-size:16px}.ld-gp small{display:block;font-size:13px;color:#977862}
+.z-cha .plz-toast{top:calc(var(--t) + 164px)}
+.ld-duo>img{height:138px;width:auto}
+.z-cha:has(.ld-bt) .plz-toast{top:auto;bottom:105px;left:50%;padding-top:3px;padding-bottom:3px;max-width:calc(100% - 24px)}
 /* ===== 竖屏总排版：--t 顶上摄像头要让开的高度，--b 底下横条，--l/--r 左右边，--H 画面高 ===== */
 .sheet{top:calc(var(--t) + 2px);bottom:calc(var(--b) + 2px);left:8px;right:8px}
 .sheet>header{flex-wrap:wrap;gap:7px 6px;padding:8px 10px}.sheet>header .hdt{display:flex;gap:6px;order:5;width:100%}.sheet>header .hdt .tab{flex:1;padding:5px 2px;min-height:44px}
@@ -1739,7 +1775,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .sq .inn{background-size:cover}.sq .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-27 20:56';
+<script>const BUILD='12-28 02:29';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -2517,7 +2553,7 @@ function flSwap(){const n=Number.isFinite(S.fl)?Math.floor(S.fl):0;if(n>0){const
 
 /* ===== 存档 ===== */
 const KEY='tangdachu-v1',$=s=>document.querySelector(s),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
-const fresh=()=>({fate:null,dq:null,nbr:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
+const fresh=()=>({cha:null,fate:null,dq:null,nbr:null,gw:null,day:1,hlk:[],candy:null,link:null,phase:'dawn',coin:120,exp:0,served:0,good:0,bad:0,seats:2,decor:1,up:{stove:1,bigpot:1,warmer:1,knife:1,hood:1,fridge:1,plates:1},gear:{wok:1,pot:1},
   stock:{liangpi:6,cucumber:6,tomato:5,egg:6,dough:4,greens:4},shelf:[],menu:['liangpi_d','tomatoegg','youpo'],open:['liangpi_d','tomatoegg','youpo'],guests:{},revs:[],hist:[],best:0,made:{},snd:1,spent:0,seen:{},news:[],job:null,fest:null,sec:null,sea:null,vip:null,mus:1,staff:{a:1},duty:['a'],ev:'sun',evn:'sun',buzz:0,size:1,tables:1,mach:{},moff:{},help:{},hduty:[],mk:{},easy:1,calm:1,chef:1,gifts:0,fl:0,yd:null,rm:null,story:null,street:null,life:null,dress:null,inn:null});
 let S=fresh(),hasSave=false;
 /* 老街坊的进度以前跟“买食材花了多少”用了同一个名字，打烊、进货时被清掉。每天打烊的账本和自动留的备份里还夹着没清之前的样子，能找到的都合起来，每位取走得最远的那次 */
@@ -4494,6 +4530,93 @@ const NBXC={};for(const b of NB){const X=NBX[b.id]||{};NBXC[b.id]={};for(const k
 /* 八座奖杯：每个小游戏 15 关都过了送；八座齐了再送一个柜子 */
 NBF.push(['会叫早的落地钟','门里的齿轮是你拼的，小鸟认得你。',84,1.87,'f'],['小满的旧单车','车筐里还有三封，是写给你们家的。',128,.83,'f'],['金麦穗面包奖','婆婆说，颜色正，火候也正。',98,.91,'f'],['阿拱的小恐龙','骨头是你一铲一铲请出来的。',138,.8,'f'],['灯塔芯小灯','从前照船，现在照你回家。',74,1.44,'f'],['不关门的鸟笼','它们自己飞来，自己飞走，天天来。',108,1.07,'f'],['纸板小飞机','副驾驶的位子，一直给大副留着。',132,.8,'f'],['会转的夜空','小羊、小狐狸、小兔子，数着数着就睡着了。',96,1.05,'6'],['八枚奖章的柜子','一人一枚，谁的也没落下。',126,.96,'f']);
 NBF.slice(27).forEach((f,i)=>{FURN['z'+(265+i)]={n:f[0],c:'prize',s:'节日',w:f[2],h:f[2]*f[3],p:0,t:f[4],fx:'hug',z:265+i,sm:f[2]<80?1:0}});
+
+/* ===== 对对茶馆（12-28）：河港边上的老茶馆，一样的茶牌连成对就收走（连连看） =====
+   六盒牌，每盒十桌，一盒一种新花样；每做完 3、6、10 桌，说书的竹先生讲一段。画面和规则在 cha.js
+   图：plaza/cha 房子｜plaza/cha-bg 屋里｜fun/cha-tb 桌面｜fun/cha-host 竹先生四个姿势｜fun/cha-t0~5 六盒牌面（4×4）｜story/cha-0~5 六本书的画｜plaza/prize-274~291 茶馆送的摆件
+   名字都以 ld 开头，存档 S.cha */
+/* n 牌盒｜b 书名｜t 这一盒新教的｜c 颜色｜s 三段书 */
+const LDK=[
+ {n:'茶点盒',b:'两只茶杯',t:'一样的两张，线拐弯不超过两次，就能收走',c:'#efc58c',s:[
+  '从前有个走货的，路过一家窑，看中两只茶杯，一只白，一只棕。窑主说，这俩是一窑烧的，挨着坐的，拆开卖，我夜里睡不着。可走货的兜里，只有买一只的钱。',
+  '他就先买了白的，说好秋天来接棕的。白杯子跟着他走了七座城，谁家的茶都装过。怪的是，不管倒多满，喝到一半，他总觉得剩下那半是给谁留的。',
+  '秋天他回来，窑主搬走了。棕杯子搁在窗台上，底下压着张纸：钱不用给了，它天天朝着路口。走货的坐下来，倒了两杯。从那天起，他喝茶都倒两杯。']},
+ {n:'器物盒',b:'没有盖的壶',t:'收走一对，上面的牌会落下来',c:'#c9b08e',s:[
+  '有把壶，盖子掉河里了。船家舍不得扔，拿它舀过水，装过米，还养过一条小鱼。壶也不抱怨，就是一刮风，肚子里呜呜地响。',
+  '下游有个洗衣裳的姑娘，捡着一只壶盖。拿来扣咸菜，小了；拿来压纸，它老滚。她把它摆在河边石头上，说，那你在这儿等等看。',
+  '那年起大风，船家听见自己的壶响得跟平常不一样，呜呜里头带着一声“叮”。抬头一看，岸上有只盖子，正让风吹得打转。扣上去，刚刚好。后来船家隔三差五就去问姑娘，咸菜还缺不缺坛子。']},
+ {n:'花草盒',b:'桥两头的树',t:'拴着红绳的先拿不动，它旁边空出一格，绳子就松了',c:'#b9cd97',s:[
+  '有座小石桥，东头一棵柿子树，西头一棵玉兰。玉兰春天开花，柿子秋天结果。做了三十年邻居，谁也没见过对方最好看的时候。',
+  '过桥的孩子嘴快，春天跟柿子树说，对面开花了，白的。秋天跟玉兰说，对面挂灯笼了，红的。两棵树听完，都往桥中间多伸了一点。',
+  '一年伸一点，慢慢就够着了。那年春天冷，柿子树上还挂着一颗去年没掉的果子，玉兰就开在那颗柿子旁边。当年的孩子领着自己的孩子过桥，说，你看，它们说上话了。']},
+ {n:'鱼虫盒',b:'一颗珠子两条鱼',t:'盖着的牌，旁边空出一格才翻开',c:'#a5cdd3',s:[
+  '河底有颗珠子。红鱼说是它先看见的，银鱼说是它先碰着的。两条鱼就绕着珠子转圈，谁也不肯先走，怕自己一走，珠子就归人家了。',
+  '转了一个夏天。饿了轮流去吃，困了轮流去睡。红鱼睡着，银鱼看着；银鱼睡着，红鱼也没偷偷叼走。它俩都觉得，这全靠自己盯得紧。',
+  '秋天发大水，珠子冲没了。水清了以后，两条鱼愣了一会儿，又转起圈来。旁边的虾问，珠子都没了，还转什么？红鱼说，习惯了。银鱼说，嗯，习惯了。']},
+ {n:'天气盒',b:'太阳和月亮吃饭',t:'起风了，收走一对，牌会往一边靠',c:'#b8c3e2',s:[
+  '太阳下班，月亮上班，在山头上能碰见一小会儿。太阳说，吃了没？月亮说，没呢。话还没说完，天就黑了。天天这样，说了好几万年。',
+  '山上住着位老婆婆，听得都替他们着急。她在山头摆了张小桌，两只碗，一碗粥，一碗面。粥凉得慢，是给后来的那位留的。',
+  '所以傍晚那会儿，天是粉的，那是两位在吃饭，谁也不急着走。要是哪天晚霞特别长，准是婆婆那天多炒了一个菜。']},
+ {n:'街坊盒',b:'一双筷子',t:'学过的花样，全都会来',c:'#e3ab98',s:[
+  '有个姑娘开了间小汤馆。头一天没客人，就进来一个问路的小伙子。她说，路我不认得，汤有。他坐下，喝完了，路也不问了。',
+  '店里只有一双新筷子，剩下的都是旧的，长短不齐。她把新的给他，他又推回来。推来推去，面都坨了。最后一人拿一根，谁也没夹起来。',
+  '后来店大了，筷子一买就是一百双。可柜台最里头那个抽屉，还收着那一双，拿红绳拴着。……你问我怎么知道？那天门口还站着一位，没好意思进去。那位，就是我。']}];
+/* 好看的牌型：# 有牌 */
+const LDM={
+ heart:['.##..##.','########','########','########','.######.','..####..','...##...'],
+ ring:['########','########','##....##','##.##.##','##.##.##','##....##','########','########'],
+ pair:['###..###','###..###','###..###','###..###','###..###','###..###'],
+ gem:['...##...','..####..','.######.','########','########','.######.','..####..','...##...'],
+ moth:['##....##','###..###','########','.######.','.######.','########','###..###','##....##'],
+ pot:['...##...','..####..','.######.','########','#######.','########','.######.','.######.'],
+ step:['####....','####....','######..','######..','..######','..######','....####','....####'],
+ fish:['..####.#','.#######','########','########','.#######','..####.#'],
+ gate:['########','########','##.##.##','##.##.##','##.##.##','##.##.##','##.##.##'],
+ cup:['########','########','########','.######.','.######.','..####..','.######.']};
+/* 每一桌的大小：[列, 行] 或牌型的名字。刮风、下落的两盒只用方的 */
+const LDS=[
+ [[4,4],[5,4],[4,6],[6,5],'pair',[6,6],'heart',[6,7],'gem',[7,8]],
+ [[5,6],[6,6],[6,6],[6,7],[7,6],[6,8],[7,8],[8,7],[7,8],[8,8]],
+ [[6,5],'fish',[6,6],'heart',[7,6],'moth',[6,8],'cup',[7,8],'ring'],
+ [[6,6],'pair',[6,7],'pot',[7,6],'gem',[8,6],'step',[8,7],'gate'],
+ [[6,6],[7,6],[6,7],[6,8],[7,8],[8,6],[8,7],[7,8],[8,8],[8,9]],
+ ['heart',[7,8],'moth',[8,7],'ring',[8,8],'pot',[8,8],'gate',[8,9]]];
+/* 往哪边靠：d 下 u 上 l 左 r 右 c 左右往中间 */
+const LDV=[[],'d d d u d u d d u d'.split(' '),[],[],'l r c l r c r l c r'.split(' '),['','d','','l','','c','','r','','d']];
+const LDVN={d:'牌会往下落',u:'牌会往上走',l:'风往左吹',r:'风往右吹',c:'风往中间吹'};
+/* 茶馆送的摆件：[名字, 一句话, 房间里宽, 高宽比, 种类 f 地上 6 墙上 3 地毯, 怎么动, 怎么得] */
+const LDF=[
+ ['双杯小茶桌','两只杯子挨着，别拿错。',96,1,'f','br steam'],['小抽屉茶柜','有一格是空的，留给你藏糖。',104,1.2,'f','br leaf'],['长嘴铜壶','倒水的时候像拉了根线。',92,1.1,'f','br steam'],
+ ['双鹤屏风','两只鹤，一只在看你，一只在看它。',146,.8,'f','br leaf'],['鸟笼灯','门开着，亮的是灯。',58,1.6,'6','hs star'],['竹青扶手椅','竹先生说，坐这把椅子的人不许催书。',96,1.2,'f','br leaf'],
+ ['双鱼瓷缸','它俩一直在转圈。习惯了。',104,.8,'f','br bub'],['吐水小蛙','心情好的时候，能喷一尺远。',84,.95,'f','br bub'],['成对的灯笼','一只亮了，另一只也亮。',108,1.1,'f','lt star'],
+ ['日月挂轴','傍晚看最好看。',70,1.6,'6','hs star'],['双鸟圆毯','踩上去轻一点，它们在说话。',182,.6,'3','no star'],['并排坐的秋千椅','一个人坐，会歪。',156,.9,'f','sk leaf'],
+ ['红绳筷子','就那一双。',74,.8,'6','hs heart'],['打开的牌盒','收得整整齐齐，还是少一张，在他兜里。',84,.8,'f','ho star'],['说书先生的桌子','醒木一拍，猫都坐正了。',122,.9,'f','ho note'],
+ ['竹叶大扇','挂着也觉得凉快。',118,.7,'6','hs wind'],['碰杯奖座','叮。',62,1.3,'f','ho star'],['六只茶罐的架子','六种味道，六本书。',124,.6,'f','br leaf']];
+LDF.forEach((f,i)=>{FURN['z'+(274+i)]={n:f[0],c:'prize',s:'中式',w:f[2],h:Math.round(f[2]*f[3]),p:0,t:f[4],fx:'hug',z:274+i,sm:f[2]<80&&f[4]=='f'?1:0}});
+setTimeout(()=>{if(typeof GWMV!='undefined')LDF.forEach((f,i)=>{GWMV['z'+(274+i)]=f[5]})});
+/* 每盒 [十桌都做完送第几件, 三十颗星送第几件]；赢熟客几局 [几局, 第几件]；今天的牌做满 10 桌；六本书听完 */
+const LDPZ=[[0,17],[1,2],[3,4],[6,7],[9,15],[12,8]],LDWN=[[1,13],[5,5],[15,10],[30,16]],LDDN=[10,11],LDBK=14;
+
+/* 竹先生的话。{b} 换成书名 */
+const LDSAY={
+ hi:['来啦。水刚开，牌刚擦，先坐。','靠窗那张桌给你留着，窗外那只鸭子也给你留着。','今天的牌我洗过了，用水洗的，真洗。','你一进门，那只画眉就不叫了，它在听你说话。','先喝口茶，牌又不会跑。……上回跑过一张，在猫肚子底下。','我这儿不赌钱，输了的人负责笑一个。','来得巧，刚说到要紧的地方，我嗓子也刚好哑了。','两张一样的，中间隔着一桌子人，总得有谁先伸手。'],
+ nx:['下一段还在我扇子里头，再来几桌，我就打开。','《{b}》说到哪儿了？……你别告诉我，我得自己想起来。','再收几桌，我给你讲后来的事。','故事我先含着，跟含片一样，不急。'],
+ rd:['新的一段想好了，茶续上，我就开讲。','你坐好，我要拍醒木了，猫也坐好。'],
+ win:['收得干干净净，桌子都比刚才亮。','这手快的，我扇子还没扇完一个来回。','一对也没落下，它们都到家了。','好！……我是说茶好。你也好。','最后那两张，隔那么远，还是让你给牵上了。','我数到一半你就收完了，剩下那半我留着下回数。'],
+ slow:['茶凉了不要紧，凉茶败火。','慢慢看，这一桌看了多久，这一桌就陪了你多久。','不急着赶路的人，看牌才看得清楚。'],
+ hint:['我什么都没说啊，我就是扇子歪了一下。','往那边看看？那边风景好。','哎，我好像看见一对，又好像是我眼花。'],
+ mix:['搅一搅，跟搅汤一个道理，这个你比我懂。','换个位子坐，说不定就看对眼了。','哗啦啦，我最爱听这一声。'],
+ stuck:['这桌坐僵了，我给它们换换位子。','没有能连的了，起来活动活动，重新坐。'],
+ tap:['扇子？扇子是用来挡哈欠的。','我说书三十年，忘词三十年，都是现编的。','你家好老公上回来，听到一半说，这人物怎么这么像他。','这撮胡子留了八年，笑的时候会翘，藏不住事。','门口那面旗子上只画了个杯子，因为当年请的画师，只会画杯子。','下雨天听书的人最多，伞架都站不下。','我有一回把两本书说串了，鱼上了桥，树下了河，大家说那天最好听。','茶钱？你坐着就行，你一坐，外头的人就想进来看看。']};
+/* 对局时大家通用的几句（自己的话在 cha.json 里） */
+const LDVS={go:['开始了啊，手下留情。','我看见一对了，我不说。','谁输谁倒茶。'],me:['哎，那对我也看见了！','你手怎么这么快。','等等，我正要拿那张。','又是你。'],he:['这一对，归我。','找着了！','嘿，藏在这儿呢。','这回我先看见的。'],
+ win:['我赢啦，茶你倒，我要烫的。','今天手气好，也可能是椅子好。'],lose:['输了，心服口服，茶我倒。','下回我戴副眼镜来。'],tie:['一样多？那一人倒半杯。']};
+/* 今天的牌：街坊摆的一桌 */
+const LDTD=['这桌是我摆的，摆了一个早上，你慢点拆。','我把两张一样的放得老远，看你找不找得着。','中间那几张我藏了好东西，也不算东西，就是我最喜欢的几张。','摆的时候打了个喷嚏，有几张可能飞错了位子。','我摆的是一条鱼，竹先生说像扫帚，你看像什么？','你来拆我才放心，换别人我心疼。'];
+/* 图没下好时牌上写的字，也给读屏用 */
+const LDN=['月饼 豆包 山楂 粽子 千层 小笼 麻花 寿桃 麻团 豆腐 红薯 芝麻 桂花 瓜子 橄榄 酥饼','陶壶 长壶 盖碗 折扇 红灯 鸟笼 三弦 醒木 铜铃 纸伞 木凳 蓝书 铜镜 算盘 砚台 炭炉','山茶 玉兰 菊花 牵牛 荷叶 荷花 柿子 葡萄 枫叶 银杏 竹子 松果 仙人 茉莉 蘑菇 向日','金鱼 青蛙 蜻蜓 螃蟹 蝴蝶 蜗牛 鸭子 乌龟 银鱼 蝌蚪 瓢虫 蜜蜂 河虾 翠鸟 珍珠 蚱蜢','太阳 月亮 白云 雨滴 雪花 彩虹 闪电 星星 风筝 柳枝 橡果 浪花 雨云 鞭炮 雪人 清风','厨帽 筷子 热汤 钥匙 围巾 眼镜 车票 雨靴 铅笔 皮箱 木鸭 花猫 萝卜 信封 相机 雨伞'].map(s=>s.split(' '));
+/* 陶壶能把茶温热，铜铃能把绑着、盖着的牌全放开 */
+const LDPOT=16,LDBELL=24;
 
 /* ===== 老街坊的小游戏：出题的部分（12-27，妻子嫌任务没意思，要每人有自己的玩法） =====
    只管规则和出题，不碰页面，node 里也能跑（tools/test/ng_lv.js 会把每一关都解一遍）。画面在 ngplay.js。
@@ -10061,7 +10184,7 @@ on('dawn',rlOff);setInterval(()=>{if(rlR&&!document.getElementById('rl')){rlR=nu
 /* ===== 第二批音效（12-25）：每种动作一种声音，不再互相借用 =====
    文件在 web/assets/audio/fx-名字.m4a（tools/sfx_pack.py 从 assets/raw/sfx 的 wav 裁好、压好）。音量在 FX2；L 开头的是环境循环声。
    老名字（tap coin plate dough mix good bad perfect）有新录音就换新的，没有就用原来的 */
-const FX2={nbbox:.5,nbhi:.5,nbok:.5,nbpick:.5,nbup:.5,ngbell:.5,ngbird:.35,ngbrush:.4,ngbump:.5,ngburn:.45,ngcrack:.5,ngdig:.5,ngdone:.5,ngfind:.5,ngfire:.5,ngflip:.5,nggear:.5,nghome:.5,ngjam:.5,ngleaf:.4,nglit:.5,nglose:.5,ngmirror:.5,ngno:.45,ngout:.5,ngpluck:.5,ngput:.5,ngroad:.35,ngrock:.5,ngstar:.5,ngtick:.35,ngup:.45,ngwake:.5,ngwin:.5,ngwing:.45,ngwood:.5,nbpick:.6,nbhi:.45,nbok:.5,nbup:.55,nbbox:.6,gwget:.55,gwbuild:.5,gwdone:.55,gwteach:.55,seapick:.5,seasplash:.55,seanet:.5,seanut:.6,seaprick:.5,searoll:.45,seapat:.55,seaturn:.5,vpdoor:.55,vptea:.5,vpvase:.5,vpwarm:.45,vpgift:.55,fefire:.4,felamp:.5,fepop:.6,femarch:.45,feyum:.6,fewhis:.4,jbpin:.65,jbrank:.5,scfind:.55,scrust:.5,scdoor:.55,scsnore:.45,scwake:.5,kick:.95,snare:.75,taiko:.9,rim:.6,cash:.5,place:.6,rustle:.5,chime:.5,cast:.6,bite:.7,reel:.5,splash:.7,cheer:.5,applause:.55,bugle:.45,card:.6,shuffle:.55,chip:.55,ring:.6,spool:.5,shaker:.6,snip:.6,shutter:.6,page:.55,water:.55,pluck:.6,hammer:.6,meow:.45,bark:.4,moo:.45,cluck:.5,baa:.45,bubble:.55,heart:.45,levelup:.5,slide:.45,match:.5,sleep:.4,pethi:.55,petlove:.5,petsad:.45,petyay:.55,petsleep:.4,petmunch:.5,eggtap:.6,eggwob:.55,eggcrack:.6,hatch:.55,scrub:.5,ball:.55,whistle:.45,news:.55,stamp:.6,curtain:.55,curtopen:.55,hanger:.55,heels:.5,invite:.5,clink:.55,wrap:.55,farewell:.5},
+const FX2={ldok1:.5,ldok2:.5,ldok3:.5,ldok4:.5,ldok5:.5,ldok6:.5,ldhe:.4,ldpick:.45,ldno:.45,ldtie:.45,ldopen:.4,ldhint:.45,ldbell:.45,ldclap:.6,ldshuf:.5,ldwin:.5,nbbox:.5,nbhi:.5,nbok:.5,nbpick:.5,nbup:.5,ngbell:.5,ngbird:.35,ngbrush:.4,ngbump:.5,ngburn:.45,ngcrack:.5,ngdig:.5,ngdone:.5,ngfind:.5,ngfire:.5,ngflip:.5,nggear:.5,nghome:.5,ngjam:.5,ngleaf:.4,nglit:.5,nglose:.5,ngmirror:.5,ngno:.45,ngout:.5,ngpluck:.5,ngput:.5,ngroad:.35,ngrock:.5,ngstar:.5,ngtick:.35,ngup:.45,ngwake:.5,ngwin:.5,ngwing:.45,ngwood:.5,nbpick:.6,nbhi:.45,nbok:.5,nbup:.55,nbbox:.6,gwget:.55,gwbuild:.5,gwdone:.55,gwteach:.55,seapick:.5,seasplash:.55,seanet:.5,seanut:.6,seaprick:.5,searoll:.45,seapat:.55,seaturn:.5,vpdoor:.55,vptea:.5,vpvase:.5,vpwarm:.45,vpgift:.55,fefire:.4,felamp:.5,fepop:.6,femarch:.45,feyum:.6,fewhis:.4,jbpin:.65,jbrank:.5,scfind:.55,scrust:.5,scdoor:.55,scsnore:.45,scwake:.5,kick:.95,snare:.75,taiko:.9,rim:.6,cash:.5,place:.6,rustle:.5,chime:.5,cast:.6,bite:.7,reel:.5,splash:.7,cheer:.5,applause:.55,bugle:.45,card:.6,shuffle:.55,chip:.55,ring:.6,spool:.5,shaker:.6,snip:.6,shutter:.6,page:.55,water:.55,pluck:.6,hammer:.6,meow:.45,bark:.4,moo:.45,cluck:.5,baa:.45,bubble:.55,heart:.45,levelup:.5,slide:.45,match:.5,sleep:.4,pethi:.55,petlove:.5,petsad:.45,petyay:.55,petsleep:.4,petmunch:.5,eggtap:.6,eggwob:.55,eggcrack:.6,hatch:.55,scrub:.5,ball:.55,whistle:.45,news:.55,stamp:.6,curtain:.55,curtopen:.55,hanger:.55,heels:.5,invite:.5,clink:.55,wrap:.55,farewell:.5},
  FXO={tap:'tap',tup:'tup',coin:'coin',plate:'plate',dough:'dough',mix:'mix',good:'good',bad:'bad',perfect:'perfect'},FXL=['gallop','wind','night','birds','fire'];
 {const A=audio;let on=0;audio=function(){A();if(!AC||on)return;on=1;
   const get=(n,k,v,lp)=>auGet(`assets/audio/fx-${n}.m4a`).then(auDec).then(b=>{if(!b)return;BUF[k]=b;if(v!=null)SND[k]=v;NORM[k]=level01(b,lp);if(lp){auLoops[k]={r:1};auLoop(k)}}).catch(()=>{});
@@ -10080,7 +10203,7 @@ setInterval(()=>{if(!AC||mode!='play'||document.hidden)return;const t=nitT()==2,
 const PLZD=[
  {k:'old',n:'老街',c:'#c9d991',it:['home','guild','rn0','lot','shop0','shop1','lot','shop2','shop3','lot','shop4','shop5','shop6','lot']},
  {k:'mart',n:'集市',c:'#ead09a',it:['market','fest','lot','rn2','booth','cloth','stage','lot']},
- {k:'port',n:'河港',c:'#e8dcae',it:['fish','light','rn1','lot']},
+ {k:'port',n:'河港',c:'#e8dcae',it:['fish','cha','light','rn1','lot']},
  {k:'grass',n:'草原',c:'#d3df86',it:['race','lot','rn5','sea','ranch','mill','lot']},
  {k:'hill',n:'风筝坡',c:'#aecb85',it:['kite','lot','rn3','lot']},
  {k:'moon',n:'月光区',c:'#c3bfe0',it:['park','rn4','lot','bar','lot','vip','yard']}];
@@ -10614,6 +10737,130 @@ Object.assign(ACT,{btRing(){btGo(btRing)},btFish(){btGo(btFish)},btOk(){if(!bt)r
 function btGo(f){if(!bt||bt.k)return;const c=btCost();if(plzLeft('booth',BT_MAX)<1||!coPay(c)){plzRe();return}plzUse('booth',BT_MAX);save();plzHead();plzClear();f()}
 GUIDES.booth=[{s:'夜市最好玩的就是这个摊！',at:'.bt-shelf'},{s:'套圈往上拖再松手，捞鱼要慢。',at:'.bt-b'},{s:'赢到的摆件，能放进二楼房间。'}];
 
+/* ===== 对对茶馆：连连看 =====
+   数据在 chadata.js。规则：两张一样的牌，用最多拐两次弯的线连得上，就一起收走
+   存档 S.cha：st {'盒-桌':最好几颗星}｜b 接着玩第几盒｜w 跟熟客对局赢过几局｜g 一共收完几桌｜dd 今天的牌局哪天做完的｜dn 做完过几天｜rd {'盒-段':1} 听过的书
+   奖品记在 S.plaza.prize 的 p274~p291 */
+let ld=null,ldUid=0;
+function ldS(){let t=S.cha;if(!t||typeof t!='object'||Array.isArray(t))t=S.cha={};t.st=plzObj(t.st);t.rd=plzObj(t.rd);for(const k in t.st){const v=Math.floor(plzNum(t.st[k]));if(!/^[0-5]-[0-9]$/.test(k)||v<1)delete t.st[k];else t.st[k]=Math.min(3,v)}for(const k in t.rd)if(!/^[0-5]-[0-2]$/.test(k))delete t.rd[k];for(const k of['w','g','dd','dn','b'])t[k]=Math.max(0,Math.floor(plzNum(t[k])));if(t.b>5)t.b=0;return t}
+const ldDone=b=>{const t=ldS().st;let n=0;for(let i=0;i<10;i++)if(t[b+'-'+i])n++;return n},ldStar=b=>{const t=ldS().st;let n=0;for(const k in t)if(b==null||k[0]==b)n+=t[k];return n};
+/* 前一盒做完五桌，下一盒就能打开；一桌做完，后一桌就能坐 */
+const ldOpen=b=>b<1||ldDone(b-1)>=5||ldDone(b)>0,ldCan=(b,i)=>ldOpen(b)&&(i<1||!!ldS().st[b+'-'+(i-1)]||!!ldS().st[b+'-'+i]);
+/* 接着玩哪一桌 */
+function ldNext(){const t=ldS();for(const b of[t.b,0,1,2,3,4,5])if(ldOpen(b))for(let i=0;i<10;i++)if(!t.st[b+'-'+i]&&ldCan(b,i))return[b,i];for(let b=0;b<6;b++)for(let i=0;i<10;i++)if((t.st[b+'-'+i]||0)<3)return[b,i];return[t.b,9]}
+const LDBN=[2,5,9],ldBook=(b,i)=>ldDone(b)>LDBN[i],ldNew=()=>{const t=ldS();for(let b=0;b<6;b++)for(let i=0;i<3;i++)if(ldBook(b,i)&&!t.rd[b+'-'+i])return[b,i];return null};
+/* 奖品：该给没给的都补上，返回新得到的 */
+function ldPrize(){const t=ldS(),P=plzS().prize,L=[],give=(ok,i)=>{if(ok&&!P['p'+(274+i)]){P['p'+(274+i)]=1;L.push(i)}};LDPZ.forEach(([a,b],k)=>{give(ldDone(k)>9,a);give(ldStar(k)>29,b)});for(const[n,i]of LDWN)give(t.w>=n,i);give(t.dn>=LDDN[0],LDDN[1]);give(Object.keys(t.rd).length>17,LDBK);if(L.length)save();return L}
+const ldPic=i=>`<img src="assets/plaza/prize-${274+i}.webp" alt="${LDF[i][0]}">`;
+
+/* ----- 规则（不碰画面，tools/test/ldtest.js 单独跑） ----- */
+/* 开一桌：m 大小或牌型｜set 哪一盒的牌面｜lk 绑几张｜cv 盖几张｜mv 往哪边靠｜sp 放哪些特别的牌｜rnd 随机 */
+function ldMake({m,set=0,lk=0,cv=0,mv='',sp=[],kn=0},R=Math.random){const shape=typeof m=='string'?LDM[m]:null,c=shape?shape[0].length:m[0],r=shape?shape.length:m[1],G={c,r,mv,set,a:Array(c*r).fill(null),hole:Array(c*r).fill(false),left:0},at=[];
+  for(let i=0;i<c*r;i++)if(shape&&shape[i/c|0][i%c]!='#')G.hole[i]=true;else at.push(i);if(at.length%2)G.hole[at.pop()]=true;
+  const mix=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},P=at.length/2,base=mix(Array.from({length:16},(_,j)=>set*16+j).filter(k=>k!=LDPOT&&k!=LDBELL)),K=base.slice(0,kn||Math.min(base.length,Math.max(5,Math.ceil(P/2.4)))),F=[...sp];
+  while(F.length<P)F.push(K[F.length%K.length]);const all=mix(F.slice(0,P).flatMap(k=>[k,k]));at.forEach((p,i)=>G.a[p]={n:++ldUid,k:all[i],lk:0,cv:0});G.left=at.length;
+  /* 绑着和盖着的都放在里头，外圈留着好下手 */
+  const spk=t=>t.k==LDPOT||t.k==LDBELL,inn=mix(at.filter(p=>!spk(G.a[p])&&ldNb(G,p).length>2)).sort((x,y)=>ldNb(G,y).length-ldNb(G,x).length),q=inn.slice(0,Math.min(lk+cv,Math.floor(at.length*.45)));mix(q);q.forEach((p,i)=>{G.a[p][i<lk?'lk':'cv']=1});
+  if(!ldPairs(G,3).length)ldMix(G,R);return G}
+const ldNb=(G,p)=>{const x=p%G.c,y=p/G.c|0,o=[];if(x>0)o.push(p-1);if(x<G.c-1)o.push(p+1);if(y>0)o.push(p-G.c);if(y<G.r-1)o.push(p+G.c);return o.filter(q=>!G.hole[q])};
+const ldFree=t=>!!t&&!t.lk&&!t.cv;
+/* 两格之间的线：返回拐点 [[x,y],…]，连不上给 null。牌阵外面一圈也能走 */
+function ldPath(G,p,q){if(p==q)return null;const W2=G.c+2,H2=G.r+2,sx=p%G.c+1,sy=(p/G.c|0)+1,tx=q%G.c+1,ty=(q/G.c|0)+1,emp=(x,y)=>x>=0&&y>=0&&x<W2&&y<H2&&(x==0||y==0||x==W2-1||y==H2-1||!G.a[(y-1)*G.c+x-1]||x==tx&&y==ty),D=[[1,0],[-1,0],[0,1],[0,-1]];let best=null,bl=1e9;
+  const go=(x,y,d,n,pts,len)=>{let k=0;for(;;){x+=D[d][0];y+=D[d][1];k++;if(!emp(x,y)||len+k>=bl)return;if(x==tx&&y==ty){best=[...pts,[x,y]];bl=len+k;return}if(n<2)for(let e=0;e<4;e++)if(e>>1!=d>>1&&(n<1||(e>1?x==tx:y==ty)))go(x,y,e,n+1,[...pts,[x,y]],len+k)}};
+  for(let d=0;d<4;d++)go(sx,sy,d,0,[[sx,sy]],0);return best&&best.map(([x,y])=>[x-1,y-1])}
+/* 现在能连的，最多找 n 对 */
+function ldPairs(G,n=99){const M={},o=[];G.a.forEach((t,i)=>{if(ldFree(t))(M[t.k]=M[t.k]||[]).push(i)});for(const k in M){const L=M[k];for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(ldPath(G,L[i],L[j])){o.push([L[i],L[j]]);if(o.length>=n)return o}}return o}
+/* 收走一对，返回发生了什么 */
+function ldTake(G,p,q){const k=G.a[p].k,ev={bell:0,pot:k==LDPOT,un:[],mv:0};G.a[p]=G.a[q]=null;G.left-=2;const open=i=>{const t=G.a[i];if(t&&(t.lk||t.cv)){t.lk=t.cv=0;ev.un.push(t.n)}};for(const c of[p,q])ldNb(G,c).forEach(open);if(k==LDBELL){ev.bell=1;G.a.forEach((_,i)=>open(i))}if(G.mv)ev.mv=ldSlide(G);return ev}
+/* 往一边靠 */
+function ldSlide(G){let mv=0;const line=I=>{/* I 从靠的那头往外排 */const T=I.map(i=>G.a[i]).filter(Boolean);I.forEach((i,j)=>{const t=T[j]||null;if(G.a[i]!==t){G.a[i]=t;mv=1}})},C=[...Array(G.c).keys()],R=[...Array(G.r).keys()],d=G.mv,h=G.c>>1;
+  if(d=='d')C.forEach(x=>line([...R].reverse().map(y=>y*G.c+x)));if(d=='u')C.forEach(x=>line(R.map(y=>y*G.c+x)));if(d=='l')R.forEach(y=>line(C.map(x=>y*G.c+x)));if(d=='r')R.forEach(y=>line([...C].reverse().map(x=>y*G.c+x)));if(d=='c')R.forEach(y=>{line(C.slice(0,h).reverse().map(x=>y*G.c+x));line(C.slice(h).map(x=>y*G.c+x))});return mv}
+/* 换位子：牌面重新分，保证至少有一对连得上 */
+function ldMix(G,R=Math.random){const I=G.a.map((t,i)=>t?i:-1).filter(i=>i>=0);if(!I.length)return;const deal=()=>{const K=I.map(i=>G.a[i].k);for(let i=K.length-1;i>0;i--){const j=R()*(i+1)|0;[K[i],K[j]]=[K[j],K[i]]}I.forEach((i,j)=>{G.a[i].k=K[j]})};
+  for(let n=0;n<30;n++){deal();if(ldPairs(G,2).length)return}const fix=()=>{const F=I.filter(i=>ldFree(G.a[i]));for(let a=0;a<F.length;a++)for(let b=a+1;b<F.length;b++)if(ldPath(G,F[a],F[b])){const k=G.a[F[a]].k,o=I.find(i=>i!=F[a]&&G.a[i].k==k);[G.a[o].k,G.a[F[b]].k]=[G.a[F[b]].k,G.a[o].k];return 1}return 0};if(fix())return;for(const i of I)G.a[i].lk=G.a[i].cv=0;fix()}
+
+/* 第 b 盒第 i 桌是什么样 */
+function ldLv(b,i){const m=LDS[b][i],o={m,set:b,mv:LDV[b][i]||''},n=i/9;if(b==1)o.sp=i>2?[LDPOT]:[];if(b==2){o.lk=Math.round(5+n*13);o.sp=i>1?[LDBELL]:[]}if(b==3){o.cv=Math.round(6+n*14);o.sp=i>1?[LDBELL]:[]}if(b==4)o.sp=[LDPOT];if(b==5){const k=i%3;o.lk=k!=1?6+(i>>1):0;o.cv=k!=0?6+(i>>1):0;o.sp=[LDPOT,LDBELL]}return o}
+/* 今天的牌：谁摆的、什么样，一整天都一样 */
+function ldDay(){const L=PEOPLE.filter(p=>S.guests[p.id]&&S.guests[p.id].g>0).map(p=>p.id),R=rng(lifeHash('cha'+S.day)%99991+1),id=L.length?L[R()*L.length|0]:'hub',B=[0,1,2,3,4,5].filter(ldOpen),b=B[R()*B.length|0],M=Object.keys(LDM),mv=R()<.5&&b!=2&&b!=3?pickR('dulrc',R):'',m=mv?[[6,7],[7,6],[7,8],[8,7]][R()*4|0]:M[R()*M.length|0],hd=b==2||b==5?6:0,hc=b==3||b==5?6:0;return{id,o:{m,set:b,mv,lk:hd,cv:hc,sp:[LDPOT,...(hd||hc?[LDBELL]:[])]},R}}
+const pickR=(s,R)=>s[R()*s.length|0];
+
+/* ----- 画面 ----- */
+const ldHost=(p,cls='')=>`<i class="ld-host ${cls}" style="background-position:${p%2*100}% ${(p>>1)*100}%"></i>`,ldSt3=n=>[0,1,2].map(i=>`<i class="ld-s ${i<n?'on':''}"></i>`).join(''),ldTalk=(k,A=LDSAY[k])=>soulDeal('ld'+k,A);
+const ldTile=k=>`background-image:url(assets/fun/cha-t${k>>4}.webp);background-position:${k%4*100/3}% ${(k%16>>2)*100/3}%`;
+const LDSEAT=[[58,486,.94,0],[338,572,1,1],[116,572,1,0]];
+function ldHubH(){const[b,i]=ldNext(),t=ldS(),nw=ldNew(),D=ldDay(),dn=t.dd===S.day,bk=!!wmAt('cha');return`<button class="ld-hb" data-a="ldHi" aria-label="竹先生">${ldHost(ld.po||0)}</button>${(ld.F||[]).map((id,j)=>j==2&&bk?'':plzMan(id,LDSEAT[j][0],LDSEAT[j][1],{k:LDSEAT[j][2],l:LDSEAT[j][3],a:'ldGuest'})).join('')}<div class="plz-pad ld-pad"><p>${ldStar()?`收了 ${t.g} 桌　<i class="ld-s on"></i> ${ldStar()}/180`:'两张一样的茶牌，连起来就收走'}</p><button class="btn go ld-go" data-a="ldPlay">${t.st[b+'-'+i]?'再来':'坐下，来'}一桌<small>${LDK[b].n}　第 ${i+1} 桌</small></button><div class="row"><button class="btn ld-b" data-a="ldDaily">今天的牌<small>${dn?'做完啦':(D.id=='hub'?'好老公':lifeNm(D.id))+'摆的'}</small></button><button class="btn ld-b" data-a="ldVs">对一局<small>比谁收得多</small></button></div><div class="row"><button class="btn gr ld-b" data-a="ldBox">牌盒和奖品</button><button class="btn gr ld-b ${nw?'ld-new':''}" data-a="ldBooks">听书${nw?'<small>有新的一段</small>':''}</button></div></div>`}
+function ldBoxH(){const b=ld.b,t=ldS(),P=plzS().prize,op=ldOpen(b);const pz=(i,s)=>`<span class="${P['p'+(274+i)]?'':'no'}">${ldPic(i)}<b>${LDF[i][0]}</b><small>${P['p'+(274+i)]?'得到了':s}</small></span>`;
+  return`<div class="plz-pop"><div class="pop ld-bx"><div class="ld-tb">${LDK.map((k,j)=>`<button class="tab ${j==b?'on':''} ${ldOpen(j)?'':'off'}" data-a="ldTab" data-v="${j}" style="--c:${k.c}"><i style="${ldTile(j*16+1)}"></i>${k.n[0]+k.n[1]}</button>`).join('')}<button class="tab ${b>5?'on':''}" data-a="ldTab" data-v="6" style="--c:#e9d3a4">奖品</button></div>${b>5?`<div class="ld-pz scr">${LDWN.map(([n,i])=>pz(i,`跟人对局赢 ${n} 局（${Math.min(n,t.w)}）`)).join('')}${pz(LDDN[1],`做完 ${LDDN[0]} 天“今天的牌”（${Math.min(LDDN[0],t.dn)}）`)}${pz(LDBK,`听完六本书（${Object.keys(t.rd).length}/18 段）`)}</div>`:`<h2>${LDK[b].n}</h2><p>${LDK[b].t}</p>${op?'':`<p class="lbl">先把${LDK[b-1].n}做完 5 桌，这盒就打开（${ldDone(b-1)}/5）</p>`}<div class="ld-gr">${LDS[b].map((_,i)=>{const n=t.st[b+'-'+i]||0,c=ldCan(b,i);return`<button class="${c?n?'':'nx':'off'}" data-a="ldPick" data-v="${b}-${i}" ${c?'':'disabled'} aria-label="第 ${i+1} 桌"><b>${i+1}</b><span>${ldSt3(n)}</span></button>`}).join('')}</div><div class="ld-pz two">${pz(LDPZ[b][0],`十桌都做完（${ldDone(b)}/10）`)}${pz(LDPZ[b][1],`三十颗星（${ldStar(b)}/30）`)}</div>`}<button class="btn" data-a="ldBack">回大堂</button></div></div>`}
+function ldBookH(){const t=ldS();return`<div class="plz-pop"><div class="pop ld-bk"><h2>竹先生的书</h2><div class="ld-bl scr">${LDK.map((k,b)=>`<div style="--c:${k.c}"><b>${k.b}</b><small>${k.n}</small><span>${[0,1,2].map(i=>ldBook(b,i)?`<button class="btn ${t.rd[b+'-'+i]?'':'go'}" data-a="ldRead" data-v="${b}-${i}">第${'一二三'[i]}段</button>`:`<em>做完 ${LDBN[i]+1} 桌</em>`).join('')}</span></div>`).join('')}</div><button class="btn" data-a="ldBack">回大堂</button></div></div>`}
+function ldReadH(){const[b,i]=ld.rd,s=LDK[b].s[i],L=s.match(/[^。？！]+[。？！]+”?(……)?/g)||[s];return`<div class="plz-pop"><div class="pop ld-rd"><div class="ld-pi" style="background-image:url(assets/story/cha-${b}.webp)"></div><h2>${LDK[b].b}　第${'一二三'[i]}段</h2><div class="ld-tx">${L.map((x,j)=>`<span style="animation-delay:${.3+j*1.1}s">${x}</span>`).join('')}</div>${ldHost(1,'sm')}<button class="btn go" data-a="ldRdOk">${i<2?'后来呢？':'听完了'}</button></div></div>`}
+function ldVsH(){return`<div class="plz-pop"><div class="pop ld-vs"><h2>跟谁对一局？</h2><p class="lbl">一张桌子两个人收，谁收的对数多谁赢</p><div class="ld-fc">${ld.V.map(id=>`<button data-a="ldVsGo" data-v="${id}">${wmFace(id)}<b>${wmNm(id)}</b><small>${['慢悠悠','不快不慢','手快'][ldSpd(id)]}</small></button>`).join('')}</div><p class="lbl">赢过 ${ldS().w} 局　${plzLeft('chavs',3)?`今天还有 ${plzLeft('chavs',3)} 次彩头`:'今天的彩头拿完了，接着玩也行'}</p><button class="btn" data-a="ldBack">回大堂</button></div></div>`}
+const ldSpd=id=>id=='hub'?1:lifeHash(id+'ld')%3;
+PLZ_IN.cha={n:'对对茶馆',d:'连连看，听说书'};PLZ_KEYS.push('cha');
+GUIDES.cha=[{s:'河边的老茶馆，进来坐坐。两张一样的茶牌，用线连起来就能收走',at:'.ld-go'},{s:'线最多拐两个弯，绕到桌子外头也行。慢慢看，这儿不会输'},{s:'收的桌数多了，竹先生就讲一段新故事',at:'[data-a=ldBooks]'}];
+PLZ.cha={html(){if(!ld)return'';const k=ld.k;return k=='play'?ldPlayH():(k=='book'||k=='read'||k=='box'||k=='vs'?ldHubH():'')+({box:ldBoxH,book:ldBookH,read:ldReadH,vs:ldVsH}[k]||ldHubH)()},
+ start(){ld={k:'',F:plzFolk(3),po:0};ldPrize();plzRe();const hi=()=>plzT(()=>{if(ld&&!ld.k)ldHostSay()},700);hi();ldChat()},stop(){ld=null}};
+function ldChat(){plzT(()=>{if(!ld)return;if(!ld.k&&!document.querySelector('#plz-act .plz-pop')){if(Math.random()<.3)ldHostSay();else{const L=ld.F.filter((_,i)=>i<2||!wmAt('cha')),id=pick(L);id&&plzSay(id,tkLine(id,'cha')||soulDeal('stwcha',ST_WATCH.cha))}}ldChat()},rnd(3600,6000))}
+function ldHostSay(s){const e=document.querySelector('.ld-hb');if(!e)return;const nw=ldNew();if(!s)s=nw&&Math.random()<.6?ldTalk('rd'):Math.random()<.3?ldTalk('nx').replace('{b}',LDK[ldNext()[0]].b):ldTalk('hi');ld.po=s.length>22?1:Math.random()*4|0;const h=e.querySelector('.ld-host');h.style.backgroundPosition=`${ld.po%2*100}% ${(ld.po>>1)*100}%`;e.querySelectorAll('.plz-b').forEach(b=>b.remove());const b=document.createElement('span');b.className='plz-b ld-hs';b.textContent=s;e.appendChild(b);setTimeout(()=>b.remove(),2600+s.length*70)}
+Object.assign(ACT,{ldHi(){sxf('page','tap');ldHostSay(ldTalk('tap'))},ldGuest(id){SFX.tap();plzSay(id,tkLine(id,'cha')||tkHere(id),3600)},ldBack(){ld.k='';plzRe()},ldBox(){ld.k='box';ld.b=ldNext()[0];plzRe()},ldTab(v){ld.b=+v;plzRe()},ldBooks(){ld.k='book';plzRe()},
+ ldPick(v){const[b,i]=v.split('-').map(Number);if(ldCan(b,i))ldStart(b,i)},ldPlay(){ldStart(...ldNext())},
+ ldRead(v){ld.k='read';ld.rd=v.split('-').map(Number);sxf('ldclap','tap');plzRe()},ldRdOk(){const t=ldS(),[b,i]=ld.rd,k=b+'-'+i;if(!t.rd[k]){t.rd[k]=1;save()}const L=ldPrize();if(i<2&&ldBook(b,i+1))ld.rd=[b,i+1];else ld.k='book';plzRe();if(L.length)plzT(()=>plzToast(`得到「${LDF[L[0]][0]}」，去二楼摆起来吧`,3600),300)},
+ ldVs(){ld.k='vs';const m=wmAt('cha');ld.V=ld.V||[...new Set([m||'hub',...plzFolk(3,{met:1}),'hub'])].slice(0,4);plzRe()},ldVsGo(id){ldStart(-1,0,{vs:id})},
+ ldDaily(){const D=ldDay();ldStart(-1,0,{day:D})}});
+
+/* ----- 坐下来连 ----- */
+const LDB={x:12,y:128,w:416,h:560};
+function ldStart(b,i,{vs='',day=null,mate=0}={}){const t=ldS();let o,R=Math.random;if(vs){const B=[0,1,2,3,4,5].filter(ldOpen);o={m:pick([[7,8],[8,7],[8,7]]),set:pick(B),sp:[]}}else if(day){o=day.o;R=day.R}else{o=ldLv(b,i);if(!t.st[b+'-'+i])t.b=b}
+  const G=ldMake(o,R),P=G.left/2;plzClear();ldChat();ld.k='play';ld.po=0;ld.g={G,b,i,vs,day,mate,P,t:0,A:P*4.4+14,sel:-1,hp:3,mx:3,idle:0,me:0,he:0,cb:0,end:0,hold:0,ht:[],op:null,on:vs?ldGap(vs):0,easy:!vs&&b==0&&i<4};plzRe();ldDraw();sxf('ldshuf','mix');
+  const g=ld.g,say=vs?'':day?`${day.id=='hub'?'好老公':lifeNm(day.id)}：${tkLine(day.id,'chaset')||soulDeal('ldtd',LDTD)}`:i<2||o.mv&&i%3==0?LDK[b].t:'';const m=o.mv&&!(b==1||b==4)?'　'+LDVN[o.mv]:o.mv&&i?LDVN[o.mv]:'';if(vs)plzT(()=>ldFoe(tkLine(vs,'chaplay')||soulDeal('ldgo',LDVS.go)),500);else if(say||m)plzT(()=>plzToast(day?say:m&&i?m.trim():say,4200),350);
+  plzLoop(dt=>ldTick(g,dt))}
+const ldGap=id=>{const h=ldS().w;return[5.6,4.6,3.7][ldSpd(id)]*Math.max(.72,1-h*.012)*rnd(.75,1.3)};
+const ldCup='<svg viewBox="0 0 64 60" class="ld-cup"><g class="ld-stm" fill="none" stroke="#fffaf0" stroke-width="4" stroke-linecap="round"><path d="M22 14q-5-5 0-10"/><path d="M34 14q-5-5 0-10"/></g><path d="M50 28q12-2 11 8t-15 9" fill="none" stroke="#7a5240" stroke-width="4"/><path d="M8 20h42q1 30-14 34H22Q7 50 8 20z" fill="#fffaf0" stroke="#7a5240" stroke-width="3.5"/><ellipse cx="29" cy="21" rx="21" ry="6" fill="#d99a55" stroke="#7a5240" stroke-width="3"/><path d="M20 38q9 7 18 0" fill="none" stroke="#e5806a" stroke-width="3" stroke-linecap="round"/></svg>';
+function ldPlayH(){const g=ld.g,V=g.vs,G=g.G,s=Math.min(LDB.w/G.c,LDB.h/G.r/1.1,64),h=s*1.1;g.s=s;g.h=h;g.x=LDB.x+(LDB.w-s*G.c)/2;g.y=LDB.y+(LDB.h-h*G.r)/2;
+  const T=V?'对局':g.day?'今天的牌':`${LDK[g.b].n}　第 ${g.i+1} 桌`;
+  return`<div class="ld-tbg"></div>${V?`<div class="ld-hud vs"><span class="ld-me">${wmHerFc()}<b id="ld-me">0</b></span><em>${T}<small id="ld-lf"></small></em><span class="ld-he" id="ld-foe"><b id="ld-he">0</b>${wmFace(V)}</span></div>`:`<div class="ld-hud"><span class="ld-cw" id="ld-cw">${ldCup}</span><div><p><b>${T}</b><small id="ld-lf"></small></p><div class="ld-bar"><i id="ld-ht"></i><u style="left:44.4%"></u></div><p class="ld-st" id="ld-st"></p></div></div>`}
+  <div class="ld-bd" id="ld-bd" style="left:${g.x}px;top:${g.y}px;width:${s*G.c}px;height:${h*G.r}px;--s:${s}px;--h:${h}px"></div><svg class="ld-ln" id="ld-ln" viewBox="0 0 440 800"></svg><div class="ld-bt"><button class="btn" data-a="ldHold">歇会儿</button><button class="btn" data-a="ldMixB">换位子<small id="ld-mx"></small></button><button class="btn go" data-a="ldHint">提示<small id="ld-hp"></small></button></div><div id="ld-pop"></div>`}
+const wmHerFc=()=>`<span class="wm-fc">${meH('idle')}</span>`;
+/* 把牌摆到位，没有的添上，收走的拿掉 */
+function ldDraw(){const g=ld&&ld.g,B=document.getElementById('ld-bd');if(!g||!B)return;const G=g.G,E=g.E||(g.E={});if(!B._on){B._on=1;g.E={};B.addEventListener('pointerdown',e=>{const t=e.target.closest('.ld-t');if(t&&e.isPrimary!==false){e.preventDefault();ldTap(+t.dataset.n)}});return ldDraw()}
+  const seen={};G.a.forEach((t,p)=>{if(!t)return;seen[t.n]=1;let e=E[t.n];if(!e){e=E[t.n]=document.createElement('button');e.className='ld-t';e.dataset.n=t.n;e.innerHTML='<s></s><i></i><u></u>';B.appendChild(e)}const x=p%G.c*g.s,y=(p/G.c|0)*g.h,tr=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(e._t!=tr)e.style.transform=e._t=tr;const st=(t.lk?' lk':'')+(t.cv?' cv':'')+(g.sel==p?' on':'')+(g.ht.includes(t.n)?' ht':'')+(g.op&&g.op.includes(t.n)?' op':'')+(t.k==LDPOT||t.k==LDBELL?' sp':'');if(e._c!=st){e.className='ld-t'+st;e._c=st}if(e._k!=t.k){e._k=t.k;const nm=LDN[t.k>>4][t.k%16];e.children[1].style.cssText=ldTile(t.k);e.children[0].textContent=ldIm(t.k>>4)?'':nm}const lb=t.cv?'盖着的牌':LDN[t.k>>4][t.k%16]+(t.lk?'，绑着':'');if(e._l!=lb){e._l=lb;e.setAttribute('aria-label',lb)}});
+  for(const n in E)if(!seen[n]){const e=E[n];delete E[n];e.classList.add('gone');e.style.setProperty('--at',e._t);setTimeout(()=>e.remove(),320)}
+  const set=(id,s)=>{const e=document.getElementById(id);if(e&&e.textContent!=s)e.textContent=s};set('ld-lf',g.vs?`剩 ${G.left/2} 对`:`剩 ${G.left/2} 对`);set('ld-hp',g.hp?`还有 ${g.hp} 次`:g.vs?'用完了':'茶会凉一点');set('ld-mx',g.mx?`还有 ${g.mx} 次`:g.vs?'用完了':'茶会凉一点');set('ld-me',''+g.me);set('ld-he',''+g.he)}
+/* 牌面图好了没有；没好先写字 */
+const ldImg={};function ldIm(i){let m=ldImg[i];if(!m){m=ldImg[i]=new Image();m.onload=()=>{m.ok=1;document.querySelectorAll('.ld-t>s').forEach(s=>{const e=s.parentElement;if(e._k>>4==i)s.textContent=''})};m.onerror=()=>setTimeout(()=>{delete ldImg[i]},8e3);m.src=`assets/fun/cha-t${i}.webp`}return m.ok}
+const ldPop=h=>{const e=document.getElementById('ld-pop');if(e)e.innerHTML=h?`<div class="plz-pop">${h}</div>`:''};
+const ldHeat=g=>g.t<g.A?3:g.t<g.A*1.8?2:1;
+function ldTick(g,dt){if(!ld||ld.g!==g||g.end||g.hold||gdOn()||document.getElementById('wm-lay'))return;if(!g.vs){const o=ldHeat(g);g.t+=dt;const u=Math.max(0,1-g.t/(g.A*1.8)),e=document.getElementById('ld-ht'),n=ldHeat(g);if(e)e.style.transform=`scaleX(${u.toFixed(3)})`;const s=document.getElementById('ld-st');if(s&&s._n!=n){s._n=n;s.innerHTML=ldSt3(n)+`<small>${['','茶凉了，慢慢来','茶温着','茶正热'][n]}</small>`;document.getElementById('ld-cw').className='ld-cw h'+n;if(n<o)plzToast(n==2?'茶温了，还香着':ldTalk('slow'),2600)}}
+  g.idle+=dt;if(g.idle>(g.easy?7:16)&&!g.ht.length&&!g.vs){const p=ldPairs(g.G,1)[0];if(p){g.ht=[g.G.a[p[0]].n,g.G.a[p[1]].n];ldDraw()}}
+  if(g.vs){g.on-=dt;if(g.on<=0){if(!g.op){const L=ldPairs(g.G,8);if(L.length){const p=pick(L);g.op=[g.G.a[p[0]].n,g.G.a[p[1]].n];g.on=.75;ldDraw()}else g.on=.5}else{const a=g.op.map(n=>g.G.a.findIndex(t=>t&&t.n==n));g.op=null;g.on=ldGap(g.vs);if(a[0]>=0&&a[1]>=0&&ldPath(g.G,a[0],a[1])){if(a.includes(g.sel))g.sel=-1;ldDo(a[0],a[1],1)}else ldDraw()}}}}
+function ldTap(n){const g=ld&&ld.g;if(!g||g.end||g.hold)return;const p=g.G.a.findIndex(t=>t&&t.n==n),t=g.G.a[p];if(!t)return;g.idle=0;if(g.ht.length&&!g.ht.includes(n))g.ht=[];
+  if(!ldFree(t)){const e=g.E[n];e.classList.remove('no');void e.offsetWidth;e.classList.add('no');sxf('ldtie','bad',.7);if(!g.tip||g.t-g.tip>6){g.tip=g.t+.1;plzToast(t.lk?'绳子还绑着，它旁边空出一格就松了':'还盖着呢，它旁边空出一格就翻开')}return}
+  if(g.sel==p){g.sel=-1;SFX.tap();return ldDraw()}if(g.sel<0||!ldFree(g.G.a[g.sel])||g.G.a[g.sel].k!=t.k){g.sel=p;sxf('ldpick','tap');return ldDraw()}
+  if(!ldPath(g.G,g.sel,p)){for(const q of[g.sel,p]){const e=g.E[g.G.a[q].n];e.classList.remove('no');void e.offsetWidth;e.classList.add('no')}sxf('ldno','bad',.7);g.sel=p;if(g.easy||!g.far||g.t-g.far>12){g.far=g.t+.1;plzToast('这两张中间挡着，线要拐太多弯')}return ldDraw()}
+  ldDo(g.sel,p,0)}
+function ldLine(L,he){const g=ld.g,v=document.getElementById('ld-ln');if(!v)return;const G=g.G,X=x=>g.x+(x<0?-.14:x>=G.c?G.c+.14:x+.5)*g.s,Y=y=>g.y+(y<0?-.2:y>=G.r?G.r+.2:y+.5)*g.h,d=L.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(''),e=document.createElementNS('http://www.w3.org/2000/svg','g');e.innerHTML=`<path d="${d}" stroke="#7a5240" stroke-width="10"/><path d="${d}" stroke="${he?'#8fc2d1':'#e5705a'}" stroke-width="5.500"/>`;v.appendChild(e);setTimeout(()=>e.remove(),420);const c=L[L.length-1],a=document.createElement('div');a.className='ld-pf';a.style.cssText=`left:${X(c[0])}px;top:${Y(c[1])}px`;a.innerHTML='<i></i><i></i><i></i><i></i><i></i>';document.getElementById('plz-act').appendChild(a);setTimeout(()=>a.remove(),600)}
+function ldDo(p,q,he){const g=ld.g,G=g.G;ldLine(ldPath(G,p,q),he);if(!he){g.sel=-1;g.idle=0;g.ht=[]}else if(g.sel>=0){const s=G.a[g.sel];g._s=s&&s.n}const keep=he&&g.sel>=0?g._s:0;if(g.op&&!he&&g.op.some(n=>n==G.a[p].n||n==G.a[q].n)){g.op=null;g.on=ldGap(g.vs)*.7}
+  const ev=ldTake(G,p,q);g.sel=keep?G.a.findIndex(t=>t&&t.n==keep):-1;if(he){g.he++;if(Math.random()<.22)ldFoe(tkLine(g.vs,'chaplay')||soulDeal('ldhe',LDVS.he))}else{g.me++;const now=performance.now();g.cb=now-(g.ct||0)<3200?g.cb+1:1;g.ct=now;if(g.vs&&Math.random()<.14)ldFoe(soulDeal('ldme',LDVS.me));if(g.cb>2&&g.cb%3==0){plzToast(g.cb>8?`一口气 ${g.cb} 对！`:'手真顺',900);g.t=Math.max(0,g.t-2)}}
+  const v=Math.min(g.cb,6);sxf(he?'ldhe':'ldok'+Math.max(1,he?1:v),'good');if(ev.pot&&!g.vs){g.t=Math.max(0,g.t-15);sxf('water','drop');plzToast('续上热茶，又热乎了')}if(ev.bell)sxf('ldbell','ring');else if(ev.un.length)sxf('ldopen','tup',.8);
+  setTimeout(()=>{if(ld&&ld.g===g&&!g.end)ldDraw()},ev.mv?110:0);if(!ev.mv)ldDraw();
+  if(!G.left)return ldFin(g);if(!ldPairs(G,1).length){g.op=null;plzT(()=>{if(!ld||ld.g!==g||g.end||ldPairs(G,1).length)return;ldMix(G);g.sel=-1;g.ht=[];sxf('ldshuf','mix');plzToast(ldTalk('stuck'),2800);ldDraw()},480)}}
+function ldFoe(s){const e=document.getElementById('ld-foe');if(!e||!s)return;e.querySelectorAll('.plz-b').forEach(b=>b.remove());const b=document.createElement('span');b.className='plz-b ld-fs';b.textContent=s;e.appendChild(b);setTimeout(()=>b.remove(),2400+s.length*50)}
+function ldHoldP(){const g=ld&&ld.k=='play'&&ld.g;if(!g||g.end||g.hold)return;g.hold=1;ldPop(`<div class="pop">${ldHost(0,'md')}<h2>歇会儿</h2><p>牌给你留着，茶也先不凉</p><button class="btn go" data-a="ldOn">接着连</button><div class="row"><button class="btn" data-a="ldAgain">重新来</button><button class="btn" data-a="ldQuit">回大堂</button></div></div>`)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ldHoldP()});
+Object.assign(ACT,{ldHold:ldHoldP,ldOn(){ld.g.hold=0;ldPop('')},ldAgain(){const g=ld.g;ldStart(g.b,g.i,{vs:g.vs,day:g.day?ldDay():null,mate:g.mate})},ldQuit(){plzClear();ld.k='';ld.g=null;plzRe();ldChat()},
+ ldHint(){const g=ld.g;if(!g||g.end||g.hold)return;if(!g.hp&&g.vs)return plzToast('提示用完了，靠自己啦');const p=ldPairs(g.G,1)[0];if(!p)return;if(g.hp)g.hp--;else g.t+=9;g.sel=-1;g.idle=0;g.ht=p.map(i=>g.G.a[i].n);sxf('ldhint','tup');if(Math.random()<.35)plzToast(ldTalk('hint'),2000);ldDraw()},
+ ldMixB(){const g=ld.g;if(!g||g.end||g.hold)return;if(!g.mx&&g.vs)return plzToast('换位子用完了');if(g.mx)g.mx--;else g.t+=9;ldMix(g.G);g.sel=-1;g.ht=[];g.op=null;g.idle=0;sxf('ldshuf','mix');if(Math.random()<.4)plzToast(ldTalk('mix'),2200);ldDraw()}});
+/* 收完一桌：记星、给东西 */
+function ldFin(g){g.end=1;const te=document.getElementById('plz-toast');te&&te.classList.remove('on');const t=ldS(),L=[];t.g++;let st=0,h='',b='';emit('did','linkup',1);plzSkill('cha',1);
+  if(g.vs){const w=g.me>g.he?0:g.me<g.he?1:2;if(g.mate)h=wmDuel('cha',g.me,g.he,' 对');else{const s=w==2?soulDeal('ldtie',LDVS.tie):w?wmWord(g.vs,'win','cha')||soulDeal('ldwin',LDVS.win):wmWord(g.vs,'lose','cha')||soulDeal('ldlose',LDVS.lose);h=`<div class="wm-vs"><span class="${w==0?'win':''}"><b>你</b>${g.me} 对</span><em>${w==0?'你赢了':w==1?wmNm(g.vs)+'赢了':'打平'}</em><span class="${w==1?'win':''}"><b>${wmNm(g.vs)}</b>${g.he} 对</span></div><p class="wm-say">${wmNm(g.vs)}：${lifeEsc(s)}</p>`}if(w==0){t.w++;if(plzUse('chavs',3))L.push(plzGive({coin:flCoin(3),heart:g.vs=='hub'||g.mate?'':g.vs}))}else if(!g.mate&&plzUse('chaty',3))L.push(plzGive({coin:flCoin(1)}));b='<button class="btn go" data-a="ldAgain">再来一局</button>'}
+  else if(g.day){const nw=t.dd!==S.day;st=ldHeat(g);h=`<p class="ld-big">${ldSt3(st)}</p>`;if(nw){t.dd=S.day;t.dn++;const F=Object.keys(FOOD).filter(k=>have(k)<stockCap()-2),fd={};if(F.length)fd[F[lifeHash('ldf'+S.day)%F.length]]=2;L.push(plzGive({coin:flCoin(4),food:fd,heart:g.day.id=='hub'?'':g.day.id}))}else h+='<p class="lbl">今天的彩头已经拿过了</p>'}
+  else{const k=g.b+'-'+g.i,o=t.st[k]||0;st=ldHeat(g);if(st>o)t.st[k]=st;h=`<p class="ld-big">${ldSt3(st)}</p>`;const c=(o?0:2+g.b*.4)+(st>o?(st-o)*.4:0);if(c)L.push(plzGive({coin:flCoin(c)}));else if(plzUse('charp',6))L.push(plzGive({coin:flCoin(.8)}));h+=`<p class="lbl">${o&&st<=o?`最好 ${o} 颗星`:st<3?'茶还热着的时候收完，有三颗星':ldTalk('win')}</p>`}
+  const pz=ldPrize();save();const nw=!g.vs&&!g.day&&ldNew(),nx=!g.vs&&!g.day&&ldNext(),mm=wmAt('cha');if(!g.vs)b=nx?'<button class="btn go" data-a="ldPlay">下一桌</button>':'';
+  plzT(()=>{if(!ld||ld.g!==g)return;ldPop(`<div class="pop ld-fin"><div class="ld-duo">${meH(bqReady()?'l-pair':'cheer')}${g.vs&&g.vs!='hub'?`<img src="${plzImg(g.vs,'st')}" alt="">`:mm=='hub'||g.vs=='hub'?meHim('',bqReady()?'l-fan':'clap'):ldHost(2,'in')}</div><h2>${g.vs?'收完啦':'这一桌收干净了！'}</h2>${h}${L.filter(Boolean).map(s=>`<p class="ok">${s}</p>`).join('')}${pz.map(i=>`<div class="ld-gp">${ldPic(i)}<p>得到「${LDF[i][0]}」<small>${LDF[i][1]}　二楼能摆</small></p></div>`).join('')}${nw?`<button class="btn ld-new" data-a="ldRead" data-v="${nw.join('-')}">竹先生有新的一段，听听？</button>`:''}${b}<button class="btn ${b?'':'go'}" data-a="ldQuit">回大堂</button></div>`);sxf('ldwin','perfect')},620)}
+const bqReady=()=>typeof bqGet=='function';
+/* 约来的人：比谁收得多 */
+function ldMate(){wmLay('');const id=wmId();if(id&&ld)ldStart(-1,0,{vs:id,mate:1})}
+
 /* 每种样子十二个动作两只耳朵的位置（百分比）：[左x,左y,右x,右y,1=右耳看不见]，0=不戴帽子（洗澡） */
 const PTE={"1":[[17.2,41,68.2,41],[37.2,38,79.5,40,0],[34.7,39,76,40,0],[17.5,44.6,68,44.6],[21,32.7,69.2,35],[21.5,50,69.7,51.8],0,[20.5,25,69.2,27.5],[28.2,34.4,72.3,34.4],[17.5,39,71.8,39],[18.5,39.5,68.7,41],[16.7,29.8,68.7,32.8]],"2":[[20.5,46,67.2,46],[44.4,46,80,46,0],[45.6,44,80,45,0],[20.5,45,66,45],[23,41.3,67.7,42.3],[20.5,53.6,64,47.4],0,[27.7,31.5,69.2,35.6],[29,41,72.8,41],[20.5,39.5,66.7,39.5],[22.6,42,66.7,39],[21,38.7,68,39]],"3":[[23.6,32.8,67.7,33.3],[38,30.8,74,31.3],[37.4,30.3,73.8,30.8],[22.6,33.3,66.7,33.3],[23,29,68.7,30.5],[12.8,54.6,49.7,39],0,[29.2,28.5,69.7,33],[27,27.2,74.4,27.2],[17,36,74,36],[18.7,29.2,64,25.4],[22,26.7,67.7,26.7]],"4":[[23.6,31.8,67.7,32.3],[37.2,30.3,78,32.3],[38.5,29.2,79.5,32.3],[23,33.8,68.7,33.8],[23.6,28.5,68.2,28.5],[14.4,47,53.8,32],0,[27.2,29,70.8,33],[28.2,29.7,72.8,29.7],[17.4,37,72.3,37],[23.6,29.2,68.2,30.8],[23,29.2,69.7,29.2]],"5":[[23,36,69.7,35.4],[38.5,34.4,76,34,0],[38,35.4,76,35,0],[23.6,35.4,69.2,35.4],[29.7,32.6,76,32.6],[18.5,48.5,64,40,0],0,[29.7,26,73.3,27.4],[26.7,32.8,77,32.3],[21,36,76.4,33],[22.6,30,67.4,28],[24,29.5,70,29.5]],"6":[[21.8,34.4,69.2,34.4],[37.2,38,74,38,0],[37.4,36.4,76,37,0],[22,37,69.7,37.4],[23.6,33,69.2,34],[13.3,52,59,42.8],0,[27.4,27.4,69.7,27.7],[26.7,32.8,72.3,32.3],[20,38,68,38],[18,33.3,67.2,31.3],[22,34.4,70.8,34.4]]};
 /* 每顶：w 比两耳间距宽多少、hy 帽子图里哪一行落在、y 头上哪一行（耳朵中心是 0）、x 偏一点、r 歪一点、sy 压扁；e 1 耳朵露在前 2 盖住耳朵 0 不动；u 帽檐里子从哪一行起放到头后面；cut 切掉底下 */
@@ -10796,13 +11043,13 @@ const NPF=[
 [13,'晾衣绳上少了一只袜子','失主说是蓝色的，左脚那只。右脚那只还挂在绳上，不愿多说。'],[8,'巷口的汤味飘了多远','有人顺着香味走了四百二十七步，进了店。他本来是要去理发的。'],[12,'屋檐下的伞架满了','十一把伞，十二个人。最后两位挤一把走的，各湿了半边肩膀。'],[13,'今日适合发呆','本报问了三位发呆的人，两位没听见，一位说等会儿。'],
 [14,'母鸡拒绝接受采访','它看了记者一眼，转过身去，留下一颗蛋。','ranch'],[14,'奶牛记住了一首歌','天天放同一首，它跟着晃尾巴。昨天换了歌，它踢了桶。','ranch'],[2,'河边立了块新牌子','上面写着：别和鱼讲价，它听不懂。','fish'],[2,'一条鱼上了岸又回去了','据说是忘了带东西。看见的人都愿意作证。','fish'],
 [4,'风筝飞得找不着了','主人说线没断，他正顺着线走，请各位别踩。','kite'],[4,'坡上的草长得一边倒','守坡的说不用看天气，看草就行。','kite'],[5,'戏台的鼓晒了一天','师傅说晒过的鼓才响。晒到下午，上面睡了只猫。','stage'],[5,'后台捡到一只耳环','银的，像片叶子。请失主带着另一只来认领。','stage'],
-[6,'金鱼摊的缸里多了一条','老板数了三遍还是多。哪位捞了没拿走，请来认。','booth'],[6,'套圈高手今晚不来','摊主松了一口气，把大奖往前挪了半步。','booth'],[7,'白菜堆成了小山','抱得动最大那颗的，送葱一根。到收摊，葱还在。','market'],[7,'早市有人用故事换萝卜','故事讲得太长，萝卜都蔫了一半。','market'],
+[14,'茶馆的牌少了一张','全店找了一下午。最后是猫站起来伸懒腰，牌在它肚子底下。','cha'],[14,'说书先生又忘了词','他停下来喝了口茶，底下的人替他往下编。编得挺好，他记下来了。','cha'],[5,'两只茶杯认错了盖子','一整天谁也没发现。晚上洗碗的说，它俩换着戴挺好看。','cha'],[6,'金鱼摊的缸里多了一条','老板数了三遍还是多。哪位捞了没拿走，请来认。','booth'],[6,'套圈高手今晚不来','摊主松了一口气，把大奖往前挪了半步。','booth'],[7,'白菜堆成了小山','抱得动最大那颗的，送葱一根。到收摊，葱还在。','market'],[7,'早市有人用故事换萝卜','故事讲得太长，萝卜都蔫了一半。','market'],
 [3,'三号马爱吃胡萝卜','它跑得快不快不知道，听见“胡萝卜”转头是真的快。','race'],[3,'马蹄铁挂在门上会有好运','铁匠家的昨天掉下来，没砸着脚。他说这就是好运。','race'],[1,'串门请带好肚子','说好谁家做了点心，就在窗台摆花。昨天有人花摆了，点心糊了。','street'],[1,'门铃响了，门外没有人','只有一篮橘子。送的人请站出来，篮子还没还你。','street'],
 [9,'今天碎了一只碗','碎碎平安。好老公扫了三遍地，半只碗留着种薄荷。'],[9,'拖把失踪案告破','它一直靠在门后。报案的人表示不好意思。'],[8,'关于汤里要不要放香菜','两派人在巷口站了一下午，最后一起进店，各点各的。'],[8,'砂锅过了十岁生日','寿星当天照常上班，炖了两锅。'],
 [11,'两把椅子不肯挨着','坐的人已经和好了，椅子还没人去挪回来。'],[10,'茶凉了也有人喝','等的人迟了一个钟头，进门先把凉茶喝了。'],[13,'影子最长的时候','下午五点一刻，城门口。有人躲在别人影子里走了半条街。'],[12,'雨敲了一夜的瓦','有人说是三拍，适合跳舞。楼下说他真跳了。'],
 [13,'寻人启事','昨天在公园让座的那位，你的半个烧饼还在长椅上。','park'],[13,'鸽子会认人了','它们记得谁口袋里有面包屑，也记得谁只是假装有。','park'],[8,'一封读者来信','“贵报说汤馆的碗很大，我去量了，一般大。汤倒是满的。”'],[8,'深夜厨房的灯','十一点还亮着。本报去看了，是好老公在找醋瓶。'],
 [7,'关于一根特别直的黄瓜','摆在菜摊正中间，有人拿它当尺子量布。','market'],[1,'信箱里住进一只蜗牛','邮差把信放在信箱上面，压了块小石头。','street'],[13,'今天的太阳起晚了','大约晚了两分钟。也可能是修表铺的钟又快了。'],[10,'长椅上刻的名字','两个名字隔得有点远。昨天有人在中间补了个“和”字，补歪了。','park']];
-const NPGO={market:['早市','早市的菜刚卸车，去晚了只剩蔫的'],fish:['钓鱼场','河面没风，昨天的鱼都还没上钩呢'],park:['公园','长椅还空着，别让鸽子占了'],booth:['夜市','晚上摊子都亮灯，大奖还没人套走'],stage:['戏台','鼓已经摆好了，就等人来敲'],kite:['风筝坡','坡上起风了，线轴带好'],race:['赛马场','今天的六匹马都吃饱了'],bar:['酒吧','天黑就开门，花生米随便吃'],ranch:['牧场','它们从早上叫到现在，去看看吧']};
+const NPGO={cha:['茶馆','水开了，靠窗那桌还空着'],market:['早市','早市的菜刚卸车，去晚了只剩蔫的'],fish:['钓鱼场','河面没风，昨天的鱼都还没上钩呢'],park:['公园','长椅还空着，别让鸽子占了'],booth:['夜市','晚上摊子都亮灯，大奖还没人套走'],stage:['戏台','鼓已经摆好了，就等人来敲'],kite:['风筝坡','坡上起风了，线轴带好'],race:['赛马场','今天的六匹马都吃饱了'],bar:['酒吧','天黑就开门，花生米随便吃'],ranch:['牧场','它们从早上叫到现在，去看看吧']};
 function npS(){let n=S.np;const o=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{},a=v=>Array.isArray(v)?v:[],i=(v,d=0)=>Number.isFinite(v)?Math.max(0,Math.floor(v)):d;if(!n||typeof n!='object'||Array.isArray(n))n=S.np={};n.d=i(n.d);n.it=a(n.it).filter(x=>x&&x.t);n.win=i(n.win);n.rd=n.rd?1:0;n.u=a(n.u);n.old=a(n.old).filter(x=>x&&Array.isArray(x.it)).slice(-14);n.c=o(n.c);n.q=n.q&&Array.isArray(n.q.o)?n.q:null;n.res=n.res&&n.res.s?n.res:null;n.rel=n.rel&&typeof n.rel=='object'?n.rel:null;return n}
 const npOn=()=>S.day>=2,npNew=()=>{if(!npOn())return false;const n=npS();return n.d==S.day&&!n.rd};
 const npRel=()=>{const L=lifeS().rel,q={};for(const k in L)if(L[k].s>1||L[k].q)q[k]=[L[k].s,L[k].q?1:0];return q};
@@ -10976,7 +11223,7 @@ function tkOdd(s,id,k){if(/小包子|汤包/.test(s)&&!petOut())return true;if(k
   if(UI==null&&(k=='hall'||k=='tap'||/^near/.test(k))){const m=/([一二三四五六七八])号桌/.exec(s);if(m&&'一二三四五六七八'.indexOf(m[1])>=S.tables)return true;if(S.tables<2&&/隔壁|那桌|邻桌|旁边那位|靠窗|端错/.test(s)||/我们(一桌|俩|两个|三个|四个|几个)|分着吃|我点的是/.test(s)||clock/DAY>.3&&/^早[啊呀安，]|早上好|这么早/.test(s))return true;if(/(那边|旁边|隔壁|边上|那个)的?(小朋友|小孩|孩子)/.test(s)&&!cust.some(c=>lifeKid(c.P.id)))return true}
   if(S.ev!='rain'&&/下雨前|雨前|雨味|不用带伞/.test(s))return true;return k=='tap'||/^near/.test(k)?UI!=null&&/这一碗|这碗|面一来|多加.勺/.test(s):false}
 /* 白天在酒吧、夜市，不说天黑以后的话 */const TKNT=/今晚|一晚上|今夜|夜里|晚上|半夜|熬夜|月亮(很|出来|的)|晚了|灯(好|太|笼)?(亮|一亮|太亮)|灯笼(映|太)|亮堂|两排灯|走夜路/;
-const tkBad=(s,id,k)=>(k=='bar'||k=='booth')&&!nitT()&&TKNT.test(s)||/(你家那位|你老公|你先生|端盘子的|端菜的)[^，。]{0,4}(刚|正|在旁边|在后面|站)/.test(s)&&!(UI==null&&onDuty().includes('a')||wmId()=='hub')||k!='rain'&&S.ev!='rain'&&/下雨了|雨还|外头雨|这雨/.test(s)||UI!=null&&!/^(hall|good|meh|pay|home|room)$/.test(k)&&TKRST.test(s)||k=='shop'&&UI=='inn'&&TKSHOP.some((r,i)=>i!=innAt&&r.test(s)&&!TKSHOP[innAt].test(s))||k=='race'&&(!plzCount('race')&&/输了|赢了|输五|押中/.test(s)||typeof wmG!='undefined'&&wmG&&/押/.test(s))||tkOdd(s,id,k)||tkOld(s,id);
+const tkBad=(s,id,k)=>(k=='bar'||k=='booth')&&!nitT()&&TKNT.test(s)||/(你家那位|你老公|你先生|端盘子的|端菜的)[^，。]{0,4}(刚|正|在旁边|在后面|站)/.test(s)&&!(UI==null&&onDuty().includes('a')||wmId()=='hub')||k!='rain'&&S.ev!='rain'&&/下雨了|雨还|外头雨|这雨/.test(s)||UI!=null&&!/^(hall|good|meh|pay|home|room|cha|chaplay|chaset)$/.test(k)&&TKRST.test(s)||k=='shop'&&UI=='inn'&&TKSHOP.some((r,i)=>i!=innAt&&r.test(s)&&!TKSHOP[innAt].test(s))||k=='race'&&(!plzCount('race')&&/输了|赢了|输五|押中/.test(s)||typeof wmG!='undefined'&&wmG&&/押/.test(s))||tkOdd(s,id,k)||tkOld(s,id);
 const tkOld=(s,id)=>{const T=TALK&&TALK[id];return!!(T&&T.old&&T.saga&&Math.floor(+tkS()['s.'+id]||0)>=T.saga.e.length&&T.old.includes(s))};
 function tkLine(id,s){const A=tkSec(id,s);if(!A||!A.length)return'';let l='';for(let i=0;i<5;i++){l=tkNext(id+'.'+s,A);if(!tkBad(l,id,s))return l}return''}
 const tkPool=(k,A)=>{const P=TALK&&TALK._&&TALK._[k],L=P&&P.length?P:A;let s='';for(let i=0;i<6;i++){s=tkNext('_'+k,L)||'';if(typeof s!='string'||!tkOdd(s,'','hall'))break}return s};
@@ -11038,7 +11285,7 @@ function wmS(){let t=S.mate;if(!t||typeof t!='object'||Array.isArray(t))t=S.mate
 const wmId=()=>{const t=S.mate;return t&&t.id&&t.d===S.day?t.id:''},wmNm=(id=wmId())=>id=='hub'?'好老公':lifeNm(id);
 /* 酒吧和赛马场，未成年和动物不进去，在外面等 */
 const wmOk=(id,k)=>!!id&&(id=='hub'||!['bar','race'].includes(k)||lifeAdult(id)&&!WMNOBAR.includes(id)),wmAt=k=>wmOk(wmId(),k)?wmId():'';
-const MTBG={market:'plaza/market-bg',stage:'plaza/stage-bg',fish:'plaza/fish-bg',park:'plaza/park-bg',kite:'plaza/kite-bg',race:'plaza/race-bg',bar:'plaza/bar-bg',booth:'plaza/booth-bg',cloth:'cloth/lobby',guild:'fun/guild-bg',fest:'fun/fe-bg0',sea:'season/bg0',vip:'season/room1',street:'title-bg',yard:'fold/yard',room:'fold/r1'};for(let i=0;i<6;i++)MTBG['inn'+i]='fold/bg'+(i+1);
+const MTBG={market:'plaza/market-bg',stage:'plaza/stage-bg',fish:'plaza/fish-bg',park:'plaza/park-bg',kite:'plaza/kite-bg',race:'plaza/race-bg',bar:'plaza/bar-bg',booth:'plaza/booth-bg',cha:'plaza/cha-bg',cloth:'cloth/lobby',guild:'fun/guild-bg',fest:'fun/fe-bg0',sea:'season/bg0',vip:'season/room1',street:'title-bg',yard:'fold/yard',room:'fold/r1'};for(let i=0;i<6;i++)MTBG['inn'+i]='fold/bg'+(i+1);
 const wmBgU=k=>k=='sea'?`assets/season/bg${seI()}.webp`:k=='street'?'assets/title-bg.jpg':`assets/${MTBG[k]}.webp`,wmPlace=k=>k=='street'?'街上':k=='yard'?'后院':k=='room'?'二楼':/^inn/.test(k)?ST_SHOP[+k[3]].n:PLZ_IN[k].n,wmKey=()=>UI=='plaza'?plzAt:UI=='inn'?'inn'+innAt:UI=='yard'||UI=='ranch'?'yard':'street',wmSecK=k=>k=='street'?'walk':k=='inn6'?'candy':/^inn/.test(k)?'shop':k;
 /* 好老公一起玩的动作：assets/dress/h编号.webp，4×2 */
 const MEHP=['fish','kite','drum','bags','clap','toss','arm','photo'],MEW=['wa','wb','bag','sit'],/* 她照镜子的四个全身站姿：f编号.webp */MEF=['f0','f1','f2','f3'],/* 好老公走路：k编号.webp，4×1 */MEHK=['hwa','hwb','hst','hsit'];
@@ -11051,13 +11298,13 @@ const MEHP=['fish','kite','drum','bags','clap','toss','arm','photo'],MEW=['wa','
 /* 说一句：好老公没有 SOUL，单独给 */
 const wmLine=(at,id=wmId())=>id?tkLine(id,at)||(id=='hub'?tkPool('hubx',['走吧，跟着你。','包给我拿。','累了就说。']):tkHere(id)):'';
 /* 摆在哪儿：[x,脚底,大小,他的动作,居民的样子,朝左] */
-const MTAT={sea:[92,640,1.2,'arm','st'],vip:[330,520,1.2,'arm','st',1],guild:[214,508,1.16,'arm','st'],fest:[96,640,1.24,'clap','st'],market:[96,704,1.22,'bags','st'],stage:[78,522,1.3,'drum','st'],park:[62,664,1.2,'arm','st'],kite:[330,622,1.2,'kite','st',1],booth:[338,652,1.28,'toss','st',1],bar:[338,640,1.4,'tea','st',1]};
+const MTAT={cha:[112,578,1.08,'l-fan','st'],sea:[92,640,1.2,'arm','st'],vip:[330,520,1.2,'arm','st',1],guild:[214,508,1.16,'arm','st'],fest:[96,640,1.24,'clap','st'],market:[96,704,1.22,'bags','st'],stage:[78,522,1.3,'drum','st'],park:[62,664,1.2,'arm','st'],kite:[330,622,1.2,'kite','st',1],booth:[338,652,1.28,'toss','st',1],bar:[338,640,1.4,'tea','st',1]};
 const wmDrum='<svg class="wm-dr" viewBox="0 0 200 92"><path d="M22 24Q10 58 30 84H170Q190 58 178 24z" fill="#7fb0c8" stroke="#7a5240" stroke-width="5"/><path d="M20 40Q100 66 180 40M24 66Q100 90 176 66" fill="none" stroke="#e4bd6e" stroke-width="5"/><ellipse cx="100" cy="24" rx="80" ry="18" fill="#fbf0d9" stroke="#7a5240" stroke-width="5"/></svg>';
 function wmFig(k){const id=wmAt(k),A=MTAT[k];if(!id||!A)return'';if(id!='hub'&&k=='bar')return'';/* 居民在吧台坐着 */const s=plzMan(id,A[0],A[1],{k:id=='hub'?A[2]*1.12:A[2],l:id=='hub'?0:A[5],him:A[3],p:A[4],a:'wmPoke',c:'wm-p'});return id!='hub'&&k=='stage'?s.replace('</button>',wmDrum+'</button>'):s}
 /* 右下角的小头像：点开看能一起做什么 */
 const wmFace=id=>id=='hub'?`<span class="wm-fc">${meHim('','idle')}</span>`:`<img src="${stFace(id)}" alt="">`;
 const wmChip=k=>{const id=wmId();if(!id)return`<button class="wm-chip no" data-a="wmOpen"><i>＋</i><b>约人</b></button>`;const ok=wmOk(id,k);return`<button class="wm-chip ${ok&&!wmS().pl[k]?'hot':''}" data-a="wmMenu" aria-label="${wmNm(id)}">${wmFace(id)}<b>${ok?'一起':'等你'}</b></button>`};
-for(const k in PLZ_IN){const I=PLZ[k];if(!I)continue;const f=I.html,st=I.start;I.html=function(){const g=(k=='stage'&&sgR)||(k=='kite'&&ktR)||(k=='market'&&(mkSt||mkV!==''))||(k=='booth'&&bt&&bt.k)||(k=='bar'&&baMode=='tb')||(k=='fish'&&fsh&&fsh.st=='team');return f.call(this)+(g&&k!='stage'?'':wmFig(k))+(g?'':wmChip(k))};
+for(const k in PLZ_IN){const I=PLZ[k];if(!I)continue;const f=I.html,st=I.start;I.html=function(){const g=(k=='stage'&&sgR)||(k=='kite'&&ktR)||(k=='market'&&(mkSt||mkV!==''))||(k=='booth'&&bt&&bt.k)||(k=='cha'&&ld&&ld.k)||(k=='bar'&&baMode=='tb')||(k=='fish'&&fsh&&fsh.st=='team');return f.call(this)+(g&&k!='stage'?'':wmFig(k))+(g?'':wmChip(k))};
   I.start=function(e){st.call(this,e);const id=wmId();if(!id)return;const t=wmS();if(wmOk(id,k)){if(!t.at[k]){t.at[k]=1;save()}plzT(()=>wmSpeak(k),900);const go=()=>plzT(()=>{if(!document.querySelector('#plz-act .plz-pop .pop')&&!tkQ)wmSpeak(k);go()},rnd(9000,15000));go()}else plzT(()=>plzToast(`${wmNm(id)}：${tkPool('wait',['我在门口等你，慢慢玩。'])}`,3600),500)}}
 /* 头顶说一句 */
 function wmSpeak(k=plzAt,s){const id=wmId();if(!id)return;const e=document.querySelector(`#plz-act .plz-p[data-id="${id}"]`);s=s||wmLine(k,id);if(e&&s)plzAt=='cloth'?csBub(e,s,3000+s.length*60):plzSay(e,s,3000+s.length*60)}
@@ -11110,11 +11357,12 @@ function wmPhoto(){const id=wmId(),k=wmKey();if(!id)return;if(!wmPhS)wmPhS={k,id
 /* 一起玩过一次：居民加一点好感，好老公给一份零钱（每处每天一次） */
 function wmDone(k){const t=wmS(),id=wmId();if(!id||t.pl[k])return'';t.pl[k]=1;emit('did','mate',1);const s=id=='hub'?plzGive({coin:flCoin(2)})+'（好老公偷偷塞给你的）':lifeAdd(id,1)||lifeNm(id)+'更喜欢你了';save();return s}
 /* 输赢的话里提到鱼、圈、风筝、马的，只在对得上的地方说 */
-const WMWD={fish:/鱼|竿|钩|桶/,booth:/圈|奖品|捞/,kite:/风筝|放线|线轴/,race:/马|赛道/,stage:/鼓|戏台/};
+const WMWD={fish:/鱼|竿|钩|桶/,booth:/圈|奖品|捞/,kite:/风筝|放线|线轴/,race:/马|赛道/,stage:/鼓|戏台/,cha:/茶牌|连成对/};
 function wmWord(id,sec,k){for(let n=0;n<8;n++){const s=tkLine(id,sec);if(!s||Object.keys(WMWD).every(p=>p==k||!WMWD[p].test(s)))return s}return''}
 /* 比完了：谁赢、他说一句、记账。返回一段放进结果框里的字 */
 function wmDuel(k,me,he,u=''){const id=wmId();if(!id)return'';const t=wmS(),w=me>he?0:me<he?1:2,s=w==2?tkPool('tie',['打平！再来一次？']):wmWord(id,w?'win':'lose',k)||(w?'这回是我赢了。':'你赢了，厉害。');if(w<2)t.vs[w]++;const g=wmDone(k);save();return`<div class="wm-vs"><span class="${w==0?'win':''}"><b>你</b>${me}${u}</span><em>${w==0?'你赢了':w==1?wmNm(id)+'赢了':'打平'}</em><span class="${w==1?'win':''}"><b>${wmNm(id)}</b>${he}${u}</span></div><p class="wm-say">${wmNm(id)}：${lifeEsc(s)}</p>${g?`<p class="ok">${g}</p>`:''}`}
 const MTG={
+ cha:{n:'比谁收得多',d:'一张桌子，两个人一起找',f(){ldMate()}},
  stage:{n:'你一句我一句',d:'听一段，照着打回来',f(){wmEcho()}},
  fish:{n:'比三竿',d:'各钓三条，比谁的大',f(){wmG={k:'fish',me:0,he:0,n:0};wmLay('');wmScore();wmSpeak('fish',tkPool('ready',['开始吧！']))}},
  kite:{n:'比谁放得高',d:'两只风筝一起上天',f(){wmLay('');wmG={k:'kite'};ktStart()}},
@@ -12596,7 +12844,7 @@ const QCH=[
  {n:'天下第一味',big:'在整条街上办一场百桌宴',o:['百桌宴'],pay:200,s:['明天借全街的凳子，还差十一张。','先喝一口。汤还是那口锅炖的。'],l:[
   ['g1','开满 6 家分店',6,qShops,'street'],['g2','装潢到第 8 档',8,()=>S.decor,'shop:decor'],['g3','有 40 位回头客',40,()=>regulars(),'open'],['g4','办一场婚礼',1,()=>qRel(5),'life'],['g5','解锁 45 道菜',45,()=>S.open.length,'book'],['g7','星球上住满 6 位邻居',6,()=>plResN(),'street'],['g6','看一场赛马，再去酒吧坐坐',2,()=>Math.min(1,qC('race'))+Math.min(1,qC('bj')+qC('barchat')),'street']]}];
 /* 每件功能第几章做完才开 */
-const QLOCK={yard:1,room:2,life:2,ranch:3,street:3,dress:3,fish:4,market:4,park:4,booth:5,stage:5,kite:5,race:6,bar:6,cloth:4,guild:3,fest:4,sea:3,vip:4};
+const QLOCK={yard:1,room:2,life:2,ranch:3,street:3,dress:3,fish:4,market:4,park:4,booth:5,stage:5,kite:5,race:6,bar:6,cloth:4,guild:3,fest:4,sea:3,vip:4,cha:4};
 const qOpen=k=>{const q=qS();return q.old||QLOCK[k]==null||q.ch>=QLOCK[k]},qWhy=k=>`做完第 ${QLOCK[k]} 章“${QCH[QLOCK[k]-1].n}”就开放`;
 const qVal=g=>{const v=typeof g[3]=='string'?qC(g[3]):(()=>{try{return g[3]()}catch(e){return 0}})();return QN(g[5]?v-mqB(g,v):v,g[2])},qDone=g=>qVal(g)>=g[2];
 const qCur=()=>{const q=qS();return QCH[q.ch]||null};
@@ -12604,7 +12852,7 @@ const qCur=()=>{const q=qS();return QCH[q.ch]||null};
 function qNow(){const q=qS(),C=qCur();if(C){const L=C.l.filter(g=>!q.dn[g[0]]);return L.find(qDone)||(typeof mqNx=='function'?mqNx(L):L[0])||null}const d=q.day.l.map(i=>qDay(i)).filter(Boolean);return d.find(g=>!q.day.g[g[0]]&&qDDone(g))||gwNext(d.find(g=>!q.day.g[g[0]]))}
 const qIsDay=g=>g&&g[0][0]=='w',qProg=g=>qIsDay(g)?QN(qS().day.c[g[3]]||0,g[2]):qVal(g),qOK=g=>qProg(g)>=g[2];
 /* 每日心愿：[编号, 说法, 次数, 数什么, 去哪, 要开放的功能] */
-const QDAY=[['w1','给客人上 6 道菜',6,'serve','open'],['w2','收一次菜',1,'harvest','yard','yard'],['w3','给菜地浇 3 次水',3,'water','yard','yard'],['w4','喂一喂动物',1,'feed','ranch','ranch'],['w5','请一位客人明天来',1,'invite','life','life'],['w6','在分店亲手做一次',1,'craft','street','street'],['w7','钓上 2 条鱼',2,'fish','plaza:fish','fish'],['w8','去公园聊 2 次',2,'parktalk','plaza:park','park'],['w9','送客人一份小礼物',1,'parkgift','plaza:park','park'],['wa','看一场赛马',1,'race','plaza:race','race'],['wb','去酒吧交个朋友',1,'barchat','plaza:bar','bar'],['wc','夜市摊玩 2 次',2,'booth','plaza:booth','booth'],['wd','戏台打一首曲子',1,'stage','plaza:stage','stage'],['we','放一次风筝',1,'kite','plaza:kite','kite'],['wf','给家里摆一件东西',1,'furn','room','room'],['wg','换一身衣服',1,'dress','dress','dress'],['wh','拍一张合照',1,'photo','dress','dress'],['wi','看看今天的小事',1,'story','story'],['wn','看今天的报纸',1,'news','news'],['wo','照顾一下汤包',1,'pet','pet','pet'],['wj','补一次食材',1,'stock','shop:food'],['wk','逛一次早市',1,'market','plaza:market','market'],['wp','去云裳阁试穿 2 身',2,'tryon','plaza:cloth','cloth'],['wq','约个人一起逛逛',1,'matego','street','street'],['wm','去邻居家串个门',1,'visit','street','fish'],['wl','理一次货（消消乐）',1,'match','plaza:market','market'],['wr','去职业所交一张活计',1,'odd','plaza:guild','guild'],['ws','去四季园玩一次',1,'sea','plaza:sea','sea']];
+const QDAY=[['w1','给客人上 6 道菜',6,'serve','open'],['w2','收一次菜',1,'harvest','yard','yard'],['w3','给菜地浇 3 次水',3,'water','yard','yard'],['w4','喂一喂动物',1,'feed','ranch','ranch'],['w5','请一位客人明天来',1,'invite','life','life'],['w6','在分店亲手做一次',1,'craft','street','street'],['w7','钓上 2 条鱼',2,'fish','plaza:fish','fish'],['w8','去公园聊 2 次',2,'parktalk','plaza:park','park'],['w9','送客人一份小礼物',1,'parkgift','plaza:park','park'],['wa','看一场赛马',1,'race','plaza:race','race'],['wb','去酒吧交个朋友',1,'barchat','plaza:bar','bar'],['wc','夜市摊玩 2 次',2,'booth','plaza:booth','booth'],['wt','去茶馆连一桌茶牌',1,'linkup','plaza:cha','cha'],['wd','戏台打一首曲子',1,'stage','plaza:stage','stage'],['we','放一次风筝',1,'kite','plaza:kite','kite'],['wf','给家里摆一件东西',1,'furn','room','room'],['wg','换一身衣服',1,'dress','dress','dress'],['wh','拍一张合照',1,'photo','dress','dress'],['wi','看看今天的小事',1,'story','story'],['wn','看今天的报纸',1,'news','news'],['wo','照顾一下汤包',1,'pet','pet','pet'],['wj','补一次食材',1,'stock','shop:food'],['wk','逛一次早市',1,'market','plaza:market','market'],['wp','去云裳阁试穿 2 身',2,'tryon','plaza:cloth','cloth'],['wq','约个人一起逛逛',1,'matego','street','street'],['wm','去邻居家串个门',1,'visit','street','fish'],['wl','理一次货（消消乐）',1,'match','plaza:market','market'],['wr','去职业所交一张活计',1,'odd','plaza:guild','guild'],['ws','去四季园玩一次',1,'sea','plaza:sea','sea']];
 const qDay=i=>QDAY.find(g=>g[0]==i),qDDone=g=>(qS().day.c[g[3]]||0)>=g[2];
 function qPickDay(){const q=S.q||{},ok=QDAY.filter(g=>!(S.day<2&&(g[0]=='wi'||g[0]=='wn'))&&(g[0]!='wo'||S.pet&&S.pet.b>0)&&(!g[5]||q.old||(q.ch||0)>=(QLOCK[g[5]]||0))),l=[],A=ok.slice();while(l.length<3&&A.length)l.push(A.splice(Math.random()*A.length|0,1)[0][0]);return l}
 const qDayPay=()=>flCoin(3);
@@ -12615,7 +12863,7 @@ const QACH=[
  ['k6','小小牧场主',n=>`养 ${n} 只动物`,qAnimals,[1,3,6,9],6,'milk'],['k7','一双巧手',n=>`在分店亲手做 ${n} 次`,'craft',[1,5,15,35],7,'dough'],['k2','钓鱼好手',n=>`钓到 ${n} 条鱼`,'fish',[1,10,30,60],2,'fish'],['k3','成人之美',n=>`撮合 ${n} 对客人成为好朋友`,()=>qRel(3),[1,3,6,10],3,'tiramisu'],
  ['k8','满堂喝彩',n=>`戏台打 ${n} 首曲子`,'stage',[1,5,12,25],8,'lantern'],['k4','慧眼识马',n=>`看 ${n} 场赛马`,'race',[1,5,12,25],4,'carrot'],['k5','深夜知己',n=>`在酒吧交朋友 ${n} 次`,'barchat',[1,5,12,25],5,'lemon'],['k1','千客万来',n=>`累计招待 ${n} 位客人`,()=>S.served,[30,120,400,1000],1,'paomo'],
  ['m1','财源滚滚',n=>`一天赚到 ${n} 元`,()=>S.best,[300,800,2000,5000,12000,30000],0,'coin'],['m3','人见人爱',n=>`拿到 ${n} 个好评`,()=>S.good,[20,80,250,600,1500],0,'star'],['m4','满汉全席',n=>`会做 ${n} 道菜`,()=>S.open.length,[6,12,24,45,65],0,'duck_d'],['m5','老朋友',n=>`有 ${n} 位回头客`,()=>regulars(),[5,15,30,50,75],0,'jiaozi'],
- ['m6','小农庄',n=>`收 ${n} 次菜`,'harvest',[1,12,40,100,250],0,'greens'],['m7','我们的家',n=>`家里摆 ${n} 件东西`,qFurn,[3,10,25,50],0,'seat'],['m8','衣橱满满',n=>`买 ${n} 件衣服`,'dressbuy',[1,5,12,25],0,'plates'],['ma','赶集大王',n=>`大集上卖出 ${n} 样`,'sell',[5,25,80,200],0,'tomato'],['mb','乘风而上',n=>`放 ${n} 次风筝`,'kite',[1,5,12,25],0,'painting'],['me','公园常客',n=>`在公园聊 ${n} 次`,'parktalk',[3,15,40,100],0,'persimmon'],['mf','夜市小霸王',n=>`夜市摊玩 ${n} 次`,'booth',[1,8,20,50],0,'takoyaki'],['mv','星球村长',n=>`请 ${n} 位客人搬来住`,()=>plResN(),[1,4,8,14],0,'seat'],['mg','理货能手',n=>`玩 ${n} 次消消乐`,'match',[1,8,25,60],0,'cabbage'],['mc','天天用心',n=>`攒 ${n} 枚心愿印章`,()=>qS().st,[3,10,25,50,100],0,'jujube']];
+ ['m6','小农庄',n=>`收 ${n} 次菜`,'harvest',[1,12,40,100,250],0,'greens'],['m7','我们的家',n=>`家里摆 ${n} 件东西`,qFurn,[3,10,25,50],0,'seat'],['m8','衣橱满满',n=>`买 ${n} 件衣服`,'dressbuy',[1,5,12,25],0,'plates'],['ma','赶集大王',n=>`大集上卖出 ${n} 样`,'sell',[5,25,80,200],0,'tomato'],['mb','乘风而上',n=>`放 ${n} 次风筝`,'kite',[1,5,12,25],0,'painting'],['me','公园常客',n=>`在公园聊 ${n} 次`,'parktalk',[3,15,40,100],0,'persimmon'],['mf','夜市小霸王',n=>`夜市摊玩 ${n} 次`,'booth',[1,8,20,50],0,'takoyaki'],['mh','成双成对',n=>`在茶馆收完 ${n} 桌茶牌`,'linkup',[1,10,40,100],0,'jujube'],['mv','星球村长',n=>`请 ${n} 位客人搬来住`,()=>plResN(),[1,4,8,14],0,'seat'],['mg','理货能手',n=>`玩 ${n} 次消消乐`,'match',[1,8,25,60],0,'cabbage'],['mc','天天用心',n=>`攒 ${n} 枚心愿印章`,()=>qS().st,[3,10,25,50,100],0,'jujube']];
 QACH.push(['ms','内饰收藏家',n=>`给分店买 ${n} 件专属内饰`,()=>INDL.reduce((s,_,i)=>s+idN(i),0),[3,20,60,120],0,'plates'],['mr','越住越大',n=>`二楼有 ${n} 间房`,()=>1+(S.rm&&Array.isArray(S.rm.rs)?S.rm.rs.length:0),[2,3,4,6],0,'seat'],['mt','形影不离',n=>`约人出门 ${n} 次`,'matego',[1,6,20,60],0,'jujube'],['mu','试衣达人',n=>`在云裳阁试穿 ${n} 次`,'tryon',[3,15,40,100],0,'plates']);
 /* 每条成就的第 2 档送限定家具，第 3 档送限定墙纸或地板（已经领过的，上二楼时自动补上）；越住越大的第 3 档是床，第 4 档是墙纸 */
 const qGift=(id,t)=>{/* 第 t 档（从 1 数）送什么。第 4 档起送奖座 */if(t>3&&FURN['t'+id+t])return['f','t'+id+t];const E=Object.keys(FURN).filter(k=>FURN[k].a==id);if(id=='mr')return t==2?['f','h72']:t==3?['f','h58']:t==4?['w',RMWL.findIndex(x=>x&&x.a==id)]:null;if(t==2)return E[0]?['f',E[0]]:null;if(t!=3)return null;const w=RMWL.findIndex(x=>x&&x.a==id),f=RMFR.findIndex(x=>x&&x.a==id);return w>0?['w',w]:f>0?['r',f]:null},
@@ -12625,7 +12873,7 @@ const qRaw=a=>{try{const v=typeof a[3]=='string'?qC(a[3]):a[3]();return Number.i
 /* 钱只是零头，主要给道具和限定的东西（grow.js） */
 const qACoin=a=>{const t=qTier(a);return[20,60,120,200,300,500][t]||500},qAchNew=()=>QACH.filter(qAOK).length;
 /* 最快能拿到的三样：给她一个“就差一点点” */
-const qNear=()=>QACH.filter(a=>qTier(a)<a[4].length&&!qAOK(a)&&(!QLOCK[{fish:'fish',stage:'stage',race:'race',barchat:'bar',kite:'kite',parktalk:'park',booth:'booth',sell:'market',craft:'street',harvest:'yard',dressbuy:'dress',matego:'street',tryon:'cloth'}[a[3]]]||qOpen({fish:'fish',stage:'stage',race:'race',barchat:'bar',kite:'kite',parktalk:'park',booth:'booth',sell:'market',craft:'street',harvest:'yard',dressbuy:'dress',matego:'street',tryon:'cloth'}[a[3]]))).map(a=>[qRaw(a)/qNeed(a),a]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]);
+const qNear=()=>QACH.filter(a=>qTier(a)<a[4].length&&!qAOK(a)&&(!QLOCK[{fish:'fish',stage:'stage',race:'race',barchat:'bar',kite:'kite',parktalk:'park',booth:'booth',linkup:'cha',sell:'market',craft:'street',harvest:'yard',dressbuy:'dress',matego:'street',tryon:'cloth'}[a[3]]]||qOpen({fish:'fish',stage:'stage',race:'race',barchat:'bar',kite:'kite',parktalk:'park',booth:'booth',linkup:'cha',sell:'market',craft:'street',harvest:'yard',dressbuy:'dress',matego:'street',tryon:'cloth'}[a[3]]))).map(a=>[qRaw(a)/qNeed(a),a]).sort((x,y)=>y[0]-x[0]).slice(0,3).map(x=>x[1]);
 const qMedal=t=>['#d8c7a4','#d49a62','#c9ced0','#f2c14e','#e5806a','#a8718f','#7fb0c8'][t]||'#7fb0c8';
 const qARow=a=>{const t=qTier(a),n=a[4].length,ok=qAOK(a),end=t>=n,v=qRaw(a),nd=end?a[4][n-1]:a[4][t],lk=a[5]&&!end;return`<div class="q-row ${end?'got':ok?'ok':''}"><span class="q-md" style="--m:${qMedal(t)}">${a[6]=='coin'||a[6]=='star'?`<b>${a[6]=='coin'?'¥':'★'}</b>`:img(a[6])}</span><div><b>${a[1]}<em>${Array.from({length:n},(_,i)=>`<i class="${i<t?'on':''}"></i>`).join('')}</em></b><small>${a[2](nd)}</small><span class="q-bar"><u style="width:${Math.min(1,v/nd)*100}%"></u></span><small>${Math.min(v,nd)}/${nd}${end?'':`　${qLast(a)?`特殊装修「${LOOKS[a[5]-1][1]}」`:(g=>g?qGiftN(g)+' ＋ ':'')(qGift(a[0],t+1))+gwAT(a[0],t+1)+'¥'+qACoin(a)}`}</small></div>${ok?`<button class="btn go" data-a="qAch" data-v="${a[0]}">领取</button>`:lk?`<span class="q-th" style="background-image:url(assets/hall/look-${a[5]}.webp)"></span>`:''}</div>`};
 /* ===== 等级：每一级都有奖励；每 3 级还能自选一条“祖传秘诀”，永久有用 ===== */
@@ -12798,7 +13046,7 @@ const nitT=()=>S.phase=='night'?2:S.phase=='open'&&clock/DAY>.72?1:0;
 const NIT={yard:['.yd-scr',1,[]],ranch:['.rn-f',1,[]],room:['.rmw',0,[]],inn:['.inn-bg',0,[[50,24]]],plaza:['.plz-bg',1,[]]};
 const nitStars=Array.from({length:26},(_,i)=>`<i style="left:${(i*37.7+9)%98+1}%;top:${(i*23.3+4)%30+1}%;--d:${(i%7)*.4}s;--z:${1.6+(i*13%5)*.5}px"></i>`).join('');
 function nitPut(){const n=NIT[UI];document.body.classList.toggle('nit',nitT()==2);document.body.classList.toggle('dsk',nitT()==1);if(!n)return;const e=ui.querySelector(n[0]);ui.querySelectorAll('.nt').forEach(x=>x.remove());const t=nitT();if(!e||!t||UI=='plaza'&&(/^(bar|booth)$/.test(plzAt)||plzAt=='fest'&&!feK()))return;
-  const out=(n[1]||UI=='room'&&RMRM[rmAt].out)&&!(UI=='plaza'&&/^(bar|guild)$/.test(plzAt)),c=(t==2?'n':'d')+(out?' o':' i')+' nt-'+UI,b=document.createElement('div'),d=document.createElement('div');b.className='nt '+c;d.className='nt nts '+c;d.innerHTML=(t==2&&out?`<b class="nt-moon"></b>${nitStars}`:'')+(t==2?n[2].map(([x,y])=>`<u style="left:${x}%;top:${y}%"></u>`).join(''):'');e.after(b,d)}
+  const out=(n[1]||UI=='room'&&RMRM[rmAt].out)&&!(UI=='plaza'&&/^(bar|guild|cha)$/.test(plzAt)),c=(t==2?'n':'d')+(out?' o':' i')+' nt-'+UI,b=document.createElement('div'),d=document.createElement('div');b.className='nt '+c;d.className='nt nts '+c;d.innerHTML=(t==2&&out?`<b class="nt-moon"></b>${nitStars}`:'')+(t==2?n[2].map(([x,y])=>`<u style="left:${x}%;top:${y}%"></u>`).join(''):'');e.after(b,d)}
 for(const k in NIT)if(V[k]){const f=V[k];V[k]=()=>{const h=f();queueMicrotask(nitPut);return h}}
 
 /* ===== 配乐：每个地方有自己的曲子（assets/audio/bgm/*.m4a），换地方时淡出淡入 =====
@@ -12815,7 +13063,7 @@ const MUX={h3:'open',h4:'old',h5:'open',h6:'old',h7:'open',h8:'room',h9:'feast',
 /* 这五种特殊装修用现成的曲子：星空夜宴、赛马会馆、爵士酒廊、牧场木屋、梨园戏楼 */
 const muLook={101:'night',104:'race',105:'bar',106:'yard',108:'stage'};
 const muPage={yard:'yard',ranch:'yard',room:'room',dress:'room',life:'room',street:'street',quest:'',story:'dawn',visit:'room'},
- muPlz={fish:'fish',race:'race',park:'park',kite:'park',bar:'bar',stage:'stage',market:'street',booth:'stage',guild:'room',vip:'feast'},
+ muPlz={fish:'fish',race:'race',park:'park',kite:'park',bar:'bar',stage:'stage',market:'street',booth:'stage',guild:'room',vip:'feast',/* 青瓦小院那首，古筝竹笛 */cha:'h4'},
  muShop=['tea','flower','bread','petshop','book','photo','l7'],muFest=['lamp','float','foodfest','bubble'],muSea=['picnic','creek','chestnut','snow'];
 /* 新玩法自己报曲子：MUEXT.push(()=>在那个画面里?'曲名':'') */
 const MUEXT=[];
@@ -15765,6 +16013,11 @@ const DQ=[
   ['laopao','有匹马瞅我','赛马场那匹栗色的，冲我打了个响鼻，肯定是认得我！去看一场，我请你吃烤红薯！'],
   ['rider','今天不赶单','我天天让人催着跑，今天想看看别人跑。草原上六匹小马，我一匹都没押过，你帮我挑？'],
   ['hub','三号那匹老回头','路过赛马场，三号跑着跑着回头看观众。我觉得它有想法。去看看？']]},
+ {id:'cha',did:'linkup',gd:'cha',pl:'cha',on:()=>qOpen('cha'),go:'plaza:cha',at:'[data-a=ldPlay]',t:'坐下来，两张一样的连起来就收走。慢慢看，茶还热着。',w:[
+  ['laoshan','河边那壶水开咧','额天天打那河边过，今儿才听见里头拍桌子。说书的拍一下，满屋子都坐端咧。走，去坐坐。'],
+  ['juanjuan','差一对，数不完','茶馆那桌牌，我数了一上午，一对，两对……剩下两张一样的，隔得老远。汤家妹子，你眼睛醒着，帮我连上，我好睡。'],
+  ['doudou','有两张一模一样的','报告！河边茶馆的桌子上，每样东西都有个双胞胎！我找到了六对，第七对藏起来了，需要支援！'],
+  ['hub','借了两把椅子','河边那家茶馆，竹先生给咱俩留了张靠窗的桌子。你找一样的，我给你添茶。']]},
  {id:'bar',did:'barchat',gd:'bar',pl:'bar',on:()=>qOpen('bar'),go:'plaza:bar',at:'#plz-act .plz-p:not(.wm-p):not(.plz-me)>img',t:'点一位，请他喝一杯，慢慢聊。',w:[
   ['azhe','今天没加班','表做完了，第一次，经理也走了。我不知道下班了该去哪儿，听说月光区有个小酒吧，灯不太亮，刚好。'],
   ['otter','那杯叫“三层浪”','酒吧那位给我调了一杯，名字还是我起的！一个人喝没人听我讲浪，你来，我从头讲。'],
@@ -15937,13 +16190,16 @@ let bqOkS=null;function bqS(){let t=S.bq;if(!t||typeof t!='object'||Array.isArra
 const BQOLD=()=>({fehi0:FE_HI[0],fehi1:FE_HI[1],fehi2:FE_HI[2],fehi3:FE_HI[3],feoff:FE_OFF,feok:FE_OK,sghi0:SG_HI[0],sghi1:SG_HI[1],sghi2:SG_HI[2],sghi3:SG_HI[3],jbhi:JBG.hi,jbup:JBG.up,jbdone:JBG.done,jbch0:JBG.no.concat(JBG.hi),jbch1:JBG.hi,...Object.fromEntries(JBW.map((l,i)=>['jbw'+i,l])),cdtalk:CDTALK});
 /* fest、sea 两节跟着这一周、这一季走；平日广场没开场，不说开场的话 */
 function bqBook(T){for(const[k,f]of[['fest',()=>feOn()?T['fest'+feK()]:undefined],['sea',()=>T['sea'+seI()]]])if(!Object.getOwnPropertyDescriptor(T,k))Object.defineProperty(T,k,{get:f,enumerable:false,configurable:true})}
+/* 茶馆的台词（cha.json）：每位三节 cha 坐着听书、chaplay 对局时、chaset 今天的牌是TA摆的 */
+let ldBk=null;function ldBook2(id){const T=TALK&&TALK[id],B=ldBk&&ldBk[id];if(T&&B&&!T.cha)Object.assign(T,B)}
+function ldBkLoad(n=0){if(!TALK)return setTimeout(()=>ldBkLoad(n),900);fetch('assets/talk/cha.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{ldBk=j;TALK._=TALK._||{};Object.assign(TALK._,j._)}).catch(()=>{if(n<6)setTimeout(()=>ldBkLoad(n+1),4000*(n+1))})}setTimeout(ldBkLoad,2600);
 /* 新客人的本子（hy.json）可能来得更晚，说话前再补一次 */
-{const O=tkMix;tkMix=function(id,W){if(TALK&&TALK[id])bqBook(TALK[id]);return O(id,W)};const P=tkLine;tkLine=function(id,s){if(TALK&&TALK[id])bqBook(TALK[id]);return P(id,s)}}
+{const O=tkMix;tkMix=function(id,W){if(TALK&&TALK[id])bqBook(TALK[id]);return O(id,W)};const P=tkLine;tkLine=function(id,s){if(ldBk)ldBook2(id);if(TALK&&TALK[id])bqBook(TALK[id]);return P(id,s)}}
 let bqIn=0;function bqMerge(j){if(!TALK||bqIn)return;bqIn=1;const o=BQOLD();for(const k in j){if(k=='_2'){try{bqMore(j._2)}catch(e){console.error('fill2',e)}}else if(k=='__'){TALK.__=TALK.__||{};for(const p in j.__)TALK.__[p]=(TALK.__[p]||[]).concat(j.__[p])}else if(k=='_'){TALK._=TALK._||{};for(const p in j._)TALK._[p]=[...new Set([...(TALK._[p]||o[p]||[]),...j._[p]])]}else TALK[k]=Object.assign(TALK[k]||{},j[k])}for(const k in TALK)if(k[0]!='_')bqBook(TALK[k])}
 function bqLoad(n=0){if(!TALK)return setTimeout(()=>bqLoad(n),900);fetch('assets/talk/fill.json').then(r=>r.ok?r.json():Promise.reject()).then(bqMerge).catch(()=>{if(n<6)setTimeout(()=>bqLoad(n+1),4000*(n+1))})}setTimeout(bqLoad,2200);
 /* 后来加的客人单独一份，来得晚，也把两节接上 */
 {const O=tkLine;tkLine=function(id,s){const T=TALK&&TALK[id];if(T&&(s=='fest'||s=='sea'))bqBook(T);for(let i=0;i<4;i++){const l=O(id,s);if(typeof l!='string'||l[0]!='+'&&l[0]!='*')return l;const n=qOpen('guild')?JB.filter(j=>jbRk(j.k)).length:0;if(l[0]=='+'?n:n>7)return l.slice(1)}return''}}
-Object.assign(ST_WATCH,{fest:['灯都亮了，快看！','我占了前排，谁也别站我前头。'],festoff:['彩旗挂一半了，周末准能好。','我先来占个位子，周六见。'],sea:['一换季，这儿就换了样。','里头玩什么？我也想去。'],guild:['墙上那几枚，有一枚是我邻居的。','老所长又在找眼镜。'],vip:['里头灯亮着，今天请的是谁呀？','小点声，里头正说到要紧的地方。'],candy:['好甜的风。','我就看看，不买。……买一颗。']});
+Object.assign(ST_WATCH,{cha:['这一对我看见了，我不说。','先生讲到哪儿了？我去接了壶水。','哎呀，它俩隔着一座山呢。','茶淡了，再续一道。','那只画眉今天不肯唱。','手别抖，这局快赢了。','谁把瓜子嗑成一堆小山了。','坐这儿半天了，外头下没下雨？','竹先生的胡子翘起来了，准有好戏。','我就看着，看着也过瘾。'],fest:['灯都亮了，快看！','我占了前排，谁也别站我前头。'],festoff:['彩旗挂一半了，周末准能好。','我先来占个位子，周六见。'],sea:['一换季，这儿就换了样。','里头玩什么？我也想去。'],guild:['墙上那几枚，有一枚是我邻居的。','老所长又在找眼镜。'],vip:['里头灯亮着，今天请的是谁呀？','小点声，里头正说到要紧的地方。'],candy:['好甜的风。','我就看看，不买。……买一颗。']});
 /* 糖果店门口也有人探头看；平日的广场说平日的话 */
 {const O=plFolkMk;plFolkMk=function(){const L=O(),on=feOn();for(const w of L)if(w.at=='fest'&&!on)w.at='festoff';const i=PLI.find(i=>i.k=='shop6');if(i&&plOpen(i.d)){const w=L.filter(w=>!w.at&&!w.res).slice(0,2);w.forEach((w,k)=>Object.assign(w,{at:'candy',s:i.s+(k?86:-84),d:i.d,f:k?-1:1,r:30,v:0}))}return L.sort((a,b)=>a.r-b.r)}}
 
@@ -15951,21 +16207,25 @@ Object.assign(ST_WATCH,{fest:['灯都亮了，快看！','我占了前排，谁�
 const BQH=['lamp','rib','pop','oni','net','nut','snow','tea','candy','badge','glass','cake'],BQM=['lamp','rib','bub','oni','melon','nut','snow','tea','lolly','book','lant','box'],BQMAX=40,bqIm={};
 /* 第一次用到才下；下好了把页面上等着的换过来 */
 function bqGet(u){let m=bqIm[u];if(!m){m=bqIm[u]=new Image();m.onload=()=>{m.ok=1;document.querySelectorAll(`[data-bq="${u}"]`).forEach(e=>{const k=+e.dataset.k,n=document.createElement('i');n.className=e.className+' sq1 bq-q';n.setAttribute('role','img');n.setAttribute('aria-label',e.getAttribute('aria-label')||'');n.style.cssText=(e.dataset.s||'')+bqCss(u,k);e.replaceWith(n)})};m.onerror=()=>{setTimeout(()=>{delete bqIm[u]},2e4)};m.src=u}return!!m.ok}
-const bqCss=(u,k)=>`;background-image:url(${u});background-size:400% 300%;background-position:${k%4*100/3}% ${(k>>2)*50}%`;
+const bqCss=(u,k)=>/dress\/l/.test(u)?`;background-image:url(${u});background-size:400% 100%;background-position:${k*100/3}% 0`:`;background-image:url(${u});background-size:400% 300%;background-position:${k%4*100/3}% ${(k>>2)*50}%`;
 const bqFig=(u,k,cls,st,nm,old)=>bqGet(u)?`<i class="mc sq1 bq-q ${cls}" role="img" aria-label="${nm}" style="${st}${bqCss(u,k)}"></i>`:old().replace('<i ',`<i data-bq="${u}" data-k="${k}" data-s="${st}" `);
 /* 原来的动作里意思最近的，图没到时顶着 */
 const BQHO={lamp:'cheer',rib:'cheer',pop:'cheer',oni:'park',net:'greet',nut:'greet',snow:'cheer',tea:'greet',candy:'gift',badge:'cheer',glass:'greet',cake:'gift'},BQMO={lamp:'wave',rib:'clap',bub:'wave',oni:'idle',melon:'bags',nut:'bags',snow:'wave',tea:'tea',lolly:'wave',book:'idle',lant:'wave',box:'bags'};
 {const O=meH;meH=function(p,cls='',st='',id=meId()){if(typeof p!='string'||p[1]!='-'||p[0]!='q')return O(p,cls,st,id);const k=BQH.indexOf(p.slice(2)),o=()=>O(BQHO[p.slice(2)]||'greet',cls,st,id);return k<0||id>BQMAX?o():bqFig(`assets/dress/n${id}.webp`,k,cls,st,'汤大厨',o)}}
 {const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){if(typeof p!='string'||p[1]!='-'||p[0]!='q')return O(cls,p,st,id);const k=BQM.indexOf(p.slice(2)),o=()=>O(cls,BQMO[p.slice(2)]||'idle',st,id);return k<0||id>BQMAX?o():bqFig(`assets/dress/y${id}.webp`,k,cls,st,'好老公',o)}}
+/* 茶馆里的动作：dress/l编号.webp，一排四格，她两格、他两格 */
+const LDHER={pair:'cheer',think:'greet'},LDHIM={point:'wave',fan:'idle'};
+{const O=meH;meH=function(p,cls='',st='',id=meId()){if(typeof p!='string'||p[0]!='l'||p[1]!='-')return O(p,cls,st,id);const a=p.slice(2),o=()=>O(LDHER[a]||'greet',cls,st,id);return id>BQMAX||!LDHER[a]?o():bqFig(`assets/dress/l${id}.webp`,a=='pair'?0:1,cls,st,'汤大厨',o)}}
+{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){if(typeof p!='string'||p[0]!='l'||p[1]!='-')return O(cls,p,st,id);const a=p.slice(2),o=()=>O(cls,LDHIM[a]||'idle',st,id);return id>BQMAX||!LDHIM[a]?o():bqFig(`assets/dress/l${id}.webp`,a=='point'?2:3,cls,st,'好老公',o)}}
 /* 到了哪儿就做哪儿的事：[她, 他] */
 const bqPose=k=>k=='fest'?feOn()?[['lamp','lamp'],['rib','rib'],['oni','oni'],['pop','bub']][feK()]:['','']:k=='sea'?[['oni','oni'],['net','melon'],['nut','nut'],['snow','snow']][seI()]:k=='guild'?[typeof S.job=='object'&&S.job&&S.job.w?'badge':'glass','book']:k=='vip'?['tea','tea']:k=='candy'?['candy','lolly']:['',''],bqHer=(k,d)=>{const p=bqPose(k)[0];return p?'q-'+p:d},bqHim=(k,d)=>{const p=bqPose(k)[1];return p?'q-'+p:d};
 
 /* ----- 庆典、四季园、职业所、留客居：约来的人也能点“一起”，还多了街坊和能点的小东西 ----- */
 Object.assign(MTAT,{fest:[200,606,1.2,'clap','st'],sea:[226,604,1.2,'arm','st'],guild:[206,508,1.16,'arm','st'],vip:[330,474,1.14,'arm','st',1]});
 /* [在哪儿, 左, 脚底, 大小, 哪张图, 第几对, 声音, 什么时候才有] */
-const BQHT=[['guild',300,146,82,'ha',0,'bqgong'],['guild',66,146,82,'ha',1,'bqcuck'],['vip',222,178,78,'ha',2,'bqtin'],['vip',222,462,92,'ha',3,'meow'],['vip',318,178,80,'ha',4,'page'],['sea',196,196,104,'hb',0,'bqchick',0],['sea',330,372,92,'hb',1,'bqcrab',1],['sea',384,606,94,'hb',2,'rustle',2],['sea',384,606,94,'hb',3,'bqsnow',3],['fest',384,612,92,'hb',4,'bqspin'],['candy',392,382,78,'ha',5,'bqgum'],['candy',318,382,78,'hb',5,'bqsyr']];
+const BQHT=[['guild',300,146,82,'ha',0,'bqgong'],['guild',66,146,82,'ha',1,'bqcuck'],['vip',222,178,78,'ha',2,'bqtin'],['vip',222,462,92,'ha',3,'meow'],['vip',318,178,80,'ha',4,'page'],['sea',196,196,104,'hb',0,'bqchick',0],['sea',330,372,92,'hb',1,'bqcrab',1],['sea',384,606,94,'hb',2,'rustle',2],['sea',384,606,94,'hb',3,'bqsnow',3],['fest',384,612,92,'hb',4,'bqspin'],['candy',392,382,78,'ha',5,'bqgum'],['candy',318,382,78,'hb',5,'bqsyr'],['cha',62,318,92,'hc',0,'ngbird'],['cha',334,356,62,'hc',1,'bubble'],['cha',400,468,92,'hc',2,'pour']];
 /* 台词池子：bqh0 起，按上面的说法排 */
-const BQHL=[0,1,2,3,4,6,7,8,9,10,5,11],BQHD=['铛——','布谷！','有只小老鼠在数饼干。','花猫伸了个懒腰。','第一页是空的，留给你写。','掉出来一颗糖。','三张嘴，一条虫。','小螃蟹冲你挥了挥手。','叶子堆里伸出个鼻子。','雪里蹦出一只兔子。','呼啦啦。','咕嘟咕嘟。'];
+const BQHL=[0,1,2,3,4,6,7,8,9,10,5,11,12,13,14],BQHD=['铛——','布谷！','有只小老鼠在数饼干。','花猫伸了个懒腰。','第一页是空的，留给你写。','掉出来一颗糖。','三张嘴，一条虫。','小螃蟹冲你挥了挥手。','叶子堆里伸出个鼻子。','雪里蹦出一只兔子。','呼啦啦。','咕嘟咕嘟。','画眉醒了，唱了一句，又把头埋回去。','小蛙往你手上喷了一口水，温的。','壶盖顶起来了，水开得正好。'];
 const bqHot=k=>BQHT.map((h,i)=>h[0]!=k||h[7]!=null&&h[7]!=seI()?'':`<button class="bq-ht ${i==11?'boil':''}" data-a="bqTap" data-v="${i}" aria-label="点点看" style="left:${h[1]}px;top:${h[2]}px;--w:${h[3]}px;z-index:${k=='candy'?2:10+Math.round(h[2]/4)}"><i style="background-image:url(assets/fun/bq-${h[4]}.webp);background-position:${h[5]%2*200/3}% ${(h[5]>>1)*50}%"></i></button>`).join('');
 ACT.bqTap=v=>{const i=+v,h=BQHT[i],e=document.querySelector(`.bq-ht[data-v="${i}"]`);if(!h||!e||e.classList.contains('on'))return;const im=e.firstChild;e.classList.add('on');im.style.backgroundPositionX=(h[5]%2*200+100)/3+'%';sxf(h[6],'tap');
   const s=soulDeal('bqh'+BQHL[i],[BQHD[BQHL[i]]]),t=bqS();let g='';if(t.h[i]!==S.day&&t.n<3){t.h[i]=S.day;t.n++;const c=flCoin(.5);S.coin+=c;S.ni=(S.ni||0)+c;save();g=`　金币 +${c}`;UI=='plaza'?plzHead():innHead()}
@@ -15976,15 +16236,16 @@ let bqNb='';
 for(const k of['fest','sea','guild','vip']){const I=PLZ[k],f=I.html,st=I.start;I.html=function(){const g=bqBusy(k);MTAT[k][3]=bqHim(k,k=='fest'?'clap':'arm');let h=f.call(this);if(g)return h;if((k=='guild'||k=='vip')&&!wmAt(k)&&bqNb)h+=plzMan(bqNb,MTAT[k][0],MTAT[k][1],{k:1.16,a:'bqHey',l:k=='vip'});return h+bqHot(k)+wmChip(k)};
   I.start=function(e){bqNb=k=='guild'||k=='vip'?plzFolk(1,{adult:1,not:k=='guild'?jbS().l.map(q=>q.who):[]})[0]||'':'';st.call(this,e);const id=wmId();if(bqNb&&!wmAt(k)){const go=n=>plzT(()=>{if(!document.querySelector('#plz-act .plz-pop .pop')&&!tkQ&&!bqBusy(k))ACT.bqHey(bqNb,1);go()},n||rnd(9000,15000));go(1500)}if(!id)return;const t=wmS();if(!t.at[k]){t.at[k]=1;save()}const go=n=>plzT(()=>{if(!document.querySelector('#plz-act .plz-pop .pop')&&!tkQ&&!bqBusy(k)&&!document.getElementById('wm-lay'))wmSpeak(k);go()},n||rnd(9000,15000));go(1200)}}
 ACT.bqHey=(id,q)=>{if(!q)SFX.tap();const s=plzAt=='vip'?tkPool('vipduo',['我在这儿坐一会儿，不碍事吧？']):tkLine(id,plzAt)||tkLine(id,'tap');if(s)plzSay(id,s,3000+s.length*60)};
+{const I=PLZ.cha,f=I.html;I.html=function(){const h=f.call(this);return ld&&!ld.k?h+bqHot('cha'):h}}
 /* 糖果作坊里也有两样 */
 {const O=cdHub;cdHub=function(){return O().replace('<div class="cd-pan">',bqHot('candy')+'<div class="cd-pan">')}}
 /* 庆典、四季园点到的街坊，先说这儿的话 */
 {const O=ACT.feHey;ACT.feHey=id=>{const s=Math.random()<.75&&tkLine(id,plzAt);if(s){SFX.tap();plzSay(id,s,3000+s.length*60)}else O(id)}}
 
 /* ----- 合影：站在哪儿，就多几个那儿的姿势 ----- */
-MTPO.h.push(...BQH.map(k=>'q-'+k));MTPO.a.push(...BQM.map(k=>'q-'+k));
-const BQPO={fest:['lamp rib pop oni','lamp rib bub oni lant'],sea:['net nut snow oni','melon nut snow oni'],guild:['badge glass','book lant'],vip:['tea cake','tea box'],inn6:['candy cake','lolly box'],market:['oni net','melon box'],park:['oni pop','oni bub'],street:['rib pop glass','rib bub lant'],yard:['net glass oni','melon nut oni'],room:['tea cake candy','tea box book'],kite:['rib oni','rib oni'],booth:['candy lamp','lolly lant'],stage:['rib badge','rib lolly'],fish:['net oni','oni lant'],race:['rib','rib'],bar:['cake','box'],cloth:['glass candy','box book'],inn:['cake tea candy','box tea lolly']};
-ACT.wmPose=v=>{const h=v=='h',L=h?MTPO.h:wmPhS.id=='hub'?MTPO.a:MTPO.p,q=BQPO[wmPhS.k]||/^inn/.test(wmPhS.k)&&BQPO.inn,A=L.filter(p=>p[1]!='-'||q&&q[h?0:1].split(' ').includes(p.slice(2)));wmPhS[v]=A[(A.indexOf(wmPhS[v])+1)%A.length];document.getElementById('wm-fr').innerHTML=wmShot(wmPhS,'big');SFX.tap()};
+MTPO.h.push(...BQH.map(k=>'q-'+k));MTPO.a.push(...BQM.map(k=>'q-'+k));MTPO.h.push('l-pair','l-think');MTPO.a.push('l-point','l-fan');
+const BQPO={cha:['tea cake','tea book'],fest:['lamp rib pop oni','lamp rib bub oni lant'],sea:['net nut snow oni','melon nut snow oni'],guild:['badge glass','book lant'],vip:['tea cake','tea box'],inn6:['candy cake','lolly box'],market:['oni net','melon box'],park:['oni pop','oni bub'],street:['rib pop glass','rib bub lant'],yard:['net glass oni','melon nut oni'],room:['tea cake candy','tea box book'],kite:['rib oni','rib oni'],booth:['candy lamp','lolly lant'],stage:['rib badge','rib lolly'],fish:['net oni','oni lant'],race:['rib','rib'],bar:['cake','box'],cloth:['glass candy','box book'],inn:['cake tea candy','box tea lolly']};
+ACT.wmPose=v=>{const h=v=='h',L=h?MTPO.h:wmPhS.id=='hub'?MTPO.a:MTPO.p,q=BQPO[wmPhS.k]||/^inn/.test(wmPhS.k)&&BQPO.inn,A=L.filter(p=>p[0]=='l'&&p[1]=='-'?wmPhS.k=='cha':p[1]!='-'||q&&q[h?0:1].split(' ').includes(p.slice(2)));wmPhS[v]=A[(A.indexOf(wmPhS[v])+1)%A.length];document.getElementById('wm-fr').innerHTML=wmShot(wmPhS,'big');SFX.tap()};
 
 /* ===== 五样一起玩 ===== */
 let bqG=null;const bqNm=()=>wmNm(),bqTa=(p,o)=>wmId()=='hub'?meHim('',p):`<img src="${plzImg(wmId(),o||'st')}" alt="">`;
@@ -16096,6 +16357,6 @@ let bqMh=[],bqMn=0;{const O=mqStreet;mqStreet=function(C,i){O(C,i);bqMh=bqMh.fil
 /* ----- 新声音 ----- */
 Object.assign(FX2,{bqcount:.6,bqgo:.6,bqpass:.5,bqstack:.42,bqtopple:.55,bqgone:.5,bqgong:.4,bqcuck:.28,bqtin:.5,bqchick:.3,bqcrab:.36,bqsnow:.38,bqspin:.45,bqgum:.5,bqsyr:.5});
 /* 到了有约的地方，先把当天这两身的新动作图悄悄取来 */
-setInterval(()=>{if(mode!='play'||document.hidden||UI!='street'&&UI!='plaza')return;bqGet(`assets/dress/n${Math.min(BQMAX,meId())}.webp`);if(wmId()=='hub')bqGet(`assets/dress/y${Math.min(BQMAX,meA())}.webp`)},5000);
+setInterval(()=>{if(mode!='play'||document.hidden||UI!='street'&&UI!='plaza')return;if(UI=='plaza'&&plzAt=='cha'){bqGet(`assets/dress/l${Math.min(BQMAX,meId())}.webp`);bqGet(`assets/dress/l${Math.min(BQMAX,meA())}.webp`)}bqGet(`assets/dress/n${Math.min(BQMAX,meId())}.webp`);if(wmId()=='hub')bqGet(`assets/dress/y${Math.min(BQMAX,meA())}.webp`)},5000);
 
 </script></body></html>
