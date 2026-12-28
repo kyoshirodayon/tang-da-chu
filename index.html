@@ -1598,6 +1598,8 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .inn.mv .inn-st{transition:none}
 /* 夜里最顶上那条跟着屋子一起暗下来（原来一直是亮的） */.rmr.rmnt:not(.out):after{background:linear-gradient(#a99cb1,#a99cb1),linear-gradient(var(--wc,#fde8c5),var(--wc,#fde8c5));background-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 calc(var(--t) - 2px),#0000);mask-image:linear-gradient(#000 calc(var(--t) - 2px),#0000)}
 /* 横着的宽屏幕：只有最左边那张底图淡出去，接着的几张不淡，不然接缝会发白 */.sq .inn.look .inn-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%);mask-image:linear-gradient(90deg,#0000,#000 7%)}.sq .inn.look .inn-bg.kjst2{-webkit-mask-image:none;mask-image:none}
+
+/* 菜谱：只看今日菜单上的 */.bk-on{float:right;min-height:42px;padding:4px 12px;font-size:15px;margin:0 2px 8px 10px}.bk-on~.grid{clear:both}
 /* 婚礼：wd- 开头 */
 .wd-w{position:absolute;left:0;top:0;width:1420px;height:610px;transform-origin:0 0;overflow:visible}
 .wd-rm{position:absolute;left:0;top:0;height:500px;width:1420px;background:0 0/auto 500px repeat-x}.wd-rf{position:absolute;left:0;top:499px;height:112px;width:1420px;overflow:hidden}.wd-rf i{position:absolute;left:0;bottom:0;height:500px;width:1420px;background:0 0/auto 500px repeat-x;transform:scaleY(-1);transform-origin:50% 50%;top:0}
@@ -2293,7 +2295,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .aw-fa{width:40px;height:40px;background-size:400% 200%;background-position:0 0}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-28 16:52';
+<script>const BUILD='12-28 19:45';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -3352,9 +3354,16 @@ function nbBack(S){const ob=v=>v&&typeof v=='object'&&!Array.isArray(v)&&v.q&&ty
     /* 印章不少于走过的步数和过了的关；已经收到的礼物不再送第二回 */let n=0;for(const b in t.q){const s=num(t.q[b]&&t.q[b].s);n+=s+2*Math.floor(s/5)}for(const b in t.g)if(t.g[b]&&Array.isArray(t.g[b].s))n+=t.g[b].s.filter(v=>v>0).length;t.st=Math.max(num(t.st),n);while(own(254+num(t.ms))&&num(t.ms)<10)t.ms=num(t.ms)+1;
     S.nbr=t}
   if(typeof S.nb!='number'||!Number.isFinite(S.nb))S.nb=0;for(const h of H)if(h&&!Number.isFinite(h.buy))h.buy=0}
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){S=Object.assign(fresh(),j);hasSave=true;try{nbBack(S)}catch(e){S.nb=0}if(j.fl==null)S.calm=1;/* 12-24 起悠闲模式默认开，旧存档也开一次 */if(!j.mk){S.mk={};for(const i in S.made)S.mk[i]={n:S.made[i],q:.82}}for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(j.fl==null)for(const i in S.staff){if(S.staff[i]&&!S.duty.includes(i)&&S.duty.length<Math.min(4,S.size+1))S.duty.push(i)}if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.day){relOpen(j);S=Object.assign(fresh(),j);hasSave=true;try{nbBack(S)}catch(e){S.nb=0}if(j.fl==null)S.calm=1;/* 12-24 起悠闲模式默认开，旧存档也开一次 */if(!j.mk){S.mk={};for(const i in S.made)S.mk[i]={n:S.made[i],q:.82}}for(const k of['up','gear','staff'])S[k]=Object.assign(fresh()[k],j[k]);if(!j.size){S.tables=clamp(Math.ceil(j.seats/2),1,4);S.size=clamp(S.tables-1,1,5)}S.seats=S.tables*2;if(j.fl==null)for(const i in S.staff){if(S.staff[i]&&!S.duty.includes(i)&&S.duty.length<Math.min(4,S.size+1))S.duty.push(i)}if(S.phase=='open'&&!S.run)S.phase='dawn'}}catch(e){}
 if(hasSave)flSwap();/* 旧存档剩下的小花换成钱，只换一次 */
-function save(){if(bkOff)return;try{typeof saveRun=='function'&&mode=='play'&&saveRun();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}hasSave=true}
+/* 两位只是“认识”（s:1）的关系，来的客人多了有两万多对，一对对写存档会长到几十万字，手机放不下。写的时候按人合成一串放 life.rk，读的时候 relOpen 拆回来；玩着的时候 life.rel 还是原样 */
+function saveStr(){const L=S.life,A=L&&L.rel;if(!A||typeof A!='object'||Array.isArray(A))return JSON.stringify(S);const r={},m={};for(const k in A){const q=A[k],i=k.indexOf('|');if(!q||i<1||i>k.length-2)continue;if(q.s===1&&!q.q&&!q.d){const a=k.slice(0,i);(m[a]=m[a]||[]).push(k.slice(i+1))}else if(q.s||q.q||q.d)r[k]=q}
+  for(const a in m)m[a]=m[a].join();L.rel=r;L.rk=m;try{return JSON.stringify(S)}finally{L.rel=A;delete L.rk}}
+function relOpen(S){const L=S.life;if(!L||typeof L!='object'||!L.rk)return;const r=L.rel=L.rel&&typeof L.rel=='object'?L.rel:{};if(typeof L.rk=='object')for(const a in L.rk)if(typeof L.rk[a]=='string')for(const b of L.rk[a].split(','))if(b&&!r[a+'|'+b])r[a+'|'+b]={s:1,q:0};delete L.rk}
+/* 手机真放不下时：先让出自动留的那两份备份，还不行就告诉她，别悄悄丢进度 */
+let savBad=0;function saveOut(){const s=saveStr();for(const k of['','-bk-old','-bk-day'])try{if(k)localStorage.removeItem(KEY+k);localStorage.setItem(KEY,s);savBad=0;return}catch(e){}
+  if(performance.now()-savBad>6e4||!savBad){savBad=performance.now();setTimeout(()=>{try{qNote('手机地方不够，进度存不进去了。去“暂停”里的“存档”，存成文件，再删掉一份旧的')}catch(e){}},0)}}
+function save(){if(bkOff)return;try{typeof saveRun=='function'&&mode=='play'&&saveRun()}catch(e){}saveOut();hasSave=true}
 const level=()=>{let n=1;while(S.exp>=LV(n+1))n++;return n};
 const rating=()=>{const a=S.revs.slice(0,30);return(a.reduce((s,r)=>s+r.s,0)+3.5*4)/(a.length+4)};
 const have=id=>S.stock[id]||0,canMake=r=>Math.min(...r.ings.map(have)),shelfCap=()=>[6,10,16,24][S.up.warmer-1],stockCap=()=>[30,60,120,200][S.up.fridge-1];
@@ -4115,7 +4124,7 @@ let gdT=0;function pageGuide(k){if(!k||!GUIDES[k]||typeof guideSee!='function')r
 /* 回到店里：早上、营业、打烊各说各的；转场和弹窗还在时先等等 */
 function shopGuide(n=0){setTimeout(()=>{if(UI||mode!='play')return;if(kmBusy&&n<8)return shopGuide(n+1);pageGuide(S.phase=='open'?'open':S.phase=='night'?'night':'dawn')},n?200:500)}
 let UIarg;
-function closeUI(){menuFull=0;UI=null;lastUI=null;ui.innerHTML='';paused=mode!='play';last=performance.now();redraw=true;if(S.phase=='night'&&nclock>=NIGHT&&mode=='play')sleep();shopGuide()}
+function closeUI(){menuFull=0;bkOn=null;UI=null;lastUI=null;ui.innerHTML='';paused=mode!='play';last=performance.now();redraw=true;if(S.phase=='night'&&nclock>=NIGHT&&mode=='play')sleep();shopGuide()}
 function pay(c,food){if(S.coin<c){return false}S.coin-=c;const k=food?'nb':'nu';S[k]=(S[k]||0)+c;/* nb 买食材，nu 添置和升级，结算时分开算 */SFX.buy();return true}
 function buy(id,n){const m=Math.min(n,stockCap()-have(id));if(m<=0)return false;const c=cost1(id)*m;if(!pay(c,1))return false;S.stock[id]=have(id)+m;return true}
 const packCost=(r,n)=>r.ings.reduce((s,i)=>s+cost1(i)*Math.max(0,Math.min(n,stockCap()-have(i))),0);
@@ -4134,8 +4143,8 @@ const V={
   if(tab=='cook')b=ckTab();
   if(tab=='decor')b=dcTab();
   return`<div class="sheet">${hdr('商城',T)}<div class="body">${b}</div></div>`},
- book(){const F=[['all','全部'],['sea',SEAN[seI()]+'天的'],...Object.entries(CUI)].map(([k,n])=>`<button class="tab ${cuiF==k?'on':''}" data-a="cui" data-v="${k}">${n}</button>`).join('');const L=REC.filter(r=>cuiF=='all'||(cuiF=='sea'?r.sea===seI():r.cu==cuiF)).sort((a,b)=>S.open.includes(b.id)-S.open.includes(a.id)||(b.sea===seI())-(a.sea===seI())||(S.open.includes(a.id)?0:condInfo(a).filter(c=>!c.ok).length-condInfo(b).filter(c=>!c.ok).length||a.lv-b.lv)||a.i-b.i);
-  return`<div class="sheet">${hdr('菜谱',F)}<div class="main scr wide" id="mn"><p class="lbl">已解锁 ${S.open.length}/${REC.length}　今日菜单 ${S.menu.length}/${menuMax()}，${menuFull?'<span class="no">菜单满了，先撤下一道再加'+(menuMax()<20?'；餐厅往右扩建一次，能多放 2 道':'')+'</span>':'客人只会点菜单上的菜；菜越多，越容易碰上他们爱吃的，给得也大方'}</p><div class="grid">${L.map(r=>{const o=S.open.includes(r.id),m=S.menu.includes(r.id);if(o){const g=okGear(r);return`<div class="card ${seaIn(r)?'':'off'}">${img(r.id)}<div><b>${r.n}</b><small>¥${priceOf(r)}${mkOf(r.id).n?`　亲手做过 ${mkOf(r.id).n} 份`:''}${mkOf(r.id).n>=EASY2?'（一键）':mkOf(r.id).n>=EASY1?'（熟练）':''}</small><small>${r.ings.map(i=>FOOD[i][0]).join('、')}</small></div><div class="r">${g?`<button class="btn ${m?'gr':''}" data-a="menu" data-v="${r.id}">${m?'在菜单':'上菜单'}</button>`:!seaIn(r)?`<small>${SEAN[r.sea]}天再做</small>`:`<button class="btn go" data-a="togear" data-v="${r.id}">缺厨具</button>`}</div></div>`}
+ book(){const F=[['all','全部'],['sea',SEAN[seI()]+'天的'],...Object.entries(CUI)].map(([k,n])=>`<button class="tab ${cuiF==k?'on':''}" data-a="cui" data-v="${k}">${n}</button>`).join('');const L=REC.filter(r=>bkOn?bkOn.includes(r.id):cuiF=='all'||(cuiF=='sea'?r.sea===seI():r.cu==cuiF)).sort((a,b)=>S.open.includes(b.id)-S.open.includes(a.id)||(b.sea===seI())-(a.sea===seI())||(S.open.includes(a.id)?0:condInfo(a).filter(c=>!c.ok).length-condInfo(b).filter(c=>!c.ok).length||a.lv-b.lv)||a.i-b.i);
+  return`<div class="sheet">${hdr('菜谱',F)}<div class="main scr wide" id="mn"><button class="btn bk-on ${bkOn?'gr':''}" data-a="bookOn">${bkOn?'看全部菜':'只看菜单上的'}</button><p class="lbl">已解锁 ${S.open.length}/${REC.length}　今日菜单 ${S.menu.length}/${menuMax()}，${menuFull?'<span class="no">菜单满了，先撤下一道再加'+(menuMax()<20?'；餐厅往右扩建一次，能多放 2 道':'')+'</span>':'客人只会点菜单上的菜；菜越多，越容易碰上他们爱吃的，给得也大方'}</p><div class="grid">${L.map(r=>{const o=S.open.includes(r.id),m=S.menu.includes(r.id);if(o){const g=okGear(r);return`<div class="card ${seaIn(r)?'':'off'}">${img(r.id)}<div><b>${r.n}</b><small>¥${priceOf(r)}${mkOf(r.id).n?`　亲手做过 ${mkOf(r.id).n} 份`:''}${mkOf(r.id).n>=EASY2?'（一键）':mkOf(r.id).n>=EASY1?'（熟练）':''}</small><small>${r.ings.map(i=>FOOD[i][0]).join('、')}</small></div><div class="r">${g?`<button class="btn ${m?'gr':''}" data-a="menu" data-v="${r.id}">${m?'在菜单':'上菜单'}</button>`:!seaIn(r)?`<small>${SEAN[r.sea]}天再做</small>`:`<button class="btn go" data-a="togear" data-v="${r.id}">缺厨具</button>`}</div></div>`}
    return`<div class="card off" data-a="odRec" data-v="${r.id}">${img(r.id,'dk')}<div><b>${r.n}</b>${condInfo(r).map(c=>`<small class="${c.ok?'ok':'no'}">${c.t}（${c.ok?'达成':c.p}）</small>`).join('')}</div></div>`}).join('')}</div></div></div>`},
  biz(){const T=[['book','账本'],['rev','评价'],['guest','顾客']].map(([k,n])=>`<button class="tab ${bizT==k?'on':''}" data-a="biz" data-v="${k}">${n}</button>`).join('');let b='';const lv=level(),h=S.hist.slice(-14),mx=Math.max(1,...h.map(x=>x.inc));
   if(bizT=='book')b=`<div class="big"><div><b>Lv.${lv}</b><span>${MQTT()||TITLES[0]}</span></div><div><b>${rating().toFixed(1)}</b><span>近期口碑（满分 5）</span></div><div><b>${S.served}</b><span>累计客人</span></div><div><b>${S.good}<small style="font-size:14px"> / ${S.bad}</small></b><span>好评 / 差评</span></div></div><p class="lbl">每日营业额　最高一天 ¥${S.best}</p>${h.length?`<div class="bars">${h.map(x=>`<i style="height:${Math.max(4,x.inc/mx*82)}%"><u>${x.inc}</u></i>`).join('')}</div><div class="days">${h.map(x=>`<span>${x.d}日</span>`).join('')}</div>`:'<p style="padding:20px;text-align:center">营业一天后，这里会有账本。</p>'}<p class="lbl">距离下一级还差 ${LV(lv+1)-S.exp} 点声望。好评 +2，普通和差评 +1，扩建、装潢、升级厨房也会加声望。</p><p class="lbl">熟客 ${regulars()} 位　当前客流 ${flow().toFixed(1)} 倍　${S.tables} 张桌 ${S.seats} 个座位　装潢「${DECOR[S.decor-1].n}」</p>`;
@@ -4151,8 +4160,8 @@ const rev=v=>{const p=PEOPLE[PID[v.g]];return`<div class="rev"><img src="${face(
 function render(){const k=['mn','sd'].map(i=>document.getElementById(i)?.scrollTop||0);ui.className=keep?'':UI==lastUI?'':'in';lastUI=UI;ui.innerHTML=(['shop','book','biz'].includes(UI)?'<div class="dim"></div>':'')+V[UI]();['mn','sd'].forEach((i,n)=>{const e=document.getElementById(i);if(e)e.scrollTop=keep?k[n]:0});keep=false;pageGuide(pageKey())}
 var offMsg;/* 升级后镜头推近大厅，让人看到变化 */
 function show(s){save();closeUI();SFX.open();HZ.cam=HW1()*.6;HZ.go=null;setTimeout(()=>{pop(s,W/2,170,'#e5806a',34);burst(W/2,190,40,['#f7cf62','#ee8a80','#a9bf9c','#fff0c0'],260)},620);setTimeout(()=>{if(!UI&&mode=='play'&&S.phase!='open')openUI('shop',tab)},2300)}
-let keep=false,lastUI,menuFull=0;const re=()=>{keep=true;save();render()};
-const ACT={ver(){verOn=verOn?0:1;re()},close:closeUI,tab(v){tab=v;render()},sel(v){sel=v;re()},cui(v){cuiF=v;render()},biz(v){bizT=v;render()},
+let keep=false,lastUI,menuFull=0,bkOn=null;/* 菜谱里只看今日菜单上的：点开那一刻的几道，撤下来也还留在页上，能反悔 */const re=()=>{keep=true;save();render()};
+const ACT={ver(){verOn=verOn?0:1;re()},close:closeUI,tab(v){tab=v;render()},sel(v){sel=v;re()},cui(v){cuiF=v;bkOn=null;render()},biz(v){bizT=v;render()},
  buy(v,n){let k=+n;while(k>0&&!buy(v,k))k--;re()},pack(n){const r=R[sel];r.ings.forEach(i=>buy(i,+n));re()},
  fill(){/* 一份一份轮流配齐整套，钱不够也能保证做得出菜 */const got={};let go=true;for(let k=0,N=flN();k<N&&go;k++){go=false;for(const id of S.menu){const r=R[id],want=r.ings.filter(i=>{got[i]=(got[i]||0);return have(i)<Math.min(stockCap(),got[i]+1)}),c=want.reduce((s,i)=>s+cost1(i),0);if(c<=S.coin){want.forEach(i=>buy(i,1));r.ings.forEach(i=>got[i]++);go=true}}}re()},
  gear(v){if(S.phase!='open'&&pay(GEAR[v][2])){emit('did','gear',1);S.gear[v]=1;S.exp+=10;for(const id of S.open)if(okGear(R[id])&&R[id].need.some(x=>(x=='tako'?'tako_t':x)==v)&&S.menu.length<8&&!S.menu.includes(id))S.menu.push(id);SFX.open();checkUnlock()}re()},
@@ -4162,7 +4171,7 @@ const ACT={ver(){verOn=verOn?0:1;re()},close:closeUI,tab(v){tab=v;render()},sel(
  hhire(v){const f=helpInfo(v).fee;if(pay(f)){emit('did','helper',1);S.help[v]=1;if(helpers().length<S.up.stove-1)S.hduty.push(v);S.exp+=15;SFX.open()}re()},hduty(v){const i=S.hduty.indexOf(v);if(i>=0)S.hduty.splice(i,1);else{if(helpers().length>=S.up.stove-1)S.hduty.shift();S.hduty.push(v)}re()},
  hire(v){if(pay(STAFF[v].fee)){emit('did','hire',1);S.staff[v]=1;const D=onDuty();if(D.length>=DUTYMAX()){/* 站不下时，新来的顶替最便宜的那位，好老公不动 */const o=D.filter(i=>i!='a').sort((a,b)=>STAFF[a].wage-STAFF[b].wage)[0];if(o)S.duty=S.duty.filter(i=>i!=o)}S.duty=S.duty.filter(i=>S.staff[i]);if(S.duty.length<DUTYMAX())S.duty.push(v);S.exp+=10;SFX.open();setCrew();say(STAFF[v].line,'happy')}re()},duty(v){const i=S.duty.indexOf(v);if(i>=0){if(S.duty.length>1)S.duty.splice(i,1)}else{if(onDuty().length>=DUTYMAX()){const o=S.duty.findIndex(i=>i!='a');S.duty.splice(o<0?0:o,1)}S.duty.push(v)}setCrew();re()},
  decor(){if(pay(DECOR[S.decor].c)){emit('did','decor',1);S.decor++;if(S.look<201)S.look=0;S.exp+=15*S.decor;checkUnlock();roomArt();paintBG();show(S.look>200?'名气更大啦！':'焕然一新！')}else re()},
- menu(v){const i=S.menu.indexOf(v);if(i>=0){if(S.menu.length>1){S.menu.splice(i,1);emit('did','menu',1)}}else if(S.menu.length<menuMax()){S.menu.push(v);emit('did','menu',1)}else{menuFull=1}re()},
+ menu(v){const i=S.menu.indexOf(v);if(i>=0){if(S.menu.length>1){S.menu.splice(i,1);emit('did','menu',1)}}else if(S.menu.length<menuMax()){S.menu.push(v);emit('did','menu',1)}else{menuFull=1;qNote(bkOn?'菜单满了，先撤下一道':'菜单满了，点上面的“只看菜单上的”，撤下一道再加')}re()},bookOn(){bkOn=bkOn?null:S.menu.slice();menuFull=0;SFX.tap();re();const m=$('#mn');if(m)m.scrollTop=0},
  togear(){tab='gear';UI='shop';render()},shop(){openUI('shop','food')},q(n){const r=UIarg;r.ings.filter(i=>!have(i)).forEach(i=>buy(i,+n));save();closeUI();if(freeSlot()>=0)start(r)},
  snd(){S.snd=S.snd?0:1;AC?auNew():audio();re()},calm(){S.calm=S.calm?0:1;re()},chef(){S.chef=S.chef?0:1;say(S.chef?'交给我，照单做菜，你管店就好':'好，这次你来掌勺！','happy',4);UI?re():save()},mus(){S.mus=S.mus?0:1;AC?auNew():audio();re()},title(){save();mode='title';openUI('title')},askreset(){openUI('reset')},
  wipe(){const o=bkNow();if(bkRead(o)&&!bkPut('old',o)){bkFrom='title';openUI('save');return bkSay('手机地方不够，没能留一份。先删掉一份再重新开始')}S=fresh();hasSave=false;opMig();jobs=[];cust=[];queue=[];dirty=[];crew=[];cat=null;roomArt();try{localStorage.removeItem(KEY)}catch(e){}cur=0;clock=0;today=newDay();paintBG();dressApplyWorn();ACT.play()},
@@ -4185,7 +4194,7 @@ function fixNaN(){const ok=Number.isFinite,ru=S.run,av=()=>{const m=S.menu.map(i
   {/* 坏掉的金币再加减几次会变成 0 或很小的数，所以只要这份存档坏过就核一遍，只补不扣。按账本倒推：开店的钱＋每天进账－买食材和工资－已经添置的东西；怎么算都不少于最近三天的收入 */
     const sum=(a,n)=>a.slice(0,n).reduce((x,y)=>x+(y||0),0);let c=120+ti+S.hist.reduce((a,h)=>a+h.inc+h.oth-h.buy-h.wage,0);for(const k in UPG)c-=sum(UPG[k].c,S.up[k]);for(const k in GEAR)if(S.gear[k])c-=GEAR[k][2]||0;for(let i=1;i<=S.tables;i++)c-=TABC[i]||0;for(let i=1;i<=S.size;i++)c-=SIZE[i].c||0;for(let i=1;i<S.decor;i++)c-=DECOR[i].c||0;for(const k in STAFF)if(S.staff[k])c-=STAFF[k].fee;for(const k in S.help)if(S.help[k])c-=helpInfo(k).fee;for(const k in MACH)c-=sum(MACH[k].c.slice(S.gifts&&['cut','noodle','mixer'].includes(k)?1:0),mLv(k)-(S.gifts&&['cut','noodle','mixer'].includes(k)?1:0));
     S.coin=Math.round(Math.max(ok(S.coin)?S.coin:0,ok(c)?c:0,S.hist.slice(-3).reduce((a,h)=>a+h.inc,0),300))}
-  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}return 1}
+  saveOut();return 1}
 fixNaN();
 /* 菜谱、商城里的小图趁空一张张备好，打开时不用一口气画六十多张 */
 setTimeout(function warmI(){const id=UI!='book'&&!FDI.d?0:[...S.open,...REC.map(r=>r.id),...Object.keys(FOOD),...Object.keys(GEAR)].find(i=>!URLS[i]);if(id===undefined)return;if(id)try{iconURL(id)}catch(e){URLS[id]=URLS[id]||''}setTimeout(warmI,id?45:400)},2500);
