@@ -1999,6 +1999,25 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .jr-pz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.jr-pz span{min-width:0}.jr-pz>span{height:122px;border:2.4px solid #cfae7c;border-radius:14px;background:#fffdf5;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px;color:#6b4a3a}.jr-pz>.has{background:#eaf1d6}.jr-pz small{font-size:13.5px;line-height:1.2}
 .jr-at p{white-space:normal}
 .jr-pz .jr-cd{height:78px}.jr-pz .jr-cd img{min-width:50px}
+/* 第二年四场自己的玩法（jrown.js） */
+.jr-dot{position:relative}.jr-dot:after{content:"";position:absolute;right:2px;top:-4px;width:13px;height:13px;border-radius:50%;background:#e5604c;border:2.4px solid #fff6e3}
+.ju{position:absolute;inset:0}.ju:before{content:"";position:absolute;inset:-60px -40px;z-index:-1;background:#8fa3c9 var(--bg) 50% 100%/cover}.ju .jr-hd h2{-webkit-text-stroke:5px #fff6e3;paint-order:stroke fill}
+.ju-sky{position:absolute;left:0;top:48px;width:440px}#box .ju-sky canvas{position:static;inset:auto;display:block;width:440px;height:416px;touch-action:none}#box .ju-ny .ju-sky canvas{height:400px;touch-action:auto}
+.ju-pad{gap:8px!important}.ju-pad p{font-size:17px!important;line-height:1.45;min-height:25px}.ju-pad .row .btn{min-width:0;flex:1;padding-left:4px;padding-right:4px;font-size:18px}.ju-fo .ju-pad .row .btn{font-size:16px}
+.ju-bk{display:grid;gap:6px;grid-template-columns:repeat(6,1fr)}.ju-bk.n8{grid-template-columns:repeat(4,1fr)}.ju-bk.n9{grid-template-columns:repeat(5,1fr)}.ju-bk button{min-width:0;padding:3px;height:62px;border:2.2px dashed #cfae7c;border-radius:14px;background:#fbf0d8;display:flex;align-items:center;justify-content:center}.ju-bk.n9 button{height:56px}.ju-bk .has{border-style:solid;background:#fffdf5}.ju-bk img{width:100%;height:100%;object-fit:contain}.ju-bk .dm{filter:brightness(0) opacity(.16)}.ju-bk .nw{animation:junw .6s}
+.ju-bk .nop:after{content:"？";font-size:22px;color:#cfae7c}.ju-bk .nop img{display:none}
+.ju-sea,.ju-yard{position:absolute;left:0;top:48px;width:440px;height:416px}.ju-sea img{width:150px}.ju-dock{position:absolute;left:145px;top:240px;animation:jubob 3s ease-in-out infinite}.ju-dock.go{animation:jugo 2.4s ease-in forwards}.ju-far{position:absolute;width:52px!important;left:196px;top:202px;animation:jubob 4s ease-in-out infinite}.ju-far.f1{left:104px;top:204px;width:40px!important}
+.ju-in{position:absolute;left:130px;top:226px;width:180px;padding:0;background:none;min-width:0;animation:jubob 2s ease-in-out infinite}.ju-in b,.ju-rb b{display:inline-block;padding:3px 14px;border:2.4px solid #7a5240;border-radius:14px;background:#ffe08a;color:#6b4a3a;font-size:18px;font-weight:400}
+.ju-dish{position:absolute;left:150px;top:300px;width:140px;height:70px;display:flex;justify-content:center}.ju-dish:before{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;border:3px solid #7a5240;border-radius:50%;background:#fffaf0;box-shadow:inset 0 -6px 0 #cfdcec}.ju-dish i{position:relative;width:78px;height:78px;margin-top:-26px;background:url(assets/jr/c-4.webp) 0 0/400% 200%}
+.ju-rb{position:absolute;left:110px;top:84px;width:220px;height:230px;padding:0;min-width:0;background:none;z-index:1}.ju-rb b{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap}.ju-rb img{position:absolute;left:58px;top:42px;width:104px;animation:jupeek 1.6s ease-in-out infinite}.ju-bush{position:absolute;left:92px;top:176px;width:256px;pointer-events:none;z-index:2}.ju-bush.mv{animation:jurus .8s ease-in-out infinite}.ju-dish{z-index:3;pointer-events:none}
+/* 小船要在海面上、盘子要在草地上：这两张背景往上提，下面接同一种颜色 */
+.ju-me:before{background:#fdddae var(--bg) 50% -338px/auto 1076px no-repeat}.ju-fo:before{background:#93ae98 var(--bg) 50% -430px/auto 1076px no-repeat}.ju-yard:before{content:"";position:absolute;left:292px;top:6px;width:104px;height:104px;border:3px solid #7a5240;border-radius:50%;background:#ffe9c8}
+.ju-ny .ju-pad{gap:7px!important}.ju-sh{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.ju-sh button{min-width:0;padding:3px 0 5px;border:2.4px solid #cfae7c;border-radius:14px;background:#33406f;color:#fff6e3;display:flex;flex-direction:column;align-items:center;gap:2px}.ju-sh .on{border-color:#e5806a;box-shadow:0 0 0 2.4px #e5806a}.ju-sh small{font-size:14.5px}#box .ju-sh .ju-mi{position:static;inset:auto;width:58px;height:50px;touch-action:auto}.ju-sh span{display:flex;gap:3px}.ju-sh span u{width:8px;height:8px;border-radius:50%;background:#56638f}
+.ju-co{display:flex;justify-content:center;gap:12px}.ju-co button{min-width:0;width:48px;height:48px;padding:6px;border-radius:50%;background:#fffaf0;border:2.4px solid #cfae7c;position:relative}.ju-co i{display:block;width:100%;height:100%;border-radius:50%;border:2px solid #7a5240}.ju-co .on{border-color:#e5806a;box-shadow:0 0 0 2.6px #e5806a}.ju-co .dn:after{content:"";position:absolute;left:17px;top:13px;width:9px;height:15px;border:solid #7a5240;border-width:0 3px 3px 0;transform:rotate(42deg)}
+@keyframes junw{40%{transform:scale(1.18)}}@keyframes jubob{50%{transform:translateY(-8px) rotate(2deg)}}@keyframes jugo{to{transform:translate(70px,-170px) scale(.25);opacity:.4}}@keyframes jupeek{50%{transform:translateY(20px)}}@keyframes jurus{50%{transform:rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){.ju-dock,.ju-far,.ju-in,.ju-rb img,.ju-bush,.ju-bk .nw{animation:none!important}}
+/* 我的节日：两年的格子加小跟班比一屏长，中间这段能滑 */
+.jr-pop .jr-my{flex:0 1 auto;margin:0;padding:0 2px;max-height:540px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;gap:10px;width:100%;-webkit-mask:linear-gradient(#000 calc(100% - 26px),#0000)}.jr-pop .jr-my>*{flex:none}.jr-pop .jr-my:after{content:"";flex:none;height:18px}
 /* 节日小游戏“接东西”：只有一张透明画布，盖在节日页的背景上 */
 .jrg-c{position:absolute;left:0;top:0;width:440px;height:800px;z-index:5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 /* 开场新样子 */
@@ -2135,7 +2154,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 
 /* 各小页的标题、蹦出来的大字，也用胖圆字（新页面标题写成 h2 或加 bigf，不用加到这里） */
 .cf-box header b,.rl-box header b,.ft-hd b,.pt-tt b,.pt-nb,.ng>header>b,.rc-hd b,.vp-hd b,.in1-name h3,.in1-pan h3,.in2-pg h3,.in2-day h3,.q-sh h3,.ck-h,.sc-one h3,.life-ch b,.cs-tt b,.cf-say,.mt-cb,.bq-n,.rmup,.pg-z{font-family:TangBig,Yen,"ZCOOL KuaiLe","PingFang SC",sans-serif!important;letter-spacing:-.06em}
-/*合入:02*//* 弹弹果冻铺 */
+/* 弹弹果冻铺 */
 .z-jel{--vc:#fdf0da;background-color:#f6b47c}.jl-sp{display:block;width:100%;height:100%;background-repeat:no-repeat;text-decoration:none}
 .jl-ho{position:absolute;left:34px;top:304px;width:138px;height:138px;padding:0;background:none;border:0;z-index:60}.jl-ho .plz-b{left:50%;bottom:calc(100% + 2px);width:max-content;max-width:200px}
 .jl-rk i{position:absolute;width:40px;height:34px;transform:translate(-50%,-94%)}.jl-rk .no{width:26px;height:3px;border-radius:3px;background:#7a524022}
@@ -2159,7 +2178,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 @media(prefers-reduced-motion:reduce){.jl-t>span,.jl-mv{animation:none!important}}
 .z-jel:has(.jl-bd) .plz-toast{top:calc(var(--t) + 622px);padding:4px 14px}
 .jl-fin .row{flex-wrap:nowrap}.jl-fin .row .btn{flex:1;min-height:52px;font-size:18px;padding:4px}
-/*合入:03*//*合入:04*//* 收藏室 */
+/* 收藏室 */
 .zc{--vc:#fbe3c8;background:linear-gradient(#fde9cf 50%,#f3c493 50%)}.zc[data-r=photo]{background:linear-gradient(#f8dcae 50%,#f1c07c 50%)}.zc[data-r=main],.zc[data-r=cloth]{background:linear-gradient(#fdebd2 50%,#fdd8a6 50%)}.zc[data-r=gift],.zc[data-r=book],.zc[data-r=hat]{background:linear-gradient(#fde4c8 50%,#f6c596 50%)}
 .sq .zc .cs-bg{-webkit-mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000);mask-image:linear-gradient(90deg,#0000,#000 6%,#000 94%,#0000)}
 .zc-ms{position:absolute;inset:0;top:-40px}.zc .cs-bg{top:-90px}.zc-ms.in{animation:cs-in .28s}.zc-ms.sh .zc-i>span{animation:zc-sh .5s}@keyframes zc-sh{40%{filter:brightness(1.18);transform:scale(1.1)}}
@@ -2198,8 +2217,8 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .rmlad{position:absolute;left:752px;top:208px;width:112px;height:276px;padding:0;background:none;border:0}.rmlad>i{position:absolute;inset:0;background:url(assets/attic/ladder.webp) 50% 100%/contain no-repeat}.rmladb{position:absolute;left:808px;top:178px;transform:translateX(-50%);font-size:16px;color:#5e4030;background:#fff6e3;border:2.4px solid #7a5240;border-radius:11px;padding:2px 11px;white-space:nowrap;z-index:1400}.rmladb:before{content:"";position:absolute;inset:-9px -8px}
 .jz-pc{display:flex;align-items:flex-end;justify-content:center;border:4px solid #fffaf0!important;outline:2.4px solid #7a5240;background:#f3dcb4;overflow:hidden}.jz-pc>u{display:block;height:98%;aspect-ratio:300/330;background:0 0/500% 200% no-repeat;background-position:100% 100%}.jz-pc.s-ny{background:#f0a38f}.jz-pc.s-xm{background:#b5c9a0}.jz-pc.s-wi{background:#c5dbe6}.jz-pc.s-va{background:#f3c6c4}.jz-pc.s-sp{background:#f7dbe0}.jz-pc.s-su{background:#a9dbe6}.jz-pc.s-mo{background:#8f9cc4}.jz-pc.s-ha{background:#b79bc0}.zc-gd .jz-pc{width:84px;height:58px}
 .zc-i .pt-pr{align-self:flex-end}.zc-st .pt-pr{scale:2.3}.zc-gd .pt-pr{--z:60px!important}
-/*合入:05*//*合入:07*/.dd-wk small{display:block;font-size:13px;line-height:1.25;color:#6b4a3a}.dd-q small{font-size:14px;opacity:.85}
-/*合入:08*//* 屋里的亮暗跟着灯走 */
+.dd-wk small{display:block;font-size:13px;line-height:1.25;color:#6b4a3a}.dd-q small{font-size:14px;opacity:.85}
+/* 屋里的亮暗跟着灯走 */
 .rmr .nt.n.i:not(.nts){transition:background .45s}.rmr.l0 .nt.n.i:not(.nts){background:#7472a0}.rmr.l1 .nt.n.i:not(.nts){background:#8f86a6}.rmr.l2 .nt.n.i:not(.nts){background:#b7a8b8}.rmr.l3 .nt.n.i:not(.nts){background:#d6c6c4}
 .rmnt .rmi.lit .rmj:after{width:380px;height:380px;margin:-190px;background:radial-gradient(#ffdf94aa,#ffdf9400 66%)}.rmi.lit .rmj:after{animation:hu-on .3s ease-out}@keyframes hu-on{from{opacity:0;transform:scale(.4)}}
 .hu-fd img{width:42px;height:42px}.rmbar .rmq{white-space:nowrap}
@@ -2207,7 +2226,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 /* 夜里屋顶那一条也跟着暗 */
 .rmr.rmnt:after{filter:brightness(.62) saturate(.8)}.rmr.rmnt.l0:after{filter:brightness(.45) saturate(.35)}.rmr.rmnt.l1:after{filter:brightness(.56) saturate(.7)}.rmr.rmnt.l3:after{filter:brightness(.8) saturate(.8)}
 .rmbar .hu-q{flex:none}.rmbar .hu-q:has(~.btn:nth-of-type(4)){display:none}.rmbar:has(.hu-q){flex-wrap:nowrap}.rmbar:has(.hu-q) .btn{white-space:nowrap}
-/*合入:09*//* 街坊联名·新品会 */
+/* 街坊联名·新品会 */
 .z-lkg{--vc:#fdf0dc}.lk-sp{display:block;width:100%;height:100%;background-repeat:no-repeat;text-decoration:none}
 .lk-pk{position:relative;display:block;width:100%;aspect-ratio:1}.lk-pk>i{position:absolute;width:30%;height:30%;display:block}.lk-pk.big>i{cursor:grab}.lk-pk.big>i.on{outline:3px dashed #7a5240aa;outline-offset:2px;border-radius:14px}
 .lk-bo{position:absolute;left:18px;right:18px;top:112px;height:138px;display:flex;align-items:center;gap:10px;padding:0 12px}.lk-bi{width:92px;height:92px;flex:none;background:#fff6e3;border:2.6px solid #7a5240;border-radius:20px;display:grid;place-items:center}.lk-bi .lk-ic{width:80px;height:80px}.lk-bo p{flex:1;margin:0;background:#fff6e3;border:2.6px solid #7a5240;border-radius:16px;padding:9px 12px;min-height:74px}.lk-bo b{display:block;font-weight:400;font-size:21px}.lk-bo small{font-size:16px;line-height:1.35;color:#6b4a3a}
@@ -2236,9 +2255,9 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .lk-card{display:flex;align-items:center;gap:12px;background:#fffdf5;border:2.4px solid #d3b88e;border-radius:16px;padding:9px 12px;text-align:left}.lk-card b{display:block;font-weight:400;font-size:21px}.lk-card small{font-size:15px;color:#7d6350;line-height:1.35;display:block}.lk-duo2{display:flex;align-items:center;flex:none}.lk-duo2 .lk-sp{width:58px;height:58px}.lk-duo2 i{font-style:normal;font-size:19px}.lk-s0{font-style:normal;font-size:14.500px;color:#7d6350}.lk-s0 i{font-style:normal;color:#dccba8;font-size:18px}.lk-s0 .on{color:#eeb53c}.lk-mn{position:relative;width:58px;height:58px;display:block}.lk-mn em{position:absolute;right:-11px;bottom:-3px}.lk-mn em .lk-ic{width:32px;height:32px}.lk-gr .on.ok{border-color:#7a5240}.lk-gr small{font-size:13px!important}.lk-pp .row .btn{min-height:48px}
 /* 自己倒料 */
 .lk-tu{display:flex;justify-content:space-around}.lk-tu>div{text-align:center;opacity:.55}.lk-tu .on,.lk-tu .dn{opacity:1}.lk-tu span{position:relative;display:block;width:74px;height:112px;margin:0 auto 2px;background:#fffdf5;border:3px solid #7a5240;border-radius:8px 8px 24px 24px;overflow:hidden}.lk-tu .on span{border-color:#c05a48;box-shadow:0 0 0 3px #f3b65c}.lk-tu i{position:absolute;left:0;right:0;bottom:0;background:#e98a74;border-top:3px solid #7a5240}.lk-tu div:nth-child(2) i{background:#f0c36a}.lk-tu div:nth-child(3) i{background:#a9bf7c}.lk-tu u{position:absolute;left:0;right:0;height:11%;border:solid #7a5240;border-width:2px 0;border-style:dashed none;background:#ffffff66}.lk-tu b{font-weight:400;font-size:17px}.lk-pr{touch-action:none;user-select:none;-webkit-user-select:none;min-height:62px!important}.lk-hn.no{animation:lk-no .28s 2;filter:grayscale(.8)}
-/*合入:10*//*合入:11*/</style></head><body>
+</style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='12-28 04:47';
+<script>const BUILD='12-28 14:16';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -3073,6 +3092,30 @@ function moTalk(){if(!moLeft.size||!S)return;if(!moT){if(moOn)return;moOn=1;fetc
   if(moLeft.has('gc')&&typeof gcTk!='undefined'&&gcTk){add(gcTk,moT._gc);moLeft.delete('gc')}
   if(!moLeft.size)moT=null}
 setTimeout(moTalk,3000);setInterval(moTalk,4000);
+
+/* ===== 第二年四场节日才来的客人（jg9~jg16）。由 tools/jrfolk2_pack.py 从素材生成，别手改 =====
+   格式跟 jrfolk.js 一样。jr 哪一场：me 小船节｜fo 月兔节｜fl 星河节｜ny 烟火节。
+   单独一个文件，排在所有别的客人后面：PEOPLE 的先后不能变。台词在 assets/talk/jg2.json，过节或者认识了才下。没有新的存档名 */
+const JRF2=[
+{"id":"jg9","n":"章鱼小丸大叔","jr":"me","jc":"老板，信是第三只手写的，它字最好。奶奶的酱还在冒泡。丸子给您留六颗，要是只有五颗，对不起，那是我数的。","like":"jp","line":"老板，船拴好了，我坐边上，手多。|今天酱好了一点点，我来吃点别人做的。|六只手，一张嘴，一碗就够，谢谢。","fem":0,"tp":"soft","tr":["老实","大方"],"soul":"jg9|care|先把六只手摆好，再数一遍，每回都数出七只|sea,fried,egg|好吃。第五只手已经在举牌子了，对不起。/这个火候，我六只手都服。|sweet|太甜了，手都黏一块了，六只。|第四只手，把醋放下，那不是我们的。/一、二、三，……七只手？又数错了。/隔壁那碗要倒了，我扶一下，对不起。/码头那群海鸥，还在替我排队呢。|哪只手？哦，您拍的是歇着的那只。/对不起！……不知道什么事，先对不起。","gift":"载着六颗丸子的小木船","story":[["一位客人端着六碗水进来，说看大家都忙，他手闲着。","水放下了，人脸红了，第五只手还偷偷把歪了的椅子扶正。"],["橘子小姐坐在对面，他把丸子推过去，推了一半，又缩回来。","她伸手拿了一颗，吃完说，酸的，然后把剩下的五颗也拿走了。"],["他捧来一只小木船，船上六颗丸子，帆是红白条的。","“放水里能漂，我试过了，漂到对岸，又自己回来了。”","晚上你看见他在河边，每只手里一只小船，一家一家地放。","“丸子是木头的，别咬。……我咬过了，对不起。”"]],"net":[["jg9","jg10","work","一个六只手，一个一条腿，在同一片海上做饭",["1章鱼小子，你那船，又挡我锚了。","0对不起！我六只手一起搬！","1……搬完上来吃饭。"],["0老师傅，尝颗丸子，趁热。","1火大了三秒。再来一颗，我数着。","0您已经吃了六颗了。"]],["jg9","sea9","old","老家码头上一起长大的，掌舵的那位话少，手稳",["1慢点跑，丸子要飞了。","0没事，我第三只手接着呢！","1老夫是说丸子不会。"],["0大哥，酱找着一点了！","1嗯，闻见了，隔着两条街。","0真的像吗？","1像。你奶奶在骂你火小呢。"]]],"t":0},
+{"id":"jg10","n":"麻花胡子老主厨","jr":"me","jc":"丫头。锅刷了没有？别糊弄我，我闻得见。碗我收着呢。明年船还打这儿过，肚子空着来。不送。","like":"we","line":"丫头，锅热着没有？热着就行，不用招呼。|今天船靠岸，我来吃一顿不用骂人的饭。|靠厨房那张。我听听你切菜。","fem":0,"tp":"picky","tr":["嘴硬","大方"],"soul":"jg10|calm|坐下前先敲敲桌腿，坐下后先看盘底|soup,meat,sea|笃，笃。两下，够给你面子了。/哼，盘子拿走，太干净了，碍眼。|||谁在倒剩饭？……倒水？那没事。/左边那口锅，该关了。……行，她关了。/二十只碗，摆我船舷上，谁啊。/腿少一条，站得比你们稳。|说事。没事？没事端菜去。/胡子不许碰，值三条船。","gift":"麻花柄的小铜勺","story":[["“笃，笃，笃”，全店都听见了，然后门口站着一顶很高的帽子。","他吃得很快，盘子擦得能照人，说，凑合，又要了一份。"],["有个孩子数着铜板，不敢点菜，他把自己那盘往旁边一推，说，点错了，烦。","孩子吃完，他把空盘拿起来看了看，胡子尖往上翘了一下。"],["他把一把小铜勺拍在案板上，勺柄编成一条麻花，系着蓝丝带。","“尝味道，用这个。别用手指头，你那手指头还要切菜。”","卷眉厨师看见那把勺子，愣了半天，说，我要了十年，他都没给。","“尝完要洗。不洗，我听得见。”"]],"net":[["jg10","sea4","fam","一口锅边上养大的，见面不骂，就是病了",["1老头子，胡子又长了，掉汤里了吧。","0小鬼，袖口有面粉，出去别说是我教的。","1……坐，我给你盛。"],["0你那盘端来，我看看。","1不给。","0里头藏了三片肉，留给谁的？","1……留给你的，老头子，吃你的饭。"]]],"t":0},
+{"id":"jg11","n":"云朵竖琴姑娘","jr":"fo","jc":"汤小姐，琴弦都好，团云也好。这张纸有一点点软，因为是在云上写的。请您不要客气，抬头，我在挥手。","like":"we","line":"您好，汤小姐，我可以坐在有风的地方吗？|团云问，今天有没有白色的菜。|我从上面来的，路上掉了两次，对不起，来晚了。","fem":1,"tp":"soft","tr":["怕生","细心"],"soul":"jg11|neat|坐下前先跟椅子说打扰了，再把小狐狸放在膝盖上|sweet,egg,creamsoup|好吃，我飘起来一点点，请不要拉我。/这个甜，在最高的那根弦上。|spicy,sea|海里的那位，味道好深，我有一点站不住。|您好，盐。您好，勺子。/团云，那是客人的围巾，不是你的兄弟。/今天的月亮，好像刚刚洗过脸。/那位先生的声音，好大，可是他筷子拿得很轻。|啊，您好。我是不是挡住光了？/翅膀是真的，可是它只会一点点。","gift":"月牙形的小竖琴","story":[["一团小云先飘进来，在门口坐下，过了一会儿，云伸出了四只脚。","姑娘在后面跟大家道歉，说它不是乱跑，它是散步，路比较多。"],["打烊前她弹了一首很短的曲子，少一个音，那个地方，她就停一下。","店里没有人说话，锅盖轻轻响了一声，正好，在那个地方。"],["她把一把月牙形的小竖琴放在窗台上，流苏白白的，软软的。","“风来的时候，它自己会弹，不用管它，它不收钱。”","那天半夜你听见窗台上叮的一声，外面，月亮很圆。","“流苏是团云掉的毛，它说，不用还。”"]],"net":[["jg11","jg12","pal","屋顶上的邻居，一个弹琴，一个呼噜，合得上拍",["1小云姑娘！梯子给你扶着呢！","0谢谢您，我飘上来了，一点点。","1哈！老爷我是用爬的，瓦都碎了！"],["0猫老爷，您的呼噜，今天是低音的。","1什么呼噜！老爷我那是，清嗓子！","0那请您，再清一会儿，很好听。"]],["jg11","hy49","old","以前他在她家门口打过雷，如今隔着一张桌子吃饭",["1……你，坐在那里。本座坐哪里？","0这里可以坐，请您，小声一点。","1……本座，在小声。"],["0您好。今天，天很晴。","1不是本座的功劳，……也不是本座的错。","0嗯，我知道，它自己晴的。"]]],"t":0},
+{"id":"jg12","n":"千层面大猫老爷","jr":"fo","jc":"掌勺的！老爷我写的，趁他没起床！面今年放软了，他吃了两大块，嘴上说一般！灯给你点着，咚，咚，睡吧！","like":"we","line":"掌勺的！老爷我下班了，也就是，上班了！|千层的那个，有没有？有？九层的？|大桌子！老爷我一个人顶一桌！","fem":0,"tp":"party","tr":["爱热闹","吃货"],"soul":"jg12|loud|坐下前绕椅子转三圈，坐下后尾巴自己找地方搁|noodle,cheese,sea|香！老爷我尾巴自己鼓掌呢！/呼噜……咳，刚才是椅子响。|greens|绿的？老爷我是猫，不是羊！|那个圆的，滚一下，就一下，老爷我不拍。/狗老爷条儿上写，锅没刷干净，胡说！/咚，咚，没事，老爷我敲惯了。/白天长什么样？你们说说，亮不亮？|喵……咳！什么事，说！/下巴！左边，再左边，行了行了！","gift":"猫耳朵的小圆灯","story":[["门开了，先进来一盏灯，再进来一个肚子，最后进来一声，掌勺的！","他把三个桌子的客人都逗笑了，走的时候，悄悄把门口的灯芯剪了剪。"],["有个夜里不敢回家的小伙计，坐到打烊，不肯说为什么。","他把灯往肩上一扛，说，顺路。其实那条街，在另外一头。"],["他放下一盏圆圆的小灯，灯上有两只猫耳朵，提手是条尾巴。","“老爷我不在的晚上，它替我值班。它不打呼噜，这点比我强。”","第二天一早，有人在灯旁边放了块奶酪，盘子上，压着张条儿。","“灯油添到耳朵根就行，多了它犯困。”"]],"net":[["jg12","hy16","old","她小时候骑在他肚子上睡过觉，醒了还拔他胡子",["1老爷！老爷！你肚子又大了！","0胡说！那是毛！秋天的毛！","1那我靠一下！……咚咚咚，里面有面条！"],["0小萝卜头，这么晚还不睡！","1老爷你巡夜，我帮你听！左边第三家，有人在偷吃！","0……那是老爷我家。"]]],"t":0},
+{"id":"jg13","n":"风车老板娘","jr":"fl","jc":"小汤，雪停了，风车转得很好。你那只杯子我天天擦。不用赶着来，路上慢点。什么时候推门，都是热的。","like":"we","line":"小汤，今天我当客人，你可别让我动手。|给我靠窗那张，看得见河的。|店门挂了牌子，“马上回来”，我就坐一会儿。","fem":1,"tp":"chat","tr":["细心","大方"],"soul":"jg13|care|一坐下就把桌上的瓶瓶罐罐排成一条线，手里总捏着块布|soup,rice,meat|好喝。这一口，我得站着谢你，……坐着，好，坐着。/盘子干净了，忍不住想顺手给你洗了。|||那位客人的茶空了，……不归我管，坐好。/听，船号。哦，是火车。/这张桌子，擦得不错，边上漏了一条。/外头星河真亮，明天是个好天。|来了，要点什么？……瞧我，又忘了。/手这么凉，杯子给你捂。","gift":"四片叶子带星星的小风车","story":[["她坐下没多久，隔壁桌的茶就满了，谁也没看见是谁倒的。","走的时候，她把椅子一张张推好，推到最后一张，笑自己。"],["有个水手坐在门口，信写了又揉，揉了又写。","她过去说，就写今天吃了什么。水手写了三页，走的时候帽子戴得端端正正。"],["她把一只小风车放在窗台上，四片叶子，每片上有一颗星星。","“它转得慢，是没事，转得快，是有人要到了，去把汤热上。”","那天夜里没有风，小风车自己转了两圈，门外，有人在跺脚上的雪。","“不用上油，它自己知道什么时候该转。”"]],"net":[["jg13","jg14","pal","一个等船，一个等信，谁先等到，谁请喝热牛奶",["1老板娘，我走上来了！八百级！","0哎哟，先坐，先喘，奶在炉子上。","1不用喘，……好，喘一下。"],["0今天有信没有？","1没有。您那边呢，有船吗？","0也没有。那咱们俩，一人请一杯。"]],["jg13","emp0","old","他的船在她门口拴过一年，酒账记满了一本",["1老板娘，老样子。","0老样子是多少，你自己说。","1……你倒到手酸为止。"],["0你那只杯子，在第一排，自己拿。","1哟，还在。","0说好了留着的。酒，换成麦茶了，今天你喝够了。"]]],"t":0},
+{"id":"jg14","n":"窗边大小姐","jr":"fl","jc":"汤师傅，我今天看了七位病人，走了六千步，掉进雪坑一次。大夫本人很健康。请您明年也问我，然后呢？","like":"we","line":"您好，汤师傅，我是一个人来的，请表扬我。|请给我最热闹的那个位子，谢谢您。|大夫也要吃饭的，请给我两份，一份是给故事的。","fem":1,"tp":"shy","tr":["好奇","大方"],"soul":"jg14|calm|坐下先数今天走了几步，再把别人讲的大话记到本子上|noodle,sweet,soup|咳，好吃！是高兴的那种咳。/我要给它开方子，每天一碗，不许停。|||那位先生的影子，跳得比他好。/请问，锅里面是不是住着一条龙？/我的脚碰得到地，……好久没这么坐了。/那扇窗户后面，有人在往外看，您好呀。|在，请说，哪里不舒服？都舒服？那请坐。/请再吓我一次，我刚才没有准备好。","gift":"系紫丝带的小望远镜","story":[["她在门口站了好一会儿，说，请等一下，我想自己推。","门很重，她推开了，一屋子人都没注意，她自己给自己鼓了掌。"],["隔壁桌在吹牛，说自己一口气吃过一座岛，大家都笑，只有她很认真。","她问，那岛上的人，后来住哪儿了？那个人想了一晚上，第二天专门来回答她。"],["她递来一支小望远镜，白白的，系着紫色的丝带。","“从前我用它看别人。现在用不着了，我走过去看。”","你拿起来看了看，山崖上那扇窗户开着，里面没有人，窗帘在跳舞。","“请不要只用它看远的，近的放大了，也很好看。”"]],"net":[["jg14","sea3","pal","窗里窗外，三百四十二个故事",["1小姐！我刚刚打败了一只，山那么大的，……","0然后呢？","1……你先让我坐下编，啊不是，坐下讲！"],["0您今天鼻子上有树叶。","1这是，战斗留下的！","0请别动，……好了，战斗结束了。"]]],"t":0},
+{"id":"jg15","n":"绿鸡冠头粉丝","jr":"ny","jc":"大厨前辈！！信！我写的！哭湿了三张，这是第四张！烟火放完了，兄弟们都好，我也好！您慢点吃，还有！","like":"we","line":"大厨前辈！小弟报到！坐哪儿，您发话！|肉！跟草帽前辈一样的！少一两，我不配！|哭了哭了，这门铃，它跟我问好了！","fem":0,"tp":"party","tr":["爱热闹","嘴硬"],"soul":"jg15|loud|进门先鞠三个躬，看见草帽就用手捂眼睛|meat,spicy,fried|好吃得我，墙，墙呢，让我一个人哭会儿！/兄弟们！大哥今天，没白活！|||这凳子腿，有个牙印，是他的吧，是他的吧！/谁家孩子哭了？别哭，……好，我陪你。/擦擦桌子，前辈的桌子，要能照见我这张脸。/外头有人喊“好饿”，是他吗！……是个大爷。|呜哇！前辈拍我了！这衣服不洗了！/在！站直了！头发也站直了！","gift":"画着草帽的圆扇子","story":[["门砰地开了，进来个尖牙利齿的，全店都不敢动，他却对着菜单先哭了。","有个小孩递给他一张纸，他擦完，把纸叠好，说，恩人，留个名。"],["门外有几个混混要闹事，他站出去，一堵看不见的墙，把他们挡在外头。","混混们敲了半天墙，敲累了，他打开一条缝，问，吃饭了没有？"],["他双手举过头顶，捧上来一把扇子，草帽是手画的，歪的，左边那根草多画了一笔。","“夏天扇风，冬天，冬天扇火！画得丑，心不丑！”","后来有人看见，他船上每个兄弟都有一把，每一把上的草帽，都歪向同一边。","“不许供起来！要用！扇坏了，我再画一百把！”"]],"net":[["jg15","jg16","rival","烟火节头两个占位子的，一个用嗓子，一个用头",["1喂，西兰花，这个位子我的！","0我天没亮就来了！……大姐请坐。","1哼，你，坐旁边，挡风。"],["0大姐！刚才那朵你看见没有！哭了哭了！","1看见了看见了，你鼻涕，离我远点！","0你眼睛也红了！","1烟，熏的！"]],["jg15","sea0","fan","他的画像挂了一船，见了本人，先捂眼睛",["1哟！你头发又高了！","0（捂眼睛）草、草、草……","1你要吃草？"],["1喂！你怎么老蹲柱子后面？","0我，我在，修柱子！","1厉害啊！修完来吃肉！"]]],"t":0},
+{"id":"jg16","n":"蓝发小角姐姐","jr":"ny","jc":"喂，煮饭的！信是我弟磨的墨，我写的，字大，看得清吧！我们都没丢！灯不许关，明年来，椅子买结实点！","like":"jp","line":"喂，煮饭的，本小姐到了，肉，大块的！|两份，红豆的那份打包，不许问给谁。|坐这儿，看得见门口，……我喜欢看门，怎样！","fem":1,"tp":"party","tr":["嘴硬","爱热闹"],"soul":"jg16|play|坐下先看一遍门口，再拿头试试桌子结不结实|meat,sweet,spicy|哼，还行。……再来，再来五份！/好吃得角痒，想撞点什么，桌子，对不住了。|greens|草？本小姐是头上长角，不是吃草的！|刚过去那个高个子，……不是，那个更笨。/这椅子，晃一下，再晃一下，……谁家椅子这么脆。/红豆包，凉了没有？……才没有等谁。/哪个小鬼，盯着我的角，过来，摸，只许一下。|干嘛！想打架，还是想被罩？/角不能碰！……左边那只，可以碰一下。","gift":"长着两只小角的烟火","story":[["“咚”，门开了，是用头开的，她说你家门太轻，没意思。","她要了两份饭，一份自己吃，一份放在对面，对面没有人。"],["有个小孩走丢了，哭得谁哄都没用。","她把小孩往肩上一放，站到桌子上，喊了一声，整条街都抬起头来。"],["她把一枚胖胖的小烟火塞给你，头上长着两只小角。","“不是放的，是摆的。摆门口，摆高点，走丢了的人，看得见。”","那天晚上，有个戴面具的大个子在门口站了一会儿，把它，往高处又挪了挪。","“不许点！点了我跟你急，……真想点，叫上我。”"]],"net":[["jg16","hy47","work","从前在一个大块头手下干活，一个吵，一个静",["0喂！木头翅膀！装没看见我啊！","1……看见了。","0看见了要说话！","1……说了。"],["1你弟，在东边。","0谁问你了！……东边哪儿！","1桥上。看灯。你往高处站，他看得见。"]]],"t":0}
+];
+SXD.push(...JRF2);
+for(const f of JRF2){const p=mk(f.id,f.n,f.t,hu(f.fem?'long':'short','#5a4a44','#c9a37c'),f.like,f.line);p.sx=f.id;p.jr=f.jr;p.jc=f.jc;PID[f.id]=PEOPLE.length;PEOPLE.push(p)}
+/* 台词：老台词和同桌聊天的词都到了再并进去。_x 是第一年八位在茶馆、卡包铺补说的几句 */
+let jgT=null,jgOn=0;
+function jgTalk(){if(jgOn==2||!S)return;if(!JRF2.some(f=>S.guests[f.id]||!folkAway(f.id))&&!JRF.some(f=>S.guests[f.id]))return;
+  if(!jgT){if(jgOn)return;jgOn=1;fetch('assets/talk/jg2.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&j.__)jgT=j}).catch(()=>{}).then(()=>{jgOn=0;if(jgT)jgTalk()});return}
+  if(!TALK||!TTB||!TALK.__)return;for(const f of JRF2){if(!TALK[f.id])TALK[f.id]=jgT[f.id];if(!TTB[f.id])TTB[f.id]=jgT._tt[f.id]}
+  Object.assign(TALK.__,{...jgT.__,...TALK.__});let left=0;for(const i in jgT._x){if(TALK[i])Object.assign(TALK[i],jgT._x[i]);else if(S.guests[i])left=1}
+  if(!left){jgOn=2;jgT=null}}
+setInterval(jgTalk,3000);
 
 /* 大厅的世界风格：号、名字、地区、价钱、配第几档桌椅、曲子、国家·地方 */
 const HLK=[
@@ -5264,12 +5307,25 @@ const JRE=[
   p:['蛋壳兔','走路要连着壳一起走，拐弯总是慢半拍',['壳里还有位子，你坐不坐？','我今天多长了一毫米，壳知道。','别敲，敲了我会以为有人来。','草是软的，壳是硬的，你是暖的。']],
   g:['接彩蛋','兔子们从山坡上往下抛，用篮子接住'],hi:'草地里藏了好多彩蛋',fp:'一篮子彩蛋，还空着',sky:['#c9ecec','#e6f4e4','#fff1d6'],gd:['#dfeaa8',.35],
   dr:{fish:'鱼竿一提，钩上挂着一颗湿漉漉的彩蛋',harvest:'菜叶底下躺着一颗彩蛋',take:'鸡窝里多了一颗花的，母鸡装作不知道',tree:'树上摇下来一颗彩蛋，没碎',linkup:'茶牌底下压着一颗彩蛋',candy:'糖罐里滚出一颗彩蛋',match:'货箱最底下垫着一颗彩蛋',visit:'邻居家窗台上多了一颗彩蛋，说是给你的'}},
- {id:'fl',n:'星河节',it:'星星',u:'颗',d:42,h:'花苞帽'},
+ {id:'fl',n:'星河节',it:'星星',u:'颗',o:['打盹的星星','泡泡玻璃星','糖霜星','毛线星','蕾丝靠垫星','花开星','锁孔银星','八音盒星','彩虹流星','信封星','亮着窗的星','牵手双星'],d:42,h:'星环小冠',c:'桥搭好的那一晚',
+  p:['瞌睡月牙','白天睡，晚上也睡，只有你叫它才睁一只眼',['嘘，我在帮你看着今天。','你走慢点，我拖着一条睡意呢。','两边都有人等，所以我总弯着。','枕头借我靠一下，你的肩膀也行。']],
+  g:['接星星','星河涨水了，星星一颗一颗往下掉'],hi:'天上的河亮了，两边的人都在等一座桥',fp:'一条星星的河，两岸隔着，还没有桥',sky:['#8e92cf','#c3b6e4','#f3d9dc'],gd:['#c3cfe8',.5],
+  own:{n:'连星星',b:'连星星',s:7,t:'把星星连成 7 幅画',w:'一天能连 2 幅，每连好一幅，就多一句两岸的话',u:'幅'},
+  dr:{fish:'钓上来一颗凉凉的星星，还在一闪一闪',harvest:'菜叶上的露水里，睡着一颗小星星',take:'小羊毛里粘着一颗星星，抖一抖才下来',tree:'树上掉下来的不是果子，是一颗星星',linkup:'翻开一张茶牌，背面粘着一颗星星',candy:'糖罐里有一颗不甜的，是真的星星',match:'货箱缝里漏出一点光，是颗星星',visit:'邻居说昨晚窗台上落了一颗，留给你的'}},
  {id:'ki',n:'玩具节',it:'玩具',u:'个',o:['领结小熊','铁皮机器人','小红鼓','彩色陀螺','摇摇木马','彩虹木琴','小黄鸭','蒸汽小火车','毛线娃娃','弹簧盒子','套娃三姐妹','纸风车'],d:43,h:'螺旋桨帽',c:'一起骑木马',
   p:['发条小铁','每天早上自己拧三圈发条，拧多了会原地转',['咔哒，今天的电是满的。','我的心是灯做的，你一来就亮。','气球不是我拿着它，是它拿着我。','请不要给我喂汤，我会生锈。']],
   g:['接玩具','玩具从天上慢慢飘下来，一个也别落下'],hi:'街上的树都变成棒棒糖了',fp:'一整面玩具架，还空着',sky:['#a9dcf2','#d6eefb','#fff3cf'],gd:['#f6dd9a',.3],
   dr:{fish:'钓上来一只小黄鸭，它还捏得响',harvest:'地里刨出一辆小汽车，轮子还能转',take:'羊毛里裹着一个小布熊',tree:'树杈上卡着一架纸飞机',linkup:'竹先生从袖子里摸出一个小陀螺',candy:'糖果堆里站着一个小锡兵',match:'货箱里混进来一块积木',visit:'邻居翻出小时候的玩具，非要送你'}},
- {id:'me',n:'小船节',it:'贝壳',u:'枚',d:44,h:'珍珠贝壳冠'},{id:'fo',n:'月兔节',it:'月光',u:'罐',d:45,h:'橡果帽'},
+ {id:'me',n:'小船节',it:'贝壳',u:'枚',o:['白纸船','核桃壳船','茶杯船','西瓜船','木鞋船','蓝鲸船','天鹅船','香蕉船','泡泡浴缸船','猫脸海盗船','玻璃瓶船','红心小轮船'],d:44,h:'珍珠贝壳冠',c:'一把叶子伞',
+  p:['珍珠水母','飘着走，一高兴就忘了往前',['我没有脚，所以从来不累。','皇冠是一颗牡蛎借我的，说好不用还。','你走你的，我漂我的，反正都到。','下雨天我最精神。']],
+  g:['接贝壳','浪花一卷，贝壳全飞起来了'],hi:'港口的小船都要出海了',fp:'一整片海湾，一条船都还没有',sky:['#8fd6e6','#c9eef0','#fff4d2'],gd:['#f3e0ad',.45],
+  own:{n:'放小船',b:'放小船',s:8,t:'收到 8 样远方寄回来的东西',w:'一天能放 2 只纸船，睡一觉，它就带着东西回来了',u:'样'},
+  dr:{fish:'鱼没上钩，钩上来一枚贝壳，里面有海的声音',harvest:'地里翻出一枚贝壳，这儿以前是海吗？',take:'母鸡把一枚贝壳当蛋孵了一早上',tree:'海鸥在树上落了一枚贝壳',linkup:'茶壶盖上放着一枚贝壳，当茶碟刚好',candy:'糖果堆里有一枚贝壳，差点吃下去',match:'货箱里全是沙子，倒出来一枚贝壳',visit:'邻居从海边回来，给你带了一枚贝壳'}},
+ {id:'fo',n:'月兔节',it:'月光',u:'罐',o:['吊床睡觉兔','打年糕兔','端盘子兔','看书兔','拉琴兔','织围巾兔','浇花兔','泡澡兔','望远镜兔','太空兔','抱萝卜兔','跳舞双兔'],d:45,h:'月兔绒帽',c:'月牙上的两个人',
+  p:['赶时间的兔子','总说来不及了，其实哪儿都不用去',['来不及了来不及了！……算了，陪你走。','我的表没有数字，所以几点都行。','月亮等我，我等你。','跑快一点，不，慢一点，风太大。']],
+  g:['接点心','月亮上的兔子往下撒点心啦'],hi:'今晚的月亮特别大，听说兔子会下来',fp:'好大一个月亮，上面一只兔子都没有',sky:['#7f93bd','#b3bfdc','#efe6d3'],gd:['#a9c2ae',.45],
+  own:{n:'等兔子',b:'等兔子',s:7,t:'等来 7 只不一样的兔子',w:'一天能摆 2 盘点心，过一两分钟就有兔子来吃',u:'只'},
+  dr:{fish:'捞上来一罐水，水里晃着一个小月亮',harvest:'菜地里亮亮的，原来漏了一罐月光',take:'牛奶桶旁边多了一罐，凉凉的，会发光',tree:'树梢上挂着一罐月光，摇下来了',linkup:'竹先生说这罐不是茶，是月光',candy:'糖罐中间混进一罐月光，尝起来淡淡的',match:'货单上没有写，可箱子里真有一罐月光',visit:'邻居昨晚多接了一罐月光，分给你'}},
  {id:'ha',n:'南瓜夜',it:'糖果',u:'颗',o:['南瓜灯','棒棒糖小鬼','拱背黑猫','倒挂蝙蝠','星星巫师帽','冒泡药水','披风小熊','穿袜子的蜘蛛','条纹大糖','书上的猫头鹰','绷带兔子','三烛台'],d:46,h:'小巫师帽',c:'两个人一把扫帚',
   p:['南瓜小鬼','专门吓人，可惜每次都先自己笑出来',['哇！……你怎么不跑呀。','糖给你一颗，剩下的我要数着吃。','床单是洗过的，香的。','晚上你走前面，我在后面保护你。']],
   g:['接糖果','小鬼们在屋顶上撒糖，快用篮子接'],hi:'不给糖就捣蛋，今天谁都躲不掉',fp:'一座黑着灯的老房子，十二扇窗都空着',sky:['#8c7fb5','#c79bb0','#f3b98a'],gd:['#a99a7e',.42],
@@ -5278,9 +5334,13 @@ const JRE=[
   p:['小鹿灯灯','角上的彩灯解不下来，索性天天亮着',['我的鼻子今天特别红，路好找。','灯缠得紧，解的人越来越多。','雪地里我走前面，你踩我的脚印。','铃铛响一下，就是我在想吃的。']],
   g:['接礼物','雪橇从头顶飞过，礼物一路往下掉'],hi:'街上下雪了，树都亮灯了',fp:'一棵光秃秃的大雪杉',sky:['#93b4dc','#c3d6ee','#f1f3f6'],gd:['#f3f7fb',.72],
   dr:{fish:'冰窟窿里钓上来一只红袜子，里面有份小礼物',harvest:'菜地的雪底下埋着一份礼物',take:'小羊把礼物顶在头上送过来',tree:'树枝一抖，掉下来一份包好的礼物',linkup:'竹先生的茶壶套里塞着一份礼物',candy:'糖罐后面藏着一份系着丝带的礼物',match:'理完货，箱子里剩一份写着你名字的',visit:'邻居的烟囱里卡着一份，是给你的'}},
- {id:'ny',n:'烟火节',it:'星火',u:'颗',d:48,h:'金星礼帽'}];
-/* 第二年画好以后加这一行：[7,3,4,1] 春烟火、夏小船、秋月兔、冬星河 */
-const JRY=[[0,2,5,6]];
+ {id:'ny',n:'烟火节',it:'星火',u:'颗',o:['金丝大圆花','珊瑚爱心','小猫脸','四叶草','冒热气的汤碗','蓝雪花','笑脸星','郁金香','紫蝴蝶','橙色小鱼','月牙和星','彩虹双圈'],d:48,h:'金星礼帽',c:'没看烟火的人',
+  p:['小火花','脾气一点就着，三秒就好',['我不是生气，我是漂亮！','离我近一点，暖和。','等一下，我要攒一个大的。','今晚的天归我，明天的归你。']],
+  g:['接星火','烟火散开，星火一颗颗往下落'],hi:'今天夜里要放烟火，天都腾空了',fp:'一整片夜空，还什么都没有',sky:['#5a6aa3','#a99cc4','#f6c9a6'],gd:['#dfe3ec',.4],
+  own:{n:'做烟火',b:'做烟火',s:12,t:'做出 12 种不一样的烟火',w:'一天能放 4 支，样子和颜色自己挑，放过的晚上会开在街上的天上',u:'种'},
+  dr:{fish:'水底一闪一闪，捞上来一颗没熄的星火',harvest:'菜叶底下暖烘烘的，藏着一颗星火',take:'羊窝里特别暖，原来有颗星火',tree:'树洞里亮着一颗星火，像在等人',linkup:'最后一对茶牌合上，迸出一颗星火',candy:'祖玛连着响了三下，蹦出一颗星火',match:'理到最底下那箱，星火自己跳出来了',visit:'邻居的炉子里分了一颗星火给你'}}];
+/* 第一行头一年，第二行第二年（春烟火、夏小船、秋月兔、冬星河）；从她碰到第一场那季算起，过满四季换下一行。own 是那一场自己的玩法，在 jrown.js */
+const JRY=[[0,2,5,6],[7,3,4,1]];
 /* 街上十二样：四种树、灯、花丛、箱子、船、椅子、天上飞的、大的、拱门 */
 const JRPR=['t0','t1','t2','t3','lamp','bush','crate','boat','bench','balloon'];
 /* 十二格各做什么。k 数哪件事｜n 做多少｜t 怎么说（{x} 是这一场的小东西）｜go 去哪儿｜q 哪一处开了才算，没开就换成给客人上菜。前四格是过节才有的，中间五格是平常爱玩的，最后三格是节日小游戏 */
@@ -5295,17 +5355,26 @@ const JRTD={
  ki:[{k:'serve',n:80,t:'给客人上菜',go:'open'},{k:'candy',n:5,t:'糖果店祖玛过关',go:'street',q:'street'},{k:'booth',n:6,t:'夜市摊玩游戏',go:'plaza:booth',q:'booth'},{k:'linkup',n:6,t:'连连看收桌子',go:'plaza:cha',q:'cha'},{k:'visit',n:5,t:'去邻居家串门',go:'street',q:'street'}],
  ha:[{k:'serve',n:80,t:'给客人上菜',go:'open'},{k:'linkup',n:8,t:'连连看收桌子',go:'plaza:cha',q:'cha'},{k:'fish',n:12,t:'钓鱼',go:'plaza:fish',q:'fish'},{k:'match',n:4,t:'集市理货',go:'plaza:market',q:'market'},{k:'candy',n:6,t:'糖果店祖玛过关',go:'street',q:'street'}],
  xm:[{k:'serve',n:90,t:'给客人上菜',go:'open'},{k:'candy',n:6,t:'糖果店祖玛过关',go:'street',q:'street'},{k:'linkup',n:8,t:'连连看收桌子',go:'plaza:cha',q:'cha'},{k:'parktalk',n:10,t:'去公园聊天',go:'plaza:park',q:'park'},{k:'pet',n:10,t:'照顾小伙伴',go:'pet'}]};
+Object.assign(JRTD,{
+ fl:[{k:'serve',n:90,t:'给客人上菜',go:'open'},{k:'parktalk',n:10,t:'去公园聊天',go:'plaza:park',q:'park'},{k:'linkup',n:8,t:'连连看收桌子',go:'plaza:cha',q:'cha'},{k:'pet',n:10,t:'照顾小伙伴',go:'pet'},{k:'visit',n:6,t:'去邻居家串门',go:'street',q:'street'}],
+ me:[{k:'serve',n:90,t:'给客人上菜',go:'open'},{k:'fish',n:14,t:'钓鱼',go:'plaza:fish',q:'fish'},{k:'match',n:4,t:'集市理货',go:'plaza:market',q:'market'},{k:'candy',n:6,t:'糖果店祖玛过关',go:'street',q:'street'},{k:'kite',n:3,t:'放风筝',go:'plaza:kite',q:'kite'}],
+ fo:[{k:'serve',n:90,t:'给客人上菜',go:'open'},{k:'harvest',n:10,t:'后院收菜',go:'yard',q:'yard'},{k:'linkup',n:8,t:'连连看收桌子',go:'plaza:cha',q:'cha'},{k:'pet',n:10,t:'照顾小伙伴',go:'pet'},{k:'visit',n:6,t:'去邻居家串门',go:'street',q:'street'}],
+ ny:[{k:'serve',n:90,t:'给客人上菜',go:'open'},{k:'booth',n:6,t:'夜市摊玩游戏',go:'plaza:booth',q:'booth'},{k:'candy',n:6,t:'糖果店祖玛过关',go:'street',q:'street'},{k:'match',n:4,t:'集市理货',go:'plaza:market',q:'market'},{k:'fish',n:12,t:'钓鱼',go:'plaza:fish',q:'fish'}]});
 /* 每 3 格送一样 */
 const JRGF=[['hat',3,'宠物帽'],['card',6,'会闪的限定卡'],['pal',9,'小跟班'],['dress',12,'两个人的情侣装']];
 /* 挂在画上哪儿（百分比，中心）和多大 */
 const JRXY={
+ fl:[[61,6,12],[40,17,12.5],[61,29,13.5],[44,41,14],[50,55,15],[27,69,15],[50,71,15.5],[74,70,15],[13,86,15.5],[36,88,16],[60,88,16],[84,85,16]],
+ me:[[17,31,19],[40,28,18],[62,32,19],[84,29,19],[14,51,19],[37,49,20],[60,52,19],[83,50,19],[20,71,19],[42,70,19],[63,73,19],[84,71,20]],
+ fo:[[38,15,18],[60,15,18],[17,35,19],[38.5,34,19],[60,35,19],[81,35,19],[17,56,19],[38.5,55,19],[60,56,20],[81,56,18],[38,76,18],[60,76,19]],
+ ny:[[14,15,22],[38,12,20],[62,16,21],[86,13,20],[13,38,21],[37,35,20],[61,39,20],[86,36,21],[15,61,20],[38,58,20],[62,62,20],[86,59,22]],
  xm:[[50,11,17],[36,29,13],[63,29,13],[49,37,13],[27,49,14],[72,48,13],[43,55,14],[60,57,14],[21,69,14],[37,75,14],[56,76,15],[77,70,14]],
  ki:[[15.8,33,17.5],[38.5,33,17.5],[61.2,33,17.5],[83.3,33,17.5],[15.8,54,17.5],[38.5,54,17.5],[61.2,54,17.5],[83.3,54,17.5],[15.8,75,17.5],[38.5,75,17.5],[61.2,75,17.5],[83.3,75,17.5]],
  ha:[[20.5,39,15],[40.1,39,15],[59.8,39,15],[79.4,39,15],[20.5,59.5,15],[40.1,59.5,15],[59.8,59.5,15],[79.4,59.5,15],[20.5,79.5,15],[40.1,79.5,15],[59.8,79.5,15],[79.4,79.5,15]],
  eg:[[19,61,17],[36,56,17],[53,58,17],[70,55,17],[84,63,16],[26,73,18],[43,70,18],[60,71,18],[76,74,18],[35,85,18],[52,85,18],[68,86,18]]};
-const JRPN={al:['草莓小龙','四个节日都过完，它才肯从草莓后面出来',['这颗草莓是要送你的，再抱一会儿就送。','我会喷火，只够点一根蜡烛。','四季我都在，你慢慢走。','翅膀小，跟紧你用走的。']]};
+const JRPN={un:['云朵小马','第二年的四场都过完，它才肯把云借给你坐',['云是我自己铺的，角是自己长的。','我跑起来没有声音，你要回头看。','彩虹在尾巴里，下雨天才拿出来。','第二年也在一起，这很了不起。']],al:['草莓小龙','头一年四个节日都过完，它才肯从草莓后面出来',['这颗草莓是要送你的，再抱一会儿就送。','我会喷火，只够点一根蜡烛。','四季我都在，你慢慢走。','翅膀小，跟紧你用走的。']]};
 /* 躲起来的街坊被找到时说的 */
-const JRHS={eg:['被你看见了！我正在学彩蛋怎么一动不动。','嘘，我把彩蛋坐在屁股底下了。……没碎吧？','你眼神真好，我还特意穿了绿的。','我躲了一早上，就等你来找。'],ki:['找到我啦！再来一次好不好？','我小时候躲这儿，没人找到过。','我数到一百了，才发现该躲的是我。','别告诉他们，我还想再躲一轮。'],ha:['哇！……算了，你先看见我的。','我扮的是一棵树。不像吗？','我在等人路过好吓他，等得腿都麻了。','你怎么不怕呀？我练了一下午。'],xm:['雪都快把我埋成雪人了，还好你来了。','我在等雪橇，听说它从这儿过。','嘘，我在给他藏礼物，你什么都没看见。','帽子露出来了是不是？我就说要戴白的。']};
+const JRHS={eg:['被你看见了！我正在学彩蛋怎么一动不动。','嘘，我把彩蛋坐在屁股底下了。……没碎吧？','你眼神真好，我还特意穿了绿的。','我躲了一早上，就等你来找。'],ki:['找到我啦！再来一次好不好？','我小时候躲这儿，没人找到过。','我数到一百了，才发现该躲的是我。','别告诉他们，我还想再躲一轮。'],ha:['哇！……算了，你先看见我的。','我扮的是一棵树。不像吗？','我在等人路过好吓他，等得腿都麻了。','你怎么不怕呀？我练了一下午。'],fl:['我在找我那颗星星。……你找到我了，也行。','嘘，对岸那个人好像在看这边。','我把愿望说给花丛听，它没笑我。','蹲着看星星，比站着看多三颗。'],me:['我在躲浪。……街上没有浪？哦。','我是一只寄居蟹，这是我的新家。','等我的船回来呢，腿都等麻了。','你别踩，这儿有我堆的沙堡。'],fo:['我学兔子学了一早上，就差一条尾巴。','小声点，前面那丛里有只真的！','我带了萝卜，结果自己吃完了。','月亮太亮，藏都藏不住。'],ny:['我在这儿占位子，这里看得最清楚。','我怕响，先躲起来练练胆子。','口袋里那支是给我家那口子留的，别说。','你先看见我，算你赢，今晚第一支归你点。'],xm:['雪都快把我埋成雪人了，还好你来了。','我在等雪橇，听说它从这儿过。','嘘，我在给他藏礼物，你什么都没看见。','帽子露出来了是不是？我就说要戴白的。']};
 
 /* ===== 撕历、许愿、看店本的内容（12-28） =====
    画面和规则在 daily.js。名字都以 DD 开头，存档 S.dly
@@ -6754,11 +6823,11 @@ let lifeNm=id=>(lifeP(id)||{}).n||'客人';
 /* 第一个词就是店里看得出来的脾气，第二个是私下的一面 */
 function lifeTrait(id){const t=lifeTp(id).n,F=LIFE_FIX[id]||[];let b=F.find(x=>x!=t&&!(t=='慢吞吞'&&x=='慢性子'));if(!b){const L=LIFE_TR.filter(x=>x!=t&&!/慢性子|急性子|爱热闹|怕生|话痨/.test(x));b=L[(lifeHash(id)>>>5)%L.length]}return[t,b]}
 function lifeLikes(id){const p=lifeP(id),h=lifeHash(id+'like'),foods=Object.keys(FOOD),recs=typeof REC!='undefined'?REC:[];
-  const likeCu=p&&p.like,pool=likeCu?recs.filter(r=>r.cu==likeCu):recs;
+  const likeCu=p&&p.like,sl=JRF2.some(f=>f.id==id)&&SOUL[id],own=sl?recs.filter(r=>soulIs(sl.like,r)&&!soulIs(sl.hate,r)):[],pool=own.length?own:likeCu?recs.filter(r=>r.cu==likeCu):recs;
   const dish=(pool[h%Math.max(1,pool.length)]||recs[h%Math.max(1,recs.length)]||{n:'热汤'}).n;
   const fd=FOOD[foods[(h>>>7)%foods.length]][0];
   const extra=['窗边的位子','热乎乎的汤','下雨天','刚出锅的香气','干净的桌子','有人打招呼'][(h>>>11)%6];
-  return[dish,h%2?fd:extra]}
+  return[dish,h%2&&!sl?fd:extra]}
 function lifeGiftOf(id){if(LIFE_GIFT[id])return{n:LIFE_GIFT[id][0],ic:LIFE_GIFT[id][1]};
   const t=lifeTrait(id),h=lifeHash(id+'g'),names=['小手帕','旧徽章','木勺子','纸星星','布带子','小瓶子','干花','石子','书签','铃铛'];
   const ics=['jujube','lemon','nori','basil','carrot','milk','greens','tomato','rice','biscuit'];
@@ -7845,10 +7914,10 @@ const DRESS_C=[
   {n:'敦煌飞天',p:4600,x:1,say:'飘带老缠住汤勺，好看就行。'},
   /* 41 起是节日限定：jr 是第几个节日（jrdata.js 的 JRE），只送不卖 */
   {n:'彩蛋小兔',p:0,jr:0,say:'兔耳朵竖起来了，是听见你回来。'},
-  {n:'花信小姐',p:0,jr:1,say:'袖口三朵花，只有一朵是真的。'},
+  {n:'独角兽裙',p:0,jr:1,say:'鞋上有翅膀，难怪今天走得快。'},
   {n:'玩具盒子',p:0,jr:2,say:'发条在背后，拧三圈我就会炒菜。'},
   {n:'小人鱼',p:0,jr:3,say:'尾巴收好了，上菜不会绊倒人。'},
-  {n:'秋叶斗篷',p:0,jr:4,say:'口袋里全是栗子，还热着呢。'},
+  {n:'月兔裙',p:0,jr:4,say:'裙边那圈兔子，走快了会跳起来。'},
   {n:'小魔女',p:0,jr:5,say:'念错一句咒语，汤变成紫色了。'},
   {n:'雪夜糖霜',p:0,jr:6,say:'裙边撒的是糖霜，别偷偷舔。'},
   {n:'烟火礼裙',p:0,jr:7,say:'倒数的时候，记得先牵我的手。'}];
@@ -7895,10 +7964,10 @@ const DRESS_A=[
   {n:'黑色机车服',p:2200,x:1,say:'好老公说：抱紧点。……自行车也得抱紧。'},
   {n:'画壁匠人',p:4600,x:1,say:'好老公说：墙上画了一千年，还是没你好看。'},
   {n:'彩蛋绅士',p:0,jr:0,say:'好老公说：彩蛋我藏了七个，你才找到六个。'},
-  {n:'花信先生',p:0,jr:1,say:'好老公说：花粉沾鼻子上了？你帮我擦。'},
+  {n:'云上王子',p:0,jr:1,say:'好老公说：从那头走过来，就为了接你下班。'},
   {n:'玩具匠',p:0,jr:2,say:'好老公说：螺丝多出来一颗，应该……没事。'},
   {n:'海王子',p:0,jr:3,say:'好老公说：王位先空着，我得去洗碗。'},
-  {n:'森林旅人',p:0,jr:4,say:'好老公说：迷路也不怕，闻着饭香就回来了。'},
+  {n:'月兔先生',p:0,jr:4,say:'好老公说：耳朵别笑，听你喊吃饭特别清楚。'},
   {n:'小魔法师',p:0,jr:5,say:'好老公说：帽子里有只兔子，它说饿了。'},
   {n:'胡桃夹子',p:0,jr:6,say:'好老公说：核桃交给我，牙口好着呢。'},
   {n:'烟火大衣',p:0,jr:7,say:'好老公说：大衣口袋很大，放得下两只手。'}];
@@ -8022,7 +8091,7 @@ function dressBar(){const d=dressFix(),who=dressWho,id=who=='c'?dressTryC:dressT
   if(dressPage!='main')return'';
   let h=`<span class="dress-q">${info.n}${pair>=0?`　${DRESS_HEART}${DRESS_PAIR[pair].s}`:''}</span>`;
   if(!ready)h+=`<button class="btn" disabled>快做好了</button>`;
-  else if(!own){if(info.jr!=null)h+=`<button class="btn dress-jr" disabled>${dressJrN(info.jr)}那三天，集满 12 格送</button>`;else if(info.x)h+=`<button class="btn go" data-a="dressshop">去云裳阁试穿</button>`;else{const need=Math.ceil(info.p-S.coin);h+=need>0?`<button class="btn" disabled>还差 ${need} 元</button>`:`<button class="btn go" data-a="dressbuy">买下 ${DRESS_COIN}${info.p}</button>`}h+=`<button class="btn" data-a="dressback">不试了</button>`}
+  else if(!own){if(info.jr!=null)h+=`<button class="btn dress-jr" disabled>${dressJrN(info.jr)}那几天，集满 12 格送</button>`;else if(info.x)h+=`<button class="btn go" data-a="dressshop">去云裳阁试穿</button>`;else{const need=Math.ceil(info.p-S.coin);h+=need>0?`<button class="btn" disabled>还差 ${need} 元</button>`:`<button class="btn go" data-a="dressbuy">买下 ${DRESS_COIN}${info.p}</button>`}h+=`<button class="btn" data-a="dressback">不试了</button>`}
   else if(!worn)h+=`<button class="btn go" data-a="dresswear">穿上</button><button class="btn" data-a="dressback">不换了</button>`;
   else h+=`<button class="btn gr" disabled>穿着这套</button>`;
   return h}
@@ -11899,7 +11968,7 @@ const PTW=[
  {w:.62,hy:.5,y:-.02,x:.42,r:12,e:0},
  /* 20 起：节日限定，图到了照着调 */
  {w:1.3,hy:.78,y:.06,e:0},
- {w:1.3,hy:.78,y:.2,e:1},
+ {w:1.3,hy:.585,y:.04,e:0},
  {w:1.3,hy:.8,y:.2,e:1},
  {w:1,hy:.8,y:-.04,e:0},
  {w:1.36,hy:.76,y:.2,e:1},
@@ -11941,7 +12010,7 @@ function petWear(pet,hat,f,h){const c=pet.width/4,P=c/100,pd=Math.round(c*PTPAD)
 const PTP=['st','w0','w1','sit','eat','zzz','bath','yay','bk','tray','pout','news'],PTK={eat:['喂饭',3,'爱吃'],play:['玩球',4,'爱玩'],bath:['洗澡',5,'爱干净'],pat:['摸摸',6,'爱贴贴']};
 const PTN={3:['煎煎包','底部煎得金黄，走到哪儿都带着围兜'],4:['翡翠包','背着小包，最爱往外跑'],5:['蜜桃包','身上总有淡淡的花香'],6:['香芋包','走着走着就靠过来睡着了']},PTG=[14,46];
 const PTH=[['草帽',60],['小厨师帽',90],['红贝雷帽',150],['花环',0,'四种样子都学会'],['圣诞帽',0,'十二月来的小礼物'],['大蝴蝶结',220],['毛线帽',320],['小皇冠',0,'长大那天戴上'],['荷叶帽',480],['小黄雨帽',700],['星月帽',1100],['竹斗笠',1600],['灯笼帽',2400],['小耳机',3600],['花头巾',0,'“捡宝贝”第 5 次带回来'],['草莓帽',0,'报纸猜中 10 次'],['铃铛红绳',0,'二楼独有收藏满 14 件'],['毛球发箍',0,'二楼独有收藏满 28 件'],['星星天线',0,'二楼独有收藏满 42 件'],['月亮发夹',0,'二楼独有收藏满 56 件'],
- /* 20 起是节日限定的，第几个节日就是第几顶（hat3.webp） */...['兔耳花环','花苞帽','螺旋桨帽','珍珠贝壳冠','橡果帽','小巫师帽','驯鹿角','金星礼帽'].map((n,i)=>[n,0,dressJrN(i)+'集满 3 格送的'])];
+ /* 20 起是节日限定的，第几个节日就是第几顶（hat3.webp） */...['兔耳花环','星环小冠','螺旋桨帽','珍珠贝壳冠','月兔绒帽','小巫师帽','驯鹿角','金星礼帽'].map((n,i)=>[n,0,dressJrN(i)+'集满 3 格送的'])];
 /* 帽子 28~31：四季册送的（名字在 sjdata.js）。要在读存档之前就登记好，不然已经有的会被当成坏的清掉 */
 SJHT.forEach((n,q)=>{PTH[28+q]=[n,0,`${SEAN[q]}天的册子集满 22 样`];PTW[28+q]=[{w:1.3,hy:.74,y:.18,e:1},{w:1.72,hy:.66,y:.13,e:2},{w:1.5,hy:.74,y:.18,e:1},{w:1.62,hy:.66,y:.2,e:2}][q]});
 const PTS={tray:['端小菜','跟着服务员送小菜，客人付钱多 5%',9],call:['招呼客人','在门口蹦蹦跳跳，客人多 5%',10],fish:['听鱼讯','鱼咬钩时先叫一声，提竿的时间更宽',8],water:['浇菜地','天没亮就把菜地浇一遍',7],find:['捡宝贝','早上出门溜一圈，带点东西回来',11]};
@@ -12147,7 +12216,7 @@ const CSLK={hub:'浪漫 甜 舒服',hurry:'利落 运动',slow:'舒服 低调',c
 /* 男装另有一份 */const CSTAGA='利落 低调|凉快 低调 文气|古风 优雅 文气|舒服 甜 可爱|凉快 利落 舒服|利落 文气 低调|古风 凉快 舒服|暖和 舒服 文气|舒服 低调 暖和|利落 优雅 暖和|舒服 搞怪 可爱 暖和|喜庆 暖和 显眼|暖和 利落 优雅|文气 利落 优雅|甜 利落 可爱|舒服 低调 凉快|搞怪 文气 利落|喜庆 暖和 可爱|喜庆 古风 显眼|古风 浪漫 优雅|凉快 利落 显眼 运动|古风 文气 低调|优雅 浪漫 显眼|浪漫 优雅 显眼|甜 文气 显眼|舒服 搞怪 低调|搞怪 可爱 暖和|搞怪 显眼 暖和 可爱|利落 搞怪 显眼|运动 利落 舒服|利落 低调 凉快|运动 利落 低调|凉快 浪漫 显眼 舒服|古风 优雅 喜庆 显眼|文气 舒服 甜|搞怪 显眼 暖和|优雅 浪漫 显眼|运动 暖和 显眼|搞怪 甜 舒服|利落 显眼 暖和|古风 浪漫 文气|文气 可爱 显眼|优雅 浪漫 文气|搞怪 利落 舒服|浪漫 凉快 显眼|暖和 利落 低调|搞怪 显眼 文气|喜庆 显眼 利落|喜庆 优雅 暖和'.split('|').map(s=>s.split(' '));
 const csTg=(i,w)=>(w=='a'?CSTAGA:CSTAG)[i]||[],csCat=i=>{const t=csTg(i);return t.includes('搞怪')?'fitfun':/优雅|浪漫|古风/.test(t.join())?'fitnice':t.includes('利落')||t.includes('运动')?'fitcool':'fitcute'};
 /* 衣服上有的颜色和样子：点评里提到别的款式、别的颜色就换一句 */
-const CSLOOK='白 红 黄 帽|花 红 绿|花 粉 绿|粉 灰 白|蓝 白|黄 花 白|蓝 花 红 紫 鱼|白 米 橙|红 格 帽 叶|棕 褐|棕 熊 睡|红|白 红 斗篷|白 红 蓝|粉 白 草莓|绿 花 帽|棕 格 帽 侦探|红 绿 帽 圣诞|红 白|蓝 白 兔 耳朵|蓝 黑 红|绿 花 旗袍|红 酒 裙摆|白 纱 花 裙摆|绿 点 白|紫 星 睡 帽|红 帽 斗篷|绿 恐龙 尾巴 帽|蓝 棕 牛仔 帽|白 蓝|黄 鸭 雨衣 帽|绿 棕 帽|白 蓝 帽 贝壳|红 白 金 花 马面|白 黄 帽 颜料|白 粉 宇航 星|白 羽毛 天鹅 裙摆|绿 橙 帽 球|黄 黑 蜂 翅膀|棕 红 格 皮|绿 蓝 金 飘带|兔 耳朵|花||贝壳|叶 斗篷|帽||星'.split('|').map(s=>s.split(' ')),CSWORD=/红|粉|黄|蓝|绿|紫|黑|灰|金|橙|格|熊|恐龙|尾巴|牛仔|旗袍|纱|雨衣|鸭|侦探|宇航|蜂|翅膀|羽毛|天鹅|兔|耳朵|帽|围巾|斗篷|花|星|睡|皮|飘带|裙摆|草莓|贝壳|颜料|靴|马面|圣诞/g;
+const CSLOOK='白 红 黄 帽|花 红 绿|花 粉 绿|粉 灰 白|蓝 白|黄 花 白|蓝 花 红 紫 鱼|白 米 橙|红 格 帽 叶|棕 褐|棕 熊 睡|红|白 红 斗篷|白 红 蓝|粉 白 草莓|绿 花 帽|棕 格 帽 侦探|红 绿 帽 圣诞|红 白|蓝 白 兔 耳朵|蓝 黑 红|绿 花 旗袍|红 酒 裙摆|白 纱 花 裙摆|绿 点 白|紫 星 睡 帽|红 帽 斗篷|绿 恐龙 尾巴 帽|蓝 棕 牛仔 帽|白 蓝|黄 鸭 雨衣 帽|绿 棕 帽|白 蓝 帽 贝壳|红 白 金 花 马面|白 黄 帽 颜料|白 粉 宇航 星|白 羽毛 天鹅 裙摆|绿 橙 帽 球|黄 黑 蜂 翅膀|棕 红 格 皮|绿 蓝 金 飘带|黄 绿 花 兔 耳朵|黄 蓝 粉 花 星 翅膀 裙摆 斗篷|黄 蓝 红 熊|绿 蓝 贝壳 裙摆 尾巴|蓝 兔 耳朵 围巾 斗篷|黑 紫 帽 星 斗篷 围巾|红 金 绿 花 靴|蓝 金 星 花 裙摆 围巾 靴'.split('|').map(s=>s.split(' ')),CSWORD=/红|粉|黄|蓝|绿|紫|黑|灰|金|橙|格|熊|恐龙|尾巴|牛仔|旗袍|纱|雨衣|鸭|侦探|宇航|蜂|翅膀|羽毛|天鹅|兔|耳朵|帽|围巾|斗篷|花|星|睡|皮|飘带|裙摆|草莓|贝壳|颜料|靴|马面|圣诞/g;
 const csFits=(s,i)=>(s.match(CSWORD)||[]).every(w=>(CSLOOK[i]||[]).includes(w));
 function csFitLine(id,k,i){for(let n=0;n<8;n++){const s=tkLine(id,k);if(!s||csFits(s,i))return s}return''}
 const csLike=(id,i)=>{const L=(CSLK[id=='hub'?'hub':pkTp(id)]||'').split(' ');return csTg(i).filter(t=>L.includes(t)).length};
@@ -12714,7 +12783,7 @@ const SCI=[
  ['晒被子的气球','抬头看，天上有个东西飘得很慢。点它。','云上晒的被子，盖着会梦见自己很轻。'],
  ['屋顶上的干杯','夜里别只看月亮酒吧的门，看看屋顶。','杯子里是牛奶。它们为什么事干杯，没说。'],
  ['看书的马','夜里的赛马场有翻书的声音。','它看的是《慢慢走》，看到第三遍了。'],
- ['井底的海','对着后院的水井，多许几回愿。','打上来的水是咸的，还带着一小片帆。'],
+ ['井底的海','对着后院的水井，许个愿。','打上来的水是咸的，还带着一小片帆。'],
  ['水里的另一颗星球','夜里去河港的小水湾，点一点水面那团光。点三下。','那边也有个你，正趴着往这边看。'],
  ['星球的梦','看全景的时候，它在睡觉。多认识几个秘密，再去叫它。','它说：我一直在做梦，梦见有人在我背上开了一家汤馆。']];
 const SCN=23,SCNEED=18,scO=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};let scGood=null;
@@ -12766,7 +12835,7 @@ function scTouch(i){const T=scS(),p=SCP[i];if(T.f[i])return;if(!p)return scFind(
   p.snd=='birdy'?sxf('rustle','tap'):sxf(p.snd||'rustle','tap');save();stToast({0:['草丛抖了一下，又不动了。','露出两只小耳朵……'],5:['它耳朵动了动，接着睡。'],7:['石头挪了两步，假装没动。','它又走了，别笑，它会害羞。'],9:['咚。没人应。','咚咚。里头有脚步声。'],10:['它往前飞了一小段，还回头看你。','它又飞了，这回飞得慢一点。'],11:['土很松。','碰到一个硬硬的角。','露出半个铁盒子了。'],17:['它们绕开你的手指，继续搬。','最后一只停下来，朝你点了点头。'],22:['水里的光晃了一下。','好像有人也在那边点水。']}[i]?.[T.tp[i]-1]||'再试一下……')}
 /* 敲风车、喊灯塔 */
 {const O=plTapItem;plTapItem=function(i){if(plRz(i.d)>=1&&(i.k=='mill'||i.k=='light')){const n=i.k=='mill'?15:16,T=scS();if(!T.f[n]){T.tp[n]=(T.tp[n]||0)+1;save();if(T.tp[n]>=5)return scFind(n);if(T.tp[n]>1){sxf(n==15?'scrust':'rim','tap');stToast((n==15?['','里头好像有吱吱声。','吱吱声停了。','有人小声说：是客人吗？']:['','上面有人“嗯？”了一声。','听见下楼梯的脚步声。','脚步声又上去了，像是忘拿钥匙。'])[T.tp[n]-1]);return}}}return O(i)}}
-/* 水井 */on('did',k=>{if(k=='well'&&!scHas(21)){const T=scS();T.tp[21]=(T.tp[21]||0)+1;if(T.tp[21]>=3)setTimeout(()=>scFind(21),1200)}});
+/* 水井 */on('did',k=>{if(k=='well'&&!scHas(21)){const T=scS();T.tp[21]=(T.tp[21]||0)+1;if(T.tp[21]>=1)setTimeout(()=>scFind(21),1200)}});
 /* 星球的脸 */
 function scFace(){const T=scS();if(T.f[SCN]){sxf('scwake','good');stToast(soulDeal('scwk',['它冲你眨了眨眼。','“今天的汤，闻着真好。”','“你走路的时候，我背上痒痒的。”','“别搬走呀。”','“我刚才又梦见你了，醒来你真的在。”']));return}
   if(scCnt()>=SCNEED)return scFind(SCN);sxf('scsnore','tap');stToast(`呼……它睡得很沉。再认识 ${SCNEED-scCnt()} 个秘密，也许能叫醒它`,3400)}
@@ -17595,7 +17664,23 @@ mo08|风往左吹，它的头发往右美。
 mo09|飞得歪，路上就多看了几朵。
 mo10|队长先下。……再等一下。
 mo11|存到哪儿了？土里知道。
-mo12|滑到你门口，刚好停住。`,GCR=`t|0|sea0|愚者|脚下没有路？那就边走边有。
+mo12|滑到你门口，刚好停住。
+jg1|藏了二十颗，最大的一颗在你身后。
+jg2|她不动，春天就停在她椅背上。
+jg3|三针就好，她的脸从头到尾没动过。
+jg4|第一次看见树，她仰着头，看了一下午。
+jg5|他睡着，他的影子在替他勤快。
+jg6|全城睡着的时候，每家门口多了一块派。
+jg7|雪落下来，他的笑先到岸。
+jg8|冬天里开花，要失败九百次，和一次。
+jg9|六只手翻三百个丸子，只为还一句对不起。
+jg10|空碗比谢谢好听。
+jg11|断掉的那个音，她请月亮替她唱。
+jg12|全城都睡了，是因为他醒着。
+jg13|杯子都有主人，她替他们一只只擦亮。
+jg14|听了三百四十二个故事，第三百四十三个她自己讲。
+jg15|看偶像要从手指缝里看，慢慢地开。
+jg16|声音大一点，走丢的人就听得见。`,GCR=`t|0|sea0|愚者|脚下没有路？那就边走边有。
 t|1|rock4|魔术师|变出来的都是假的，除了掌声。
 t|2|sea6|女祭司|她知道结局，所以慢慢翻。
 t|3|hy12|女皇|抬头看着，天塌下来也归她管。
@@ -17659,7 +17744,11 @@ h|3|us|我们的小星球|绕一圈回来，还是坐你旁边。
 j|1|us|一颗大彩蛋|蛋里装的是什么？他说，装的是咱们俩抬了一下午。
 j|2|us|一起骑木马|他挑了最小的那匹，腿一直拖在地上。
 j|3|us|两个人一把扫帚|抱紧点，他说，这把扫帚只考过一次证。
-j|4|us|一条围巾两个人|织长了，也不算织错。`;
+j|4|us|一条围巾两个人|织长了，也不算织错。
+j|5|us|桥搭好的那一晚|河那么宽，手一伸，就到了。
+j|6|us|一把叶子伞|船很小，伞更小，刚好够两个人。
+j|7|us|月牙上的两个人|月亮是弯的，坐久了，两个人都滑到中间。
+j|8|us|没看烟火的人|问他哪一朵最好看，他答不上来。`;
 /* 系列：[字母, 名字, 说法, 底色, 亮色] */
 const GCS=[['n','街坊日常','普通','#fff6e3','#d9a76a'],['f','花精灵','稀有','#e9eed6','#e58f97'],['z','星座','稀有','#28306b','#a9b8ff'],['g','彩窗','稀有','#5b4a63','#f0b050'],['t','塔罗','珍稀','#1d2747','#e8c36a'],['h','隐藏','隐藏','#7e2a2c','#ffd97a'],['j','节日','限定','#2c5a4c','#ffd97a']],GCSI=Object.fromEntries(GCS.map((q,i)=>[q[0],i]));
 
@@ -17788,7 +17877,7 @@ function gcStage(cv,c,o,op={}){const R={ok:0,tilt(){},stop(){}},K={t:0,f:1,z:2,g
    常驻包里是街坊日常＋星座、隐藏；过节时多卖一种限定包，里面只有街坊日常＋那一套限定，没有星座和隐藏。玩具节三种限定包一起卖
    我补的：普通重样给 1 个，5 个碎片换一张普通的。两种包各记各的“再几包必有稀有”。“节日”那套是过节填格子送的，拆不到
    哪天过节、节日叫什么问 jr.js 的 jrNow、jrNext，没有那个文件就只卖常驻包 */
-const GCP=500,GCMAX=30,GCTN=10,GCRT=.09,GCEX={n:5,z:20,h:20,f:20,g:20,t:20},GCDP={n:1,f:10,z:10,g:10,t:10,h:10,j:0},GCB={r:10,h:100},GCL={eg:['f'],ki:['f','g','t'],ha:['t'],xm:['g']},GCLW={f:'春天的彩蛋节、夏天的玩具节',t:'秋天的南瓜夜、夏天的玩具节',g:'冬天的铃雪节、夏天的玩具节'},GCJW=['彩蛋节','玩具节','南瓜夜','铃雪节'],GCPK={n:'街坊卡包',f:'花精灵卡包',g:'彩窗卡包',t:'塔罗卡包'};
+const GCP=500,GCMAX=30,GCTN=10,GCRT=.09,GCEX={n:5,z:20,h:20,f:20,g:20,t:20},GCDP={n:1,f:10,z:10,g:10,t:10,h:10,j:0},GCB={r:10,h:100},GCL={eg:['f'],ki:['f','g','t'],ha:['t'],xm:['g'],ny:['f'],me:['f','g','t'],fo:['t'],fl:['g']},GCLW={f:'春天和夏天过节的那几天',t:'秋天和夏天过节的那几天',g:'冬天和夏天过节的那几天'},GCJW=['彩蛋节','玩具节','南瓜夜','铃雪节','星河节','小船节','月兔节','烟火节'],GCPK={n:'街坊卡包',f:'花精灵卡包',g:'彩窗卡包',t:'塔罗卡包'};
 const gcFs=()=>{const j=typeof jrNow=='function'?jrNow():null,s=j&&j.e&&GCL[j.e.id];return s?{s,n:j.e.n,left:j.left}:null},gcNf=()=>{const j=typeof jrNext=='function'?jrNext():null,s=j&&j.e&&GCL[j.e.id];return s?{s,n:j.e.n,d:j.d}:null},gcLim=s=>!!GCLW[s],gcOn=s=>s!='j'&&(!gcLim(s)||!!(gcFs()&&gcFs().s.includes(s))),gcPks=()=>['n',...(gcFs()?gcFs().s:[])];
 let gcPk='n';const gcPkN=()=>gcPks().includes(gcPk)?gcPk:gcPk='n';
 const gcWho=id=>id=='me'?'汤大厨':id=='hub'?'好老公':id=='us'?'汤大厨和好老公':id.startsWith('nb-')?(NB.find(b=>b.id==id.slice(3))||{n:'老街坊'}).n:lifeNm(id);
@@ -17800,7 +17889,7 @@ const gcHas=c=>gcFix().o[c.k]>0,gcCnt=s=>{const o=gcFix().o;return GCC.reduce((n
 /* 别处送卡包券都走这里：拆一小包不花钱，不占当天次数 */
 function gcTick(n=1){n=Math.max(0,Math.floor(plzNum(n)));gcFix().tk+=n;save();return'卡包券 +'+n}const gcGift=gcTick;
 /* 还没来过汤馆的海上来客，先不出TA的卡 */
-const gcMet=c=>{const i=PID[c.id];return i==null||!(PEOPLE[i].op||PEOPLE[i].mo)||!!S.guests[c.id]};
+const gcMet=c=>{const i=PID[c.id];return i==null||!(PEOPLE[i].op||PEOPLE[i].mo||PEOPLE[i].jr)||!!S.guests[c.id]};
 
 /* ----- 出哪张 ----- */
 const gcPick=(L,w)=>{let s=0;for(const c of L)s+=w(c);let r=Math.random()*s;for(const c of L)if((r-=w(c))<0)return c;return L[L.length-1]};
@@ -18149,7 +18238,7 @@ ACT.odRec=odRec;ACT.odLook=n=>odAsk(odLook(+n),`<img src="${lookSrc(+n)}" alt=""
    jrCatch(k,el,done)：在 el（440×800）里开始，结束后 done({n:接到几个,mx:最长连击})；返回 {stop()}，中途离开叫一下就停干净
    图：assets/jr/c-<k>.webp 4 列 2 行：0~4 普通｜5 金色 +3｜6 大的 +5｜7 捣蛋的；没下好时用这里画的简笔图
    玩法全在 jrgNew / jrgStep 里（不碰画面，可以拿去跑机器人），画面在 jrgDraw */
-const JRG=[{n:'彩蛋',s:'cluck',c:['#f2a7b5','#a9cfe0','#f7d774','#b9d99a','#cdb4e0']},{n:'花束',s:'ngwing',c:['#f2a0b0','#f7cf62','#c9aee0','#ffb98a','#fff4e2']},{n:'玩具',s:'kick',c:['#ef8f7a','#8fbfdc','#f7cf62','#a9cf8c','#d9a878']},{n:'贝壳',s:'splash',c:['#f5b3b8','#f3d6a6','#f0a06a','#fff6ea','#a8dcd4']},{n:'果子',s:'ngrock',c:['#c98a52','#e5705c','#c9d27a','#e79a4e','#b98058']},{n:'糖果',s:'fewhis',c:['#f0934e','#a98ad0','#f7cf62','#9fce8f','#e58aa8']},{n:'礼物',s:'ngbump',c:['#e06a5c','#7fae7a','#8fbfdc','#c98a52','#fff6ea']},{n:'星火',s:'ngleaf',c:['#ffd766','#f5a6b8','#a9cdee','#ffb27a','#c9b2ec']}],
+const JRG=[{n:'彩蛋',s:'cluck',c:['#f2a7b5','#a9cfe0','#f7d774','#b9d99a','#cdb4e0']},{n:'星星',s:'ngleaf',c:['#ffd766','#a9dccd','#c9b2ec','#f5a6b8','#a9cdee']},{n:'玩具',s:'kick',c:['#ef8f7a','#8fbfdc','#f7cf62','#a9cf8c','#d9a878']},{n:'贝壳',s:'splash',c:['#f5b3b8','#f3d6a6','#f0a06a','#fff6ea','#a8dcd4']},{n:'点心',s:'ngrock',c:['#c98a52','#e5705c','#c9d27a','#e79a4e','#b98058']},{n:'糖果',s:'fewhis',c:['#f0934e','#a98ad0','#f7cf62','#9fce8f','#e58aa8']},{n:'礼物',s:'ngbump',c:['#e06a5c','#7fae7a','#8fbfdc','#c98a52','#fff6ea']},{n:'星火',s:'ngleaf',c:['#ffd766','#f5a6b8','#a9cdee','#ffb27a','#c9b2ec']}],
  JRG_O='#7a5240',JRG_G='#f3c24f',JRG_L='#ffe9ae',JRG_T=40,JRG_Y=572/* 篮口 */,JRG_SZ=[50,50,50,50,50,58,98,66];
 /* ----- 出场表：先慢，19 秒起一阵大丰收，最后 5 秒几个大的 ----- */
 function jrgPlan(){const L=[],R=(a,b)=>a+Math.random()*(b-a);let x=220,t=.5;const put=(t,k,x)=>L.push({t,k,x:clamp(x,46,394)}),go=(end,gap,st)=>{for(;t<end;t+=gap*R(.85,1.15)){let d=R(st*.45,st)*(Math.random()<.5?-1:1);if(x+d<46||x+d>394)d=-d;x+=d;put(t,Math.random()*5|0,x)}};
@@ -18239,9 +18328,10 @@ const JRG_A=[
   else if(i==5){D.p(S5,JRG_G);D.at(0,2,.5,0,()=>D.p(S5,'#fffaf0'))}
   else if(i==6){D.p('M12-30Q30-44 48-46Q40-36 44-26Q34-22 36-12Q28-6 26 0Z','#f5a6b8');D.p('M4-28Q20-42 34-40Q28-28 30-20Q22-14 22-4Z','#ffe9ae');D.at(-6,8,.92,-.15,()=>{D.p(S5,'#ffd766');D.f(0,0,1.2)})}
   else{D.p('M-40 8Q-44-14-22-16Q-16-38 8-36Q34-34 34-10Q34 14 8 14Q-2 12-2 4Q0-4 8-3Q14-1 11 4Q22 0 20-10Q17-20 5-20Q-8-18-10-4Q-10 22 14 26Q30 27 46 18Q36 42 6 40Q-34 38-40 8Z','#cfe5ea');D.c(-29,2,3.6,JRG_O,1);D.c(-16,2,3.6,JRG_O,1);D.l('M-28 12q5 5 10 0M-35-6l8 2M-9-5l-7 2',JRG_O,.8);D.e(-34,9,4,2.8,'#f5a59a',1);D.e(-10,10,4,2.8,'#f5a59a',1);D.l('M-48 26h-2M-46 36q10 8 22 9',JRG_O,.8)}}];
+JRG_A[1]=JRG_A[7];/* 星河节没下好图时，借星火的画 */
 /* 画好、描一圈奶油白边，存成小图 */
 function jrgCell(s,d,fn){const w=s+12,t=document.createElement('canvas'),c=document.createElement('canvas');c.width=c.height=t.width=t.height=Math.ceil(w*d);const x=t.getContext('2d'),y=c.getContext('2d');x.scale(d,d);x.translate(w/2,w/2);x.lineJoin=x.lineCap='round';x.imageSmoothingQuality='high';fn(x);const m=document.createElement('canvas');m.width=m.height=c.width;const z=m.getContext('2d');z.drawImage(t,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#fffaf0';z.fillRect(0,0,m.width,m.width);for(let a=0;a<14;a++)y.drawImage(m,Math.cos(a*.449)*2.4*d,Math.sin(a*.449)*2.4*d);y.drawImage(t,0,0);c._w=w;return c}
-const jrgLine=(k,i,s,d)=>jrgCell(s,d,x=>{x.scale(s/104,s/104);JRG_A[k](jrgPen(x,(s<40?1.3:k==1&&s<70?2:2.4)*104/s),i,JRG[k].c)});
+const jrgLine=(k,i,s,d)=>jrgCell(s,d,x=>{x.scale(s/104,s/104);JRG_A[k](jrgPen(x,(s<40?1.3:2.4)*104/s),i,JRG[k].c)});
 /* 从整张图里裁一格：先量出有东西的范围，大小才一致 */
 function jrgCut(im,i,s,d){const w=im.naturalWidth/4,h=im.naturalHeight/2,X0=i%4*w,Y0=(i>>2)*h;let a=0,b=0,c=1,e=1;try{const q=document.createElement('canvas');q.width=q.height=64;const x=q.getContext('2d',{willReadFrequently:true});x.drawImage(im,X0,Y0,w,h,0,0,64,64);const p=x.getImageData(0,0,64,64).data;let l=64,t=64,r=-1,o=-1;for(let n=0;n<4096;n++)if(p[n*4+3]>40){const u=n%64,v=n>>6;l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);o=Math.max(o,v)}if(r>l&&o>t){a=l/64;b=t/64;c=(r+1-l)/64;e=(o+1-t)/64}}catch(_){}
   const sw=c*w,sh=e*h,k=s/Math.max(sw,sh);return jrgCell(s,d,x=>x.drawImage(im,X0+a*w,Y0+b*h,sw,sh,-sw*k/2,-sh*k/2,sw*k,sh*k))}
@@ -18252,7 +18342,7 @@ function jrgBask(d,k,back){const c=document.createElement('canvas'),x=c.getConte
 let jrgG=null;
 function jrCatch(k,el,done){k=clamp(k|0,0,7);const cv=document.createElement('canvas');cv.className='jrg-c hot';cv.setAttribute('aria-label','接'+JRG[k].n+'：手指左右滑，用篮子接住');el.appendChild(cv);const x=plzCv(cv,440,800),d=x._d,st=matchMedia('(prefers-reduced-motion:reduce)').matches,g=jrgG=jrgNew(),im=jrgPre(k);
   let S8=[],sm=[],real=0,F=[],P=[],B=[],ban=null,end=0,dead=0,out=0,tn='',tc=null,ts=0,cn='',cc=null;
-  const sz=i=>JRG_SZ[i]+(k==1&&i<6?8:0);/* 花束细碎，画大一点 */const mk=()=>{const f=real?i=>jrgCut(im,i,sz(i),d):i=>jrgLine(k,i,sz(i),d);S8=JRG_SZ.map((_,i)=>f(i));sm=[0,1,2,3,4].map(i=>real?jrgCut(im,i,26,d):jrgLine(k,i,26,d))};const ready=()=>im.complete&&im.naturalWidth&&!im._bad;real=ready()?1:0;mk();
+  const sz=i=>JRG_SZ[i]+0;const mk=()=>{const f=real?i=>jrgCut(im,i,sz(i),d):i=>jrgLine(k,i,sz(i),d);S8=JRG_SZ.map((_,i)=>f(i));sm=[0,1,2,3,4].map(i=>real?jrgCut(im,i,26,d):jrgLine(k,i,26,d))};const ready=()=>im.complete&&im.naturalWidth&&!im._bad;real=ready()?1:0;mk();
   const bk=jrgBask(d,k,1),bf=jrgBask(d,k,0),pl={1:jrgTx('+1',24,d,'#8a5a40'),3:jrgTx('+3',34,d,'#c98518'),5:jrgTx('+5',40,d,'#d9604f'),0:jrgTx('哎呀',26,d,'#7a8fa8')},say=(s,t=1.5,z=34)=>{ban={c:jrgTx(s,z,d,'#7a5240'),t,T:t}},
     im2=(c,a,b,w=c._w,h=c._h||c._w)=>x.drawImage(c,a-w/2,b-h/2,w,h),sp=(c,a,b,r,s=1)=>{x.save();x.translate(a,b);if(r)x.rotate(r);if(s!=1)x.scale(s,s);x.drawImage(c,-c._w/2,-c._w/2,c._w,c._w);x.restore()};
   const mv=e=>{e.preventDefault();if(!end)g.tx=clamp(plzXY(e).x,62,378)},dn=e=>{mv(e);try{audio();cv.setPointerCapture(e.pointerId)}catch(_){}};let hold=0;
@@ -18285,6 +18375,122 @@ function jrCatch(k,el,done){k=clamp(k|0,0,7);const cv=document.createElement('ca
     else{end+=dt;g.v*=.85}draw(dt);if(end>1.6&&!out){out=1;const r={n:g.n,mx:g.mx};stop();try{done&&done(r)}catch(e){console.error('jrgame',e)}}});
   return{stop}}
 
+/* ===== 第二年四场各自的玩法 =====（jrdata.js 里 own 那一项，入口在节日页中间那颗按钮，算进第 4 格）
+   me 放小船：一天放 2 只，挑一样东西放进船里，睡一觉带回一样远方的东西（12 样，不重复）
+   fo 等兔子：一天摆 2 盘点心，过一两分钟来一只兔子，没见过的先来；银色那只最后才肯来（8 只）
+   fl 连星星：一天连 2 幅，手指从亮着的星划到下一颗，连好变成画，多一句两岸的话（9 幅）
+   ny 做烟火：一天放 4 支，6 种样子 × 5 种颜色，做过的晚上会开在街上的天上（30 种）
+   存在 S.jr.e[代号].u：g 收到了哪几样｜d、n 今天是哪天、做过几回｜o 还在外头的（me [哪天放的,船里放了什么]；fo [几点来（时刻）,哪天摆的,第几种点心]）
+   图：assets/jr/z-me-0~11、z-fo-0~7、z-fl-0~8；ny 全是现画的 */
+const JRUD={me:{max:2,all:12},fo:{max:2,all:8},fl:{max:2,all:9},ny:{max:4,all:30}};
+const JRUME={c:[['一朵小花','flower'],['一块饼干','cookie'],['一封信','letter']],
+ /* [名字, 带来的话]，0~3 花、4~7 饼干、8~11 信 换来的 */
+ g:[['围围巾的冰企鹅','那边很冷，花冻成了玻璃，它说谢谢。'],['风车玻璃球','摇一摇，风车就转，花是那儿种的。'],['装着画的瓶子','画上是你的那朵花，画得比本人胖。'],['驮花小象','花没舍得吃，一路驮回来了。'],
+  ['贝壳电话','贴着耳朵听，有人在嚼饼干。'],['杯子仙人掌','不用浇水，喂过一次饼干渣，长了一厘米。'],['热气球船票','没写去哪儿，只画了个笑脸。'],['小鲸鱼牙','掉的是乳牙，它说饼干很脆。'],
+  ['蓝花小鱼砖','一整面墙，就缺寄给你的这一块。'],['叶子伞青蛙','下雨那天读了你的信，伞分你一半。'],['一罐彩虹','信里问那边天气好不好，这就是回答。'],['回信小船','上面一颗红心，别的一个字都没写。']]};
+const JRUFO={s:[['奶油圆面包',0],['小胡萝卜',1],['热牛奶',3],['月牙饼',4]],
+ g:[['雪团子','躲在盘子后面吃，只露出两只耳朵。',0],['垂耳花花','吃之前先把花扶正，吃完又扶了一次。',1],['灰眼镜','一边吃一边看书，把书签落在盘子里了。',2],['围巾大厨','尝了一口，点点头，拿小本子记下来。',3],['小水手','说月亮上也有海，就是没有水。',1],['金团团','吃完躺下了，肚子朝上，叫不动。',0],['睡帽蓝蓝','嚼着嚼着睡着了，耳朵还在动。',2],['银月','它不急着吃，先看了你一会儿。原来月亮上也知道你家的汤。',3]]};
+/* 星星的位置（0~100）、线怎么连 */
+const JRUFL=[
+ {n:'大汤锅',s:'这边的人每晚多煮一碗汤，凉了再热，热了又凉。',p:[[18,42],[82,42],[74,78],[26,78],[50,22],[50,34]],l:[[0,1],[1,2],[2,3],[3,0],[4,5]]},
+ {n:'睡着的猫',s:'那边的人养了只猫，猫一到天黑就望着河这头。',p:[[20,30],[32,46],[20,66],[44,78],[74,74],[86,50],[66,38],[46,40]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,0]]},
+ {n:'一把伞',s:'下雨那天，两边的人都撑了伞，都多撑了半边。',p:[[50,16],[16,48],[38,44],[62,44],[84,48],[50,80],[64,84]],l:[[1,0],[0,4],[4,3],[3,2],[2,1],[0,5],[5,6]]},
+ {n:'大鲸鱼',s:'有条鲸鱼路过，替他们捎了一句“我挺好的”。',p:[[14,56],[34,32],[64,34],[80,52],[94,30],[92,66],[56,74],[28,74]],l:[[0,1],[1,2],[2,3],[3,4],[3,5],[3,6],[6,7],[7,0]]},
+ {n:'摇摇木马',s:'小时候他们骑过同一匹木马，一个在前，一个在后。',p:[[22,24],[36,34],[66,38],[84,28],[70,62],[34,62],[16,76],[50,86],[86,76]],l:[[0,1],[1,2],[2,3],[2,4],[1,5],[4,8],[5,6],[6,7],[7,8]]},
+ {n:'小钥匙',s:'他走的那天把门钥匙留下了。门，她一直没锁。',p:[[24,26],[42,20],[46,40],[28,46],[62,58],[80,76],[70,84],[56,70]],l:[[0,1],[1,2],[2,3],[3,0],[2,4],[4,5],[5,6],[4,7]]},
+ {n:'望月的兔子',s:'兔子说，河不宽，是你们俩都太客气，谁也不先走。',p:[[36,14],[42,40],[56,16],[54,42],[70,58],[64,84],[34,84],[28,58]],l:[[0,1],[1,3],[3,2],[3,4],[4,5],[5,6],[6,7],[7,1]]},
+ {n:'一只小船',s:'于是她做了一只船，他搭了一座桥，两个人都出了门。',p:[[50,12],[50,58],[82,52],[18,62],[84,66],[70,84],[32,84]],l:[[0,1],[0,2],[2,1],[3,4],[4,5],[5,6],[6,3]]},
+ {n:'两只天鹅',s:'他们在河中间碰上了。汤还是热的。',p:[[50,36],[34,16],[18,32],[32,56],[12,76],[44,82],[66,16],[82,32],[68,56],[88,76],[56,82]],l:[[0,1],[1,2],[2,3],[3,4],[4,5],[0,6],[6,7],[7,8],[8,9],[9,10]]}];
+const JRUNY={s:['大圆花','爱心','小猫','月牙','汤碗','星星'],c:[['金色','#ffd766'],['珊瑚色','#ff9c86'],['薄荷色','#9fe3c4'],['天蓝色','#a4cffa'],['丁香色','#d3b7f5']]};
+let jrUo=0,jrUm=null,jrUl=null;/* 开着没有、刚发生了什么、正在动的画 */
+const jrU=id=>{const q=jrQ(id),D=JRUD[id];let u=q.u;if(!u||typeof u!='object'||Array.isArray(u))u=q.u={g:[],o:[],d:0,n:0};if(!Array.isArray(u.g))u.g=[];u.g=[...new Set(u.g)].filter(i=>Number.isInteger(i)&&i>=0&&i<D.all);if(!Array.isArray(u.o))u.o=[];u.o=u.o.filter(Array.isArray).slice(0,6);if(u.d!==S.day){u.d=S.day;u.n=0}u.n=jrNum(u.n);return u};
+const jrUleft=id=>Math.max(0,JRUD[id].max-jrU(id).n);
+/* 远处有回音了吗：me 睡过一觉，fo 时间到了或者睡过一觉 */
+const jrUin=(id,o)=>id=='me'?S.day>o[0]:id=='fo'?S.day>o[1]||Date.now()>=o[0]||o[0]-Date.now()>6e5:false,jrUrdy=id=>jrU(id).o.filter(o=>jrUin(id,o));
+const jrUdot=e=>!!e.own&&!!JRUD[e.id]&&(jrUrdy(e.id).length>0||jrUleft(e.id)>0&&jrU(e.id).g.length<JRUD[e.id].all&&(e.id!='fo'||!jrU('fo').o.length));
+function jrUget(id,i){const u=jrU(id);if(u.g.includes(i))return 0;u.g.push(i);jrAdd('jrown',u.g.length,1);if(u.g.length==JRUD[id].all)gwProp('luck',2);save();return 1}
+function jrUoff(){if(jrUl&&jrUl.stop)jrUl.stop();jrUl=null;jrUo=0;jrUm=null}
+const jrUbk=(id,N,f)=>{const u=jrU(id);return`<div class="ju-bk n${N}">${Array.from({length:N},(_,i)=>{const h=u.g.includes(i);return`<button class="${h?'has':''} ${jrUm&&jrUm.i==i&&jrUm.nw?'nw':''}" data-a="jrUs" data-v="${i}" aria-label="${h?f(i):'还没有'}"><img src="assets/jr/z-${id}-${i}.webp" class="${h?'':'dm'}" alt="" ${jrOut()}></button>`}).join('')}</div>`};
+const jrUimg=(id,i)=>`<img src="assets/jr/z-${id}-${i}.webp" alt="" ${jrOut()}>`;
+function jrUH(){const e=jrCur(),id=e.id,u=jrU(id),L=jrUleft(id),R=jrUrdy(id),D=JRUD[id];let sc='',tx='',bt='',bk='';
+  if(id=='me'){bk=jrUbk(id,12,i=>JRUME.g[i][0]);const out=u.o.filter(o=>!jrUin(id,o)).length;
+    sc=`<div class="ju-sea">${out?Array.from({length:out},(_,i)=>`<img class="ju-far f${i}" src="assets/jr/o-me-0.webp" alt="" ${jrOut()}>`).join(''):''}${R.length?`<button class="ju-in" data-a="jrUopen"><img src="assets/jr/o-me-0.webp" alt="" ${jrOut()}><b>回来啦</b></button>`:`<img class="ju-dock ${jrUm&&jrUm.go?'go':''}" src="assets/jr/o-me-0.webp" alt="" ${jrOut()}>`}</div>`;
+    tx=R.length?'小船回来了，点一下看看带了什么':L&&u.g.length<12?'折好了一只纸船，往里面放一样东西':out?'小船已经走远了，睡一觉它就回来':'今天的船都放完了';
+    bt=!R.length&&L&&u.g.length+u.o.length<12?`<div class="row">${JRUME.c.map((c,i)=>{const n=[0,1,2,3].filter(k=>!u.g.includes(i*4+k)).length-u.o.filter(o=>o[1]==i).length;return`<button class="btn ${n>0?'go':''}" data-a="jrUdo" data-v="${i}" ${n>0?'':'disabled'}>${c[0]}</button>`}).join('')}</div>`:''}
+  if(id=='fo'){bk=jrUbk(id,8,i=>JRUFO.g[i][0]);const w=u.o.find(o=>!jrUin(id,o)),any=R[0]||w,sn=any?JRUFO.s[any[2]]||JRUFO.s[0]:0;
+    sc=`<div class="ju-yard">${R.length?`<button class="ju-rb" data-a="jrUopen"><b>有兔子来了</b><img src="assets/jr/q-fo-1.webp" alt="" ${jrOut()}></button>`:''}<img class="ju-bush ${R.length?'mv':''}" src="assets/jr/p-fo-5.webp" alt="" ${jrOut()}><span class="ju-dish ${any?'':'e'}">${any?`<i style="background-position:${sn[1]%4*100/3}% ${sn[1]>3?100:0}%"></i>`:''}</span></div>`;
+    tx=R.length?'草丛里有动静，轻轻点一下':w?'点心摆好了。先去忙别的，一会儿就有兔子来':L?'盘子空着，今晚摆哪样？':'今天的点心都吃光了，明天再摆';
+    bt=!any&&L?`<div class="row">${JRUFO.s.map((c,i)=>`<button class="btn go" data-a="jrUdo" data-v="${i}">${c[0]}</button>`).join('')}</div>`:''}
+  if(id=='fl'){bk=jrUbk(id,9,i=>JRUFL[i].n);const nx=JRUFL.findIndex((_,i)=>!u.g.includes(i));sc='<div class="ju-sky"><canvas id="ju-cv"></canvas></div>';
+    tx=jrUm&&jrUm.i!=null?`「${JRUFL[jrUm.i].n}」　${JRUFL[jrUm.i].s}`:nx<0?'九幅都连好了，点下面的画，再听一遍':L?'从亮着的星星划到下一颗，把虚线都连上':'今天连好 2 幅了，星星也要歇一歇，明天再来';
+    bt=jrUm&&jrUm.i!=null&&L&&nx>=0?`<div class="row"><button class="btn go" data-a="jrUdo" data-v="0">再连一幅</button></div>`:''}
+  if(id=='ny'){const s=jrUny.s,c=jrUny.c;sc='<div class="ju-sky"><canvas id="ju-cv"></canvas></div>';
+    tx=L?`今天还能放 ${L} 支。样子和颜色随你配`:'今天的 4 支放完了，晚上去街上看，都开在天上';
+    bk=`<div class="ju-sh">${JRUNY.s.map((n,i)=>`<button class="${i==s?'on':''}" data-a="jrUs" data-v="s${i}"><canvas class="ju-mi" data-s="${i}"></canvas><small>${n}</small><span>${JRUNY.c.map((q,k)=>`<u style="${u.g.includes(i*5+k)?`background:${q[1]}`:''}"></u>`).join('')}</span></button>`).join('')}</div><div class="ju-co">${JRUNY.c.map((q,k)=>`<button class="${k==c?'on':''} ${u.g.includes(s*5+k)?'dn':''}" data-a="jrUs" data-v="c${k}" aria-label="${q[0]}"><i style="background:${q[1]}"></i></button>`).join('')}</div>`;
+    bt=`<div class="row"><button class="btn go" data-a="jrUdo" data-v="0" ${L?'':'disabled'}>${u.g.includes(s*5+c)?'再放一次':'点火'}</button></div>`}
+  setTimeout(jrUrun);
+  return`<div class="ju ju-${id}" style="--bg:url(assets/jr/g-${id}.webp)"><div class="jr-hd"><h2>${e.own.n}</h2><span>${u.g.length}/${D.all} ${e.own.u}</span></div>${sc}<div class="plz-pad ju-pad"><p id="ju-tx">${tx}</p>${id=='ny'?bk+bt:bt+bk}<button class="btn" data-a="jrUx">回到${e.n}</button></div></div>${jrUm&&jrUm.pop?jrUpop(id):''}`}
+function jrUpop(id){const m=jrUm,i=m.i,G=id=='me'?JRUME.g[i]:id=='fo'?JRUFO.g[i]:[JRUFL[i].n,JRUFL[i].s];return`<div class="plz-pop"><div class="pop jr-pop"><div class="jr-big">${jrUimg(id,i)}</div><h2>${G[0]}</h2><p>${G[1]}</p>${m.s?`<p class="ok">${m.s}</p>`:''}<div class="row"><button class="btn go" data-a="jrUok">${m.nw?'收好':'好'}</button></div></div></div>`}
+const jrUny={s:0,c:0};
+/* 谁先来：没见过的、爱吃这样的先来；银月要见过别的六只以上 */
+function jrUrab(sn){const g=jrU('fo').g,L=[0,1,2,3,4,5,6].filter(i=>!g.includes(i));if(!g.includes(7)&&g.length>5&&(!L.length||sn==3))return 7;const M=L.filter(i=>JRUFO.g[i][2]==sn);return M.length?pick(M):L.length?pick(L):pick([0,1,2,3,4,5,6,7])}
+Object.assign(ACT,{jrOwn(){const e=jrCur();if(!e.own||!jrOnE(e))return;SFX.tap();jrPg=null;jrUoff();jrUo=1;if(e.id=='ny')jrUfree();plzRe()},jrUx(){SFX.tap();jrUoff();plzRe()},
+ jrUok(){SFX.tap();jrUm=null;plzRe()},
+ jrUs(v){const id=jrCur().id,u=jrU(id);SFX.tap();if(id=='ny'){v[0]=='s'?jrUny.s=+v.slice(1):jrUny.c=+v.slice(1);return plzRe()}const i=+v;if(!u.g.includes(i)){plzToast(id=='me'?`放「${JRUME.c[i>>2][0]}」的船，才带得回这一样`:id=='fo'?i==7?'这只最后才来，先把别的都认识了':`这只爱吃「${JRUFO.s[JRUFO.g[i][2]][0]}」`:'这一幅还没连好');return}jrUm={i,pop:1};plzRe()},
+ jrUdo(v){const e=jrCur(),id=e.id;if(!jrUo||!jrOnE(e))return;const u=jrU(id);if(id=='fl'){jrUm=null;return plzRe()}if(!jrUleft(id))return;
+  if(id=='me'){const c=+v;if(jrUrdy(id).length||![0,1,2,3].some(k=>!u.g.includes(c*4+k)))return;u.n++;u.o.push([S.day,c]);save();sxf('splash','good');jrUm={go:1};plzRe();plzToast(`小船带着${JRUME.c[c][0]}出海了，睡一觉就回来`,3600)}
+  if(id=='fo'){if(u.o.length)return;u.n++;u.o.push([Date.now()+rnd(6e4,1.2e5),S.day,+v]);save();sxf('place','good');plzRe();jrUtell=0}
+  if(id=='ny'){if(jrUl&&jrUl.fire){const k=jrUny.s*5+jrUny.c;u.n++;save();const nw=jrUget('ny',k);jrUl.fire(jrUny.s,jrUny.c,nw);const L=jrUleft(id);if(!nw)save();setTimeout(()=>{if(jrUo&&jrCur().id=='ny'&&UI=='plaza'){if(nw)plzToast(`第 ${jrU('ny').g.length} 种：${JRUNY.c[k%5][0]}的${JRUNY.s[k/5|0]}`);jrUfree();plzRe()}},2600);const b=document.querySelector('.ju-pad .btn.go');if(b)b.disabled=true}}},
+ jrUopen(){const e=jrCur(),id=e.id,u=jrU(id),o=jrUrdy(id)[0];if(!jrUo||!o||jrUm&&jrUm.pop)return;u.o.splice(u.o.indexOf(o),1);let i,s='';
+  if(id=='me'){const L=[0,1,2,3].map(k=>o[1]*4+k).filter(k=>!u.g.includes(k)),A=Array.from({length:12},(_,k)=>k).filter(k=>!u.g.includes(k));i=L.length?pick(L):A.length?pick(A):pick([0,1,2,3])+o[1]*4;s=plzGive({coin:50+u.g.length*15})}
+  else{i=jrUrab(o[2]);const k=pick(Object.keys(FOOD).filter(k=>have(k)<stockCap()&&seaFd(k)));if(k){S.stock[k]=have(k)+1;s=`留下了 ${FOOD[k][0]} ×1`}else s=plzGive({coin:60})}
+  const nw=jrUget(id,i);save();sxf(nw?'gwget':'pluck','perfect');jrUm={i,nw,pop:1,s};plzRe()}});
+/* 没见过的配法先摆好，省得她找 */
+function jrUfree(){const g=jrU('ny').g,k=jrUny.s*5+jrUny.c;if(!g.includes(k))return;for(let i=1;i<5;i++){const c=(jrUny.c+i)%5;if(!g.includes(jrUny.s*5+c)){jrUny.c=c;return}}const n=Array.from({length:30},(_,i)=>i).find(i=>!g.includes(i));if(n!=null){jrUny.s=n/5|0;jrUny.c=n%5}}
+/* 兔子来了、小船回来了：在别处的时候轻轻说一声，一回只说一次 */
+let jrUtell=0;setInterval(()=>{try{if(mode!='play'||!S||!S.jr||document.hidden)return;const w=jrNow();if(!w||!w.e.own||!JRUD[w.e.id])return;const id=w.e.id;if(id!='me'&&id!='fo')return;const n=jrUrdy(id).length;if(!n){jrUtell=0;return}
+  if(jrUo&&UI=='plaza'&&plzAt=='jr'){if(!jrUtell){jrUtell=1;if(!jrUm)plzRe()}return}if(UI=='plaza'&&plzAt=='jr')return;if(jrUtell||gwBusy()||kmBusy||S.phase=='open')return;jrUtell=1;sxf('chime','good');jrTip(id=='fo'?'节日里：有只兔子来吃点心了':'节日里：小船带着东西回来了')}catch(e){if(!jrUdo1.e){jrUdo1.e=1;console.error('jr own',e)}}},2000);const jrUdo1={};
+
+/* ----- 烟火：样子＝一圈点，从中间炸开、停一下、往下落 ----- */
+const jrUpt={};function jrUpts(s){if(jrUpt[s])return jrUpt[s];const P=[],ln=(L,n,c=0)=>{let d=[],T=0;for(let i=1;i<L.length;i++){const q=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);d.push(q);T+=q}for(let k=0;k<n;k++){let r=k/(n-1)*T,i=0;while(i<d.length-1&&r>d[i])r-=d[i++];const f=d[i]?r/d[i]:0;P.push([L[i][0]+(L[i+1][0]-L[i][0])*f,L[i][1]+(L[i+1][1]-L[i][1])*f,c])}},cir=(x,y,r,n,c=0,a=0,b=6.283,q=1)=>{for(let k=0;k<n;k++){const t=a+(b-a)*k/(b-a>6?n:n-1);P.push([x+Math.cos(t)*r,y+Math.sin(t)*r*q,c])}};
+  if(s==0){cir(0,0,1,22);cir(0,0,.72,18,1,.15,6.433);cir(0,0,.44,12,0);cir(0,0,.18,6,1)}
+  if(s==1){for(let k=0;k<34;k++){const t=k/34*6.283;P.push([Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/16.5,0])}for(let k=0;k<16;k++){const t=k/16*6.283;P.push([Math.pow(Math.sin(t),3)*.5,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/33,1])}}
+  if(s==2){cir(0,.12,.82,24,0,-.75,3.9,.86);ln([[-.6,-.46],[-.72,-1],[-.24,-.68],[.24,-.68],[.72,-1],[.6,-.46]],20);cir(-.32,.02,.07,4,1);cir(.32,.02,.07,4,1);ln([[-.16,.36],[-.06,.44],[0,.34],[.06,.44],[.16,.36]],8,1);for(const f of[-1,1]){ln([[f*.55,.24],[f*1.08,.14]],5,1);ln([[f*.55,.36],[f*1.06,.44]],5,1)}}
+  if(s==3){cir(0,0,1,26,0,.85,5.43);cir(.38,0,.8,20,0,1.25,5.03);for(const[x,y]of[[.62,-.34],[.5,.32]])cir(x,y,.09,5,1)}
+  if(s==4){ln([[-1,-.05],[1,-.05]],16);cir(0,-.05,.98,22,0,.05,3.09,.86);ln([[-.36,.86],[.36,.86]],7);for(const x of[-.44,0,.44])ln([[x,-.28],[x+.12,-.48],[x-.08,-.68],[x+.06,-.92]],8,1)}
+  if(s==5){const L=[];for(let i=0;i<=10;i++){const t=-1.571+i*.6283,r=i%2?.44:1;L.push([Math.cos(t)*r,Math.sin(t)*r])}ln(L,40);cir(-.15,-.02,.05,3,1);cir(.15,-.02,.05,3,1);cir(0,.06,.16,7,1,.4,2.74)}
+  return jrUpt[s]=P}
+/* 在 x 上画一朵：a 过了几秒，R 半径，c 颜色。3.4 秒谢完，谢完返回 0 */
+const JRUT=3.4;function jrUfw(x,s,col,u,v,R,a,al=1){if(a<0||a>JRUT)return 0;const k=1-Math.pow(1-Math.min(1,a/.75),3),f=a<1.7?1:Math.max(0,1-(a-1.7)/1.7),dy=Math.max(0,a-.9)**2*R*.11,P=jrUpts(s);x.save();
+  if(a<.22){x.globalAlpha=al*(1-a/.22)*.8;x.fillStyle='#fffbe6';x.beginPath();x.arc(u,v,R*(.12+a*1.4),0,7);x.fill()}
+  for(let i=0;i<P.length;i++){const p=P[i],g=a>1.4?.55+.45*Math.sin(a*17+i*2.7):1,X1=u+p[0]*R*k,Y1=v+p[1]*R*k+dy,z=R*.042*(p[2]?.86:1)*(1-.35*(1-f));x.globalAlpha=al*f*g;if(a<.75&&i%2==0){x.strokeStyle=col;x.lineWidth=z*.9;x.lineCap='round';x.beginPath();x.moveTo(u+p[0]*R*k*.72,v+p[1]*R*k*.72);x.lineTo(X1,Y1);x.stroke()}x.fillStyle=p[2]?'#fff8df':col;x.beginPath();x.arc(X1,Y1,z,0,7);x.fill()}
+  x.restore();return 1}
+/* 街上晚上的天：把她做过的轮着放 */
+let jrUsk=[],jrUsn=0;function jrUsky(x,t){const u=jrU('ny');if(nitT()!=2||!u.g.length)return;const st=matchMedia('(prefers-reduced-motion:reduce)').matches;if(t<jrUsn-9)jrUsn=0;if(t>jrUsn){jrUsn=t+(st?4:rnd(1.1,2.4));jrUsk.push({t,k:pick(u.g),u:rnd(.16,.84)*W,v:TP+rnd(120,250),R:rnd(48,78)});if(jrUsk.length>5)jrUsk.shift()}jrUsk=jrUsk.filter(f=>t-f.t<JRUT&&t>=f.t);for(const f of jrUsk)jrUfw(x,f.k/5|0,JRUNY.c[f.k%5][1],f.u,f.v,f.R,st?1.2:t-f.t,.95)}
+
+/* ----- 页面里会动的两样 ----- */
+function jrUrun(){const cv=document.getElementById('ju-cv');if(!jrUo||UI!='plaza'||plzAt!='jr')return;const id=jrCur().id;
+  if(id=='ny'){for(const c of document.querySelectorAll('.ju-mi')){const x=plzCv(c,58,50);jrUfw(x,+c.dataset.s,JRUNY.c[jrUny.c][1],29,25,21,1)}}
+  if(!cv){if(jrUl&&jrUl.stop)jrUl.stop();jrUl=null;return}
+  if(jrUl&&jrUl.cv==cv)return;const old=jrUl;if(old&&old.stop)old.stop();
+  const x=plzCv(cv,440,id=='ny'?400:416);let raf=0,dead=0,t0=performance.now()/1e3;const st=matchMedia('(prefers-reduced-motion:reduce)').matches,o=jrUl={cv,stop(){dead=1;cancelAnimationFrame(raf)}};
+  if(id=='ny'){let F=old&&old.F?old.F:[];o.F=F;o.fire=(s,c,nw)=>{F.push({s,c,t:performance.now()/1e3,u:220+rnd(-26,26),v:172,R:128,nw,b:0});sxf('fewhis','tap')};
+    const dr=()=>{if(dead)return;if(!cv.isConnected){dead=1;return}raf=requestAnimationFrame(dr);const t=performance.now()/1e3;x.clearRect(0,0,440,400);for(const f of F){const a=t-f.t-.8;if(a<0){const k=1-(-a/.8)**2*1,y=400-(400-f.v)*(1-(-a/.8)**2);if(!st){x.strokeStyle=JRUNY.c[f.c][1];x.globalAlpha=.7;x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(f.u,y+26);x.lineTo(f.u,y);x.stroke();x.globalAlpha=1;x.fillStyle='#fffbe6';x.beginPath();x.arc(f.u,y,4.5,0,7);x.fill()}}else{if(!f.b){f.b=1;sxf('fefire','perfect')}jrUfw(x,f.s,JRUNY.c[f.c][1],f.u,f.v,f.R,st?Math.min(a,1.3)+(a>3?a:0):a)}}
+      for(let i=F.length-1;i>=0;i--)if(t-F[i].t>JRUT+1)F.splice(i,1);
+      if(!F.length){/* 没放的时候，淡淡地给她看看挑的是哪一支 */x.globalAlpha=1;jrUfw(x,jrUny.s,JRUNY.c[jrUny.c][1],220,172,88,1.1,.34+.08*Math.sin(t*2))}};dr();return}
+  /* fl */const u=jrU('fl'),done=jrUm&&jrUm.i!=null,nx=done?jrUm.i:JRUFL.findIndex((_,i)=>!u.g.includes(i)),ok=done||jrUleft('fl')>0;if(nx<0||!ok&&!done)return void x.clearRect(0,0,440,416);
+  const G=JRUFL[nx],pt=G.p.map(p=>[44+p[0]*3.52,26+p[1]*3.64]),lk=new Set();let cur=-1,fin=[0,0],hold=0,end=done?t0-9:0;if(done)G.l.forEach((_,i)=>lk.add(i));
+  const im=new Image();im.src=`assets/jr/z-fl-${nx}.webp`;const has=(a)=>G.l.some((l,i)=>!lk.has(i)&&(l[0]==a||l[1]==a));
+  const xy=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*440,(e.clientY-r.top)/r.height*416]},near=(p,d)=>{let b=-1,q=d;pt.forEach((s,i)=>{const n=Math.hypot(s[0]-p[0],s[1]-p[1]);if(n<q){q=n;b=i}});return b};
+  const mv=p=>{fin=p;const b=near(p,30);if(b<0||b==cur)return;const i=G.l.findIndex((l,i)=>!lk.has(i)&&(l[0]==cur&&l[1]==b||l[1]==cur&&l[0]==b));if(i<0)return;lk.add(i);cur=b;sxf('pluck','tap',.8,lk.size*.05);if(lk.size==G.l.length){hold=0;end=performance.now()/1e3;sxf('chime','perfect');setTimeout(()=>{if(dead||!jrUo)return;const v=jrU('fl');v.n++;const nw=jrUget('fl',nx);save();plzGive({coin:40});sxf('gwget','good');jrUm={i:nx,nw};dead=1;jrUl=null;plzRe()},1500)}};
+  if(!done){cv.addEventListener('pointerdown',e=>{if(end)return;e.preventDefault();const p=xy(e),b=near(p,40);fin=p;/* 点到能接的就从那颗开始；已经捏着一颗时，直接点下一颗也行 */if(cur>=0){const c=lk.size;mv(p);if(lk.size>c){hold=1;return}}if(b>=0&&has(b)){cur=b;hold=1;sxf('pluck','tap',.6)}try{cv.setPointerCapture(e.pointerId)}catch(_){}});cv.addEventListener('pointermove',e=>{if(hold&&!end){e.preventDefault();mv(xy(e))}});for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{hold=0})}
+  const star=(p,r,c)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<10;i++){const a=-1.571+i*.6283,q=i%2?r*.5:r;x.lineTo(p[0]+Math.cos(a)*q,p[1]+Math.sin(a)*q)}x.closePath();x.fill();x.stroke()};
+  const dr=()=>{if(dead)return;if(!cv.isConnected){dead=1;return}raf=requestAnimationFrame(dr);const t=performance.now()/1e3,k=end?Math.min(1,(t-end)/1.1):0;x.clearRect(0,0,440,416);
+    if(k&&im.complete&&im.naturalWidth){const z=Math.min(330/im.naturalWidth,330/im.naturalHeight);x.globalAlpha=k*.94;x.drawImage(im,220-im.naturalWidth*z/2,208-im.naturalHeight*z/2,im.naturalWidth*z,im.naturalHeight*z);x.globalAlpha=1}
+    x.lineCap='round';G.l.forEach((l,i)=>{const a=pt[l[0]],b=pt[l[1]],y=lk.has(i);x.globalAlpha=y?1-k*.55:.6;x.strokeStyle=y?'#fff3b8':'#fffaf0';x.lineWidth=y?5:3;x.setLineDash(y?[]:[2,11]);x.beginPath();x.moveTo(...a);x.lineTo(...b);x.stroke()});x.setLineDash([]);x.globalAlpha=1;
+    if(hold&&cur>=0&&!end){x.strokeStyle='#fff3b8aa';x.lineWidth=4;x.beginPath();x.moveTo(...pt[cur]);x.lineTo(...fin);x.stroke()}
+    x.strokeStyle='#7a5240';x.lineWidth=2.2;x.lineJoin='round';pt.forEach((p,i)=>{const w=!end&&has(i),nxs=!end&&(cur<0||!has(cur)?i==(cur<0?G.l[0][0]:pt.findIndex((_,j)=>has(j))):G.l.some((l,j)=>!lk.has(j)&&(l[0]==cur&&l[1]==i||l[1]==cur&&l[0]==i)));if(nxs){x.globalAlpha=.4+.25*Math.sin(t*5);x.fillStyle='#fff3b8';x.beginPath();x.arc(p[0],p[1],24,0,7);x.fill();x.globalAlpha=1}x.globalAlpha=1-k*.6;star(p,(i==cur&&!end?17:13)+(nxs&&!st?Math.sin(t*5)*1.6:0),w?'#fffaf0':'#ffd766');x.globalAlpha=1})};dr()}
+
 /* ===== 节日限定：排期、十二格、奖品、街道变样、小跟班 =====  资料在 jrdata.js，小游戏在 jrgame.js
    过节那 7 天：街上的树、灯、椅子、天上飞的都换掉（包了一层 plPic），添上大的装饰、拱门、彩灯串，藏着小东西和街坊，天黑能点灯
    做事都靠 emit('did',…) 数数，只数过节这几天的；没填满的留着，下回同一个节日接着填
@@ -18292,7 +18498,7 @@ function jrCatch(k,el,done){k=clamp(k|0,0,7);const cv=document.createElement('ca
 const jrId=id=>JRE.find(e=>e.id==id),jrNum=v=>Number.isFinite(v)&&v>0?Math.floor(v):0,jrObj=v=>v&&typeof v=='object'&&!Array.isArray(v)?v:{};
 QLOCK.jr=3;PLZ_IN.jr={n:'节日',d:'一季一回'};
 /* 第几天归哪一场：先看第一场（更新那天就开始，7 天），再看每季的第 8~14 天；第一场所在的那一季不再办第二回 */
-const jrYr=d=>{const Y=JRY[Math.floor((d-1)/(SEAD*4))%4];return Y||JRY[Math.floor((d-1)/(SEAD*4))%JRY.length]},jrE=d=>jrYr(d)[seI(d)];
+const /* 从第一场那一季数起，过满四季才换下一年，这样四场一场不漏 */jrYr=d=>{const f=x=>Math.floor((x-1)/SEAD),w=S.jr&&jrNum(S.jr.w)||d;return JRY[Math.floor(Math.max(0,f(d)-f(w))/4)%JRY.length]},jrE=d=>jrYr(d)[seI(d)];
 function jrWin(d=S.day){const w=S.jr&&jrNum(S.jr.w);if(w&&d>=w&&d<w+7)return{i:jrE(w),a:w};const a=d-seN(d)+8;if(d>=a&&!(w&&w>=a-7&&w<a+7))return{i:jrE(a),a};return null}
 let jrGood=null;function jrS(){let t=S.jr;if(!t||typeof t!='object'||Array.isArray(t))t=S.jr={};if(!t.w&&qOpen('jr')){/* 离这一季的节日不到两天，或者正在过，就不另开 */const n=seN();t.w=n>5&&n<8?S.day-n+8:S.day}
   if(jrGood!==t){t.e=jrObj(t.e);for(const k in t.e){const q=t.e[k]=jrObj(t.e[k]);for(const f of['c','f','al'])q[f]=Array.from({length:12},(_,i)=>jrNum(Array.isArray(q[f])?q[f][i]:0));q.g=[0,1,2,3].map(i=>Array.isArray(q.g)&&q.g[i]?1:0);q.b=jrNum(q.b);q.dr=jrObj(q.dr)}t.cd=Array.isArray(t.cd)?t.cd.filter(k=>jrId(k)):[];if(typeof t.pal!='string')t.pal='';jrGood=t}
@@ -18303,7 +18509,7 @@ function jrNext(){const now=jrWin();for(let d=S.day+1;d<S.day+60;d++){const w=jr
 const jrQ=id=>{const t=jrS();return t.e[id]||(t.e[id]={c:Array(12).fill(0),f:Array(12).fill(0),al:Array(12).fill(0),g:[0,0,0,0],b:0,dr:{}})},jrGot=id=>jrQ(id).f.reduce((a,b)=>a+(b?1:0),0);
 /* 十二格的事：0~3 过节才有的，4~8 平常玩的，9~11 小游戏 */
 const JRAL=[0,0,0,0,0,60,50,40,40];
-function jrTask(e,i){if(i<4){const T=JRTW[i];return{...T,t:T.t.replace('{x}',e.it),w:T.w.replace('{x}',e.it).replace('{u}',e.u||'个')}}if(i>8)return JRTG[i-9];const T=JRTD[e.id][i-4],q=jrQ(e.id);if(!q.al[i]&&T.q&&!qOpen(T.q)&&!q.c[i])q.al[i]=1;return q.al[i]?{k:'serve',n:JRAL[i],t:'多给客人上几道菜',go:'open'}:T}
+function jrTask(e,i){if(i==3&&e.own)return{k:'jrown',n:e.own.s,t:e.own.t,w:e.own.w,go:'jrown'};if(i<4){const T=JRTW[i];return{...T,t:T.t.replace('{x}',e.it),w:T.w.replace('{x}',e.it).replace('{u}',e.u||'个')}}if(i>8)return JRTG[i-9];const T=JRTD[e.id][i-4],q=jrQ(e.id);if(!q.al[i]&&T.q&&!qOpen(T.q)&&!q.c[i])q.al[i]=1;return q.al[i]?{k:'serve',n:JRAL[i],t:'多给客人上几道菜',go:'open'}:T}
 const JRDK={fish:'钓鱼',harvest:'后院',take:'牧场',tree:'果树',linkup:'茶馆',candy:'糖果店',match:'集市',visit:'邻居家'};
 /* 加数：max 1 表示取最好的一次 */
 function jrAdd(k,n=1,max=0){const w=jrNow();if(!w)return;const e=w.e,q=jrQ(e.id);let up=0;for(let i=0;i<12;i++){const T=jrTask(e,i);if(q.f[i]||T.k!=k||q.c[i]>=T.n)continue;const v=Math.min(T.n,max?Math.max(q.c[i],n):q.c[i]+n);if(v==q.c[i])continue;q.c[i]=v;up=1;if(v>=T.n)jrTell(e,i)}if(up){save();jrRe()}}
@@ -18328,14 +18534,14 @@ function jrClaim(e,k){const q=jrQ(e.id),t=jrS();if(q.g[k]||jrGot(e.id)<JRGF[k][1
   if(k==2&&!t.pal)t.pal=e.id;if(k==3)dressGive(e.d);save();return 1}
 /* 卡册装好以后把攒着的卡放进去（扭蛋那边的 gcAdd、GCI） */
 function jrCards(){try{if(typeof gcAdd!='function'||typeof GCI=='undefined')return;const t=jrS();t.cp=jrObj(t.cp);for(const id of t.cd){const c='j'+(['eg','ki','ha','xm','fl','me','fo','ny'].indexOf(id)+1);if(!t.cp[id]&&GCI[c]!=null){t.cp[id]=1;gcAdd(GCI[c])}}}catch(e){console.error('jr card',e)}}
-const jrPals=()=>{const t=jrS();return JRE.filter(e=>t.e[e.id]&&t.e[e.id].g[2]).map(e=>e.id).concat(t.mx?['al']:[])},jrPal=()=>{if(!S.jr)return'';const p=jrS().pal;return p&&jrPals().includes(p)?p:''},jrPalD=id=>id=='al'?JRPN.al:jrId(id).p;
-/* 四场都填满 */
-const jrAll=()=>{const t=jrS();return JRY[0].filter(i=>t.e[JRE[i].id]&&jrGot(JRE[i].id)>11).length};
+const jrPals=()=>{const t=jrS();return JRE.filter(e=>t.e[e.id]&&t.e[e.id].g[2]).map(e=>e.id).concat(JRMX.filter(m=>t[m[0]]).map(m=>m[1]))},jrPal=()=>{if(!S.jr)return'';const p=jrS().pal;return p&&jrPals().includes(p)?p:''},jrPalD=id=>JRPN[id]||jrId(id).p;
+/* 哪一年的四场都填满。y 0 头一年 1 第二年，大奖记在 mx、mx2 */
+const JRMX=[['mx','al'],['mx2','un']],jrAll=(y=0)=>{const t=jrS();return JRY[y].filter(i=>t.e[JRE[i].id]&&jrGot(JRE[i].id)>11).length};
 
 /* ----- 图：没下来先画个简单的 ----- */
 const jrIm={};function jrPic(n){let m=jrIm[n];if(!m||m._bad&&performance.now()-m._bad>8e3){m=jrIm[n]=new Image();m.onerror=()=>{m._bad=performance.now()};m.src=`assets/jr/${n}.webp`}return m.complete&&m.naturalWidth?m:null}
 const jrOut=t=>`onerror="this.parentNode.classList.add('nop')"`;
-const JRC={eg:['#f7d774','#9fd3b6','#f4a9a0','#8fc3de'],ki:['#f0705c','#f5c542','#5fb0dc','#8cc56b'],ha:['#f0933a','#8a6bb0','#f3d060','#6c8f4e'],xm:['#e2574c','#5b9a5e','#f3c24b','#8fbfe0']};
+const JRC={eg:['#f7d774','#9fd3b6','#f4a9a0','#8fc3de'],ki:['#f0705c','#f5c542','#5fb0dc','#8cc56b'],ha:['#f0933a','#8a6bb0','#f3d060','#6c8f4e'],xm:['#e2574c','#5b9a5e','#f3c24b','#8fbfe0'],fl:['#ffe08a','#c7b3ea','#9fdccb','#a9c8f0'],me:['#ef7f6c','#f5c952','#54b3c9','#fff6e3'],fo:['#fff4d6','#a9bfe3','#bcd6b4','#f0c987'],ny:['#f3c24b','#f08a72','#9fc3ea','#fff0c4']};
 function jrTimes(){const w=jrNow();return w&&w.e.o?w:null}
 
 /* ----- 主画面右上角的牌子 ----- */
@@ -18358,31 +18564,31 @@ const jrBar=(v,n)=>`<span class="jr-b"><i style="width:${Math.min(100,v/n*100).t
 const jrFace=(e,k,big)=>{const i=JRE.indexOf(e);if(k==0)return`<span class="jr-hat"><i style="background-image:url(assets/pet/hat3.webp);background-position:${i%4*100/3}% ${i>3?100:0}%"></i></span>`;if(k==1)return`<span class="jr-cd"><img src="assets/jr/k-${e.id}.webp" alt="" ${jrOut()}></span>`;if(k==2)return jrPalH(e.id,big?6:0);return`<span class="jr-dr"><img src="assets/dress/c${e.d}-idle.webp" alt="" ${jrOut()}><img src="assets/dress/a${e.d}-idle.webp" alt="" ${jrOut()}></span>`};
 const jrPalH=(id,p=0,c='')=>`<i class="jr-pal ${c}" style="background-image:url(assets/jr/m-${id}.webp);background-position:${p%4*100/3}% ${p>3?100:0}%"></i>`;
 const jrVisH=e=>{const L=jrVisL(e.id);return L.length?`<div class="jr-vs">${L.map(p=>{const q=jrVisQ(p.id),m=S.guests[p.id];return`<button data-a="jrV" data-v="${p.id}" class="${q.k?'has':''}"><img src="${guestFace(PID[p.id])}" class="${m?'':'dm'}" alt="" onerror="this.style.visibility=\'hidden\'"><span><b>${m?p.n:'还没见过'}</b><small>${q.k?'明信片收到了':`招待好 ${q.n}/${JRVN} 回`}</small></span></button>`}).join('')}</div>`:''};
-PLZ.jr={html(){if(jrG)return`<div class="jr-gm" id="jr-gm" style="--bg:url(assets/jr/g-${jrCur().id}.webp)">${jrG.end?jrEndH():''}</div>`;const e=jrCur(),q=jrQ(e.id),on=jrOnE(e),w=on?jrNow():null,n=on?null:jrNext(),N=jrGot(e.id),t=jrS();if(!e.o)return'';
-  return`<div class="jr-hd"><h2>${e.n}</h2><span>${w?w.left>1?`还有 ${w.left} 天`:'今天最后一天':n&&n.e==e?`还有 ${n.d} 天开始`:'过完了，下回再来'}</span>${on&&jrGcOn()?`<button class="jr-gc" data-a="jrGc">${{eg:'花精灵',ha:'塔罗',xm:'彩窗'}[e.id]||'限定'}卡包</button>`:''}</div>
+PLZ.jr={html(){if(jrUo&&jrOnE(jrCur())&&jrCur().own)return jrUH();if(jrG)return`<div class="jr-gm" id="jr-gm" style="--bg:url(assets/jr/g-${jrCur().id}.webp)">${jrG.end?jrEndH():''}</div>`;const e=jrCur(),q=jrQ(e.id),on=jrOnE(e),w=on?jrNow():null,n=on?null:jrNext(),N=jrGot(e.id),t=jrS();if(!e.o)return'';
+  return`<div class="jr-hd"><h2>${e.n}</h2><span>${w?w.left>1?`还有 ${w.left} 天`:'今天最后一天':n&&n.e==e?`还有 ${n.d} 天开始`:'过完了，下回再来'}</span>${on&&jrGcOn()?`<button class="jr-gc" data-a="jrGc">${{eg:'花精灵',ha:'塔罗',xm:'彩窗',ny:'花精灵',fo:'塔罗',fl:'彩窗'}[e.id]||'限定'}卡包</button>`:''}</div>
   <div class="jr-bd" style="background-image:url(assets/jr/b-${e.id}.webp)">${e.o.map((o,i)=>{const p=jrPos(e,i),f=q.f[i],c=on&&jrCan(e,i),T=jrTask(e,i);return`<button class="jr-o ${f?'f':c?'c':''} ${jrFx==i?'nw':''}" data-a="jrO" data-v="${i}" aria-label="${o}" style="left:${p[0]}%;top:${p[1]}%;width:${p[2]}%"><img src="assets/jr/${f?'o':'oo'}-${e.id}-${i}.webp" alt="" draggable="false" ${jrOut()}><em>${o}</em>${!f&&!c&&q.c[i]?`<u><i style="width:${(q.c[i]/T.n*100).toFixed(0)}%"></i></u>`:''}</button>`}).join('')}</div>
   <div class="jr-gf"><div class="jr-ln"><i style="width:${N/12*100}%"></i></div>${JRGF.map((g,k)=>{const has=q.g[k],can=!has&&N>=g[1];return`<button class="${has?'has':can?'can':''}" data-a="jrGf" data-v="${k}" aria-label="${jrGfN(e,k)}"><b>${has?'拿到了':can?'可以拿了':`满 ${g[1]} 格`}</b><span class="jr-fc">${jrFace(e,k)}</span><small>${jrGfN(e,k)}</small></button>`}).join('')}</div>
-  ${jrVisH(e)}<div class="plz-pad jr-pad"><p>${on?`填好 ${N} 格，${N>11?'全满啦！':`还差 ${12-N} 格。没填满的，下回过节接着填`}`:`${N?`已经填好 ${N} 格，`:''}到那天街上会变样，这些都等着你`}</p><div class="row">${on?`<button class="btn go" data-a="jrPlay">${e.g[0]}</button><button class="btn" data-a="jrGo" data-v="street">去街上找</button><button class="btn" data-a="jrList">要做的事</button>`:`<button class="btn go" data-a="jrGo" data-v="street">去街上走走</button>`}${JRY[0].some(i=>t.e[JRE[i].id]&&JRE[i]!=e)||!on||t.mx||jrPals().length?'<button class="btn" data-a="jrBk">我的节日</button>':''}</div></div>${jrPg?jrPop():''}`},
- start(){jrG=null;jrPg=null;const w=jrNow();if(w&&!jrV)jrS().sn=w.a;if(typeof jrgPre=='function'&&w)jrgPre(w.i);plzRe()},
- stop(){if(jrG&&jrG.c&&jrG.c.stop)try{jrG.c.stop()}catch(e){}jrG=null;jrPg=null;jrV='';jrFx=-1}};
+  ${jrVisH(e)}<div class="plz-pad jr-pad"><p>${on?`填好 ${N} 格，${N>11?'全满啦！':`还差 ${12-N} 格。没填满的，下回过节接着填`}`:`${N?`已经填好 ${N} 格，`:''}到那天街上会变样，这些都等着你`}</p><div class="row">${on?`<button class="btn go" data-a="jrPlay">${e.g[0]}</button>${e.own?`<button class="btn gr ${jrUdot(e)?'jr-dot':''}" data-a="jrOwn">${e.own.b}</button><button class="btn" data-a="jrGo" data-v="street">上街</button>`:'<button class="btn" data-a="jrGo" data-v="street">去街上找</button>'}<button class="btn" data-a="jrList">要做的事</button>`:`<button class="btn go" data-a="jrGo" data-v="street">去街上走走</button>`}${!(on&&e.own)&&(JRY[0].some(i=>t.e[JRE[i].id]&&JRE[i]!=e)||!on||t.mx||jrPals().length)?'<button class="btn" data-a="jrBk">我的节日</button>':''}</div></div>${jrPg?jrPop():''}`},
+ start(){jrG=null;jrPg=null;jrUoff();const w=jrNow();if(w&&!jrV)jrS().sn=w.a;if(typeof jrgPre=='function'&&w)jrgPre(w.i);plzRe()},
+ stop(){if(jrG&&jrG.c&&jrG.c.stop)try{jrG.c.stop()}catch(e){}jrG=null;jrPg=null;jrUoff();jrV='';jrFx=-1}};
 const jrRe=()=>{if(UI=='plaza'&&plzAt=='jr'&&!jrG&&plzRun)plzRe()};
 GUIDES.jr=[{s:'一季里有七天过节，画上十二个空格，做一件事填一格',at:'.jr-bd'},{s:'每填满三格就送一样，最后一样是咱们俩的衣服',at:'.jr-gf'},{s:'点空格，看看要做什么',at:'.jr-o'}];
 function jrPop(){const e=jrCur(),P=jrPg,q=jrQ(e.id),on=jrOnE(e);let h='';
-  if(P.k=='o'){const i=P.i,T=jrTask(e,i),f=q.f[i];h=`<div class="jr-big"><img src="assets/jr/o-${e.id}-${i}.webp" class="${f?'':'dm'}" alt="" ${jrOut()}></div><h2>${e.o[i]}</h2>${P.s?`<p class="ok">挂上去啦！顺手送你 ${P.s}</p>`:f?'<p>已经挂在画里了</p>':`<p>${T.t}</p>${jrBar(q.c[i],T.n)}${T.w?`<p class="lbl">${T.w}</p>`:''}${i==1?`<div class="jr-dk">${Object.keys(JRDK).map(k=>`<span class="${q.dr[k]?'y':''}">${JRDK[k]}</span>`).join('')}</div>`:''}`}<div class="row">${on&&!f?`<button class="btn go" data-a="${T.go=='jrgame'?'jrPlay':'jrGo'}" data-v="${T.go}">${T.go=='jrgame'?e.g[0]:'去做'}</button>`:''}<button class="btn ${f?'go':''}" data-a="jrX">${f?'真好看':'先看看'}</button></div>`}
+  if(P.k=='o'){const i=P.i,T=jrTask(e,i),f=q.f[i];h=`<div class="jr-big"><img src="assets/jr/o-${e.id}-${i}.webp" class="${f?'':'dm'}" alt="" ${jrOut()}></div><h2>${e.o[i]}</h2>${P.s?`<p class="ok">挂上去啦！顺手送你 ${P.s}</p>`:f?'<p>已经挂在画里了</p>':`<p>${T.t}</p>${jrBar(q.c[i],T.n)}${T.w?`<p class="lbl">${T.w}</p>`:''}${i==1?`<div class="jr-dk">${Object.keys(JRDK).map(k=>`<span class="${q.dr[k]?'y':''}">${JRDK[k]}</span>`).join('')}</div>`:''}`}<div class="row">${on&&!f?`<button class="btn go" data-a="${T.go=='jrgame'?'jrPlay':T.go=='jrown'?'jrOwn':'jrGo'}" data-v="${T.go}">${T.go=='jrgame'?e.g[0]:T.go=='jrown'?e.own.b:'去做'}</button>`:''}<button class="btn ${f?'go':''}" data-a="jrX">${f?'真好看':'先看看'}</button></div>`}
   if(P.k=='g'){const k=P.i,has=q.g[k];h=`<div class="jr-big g${k}">${jrFace(e,k,1)}</div><h2>${jrGfN(e,k)}</h2><p>${JRGF[k][2]}${k==2?'：'+e.p[1]:''}</p><p class="${has?'ok':'lbl'}">${P.nw?['在小伙伴的“打扮”里能戴上','收进卡册里了','它从今天起跟着你走','衣柜“限定”那一栏里，他也有一身'][k]:has?'已经是你的了':`填满 ${JRGF[k][1]} 格就送，还差 ${Math.max(0,JRGF[k][1]-jrGot(e.id))} 格`}</p><div class="row">${has&&k==2&&jrS().pal!=e.id?`<button class="btn go" data-a="jrWho" data-v="${e.id}">让它跟着我</button>`:''}${has&&k==3?'<button class="btn go" data-a="jrGo" data-v="dress">去穿上</button>':''}<button class="btn" data-a="jrX">好</button></div>`}
   if(P.k=='v'){const p=PEOPLE[PID[P.id]],v=jrVisQ(P.id),m=S.guests[P.id];h=v.k?`<div class="jr-big pc"><img src="assets/jr/v-${P.id}.webp" alt="" ${jrOut()}></div><h2>${p.n}</h2><p>${p.jc||p.line}</p>`:`<div class="jr-big"><img src="${guestFace(PID[P.id])}" class="${m?'':'dm'}" alt=""></div><h2>${m?p.n:'还没见过'}</h2><p>只在${e.n}这几天来店里。招待好 ${JRVN} 回，会留下一张节日明信片。</p>${jrBar(v.n,JRVN)}`;h+=`<div class="row">${on&&!v.k?'<button class="btn go" data-a="jrGo" data-v="open">去开门</button>':''}<button class="btn" data-a="jrX">好</button></div>`}
   if(P.k=='l')h=`<h2>要做的事</h2><div class="jr-ls scr">${e.o.map((o,i)=>{const T=jrTask(e,i),c=jrCan(e,i);return`<button class="${q.f[i]?'f':c?'c':''}" data-a="jrO" data-v="${i}"><span class="jr-ic"><img src="assets/jr/${q.f[i]||c?'o':'oo'}-${e.id}-${i}.webp" alt="" ${jrOut()}></span><span><b>${T.t}</b>${q.f[i]?'<small>挂上了</small>':c?'<small class="ok">做好了，点一下挂上去</small>':jrBar(q.c[i],T.n)}</span></button>`}).join('')}</div><button class="btn go" data-a="jrX">好</button>`;
-  if(P.k=='b'){const t=jrS(),L=JRY[0].map(i=>JRE[i]),A=jrAll(),pl=jrPals();h=`<h2>我的节日</h2><div class="jr-bk">${L.map((o,k)=>{const n=t.e[o.id]?jrGot(o.id):0;return`<button data-a="jrSee" data-v="${o.id}" class="${o==e?'on':''}"><span class="jr-th" style="background-image:url(assets/jr/b-${o.id}.webp)"></span><b>${o.n}</b><small>${['春','夏','秋','冬'][k]}天　${n}/12</small></button>`}).join('')}</div>
-    <div class="jr-mx ${t.mx?'has':''}"><span>${jrPalH('al',t.mx?0:0,t.mx?'':'dm')}</span><div><b>${JRPN.al[0]}</b><small>${t.mx?JRPN.al[1]:`四场都填满才会来，已经满了 ${A} 场`}</small></div>${!t.mx&&A>3?'<button class="btn go" data-a="jrMx">带它回家</button>':''}</div>
-    ${pl.length?`<p>让谁跟着我</p><div class="jr-pl">${pl.map(id=>`<button class="${jrPal()==id?'on':''}" data-a="jrWho" data-v="${id}">${jrPalH(id)}<small>${jrPalD(id)[0]}</small></button>`).join('')}<button class="${jrPal()?'':'on'}" data-a="jrWho" data-v=""><small>都歇着</small></button></div>`:''}<button class="btn go" data-a="jrX">好</button>`}
+  if(P.k=='b'){const t=jrS(),pl=jrPals(),y2=t.mx||JRY[1].some(i=>t.e[JRE[i].id]||JRE[i]==e);h=`<h2>我的节日</h2><div class="jr-my scr">${JRY.slice(0,y2?2:1).map((R,y)=>{const L=R.map(i=>JRE[i]),A=jrAll(y),[mk,mi]=JRMX[y],got=t[mk];return`<div class="jr-bk">${L.map((o,k)=>{const n=t.e[o.id]?jrGot(o.id):0;return`<button data-a="jrSee" data-v="${o.id}" class="${o==e?'on':''}"><span class="jr-th" style="background-image:url(assets/jr/b-${o.id}.webp)"></span><b>${o.n}</b><small>${['春','夏','秋','冬'][k]}天　${n}/12</small></button>`}).join('')}</div>
+    <div class="jr-mx ${got?'has':''}"><span>${jrPalH(mi,0,got?'':'dm')}</span><div><b>${JRPN[mi][0]}</b><small>${got?JRPN[mi][1]:`${y?'第二年':'头一年'}四场都填满才会来，已经满了 ${A} 场`}</small></div>${!got&&A>3?`<button class="btn go" data-a="jrMx" data-v="${y}">带它回家</button>`:''}</div>`}).join('')}
+    ${pl.length?`<p>让谁跟着我</p><div class="jr-pl">${pl.map(id=>`<button class="${jrPal()==id?'on':''}" data-a="jrWho" data-v="${id}">${jrPalH(id)}<small>${jrPalD(id)[0]}</small></button>`).join('')}<button class="${jrPal()?'':'on'}" data-a="jrWho" data-v=""><small>都歇着</small></button></div>`:''}</div><button class="btn go" data-a="jrX">好</button>`}
   return`<div class="plz-pop"><div class="pop jr-pop">${h}</div></div>`}
 function jrEndH(){const g=jrG,e=jrCur();return`<div class="plz-pop"><div class="pop jr-pop">${meH('cheer','me-p')}<h2>接到 ${g.n} 个</h2><p>${g.rec?'新的最好成绩！':`最好 ${jrQ(e.id).b} 个`}　最多连着 ${g.mx} 个</p>${g.m?`<p class="ok">${g.m}</p>`:''}${jrBar(jrQ(e.id).f[9]?150:jrQ(e.id).c[9],150)}<div class="row"><button class="btn go" data-a="jrPlay">再来一场</button><button class="btn" data-a="jrOut">歇一会儿</button></div></div></div>`}
 Object.assign(ACT,{jrGc(){if(!jrGcOn())return;SFX.tap();jrPg=null;ACT.plzGo('gacha')},jrX(){jrPg=null;jrFx=-1;plzRe()},jrList(){SFX.tap();jrPg={k:'l'};plzRe()},jrBk(){SFX.tap();jrPg={k:'b'};plzRe()},jrSee(id){SFX.tap();jrV=id;jrPg=null;plzRe()},
  jrO(v){const e=jrCur(),i=+v,on=jrOnE(e);let s='';if(on&&jrCan(e,i)){s=jrHang(e,i);jrFx=i;sxf('place','perfect');sxf('chime')}else SFX.tap();jrPg={k:'o',i,s};plzRe()},
  jrV(id){if(PID[id]==null)return;SFX.tap();jrPg={k:'v',id};plzRe()},
  jrGf(v){const e=jrCur(),k=+v;const nw=jrClaim(e,k);nw?sxf('gwget','perfect'):SFX.tap();jrPg={k:'g',i:k,nw};plzRe()},
- jrWho(id){jrS().pal=id;save();sxf('pethi','good');plzRe();if(id)plzToast(`${jrPalD(id)[0]}跟上来了`)},
- jrMx(){if(jrAll()<4||jrS().mx)return;jrS().mx=1;jrS().pal='al';save();sxf('gwget','perfect');plzRe();plzToast('草莓小龙跟你回家了',3600)},
+ jrWho(id){const y=(document.querySelector(".jr-my")||{}).scrollTop||0;jrS().pal=id;save();sxf('pethi','good');plzRe();const q=document.querySelector(".jr-my");if(q)q.scrollTop=y;if(id)plzToast(`${jrPalD(id)[0]}跟上来了`)},
+ jrMx(v){const y=v==1?1:0,[m,p]=JRMX[y];if(jrAll(y)<4||jrS()[m])return;jrS()[m]=1;jrS().pal=p;save();sxf('gwget','perfect');plzRe();plzToast(`${JRPN[p][0]}跟你回家了`,3600)},
  jrGo(v){jrPg=null;if(v=='jrdrop'){const e=jrCur(),q=jrQ(e.id),L=[['linkup','plaza:cha','cha'],['fish','plaza:fish','fish'],['match','plaza:market','market'],['harvest','yard','yard'],['tree','yard','yard'],['take','ranch','ranch'],['visit','street','street'],['candy','street','street']].find(x=>!q.dr[x[0]]&&qOpen(x[2]));v=L?L[1]:'street'}
   if(v=='open'&&UI)return qGo('open');qGo(v)},
  jrPlay(){const w=jrNow();if(!w||w.e!=jrCur()||typeof jrCatch!='function')return;jrPg=null;if(jrG&&jrG.c&&jrG.c.stop)jrG.c.stop();jrG={};plzRe();const el=document.getElementById('jr-gm');jrG.c=jrCatch(w.i,el,r=>jrDone(r))},
@@ -18412,14 +18618,16 @@ function jrStA(C,t,w){const id=w.e.id,S1=jrSpots(w);jrLine(C,w,t);PLI.forEach((i
 function jrStB(C,t,w){const id=w.e.id,T=jrS(),S1=jrSpots(w),n=nitT(),z=C.z;
   for(const f of S1.F){if(T.fd.includes(f.i))continue;const a=plVis(C,f.s,40);if(a==null||plRz(jrDq(f.s))<1)continue;const m=jrPic(`c-${w.i}`),bob=Math.sin(t*2.2+f.i)*3,[u,v]=plAt(C,a,PLR+f.h+bob-6),h=42*z;X.save();X.translate(u,v);X.rotate(a+Math.sin(t*1.6+f.i)*.12);const g=.5+.5*Math.sin(t*3+f.i*2);X.globalAlpha=.35+.3*g;X.fillStyle='#fff3b0';X.beginPath();X.arc(0,-h*.5,h*.72,0,7);X.fill();X.globalAlpha=1;if(m){const c=m.width/4;X.drawImage(m,f.m%4*c,(f.m>>2)*m.height/2,c,m.height/2,-h*.6,-h*1.1,h*1.2,h*1.2*m.height/2/c)}else{X.fillStyle=JRC[id][f.i%4];X.strokeStyle='#7a5240';X.lineWidth=2;X.beginPath();X.ellipse(0,-h*.45,h*.34,h*.44,0,0,7);X.fill();X.stroke()}X.restore();plHit.push({x:u-26,y:v-h-8,w:52,h:h+18,jr:f.i,f(){jrFind(w,f)}})}
   for(const h of S1.H){if(T.hd.includes(h.i)&&!(h.st>t))continue;const a=plVis(C,h.s,60);if(a==null||plRz(jrDq(h.s))<1)continue;const s=plMan(h.id,'st');if(!s)continue;const found=T.hd.includes(h.i),up=found?Math.abs(Math.sin(t*7))*8:Math.sin(t*1.3+h.i)*3-4,[u,v]=plAt(C,a,PLR-88),k=1.22*z;X.save();X.translate(u,v);X.rotate(a);X.save();X.scale(k,k);X.drawImage(s,-s.w/2,-s.h-(found?22:12)-up*.6,s.w,s.h);X.restore();const b=plPic('planet/bush');if(b){const bw=118*z,bh=bw*b.height/b.width;X.drawImage(b,-bw/2,-bh+6*z,bw,bh)}X.restore();if(!found)plHit.push({x:u-42*z,y:v-118*z,w:84*z,h:122*z,f(){jrSeek(w,h)}})}
-  if(n==2)S1.L.forEach((d,i)=>{const a=plVis(C,d.s,60);if(a==null||plRz(d.d)<1)return;const on=T.ld.includes(i),[u,v]=plAt(C,a,PLR+126),r=(on?78+Math.sin(t*2+i)*5:16)*z;if(!on&&T.ld.length>3)return;if(on){const g=X.createRadialGradient(u,v,2,u,v,r);g.addColorStop(0,'#ffe08acc');g.addColorStop(1,'#ffe08a00');X.fillStyle=g;X.fillRect(u-r,v-r,r*2,r*2)}else{X.globalAlpha=.75+.25*Math.sin(t*3+i);X.fillStyle='#fff6e3';X.strokeStyle='#7a5240';X.lineWidth=2.4;X.beginPath();X.arc(u,v,17,0,7);X.fill();X.stroke();X.globalAlpha=1;X.fillStyle='#f0a93a';X.beginPath();X.moveTo(u,v-10);X.quadraticCurveTo(u+9,v,u,v+9);X.quadraticCurveTo(u-9,v,u,v-10);X.fill();plHit.push({x:u-26,y:v-26,w:52,h:52,f(){jrLit(w,i,d)}})}})}
+  if(n==2&&!w.e.own)S1.L.forEach((d,i)=>{const a=plVis(C,d.s,60);if(a==null||plRz(d.d)<1)return;const on=T.ld.includes(i),[u,v]=plAt(C,a,PLR+126),r=(on?78+Math.sin(t*2+i)*5:16)*z;if(!on&&T.ld.length>3)return;if(on){const g=X.createRadialGradient(u,v,2,u,v,r);g.addColorStop(0,'#ffe08acc');g.addColorStop(1,'#ffe08a00');X.fillStyle=g;X.fillRect(u-r,v-r,r*2,r*2)}else{X.globalAlpha=.75+.25*Math.sin(t*3+i);X.fillStyle='#fff6e3';X.strokeStyle='#7a5240';X.lineWidth=2.4;X.beginPath();X.arc(u,v,17,0,7);X.fill();X.stroke();X.globalAlpha=1;X.fillStyle='#f0a93a';X.beginPath();X.moveTo(u,v-10);X.quadraticCurveTo(u+9,v,u,v+9);X.quadraticCurveTo(u-9,v,u,v-10);X.fill();plHit.push({x:u-26,y:v-26,w:52,h:52,f(){jrLit(w,i,d)}})}})}
 const jrPop1=(u)=>{sxf('pluck','good')};
 function jrFind(w,f){const T=jrS();if(T.fd.includes(f.i))return;T.fd.push(f.i);sxf('scfind','good');jrAdd('jrfind',1);const q=jrQ(w.e.id);stToast(T.fd.length>4?`今天的 5 ${w.e.u}都找齐了，明天换地方藏`:`找到一${w.e.u}${w.e.it}　今天还有 ${5-T.fd.length} ${w.e.u}`);save()}
 function jrSeek(w,h){const T=jrS();if(T.hd.includes(h.i))return;T.hd.push(h.i);h.st=performance.now()/1000+3;sxf('petyay','good');jrAdd('jrhide',1);const m=lifeAdd(h.id,1);stToast(`${lifeNm(h.id)}：${soulDeal('jrh'+w.e.id,JRHS[w.e.id])}`,4200);save()}
 function jrLit(w,i,d){const T=jrS();if(T.ld.includes(i)||T.ld.length>3)return;T.ld.push(i);sxf('nglit','good');jrAdd('jrlamp',1);stToast(T.ld.length>3?'今晚的灯都点亮了，整条街暖和起来':`点亮一盏　今晚还能点 ${4-T.ld.length} 盏`);save()}
 /* 天上飘的：在原来季节的上面加一层 */
-{const O=plMarks;plMarks=function(C,t){const w=C.e<.6&&jrTimes();if(w)jrFall(X,t,w.e.id);O(C,t)}}
-function jrFall(x,t,id){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cl=JRC[id],N=id=='ha'?7:id=='xm'?22:12;for(let i=0;i<N;i++){const[a,b,c,d]=sePt[i+3];x.save();if(id=='ha'){const u=((a+t*(.02+c*.02))%1)*(W+80)-40,v=TP+90+b*HH*.3+Math.sin(t*1.5+i)*14,f=Math.sin(t*9+i*2)*.6;x.translate(u,v);x.fillStyle='#5b4872';x.strokeStyle='#3f3152';x.lineWidth=1.2;x.beginPath();x.arc(0,0,4,0,7);x.moveTo(-2,0);x.quadraticCurveTo(-9,-8-f*6,-16,-1-f*7);x.quadraticCurveTo(-9,-1,-3,4);x.moveTo(2,0);x.quadraticCurveTo(9,-8-f*6,16,-1-f*7);x.quadraticCurveTo(9,-1,3,4);x.fill()}
+{const O=plMarks;plMarks=function(C,t){const w=C.e<.6&&jrTimes();if(w){jrFall(X,t,w.e.id);if(w.e.id=='ny')jrUsky(X,t)}O(C,t)}}
+function jrFall(x,t,id){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const cl=JRC[id],N=id=='ha'?7:id=='xm'?22:12;for(let i=0;i<N;i++){const[a,b,c,d]=sePt[i+3];x.save();if(id=='fo'||id=='fl'){const u=a*W,v=TP+80+b*HH*.42,g=.35+.65*Math.abs(Math.sin(t*(.6+c*.8)+i*2));x.globalAlpha=g*.9;x.translate(u,v);x.fillStyle=cl[i%4];const z=3+d*5;x.beginPath();x.moveTo(0,-z);x.quadraticCurveTo(z*.14,-z*.14,z,0);x.quadraticCurveTo(z*.14,z*.14,0,z);x.quadraticCurveTo(-z*.14,z*.14,-z,0);x.quadraticCurveTo(-z*.14,-z*.14,0,-z);x.fill()}
+   else if(id=='me'){const v=1-(b+t*.03*(.7+c))%1,u=(a+Math.sin(t*.7+i)*.025)*W,y=TP+40+v*HH*.7,r=4+d*7;x.globalAlpha=Math.min(.8,v*5,(1-v)*6);x.translate(u,y);x.strokeStyle='#ffffff';x.lineWidth=1.8;x.fillStyle='#ffffff40';x.beginPath();x.arc(0,0,r,0,7);x.fill();x.stroke();x.beginPath();x.arc(-r*.3,-r*.3,r*.3,3.4,4.9);x.stroke()}
+   else if(id=='ha'){const u=((a+t*(.02+c*.02))%1)*(W+80)-40,v=TP+90+b*HH*.3+Math.sin(t*1.5+i)*14,f=Math.sin(t*9+i*2)*.6;x.translate(u,v);x.fillStyle='#5b4872';x.strokeStyle='#3f3152';x.lineWidth=1.2;x.beginPath();x.arc(0,0,4,0,7);x.moveTo(-2,0);x.quadraticCurveTo(-9,-8-f*6,-16,-1-f*7);x.quadraticCurveTo(-9,-1,-3,4);x.moveTo(2,0);x.quadraticCurveTo(9,-8-f*6,16,-1-f*7);x.quadraticCurveTo(9,-1,3,4);x.fill()}
    else if(id=='ki'){const v=1-(b+t*.035*(.7+c))%1,u=(a+Math.sin(t*.6+i)*.03)*W,y=TP+40+v*HH*.66;x.globalAlpha=Math.min(1,v*5,(1-v)*6);x.translate(u,y);x.strokeStyle='#7a5240';x.lineWidth=1.2;x.beginPath();x.moveTo(0,9);x.quadraticCurveTo(3,17,0,25);x.stroke();x.fillStyle=cl[i%4];x.beginPath();x.ellipse(0,0,8,10,0,0,7);x.fill();x.stroke()}
    else{const v=(b+t*(id=='xm'?.05:.038)*(.7+c*.8))%1,u=(((a+Math.sin(t*.7+i)*.05)%1)+1)%1*W,y=TP+v*HH*.8;x.globalAlpha=Math.min(1,v*8,(1-v)*6);x.translate(u,y);x.rotate(t*(.5+c)+i);if(id=='xm'){x.fillStyle=x.strokeStyle='#fff';x.lineWidth=1.7;x.beginPath();for(let k=0;k<3;k++){const e=k*1.047,z=4+d*4;x.moveTo(-Math.cos(e)*z,-Math.sin(e)*z);x.lineTo(Math.cos(e)*z,Math.sin(e)*z)}x.stroke()}else{x.fillStyle=cl[i%4];x.fillRect(-3.5,-2,7,4)}}x.restore()}x.globalAlpha=1}
 
@@ -18430,7 +18638,7 @@ function jrPalK(){const id=jrPal();if(!id||mode!='play'||SQ==2)return;const t=ti
 const seaFd=k=>{const i=SEAF.indexOf(k);return i<0||SEAFS[i]==seI()};
 {const O=petPlanet;petPlanet=function(C,t,dt){O(C,t,dt);const id=jrPal();if(!id||C.e>.5)return;const h=jrPT,G=80;if(h.s==null||Math.abs(plWrap(plTh-h.s))>700)h.s=plTh+G;const d=plWrap(plTh+G-h.s),run=Math.abs(d)>(h.run?6:40);h.run=run;if(run)h.s+=Math.sign(d)*Math.min(Math.abs(d),clamp(Math.abs(d)*2.2,60,900)*dt);const a=plVis(C,h.s,60);if(a==null)return;const q=jrDq(h.s);if(q>=0&&plRz(q)<1)return;const[u,v]=plAt(C,a,PLR-118),H=64*C.z,j=h.st>t;X.save();X.translate(u,v);X.rotate(a);X.fillStyle='#5a3a2a26';X.beginPath();X.ellipse(0,1,H*.32,H*.08,0,0,7);X.fill();X.restore();if(!jrPalImg(X,id,run?2+((t*7|0)%2):j?4:(t*.1|0)%5==4?7:(t*.8%4)<.14?1:0,u,v-(run?Math.abs(Math.sin(t*11))*4:j?Math.abs(Math.sin(t*7))*10:0),H,run&&d<0?-1:1,a))return;plHit.push({x:u-H*.5,y:v-H,w:H,h:H+6,f(){h.st=t+1.4;sxf('pethi','tap');stToast(`${jrPalD(id)[0]}：${soulDeal('jrp'+id,jrPalD(id)[2])}`)}})}}
 /* 没到手的在衣柜、宠物打扮里排最后，点一下说清楚怎么得到（ordr.js 的 odHow） */
-function jrOdH(k,g){const e=JRE[k];if(!e)return null;if(!e.o)return{s:e.n,how:'那个节日还没来过，来了会告诉你。',hid:1};const G=JRGF[g],w=jrNow(),on=w&&w.e==e,n=jrNext(),d=n&&n.e==e?n.d:0;return{s:e.n,how:`${e.n}那几天，把画上的格子填满 ${G[1]} 个就送。`,now:Math.min(G[1],S.jr&&jrObj(S.jr.e)[e.id]?jrGot(e.id):0),need:G[1],u:'格',sub:on?`正在过，还有 ${w.left} 天`:d?`再过 ${d} 天就到`:`${['春','夏','秋','冬'][JRY[0].indexOf(k)]}天里过`,go:['去看看',()=>{jrV=e.id;qGo('plaza:jr')}]}}
+function jrOdH(k,g){const e=JRE[k];if(!e)return null;if(!e.o)return{s:e.n,how:'那个节日还没来过，来了会告诉你。',hid:1};const G=JRGF[g],w=jrNow(),on=w&&w.e==e,n=jrNext(),d=n&&n.e==e?n.d:0;return{s:e.n,how:`${e.n}那几天，把画上的格子填满 ${G[1]} 个就送。`,now:Math.min(G[1],S.jr&&jrObj(S.jr.e)[e.id]?jrGot(e.id):0),need:G[1],u:'格',sub:on?`正在过，还有 ${w.left} 天`:d?`再过 ${d} 天就到`:`${['春','夏','秋','冬'][(JRY.find(Y=>Y.includes(k))||[]).indexOf(k)]}天里过`,go:['去看看',()=>{jrV=e.id;qGo('plaza:jr')}]}}
 if(typeof odHow=='function'){odHow('h',i=>i>19&&i<28?jrOdH(i-20,0):null);for(const t of['c','a'])odHow(t,i=>i>40&&i<49?jrOdH(DRESS_C[i].jr,3):null)}
 
 /* ===== 节日的带路 =====
@@ -18548,7 +18756,7 @@ const DQ=[
   ['emma','那面墙，太安静','我画你的分店，画到墙，没有东西画。你给它一点东西，好不好？随便什么，凑合的也行。'],
   ['mimi','底子好，没打扮','你那家分店啊，就跟素着脸出门一样，底子是真好。进去点“装修”，我帮你盯着配色。'],
   ['hub','分店的墙','咱们自己店里挂了那么多，分店那边还光着。去给它也挑一件，省得它说你偏心。']]},
- {id:'link',did:'link',gd:'link',on:()=>qOpen('street')&&S.street&&Array.isArray(S.street.s)&&S.street.s.filter(q=>q&&q.lv>0).length>1,go:dqInn(),at:'#lk-b',t:'点“联名”，两家店合做一样新的。',w:[
+ {id:'link',did:'link',gd:'link lkg1 lkg2 lkg3 lkg4 lkg5',on:()=>qOpen('street')&&S.street&&Array.isArray(S.street.s)&&S.street.s.filter(q=>q&&q.lv>0).length>1,go:dqInn(),at:'#lk-b',t:'点“联名”，两家店合做一样新的。',w:[
   ['yun','两家凑一样','我听两边的师傅都念叨过，说想跟对面合做一样吃的，又都不肯先开口。你去说，他们准应。'],
   ['blogger','给个独家行吗','我吃了你两家店，走出来嘴里混一块儿了，绝了！真的，让他们合做一样，我开头都想好了。'],
   ['hub','两边师傅吵起来了','吵的是谁的皮配谁的馅。我听着像是想一块儿做。你去点个头。']]},
@@ -18597,6 +18805,16 @@ const DQ=[
   ['juanjuan','差一对，数不完','茶馆那桌牌，我数了一上午，一对，两对……剩下两张一样的，隔得老远。汤家妹子，你眼睛醒着，帮我连上，我好睡。'],
   ['doudou','有两张一模一样的','报告！河边茶馆的桌子上，每样东西都有个双胞胎！我找到了六对，第七对藏起来了，需要支援！'],
   ['hub','借了两把椅子','河边那家茶馆，竹先生给咱俩留了张靠窗的桌子。你找一样的，我给你添茶。']]},
+ {id:'jel',did:'jelly',gd:'jel jel0 jel1',pl:'jel',on:()=>qOpen('jel'),hit:()=>!!S.jel&&S.jel.n>0,go:'plaza:jel',at:'.jl-go',t:'三个一样的连在一起就能装盘，点这里做一锅。',w:[
+  ['tiantian','那边有果冻！','老街那家果冻铺开门了，我刚从那边过来，好多颜色！你带我去嘛，我想看你做。'],
+  ['xiaotang','你去过果冻铺没有？','就在老街上，老板叫莉莉，人挺好的。可以自己动手做，我昨天玩了好一会儿。你也去试试？'],
+  ['hub','去吃点甜的？','老街那边开了家果冻铺，说是能自己做。这会儿不忙，咱俩过去看看吧。']]},
+ {id:'attic',did:'dust',gd:'attic',on:()=>qOpen('attic')&&S.day>2,hit:()=>!!S.att&&S.att.n>0,go:'room',at:'.rmladb',t:'从这儿上去就是收藏室，你收到的东西都在上面。',w:[
+  ['xiaoya','我送你的那个还在吗？','听你家那位说，楼上收拾出来一间专门放东西的。我能问问我送的那个放哪儿了吗？你上去帮我看看呗。'],
+  ['hub','阁楼收拾好了','别人送你的东西，还有以前的衣服、照片，我都搬到阁楼上了。你上去看看，哪儿放得不对我再挪。']]},
+ {id:'huse',did:'huse',gd:'',on:()=>qOpen('room')&&!!S.rm&&Object.keys(S.rm.put||{}).some(k=>HMAC(k)),go:()=>{rmOpen=false;qGo('room');if(UI=='room'&&rmOpen){rmOpen=false;render()}},at:'',t:'点床能躺，点沙发能坐，点一下试试。',w:[
+  ['zhou','你也坐一会儿吧','你站了一天了吧？我下了班就想躺着。家里有床有沙发的，上去歇会儿再忙。'],
+  ['hub','上楼歇会儿？','累了吧，上去躺一会儿，沙发上坐坐也行。店里我看着。']]},
  {id:'bar',did:'barchat',gd:'bar',pl:'bar',on:()=>qOpen('bar'),go:'plaza:bar',at:'#plz-act .plz-p:not(.wm-p):not(.plz-me)>img',t:'点一位，请他喝一杯，慢慢聊。',w:[
   ['azhe','今天没加班','表做完了，第一次，经理也走了。我不知道下班了该去哪儿，听说月光区有个小酒吧，灯不太亮，刚好。'],
   ['otter','那杯叫“三层浪”','酒吧那位给我调了一杯，名字还是我起的！一个人喝没人听我讲浪，你来，我从头讲。'],
@@ -19503,8 +19721,8 @@ setInterval(()=>{if(mode!='play'||document.hidden||UI!='street'&&UI!='plaza')ret
 {const Q='.plz-pop,.pop,.tk-box,.dim',key=e=>{const p=e.firstElementChild;return e.className+'|'+(e.classList.contains('plz-pop')&&p?p.className:'')},find=(n,o)=>{if(n.nodeType!=1||n.nodeName!='DIV'&&n.nodeName!='SECTION')return;if(n.matches(Q))o.push(n);if(n.firstElementChild)for(const e of n.querySelectorAll(Q))o.push(e)};
 new MutationObserver(L=>{const r=[],a=[];for(const m of L){for(const n of m.removedNodes)find(n,r);for(const n of m.addedNodes)find(n,a)}if(!r.length||!a.length)return;const K=new Set(r.map(key));for(const e of a)if(e.isConnected&&K.has(key(e))){e.style.animation='none';if(e.parentElement&&e.parentElement.classList.contains('in')&&e.parentElement!==ui)e.parentElement.classList.remove('in')}}).observe(ui,{childList:true,subtree:true})}
 
-
-/*合入:02*/
+/* 12-28 从“合入-1228”并进来的：下面这些记号留着，那边的 合入.py 看见就不会再套一遍 */
+/*合入:01*//*合入:02*//*合入:03*//*合入:04*//*合入:05*//*合入:06*//*合入:07*//*合入:08*//*合入:09*//*合入:10*//*合入:11*/
 /* ===== 弹弹果冻铺·消消乐：规则（12-28） =====
    不碰画面，tools 里能单独跑（jelly_sim.js 用它量每关要几步）。棋盘 7×8，格子编号 y*7+x
    G：hole 空格｜t 果冻 {id,k 0~5 果味 9 樱桃,s 0 普通 1 横扫 2 竖扫 3 爆开 4 彩虹}｜ice 冰层｜cr 奶油层｜bx 木箱｜go 目标 [{t:'c'果味|'cr'奶油|'bx'木箱|'ic'冰|'ch'樱桃,k,n,g}]｜mv 剩几步｜nk 几种果味 */
@@ -19562,8 +19780,12 @@ function jlCherry(G){const o=[];for(let x=0;x<JLW;x++)for(let y=JLH-1;y>=0;y--){
 function jlMix(G){const I=[...Array(JLN).keys()].filter(i=>jlCanMv(G,i)&&G.t[i].k<9);for(let n=0;n<80;n++){for(let a=I.length-1;a>0;a--){const b=G.R()*(a+1)|0;jlSw(G,I[a],I[b])}if(!jlRuns(G).length&&jlMoves(G,1).length)return true}for(const i of I)G.t[i].k=G.R()*G.nk|0;return!!jlMoves(G,1).length}
 /* 哪一步最值：给提示、搭把手的人用 */
 function jlBest(G){const M=jlMoves(G),need=k=>G.go.some(g=>g.t=='c'&&g.k==k&&g.g<g.n),ot=G.go.some(g=>g.t!='c'&&g.g<g.n);let b=null,bs=-1;for(const[a,c]of M){const p=G.t[a],q=G.t[c];let s=0;if(p.s&&q.s||p.s==4||q.s==4)s=26;else{jlSw(G,a,c);const L=jlRuns(G),C=new Set(L.flat());for(const r of L)s+=r.length>4?14:r.length>3?7:0;for(const i of C){s+=need(jlK(G,i))?3:.4;if(G.cr[i])s+=3;if(G.ice[i])s+=4;if(G.t[i].s)s+=6;for(const j of jlNbs(i))if(G.bx[j])s+=2.4}if(G.ch)for(let x=0;x<JLW;x++)for(let y=0,sn=0;y<JLH;y++){const i=y*JLW+x;if(G.t[i]&&G.t[i].k==9)sn=1;else if(sn&&C.has(i))s+=4}jlSw(G,a,c)}s+=(c/JLW|0)*.12;if(s>bs){bs=s;b=[a,c]}}return b}
+
 /* 哪几身衣服有后来加的动作图：0~40 全有；41 往后的节日衣服画好一身加一身，没画的退回差不多的老样子 */
 const TDFIT=[41,43,46,47],tdNo=id=>id>40&&!TDFIT.includes(id);
+/* 果冻、联名、收藏室的动作图走到才下：没下好、没网时先用老样子 old()，下好了自己换上 */
+const tdIm={};function tdGet(u){let m=tdIm[u];if(!m){m=tdIm[u]=new Image();m.onload=()=>{m.ok=1;document.querySelectorAll(`[data-td="${u}"]`).forEach(e=>{e.outerHTML=decodeURIComponent(e.dataset.h)})};m.onerror=()=>{setTimeout(()=>{delete tdIm[u]},2e4)};m.src=u}return!!m.ok}
+const tdFig=(u,h,old)=>tdGet(u)?h:old().replace('<i ',`<i data-td="${u}" data-h="${encodeURIComponent(h)}" `);
 /* ===== 弹弹果冻铺·消消乐：画面（12-28） =====
    老街上的公共设施，代号 jel。掌柜是河马莉莉（自己画的）。图 plaza/jel jel-bg、fun/jel-t jel-p jel-h jel-m，两人动作 dress/q编号（4×1：搅锅 端果冻｜他端一摞 他戳一下）
    存档 S.jel：st {关:星}｜f {关:没过几次}｜m [得到的样品 0~11]｜dd 今天的单子哪天做完｜n 一共过了几关 */
@@ -19577,8 +19799,8 @@ const jlSp=(f,c,r,i,st='')=>`<u class="jl-sp" style="background-image:url(assets
 const jlFace=(k,s)=>s==4?jlP(0):k==9?jlP(1):jlSp('jel-t',3,2,k)+(s==1||s==2?`<b class="jl-ar ${s==2?'v':''}">${jlP(8)}</b>`:s==3?`<b class="jl-bm">${jlP(9)}</b>`:'');
 /* 两人的新动作 */
 const JLQ=['jstir','jplate'],JLQH=['jstack','jpoke'],jlQb=(id,k,l,cls,st)=>`<i class="mc ${cls}" role="img" aria-label="${l}" style="${st};background-image:url(assets/dress/q${id}.webp);background-size:400% 100%;background-position:${k*100/3}% 100%"></i>`;
-{const O=meH;meH=function(p,cls='',st='',id=meId()){const k=JLQ.indexOf(p);return k<0?O(p,cls,st,id):tdNo(id)?O(['stir','plate'][k],cls,st,id):jlQb(id,k,'汤大厨',cls,st)}}
-{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){const k=JLQH.indexOf(p);return k<0?O(cls,p,st,id):tdNo(id)?O(cls,['carry','tea'][k],st,id):jlQb(id,k+2,'好老公',cls,st)}}
+{const O=meH;meH=function(p,cls='',st='',id=meId()){const k=JLQ.indexOf(p);return k<0?O(p,cls,st,id):(old=>tdNo(id)?old():tdFig(`assets/dress/q${id}.webp`,jlQb(id,k,'汤大厨',cls,st),old))(()=>O(['stir','plate'][k],cls,st,id))}}
+{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){const k=JLQH.indexOf(p);return k<0?O(cls,p,st,id):(old=>tdNo(id)?old():tdFig(`assets/dress/q${id}.webp`,jlQb(id,k+2,'好老公',cls,st),old))(()=>O(cls,['carry','tea'][k],st,id))}}
 /* 今天的单子：谁想吃，一整天不变 */
 function jlDay(){const L=PEOPLE.filter(p=>S.guests[p.id]&&S.guests[p.id].g>0).map(p=>p.id),R=jlRng(lifeHash('jel'+S.day)%99991+1),id=L.length?L[R()*L.length|0]:'xiaoya',n=Math.min(49,Math.max(4,jlNx()-1-(R()*6|0)));return{id,n,s:JLT.day[R()*JLT.day.length|0]}}
 /* ----- 铺子里 ----- */
@@ -19590,7 +19812,7 @@ const jlRackH=()=>{const t=jlS();return`<div class="plz-pop"><div class="pop"><h
 const jlXY=i=>[i%JLW*JLX,(i/JLW|0)*JLX],jlEl=q=>document.getElementById(q);
 const jlGoT=g=>g.t=='c'?jlSp('jel-t',3,2,g.k):jlP({cr:6,bx:2,ic:4,ch:1}[g.t]);
 const jlTopH=()=>{const G=jl.G;return`<div class="jl-mv ${G.mv<4&&!jl.end?'lo':''}"><b>${G.mv}</b><small>步</small></div><div class="jl-gs">${G.go.map(g=>`<span class="${g.g>=g.n?'ok':''}">${jlGoT(g)}<b>${g.g>=g.n?'✓':g.n-g.g}</b></span>`).join('')}</div><button class="btn jl-x" data-a="jlQuit" aria-label="不做了">不做了</button>`};
-function jlPlayH(){const m=wmAt('jel'),b=m||'';return`<div class="jl-top" id="jl-top">${jlTopH()}</div><div class="jl-bd" id="jl-bd"><div class="jl-cs" id="jl-cs"></div><div class="jl-ts" id="jl-ts"></div><canvas id="jl-fx" class="jl-fx"></canvas></div><div class="jl-ft"><span class="jl-m2">${meH('jplate')}</span><div class="jl-bt"><button class="btn ${jl.sp?'':'off'} ${jl.use?'go':''}" data-a="jlSpoon">${jlP(10)}<small>${jl.use?'点一颗敲掉':jl.sp?'小勺子 ×'+jl.sp:'勺子用完了'}</small></button><button class="btn ${jl.sh?'':'off'}" data-a="jlShuf"><em>⇄</em><small>${jl.sh?'重新摆 ×'+jl.sh:'摆过了'}</small></button></div><span class="jl-m3" id="jl-mt">${b=='hub'?meHim('','jstack'):b?`<img src="${plzImg(b,'st')}" alt="">`:jlHost(1)}</span></div><div id="jl-pop"></div>`}
+function jlPlayH(){const m=wmAt('jel'),b=m||'';return`<div class="jl-top" id="jl-top">${jlTopH()}</div><div class="jl-bd" id="jl-bd"><div class="jl-cs" id="jl-cs"></div><div class="jl-ts" id="jl-ts"></div><canvas id="jl-fx" class="jl-fx"></canvas></div><div class="jl-ft"><span class="jl-m2">${meH('jplate')}</span><div class="jl-bt"><button class="btn ${jl.sp?'':'off'} ${jl.use?'go':''}" data-a="jlSpoon">${jlP(10)}<small>${jl.use?'点一颗敲掉':jl.sp?'小勺子 ×'+jl.sp:'勺子用完了'}</small></button><button class="btn ${jl.sh?'':'off'}" data-a="jlShuf"><em>换</em><small>${jl.sh?'重新摆 ×'+jl.sh:'摆过了'}</small></button></div><span class="jl-m3" id="jl-mt">${b=='hub'?meHim('','jstack'):b?`<img src="${plzImg(b,'st')}" alt="">`:jlHost(1)}</span></div><div id="jl-pop"></div>`}
 const jlCellH=()=>{const G=jl.G;return G.hole.map((h,i)=>{if(h)return'';const[x,y]=jlXY(i),up=i<JLW||G.hole[i-JLW],dn=i>=JLN-JLW||G.hole[i+JLW],lf=!(i%JLW)||G.hole[i-1],rt=i%JLW==6||G.hole[i+1],r=(a,b)=>a&&b?'15px':'0';return`<i class="jl-c ${(i%JLW+(i/JLW|0))%2?'b':''}" style="left:${x}px;top:${y}px;border-radius:${r(up,lf)} ${r(up,rt)} ${r(dn,rt)} ${r(dn,lf)}">${G.cr[i]?`<b class="cr">${jlP(G.cr[i]<G.c2[i]?7:6)}</b>`:''}</i>`}).join('')},jlTopL=()=>jl.G.hole.map((_,i)=>jl.G.bx[i]||jl.G.ice[i]?`<i class="jl-o ${jl.G.bx[i]?'bx':'ic'}" style="transform:translate(${jlXY(i).join('px,')}px)">${jl.G.bx[i]?jlP(jl.G.bx[i]<jl.G.b2[i]?3:2):jlP(jl.G.ice[i]<jl.G.i2[i]?5:4)}</i>`:'').join('');
 function jlMk(i,t,up=0){const e=document.createElement('i'),[x,y]=jlXY(i);e.className='jl-t';e.dataset.id=t.id;e.innerHTML=`<span>${jlFace(t.k,t.s)}</span>`;e.style.transform=`translate(${x}px,${up?-up*JLX:y}px)`;jl.E.set(t.id,e);return e}
 function jlDraw(){const c=jlEl('jl-cs'),t=jlEl('jl-ts');if(!c)return;c.innerHTML=jlCellH();t.innerHTML='';jl.E=new Map();jl.G.t.forEach((q,i)=>q&&t.appendChild(jlMk(i,q)));const o=document.createElement('div');o.id='jl-ov';o.innerHTML=jlTopL();t.appendChild(o);const cv=jlEl('jl-fx');jl.X=plzCv(cv,JLX*JLW+80,JLX*JLH+80);jl.P=[];jlTop()}
@@ -19660,7 +19882,6 @@ GUIDES.jel0=[{s:'手指按住一颗，往旁边一划，就换位置',at:'#jl-bd
 GUIDES.jel1=[{s:'按住一颗往旁边划，三个一样的连上就装盘',at:'#jl-bd'},{s:'四个连一排，变成带箭头的。再连上它，一整排扫掉',at:'#jl-bd'},{s:'拐着弯连五个，变成糖果炸弹，周围一圈都炸开',at:'#jl-bd'},{s:'五个连成一排是彩虹，跟哪颗换就把那种颜色全收走',at:'#jl-bd'},{s:'这两样挨在一起，直接换，更厉害',at:'#jl-bd'},{s:'步数用完之前，凑够上面这些就过关',at:'#jl-top'}];
 QDAY.push(['wJ','去果冻铺过一关',1,'jelly','plaza:jel','jel']);QACH.push(['mJ','果冻师傅',n=>`在果冻铺过 ${n} 关`,()=>Object.keys(plzObj(plzObj(S.jel).st)).length,[3,15,35,60],0,'lemon']);
 
-/*合入:03*/
 /* ===== 季节、节日限定装：清单（出图说明在 tools/fest_jobs.py，编号要一致；台词在 talk/fest.txt）=====
    JZW：哪一季 {n 名字, w [[开始月日,结束月日]…] 可跨年, y 农历节日每年的公历日子（前 b 天到后 a 天）, s 是平常季节，节日来了让位} */
 const JZW={ny:{n:'新年',w:[[1228,107]],y:['2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23','2032-02-11'],b:4,a:15},xm:{n:'圣诞',w:[[1215,1227]]},va:{n:'情人节',w:[[209,216]]},wi:{n:'冬天',w:[[1201,228]],s:1},sp:{n:'花开',w:[[315,425]]},su:{n:'盛夏',w:[[615,831]]},mo:{n:'中秋',w:[],y:['2027-09-15','2028-10-03','2029-09-22','2030-09-12','2031-10-01','2032-09-19'],b:5,a:4},ha:{n:'万圣夜',w:[[1020,1102]]}};
@@ -19695,10 +19916,9 @@ const jzAll=()=>{const L=[];for(const k in JZL)for(const i in JZL[k])if(PID[i]!=
 {const O=tkPick;tkPick=function(id,at){const k=jzKey(id),F=k&&TALK&&TALK._jz&&TALK._jz[k],y=jzNow().getFullYear(),t=tkS();if(F&&F.chat&&t['fc.'+k]!==y){t['fc.'+k]=y;return F.chat}return O(id,at)}}
 setTimeout(jzMap,2500);setInterval(()=>{if(mode=='play')jzMap()},6e4);
 
-/* 节日的话：台词本取到以后挂进去 */
+/* 节日的话（源稿 tools/heru/fest.txt）：台词本取到以后挂进去 */
 const JZTK={"ny-sea0":{"hall":["阿汤，新年好！","这衣服是阿橘给我买的，好看吧？","过年是不是有红烧肉？","我们船上贴了对联，贴歪了。","今天给我来个大份的，过年嘛！","晚上我们船上放鞭炮，你来不来？"],"tap":["新年好！","恭喜发财！有没有红包？","嘿嘿，袖子有点长。"],"walk":["到处都红红的，真热闹。","我去给码头的大爷拜年。","你吃饺子了没有？","这衣服真暖和，都出汗了。"],"good":["过年就得吃这个！"],"chat":{"a":"","q":["阿汤，过年你给不给压岁钱啊？","我还没结婚，应该能领吧？"],"o":[["给，拿着","真给啊！那我请你坐船，坐多少趟都行！"],["你都多大了","也是，我还得给小鹿他们发呢。那我得多拉几趟客人。"],["请你吃饭行不行","行啊！比红包好，红包又不能吃！"]]}},"ny-sea5":{"hall":["汤姐姐，新年好……","这件是大家一起给我挑的。","今天码头的小朋友都来找我玩了。","鞭炮声音好大，我刚才捂着耳朵跑过来的。","我带了山楂丸，过年吃多了可以吃一颗。"],"tap":["新、新年好！","红色是不是太显眼了？","你也穿新衣服了吗？"],"walk":["那边在放炮，我们从这边走吧。","我想去买糖葫芦。","好多人啊，你别走太快。"],"good":["好好吃！过年真好！"],"chat":{"a":"","q":["汤姐姐，他们都说我穿这个好看。","我不知道该说什么，就跑出来了。"],"o":[["是真的好看","讨厌啦，你也这么说……谢谢。"],["说声谢谢就行","这样就可以吗？那我回去跟他们说。"],["跑什么呀","我一紧张就想跑。现在好多了，坐你这儿就不紧张。"]]}},"ny-sea9":{"hall":["汤当家，新年好。","今天头班船坐满了，都是回家过年的。","这身是老街坊给做的，还合身吧？","来碗热汤，在船上吹了一上午风。","过年船照开，总有人要回家。"],"tap":["新年好，诸位都好。","有事请讲。"],"walk":["街上人多，慢慢走，不急。","一会儿给老主顾们拜个年。","蓝头发那位还在贴春联，我去帮帮他。"],"good":["这个味道，像家里过年做的。"],"chat":{"a":"","q":["除夕那班末班船，我多等了十分钟。","有个年轻人提着大包小包跑过来的。"],"o":[["赶上了吗","赶上了。上船以后一直跟大家道歉，还给每人发了橘子。"],["你可从来不晚点的","是，头一回。不过没人催，都说等等他。"],["你自己不回家过年吗","船就是家。晚上跟搭档一起吃饺子，挺好的。"]]}},"ny-ball0":{"hall":["大厨姐姐新年快乐！","你看我的帽子，老虎！我妈缝的！","投手说不认识我，走我前面去了。","我收了三个红包！我妈说先帮我存着。","今天不训练！太好了！","能不能多给我一个肉丸子，过年嘛。"],"tap":["新年快乐！嗷呜！","别摸，耳朵会掉！","在在在！"],"walk":["走，去放小烟花！","我们队晚上一起吃火锅，你来吗？","好冷！但是好高兴！","你看那个小孩的帽子跟我一样！"],"good":["太好吃了！新年第一顿就吃这个！"],"chat":{"a":"","q":["大厨姐姐，你说我妈真的会把红包还给我吗？","她每年都说帮我存着。"],"o":[["会的，等你长大","去年也是这么说的！那我还得等几年啊？"],["估计拿不回来了","我就知道！……算了，她给我缝了这个帽子。"],["你自己留一个","对哦！我这儿还有一个没交上去！你别告诉她！"]]}},"ny-cur0":{"hall":["汤老师，新年好呀。","这身怎么样？学生们给我选的。","过年甜食特别多，真好。","年糕有没有？甜的那种。","他们非要我发红包，全班都来了。","今天可没迟到，今天本来就放假。"],"tap":["新年好，给你拜年。","夸我可以，慢慢夸。"],"walk":["前面那家卖糖葫芦，走，我请客。","放假真好，都不用改作业。","爱哭那个学生给我送了一箱橘子。"],"good":["甜的！一年开头就得吃甜的。"],"chat":{"a":"","q":["今年有个学生给我写了张贺年卡。","就写了“老师新年快乐，请准时”。"],"o":[["那你今年准时点","我努力。先从开学那天开始，行吧？"],["挺关心你的嘛","是吧？我把它贴冰箱上了，每天都看得见。"],["谁写的呀","字我认得，是黑眼圈那个。平时一句话都不敢说我。"]]}},"ny-hunt0":{"hall":["姐姐，新年好！","这衣服是我姨做的，还绣了鱼呢。","我们四个一起包了饺子，煮破了好多。","我闻见你家炸东西了！","晚上看烟花，我们占了河边最好的位子。","今天河面都冻上了，钓不了鱼。"],"tap":["新年好！","来啦来啦！","姐姐，给你拜年！"],"walk":["姐姐，去看舞狮子吗？快开始了！","滑板跑哪儿去了，刚才还在呢。","好多好吃的，都不知道先买哪个。"],"good":["好香！比我们自己包的好吃多了！"],"chat":{"a":"","q":["姐姐，我许了个新年愿望。","我想今年钓到一条比我还大的鱼。"],"o":[["肯定行","那到时候你来帮我拉！我一个人拉不动。"],["先钓条小的吧","小的我已经钓到好多了呀！就差大的了。"],["说出来就不灵了","啊！那我再许一个，这回不告诉你！"]]}},"ny-rock0":{"hall":["同行，新年好。","这身是船长借我的，袖子老沾墨水。","有没有热的？工坊里冷得很。","我正在做烟花，绿色的总是调不好。","小西瓜一早就来拜年，要了我一把糖。","别担心，火药都放外面了。"],"tap":["新年好。","正想事情呢，你说。","衣服？借的，好看吧。"],"walk":["晚上八点，灯塔那边放烟花，来看。","别走那边，那边我刚试过炮仗。","过年大家都歇着，我反而最忙。"],"good":["不错，吃饱了才有力气干活。"],"chat":{"a":"","q":["烟花我都做好了，就是不知道该放什么形状。","你有没有想看的？"],"o":[["放个圆的，大大的","行，圆的最稳妥。站灯塔台阶上看最清楚。"],["放一碗面行不行","……有意思，我回去试试。像不像我可不保证。"],["你别伤着自己","放心，引线我留得长。船长还派了两个人看着我呢。"]]}},"ny-rock3":{"hall":["大厨姐姐新年好！","姑姑给我做的新棉袄，里面还有口袋！","我今天帮六家人贴了福字。","奶奶说福字要倒着贴，我就都倒着贴了。","我可以吃一个糖吗？","一会儿我还要去给老师拜年。"],"tap":["新年好！恭喜发财！","我来帮忙！","口袋里有瓜子，给你！"],"walk":["我走慢一点，棉袄太厚了。","姐姐你看，舞狮子的！","鞭炮要放了，快捂耳朵！"],"good":["好好吃！我想带一点给姑姑。"],"chat":{"a":"","q":["大厨姐姐，对联我贴反了，左边贴到右边去了。","那家爷爷还夸我贴得好。"],"o":[["没关系，心意到了","真的吗？可是我还是想去给他换过来。"],["去跟爷爷说一声","好，我现在就去说！说完我再回来吃饭！"],["我帮你去换","太好了！我够不着上面，刚才是站在凳子上的。"]]}},"xm-sea4":{"hall":["圣诞快乐，老板娘。","今晚我也掌勺，先来你这儿坐一会儿。","烤鸡我做了三只，船上那帮人还说不够。","这身会不会太隆重了？","蛋糕我留了一块，待会儿给你送来。"],"tap":["有什么吩咐？","圣诞快乐。","请讲，美丽的老板娘。"],"walk":["街上的灯真漂亮。","我去取订好的草莓，晚了就没了。","三刀那家伙，礼物居然送我磨刀石。"],"good":["火候刚好。今晚我可以偷个懒了。"],"chat":{"a":"","q":["船上六个人的礼物，我都准备好了。","就剩草帽那份，不知道送什么。"],"o":[["送肉呗","也对，包个蝴蝶结就行。他连包装纸都不会拆，直接咬。"],["送双新鞋","好主意，他那双鞋底都快没了。谢谢老板娘，帮大忙了。"],["给他做顿好的","天天都在做啊。不过今天多做两个菜吧。"]]}},"xm-sea3":{"hall":["圣诞快乐！我这身是自己缝的！","我在帮忙装圣诞树，梯子是我修的。","好多小朋友以为我是真的精灵。","昨晚我看见圣诞老人了！……好像是老爹。","这个帽子老往下滑。"],"tap":["来啦！","要修什么？今天免费！","圣诞快乐！"],"walk":["那棵树上的星星是我挂的，高吧！","我去送玩具，修好的都送回去。","有点冷，这衣服腿那儿漏风。"],"good":["好吃！过节就得来这儿！"],"chat":{"a":"","q":["有个小孩问我，圣诞老人是不是真的。","我说是，他又问我住在哪儿，我就说漏嘴了。"],"o":[["你怎么说的","我说住船上……他现在天天去码头等着。"],["就让他信着吧","是吧，我也这么想。明天我再去给他送个小木马。"],["他几岁了","五岁。他还问我能不能给他妈妈也送一份，多懂事啊。"]]}},"xm-emp3":{"hall":["丫头，圣诞快乐。","孩子们非让我穿这身，说我本来就像。","礼物发了一上午，腿都酸了。","澡堂今天泡柚子水，你也来泡泡。","给我来碗热的，多放点葱。"],"tap":["哈哈，来啦。","丫头，你也有份，等着。","叫老爹就行。"],"walk":["又有小孩跟着我了，你看后面。","袋子空了，回去再装一趟。","慢点走，地上滑。"],"good":["热乎，舒坦。"],"chat":{"a":"","q":["有个孩子跟我要礼物，说想要个朋友。","我愣了半天。"],"o":[["那你给他什么了","我领他去澡堂，跟那几个孩子一块儿玩水去了。"],["听着有点心疼","是啊。后来几个孩子玩得忘了回家，家长都找来了。"],["你就是他朋友呀","哈哈，那我可得常去看他。丫头说得对。"]]}},"xm-cur2":{"hall":["汤大厨，圣诞快乐！","这毛衣会亮的！你看，鼻子！","我们家电影院今天放圣诞片，我哭了两场。","今天有没有大鸡腿？","我给同学都买了礼物，钱花光了。","外面好冷，还是这儿好！"],"tap":["圣诞快乐！","诶，我在！","你看你看，按一下就亮！"],"walk":["哇，那棵树好大！","我一会儿要去帮家里卖票，今天人超多。","手套给你一只，手别冻着！"],"good":["太好吃了！鸡腿配饭最棒！"],"chat":{"a":"","q":["汤大厨，今天我们家放完电影，有对老爷爷老奶奶没走。","他们说第一次约会就在我们家看的。"],"o":[["好浪漫啊","是吧！我爸又给他们放了一遍，没收钱！"],["你又哭了吧","哭了……爆米花都让我哭湿了。"],["那得好多年了","四十年了！我爸说那时候还是我爷爷卖票呢。"]]}},"xm-hunt1":{"hall":["圣诞快乐。……干嘛这么看我。","衣服是链子哥买的，他说看着暖和。","今天跑腿的特别多，全是送礼物。","我收到好多巧克力。","他们几个在等我切蛋糕，我坐一会儿就走。"],"tap":["嗯？","切，看什么看。","圣诞快乐，行了吧。"],"walk":["地滑，今天不踩板了，走路。","这份是送到街尾的，顺路。","手套挂绳子上是有点傻，不过不会丢。"],"good":["还行。……再来一份吧。"],"chat":{"a":"","q":["昨晚我半夜醒了，床头放了四份礼物。","我们一共就四个人。"],"o":[["说明你也有份","不是，四份都是给我的。小竿子还多送了一份。"],["你给他们买了吗","买了啊，早就买了，藏在床底下，他们都没发现。"],["都送的什么呀","三份是巧克力。就不能商量一下吗，真是的。"]]}},"xm-ball2":{"hall":["圣诞快乐！……我妹让我说的。","围巾是我妹选的，红的绿的，说是圣诞色。","我得早点回去，说好陪她装圣诞树。","店里今天小灯泡卖光了，忙死我了。","看什么，暖和就行。"],"tap":["干嘛？","圣诞快乐，满意了吧？","有事快说，我不赶时间。"],"walk":["我去买蛋糕，她要草莓的。","那家的灯坏了一串，我回头拿个新的给他换上。","冷就把手揣兜里，别硬撑。"],"good":["不错嘛。给我打包一份，带给我妹。"],"chat":{"a":"","q":["我妹问我，圣诞老人知不知道我们家住哪儿。","我说知道，我写信告诉他了。"],"o":[["礼物买好了吗","早买了，梳子和发卡，粉的。藏在水管堆里。"],["你还挺会哄人","哄什么哄，我是怕她半夜不睡觉等着。"],["信你真写了？","写了……她要看，我就只好写了一封。字还挺多。"]]}},"xm-rock4":{"hall":["大厨大人，圣诞快乐～","今晚三场，场场满座，累坏我了。","这帽子里真能变出糖来，等会儿给你变。","衣服是租的，可别洒上汤。","鸽子今天也系了个小蝴蝶结。"],"tap":["哎呀，您叫我？","圣诞快乐～","看好了，手里什么都没有。"],"walk":["您冷不冷？我这手套借您。","小朋友都追着我要糖，兜都掏空了。","晚上那场您来看呗，给您留前排。"],"good":["吃饱了，晚上那场有劲儿了。"],"chat":{"a":"","q":["今天有个小姑娘上台帮我，紧张得一直抖。","结果她把我藏的牌给举起来了。"],"o":[["那不是穿帮了","穿了呀，可是大家笑得比看魔术还开心。"],["你没怪她吧","哪能呢，我说这就是最厉害的一招，请大家给她鼓掌。"],["牌藏哪儿了","这可不能说～您要是想学，我私下教您。"]]}},"wi-sea1":{"hall":["冷。","热汤，大碗的。","大衣是阿橘挑的，说我穿得太少。","今天手冻得磨不了刀。","坐里面点，门口有风。"],"tap":["嗯？","不冷。","说。"],"walk":["下雪了？","手揣兜里走，路滑。","脚印在这儿，跟着走就能回去。","你穿够了没有？"],"good":["暖和了。"],"chat":{"a":"","q":["早上起来，甲板上全是雪。","我睡外面，差点没人发现我。"],"o":[["你怎么睡外面","习惯了。以后睡里面，阿橘已经骂过我了。"],["快喝口热的","嗯。再来一碗。"],["没感冒吧","没有。小鹿非让我喝药，挺甜的，就喝了。"]]}},"wi-sea2":{"hall":["汤老板，外面冷死了，快给我来碗热的。","这大衣打对折的时候买的，划算吧？","明天还得降温，你多穿点。","最近条子卖得好，都来问哪天下雪。","手套落船上了，真是的。"],"tap":["怎么啦？","说吧，不收钱。","在呢，正暖手呢。"],"walk":["这风一刮，晚上肯定下雪。","买点橘子回去吧，冬天的甜。","走快点，走快了就不冷。"],"good":["哎，舒服，活过来了。"],"chat":{"a":"","q":["有人问我下雪那天能不能便宜点。","我说天气又不是我定的。"],"o":[["那你便宜了吗","便宜了……是个老太太，她孙子要堆雪人。"],["哪天下雪呀","后天晚上。你别到处说，说了我还怎么卖。"],["你也挺不容易的","可不是，天天站在码头吹风。不过也没坐办公室那么闷。"]]}},"wi-cur3":{"hall":["那个，外面很冷，我可以坐里面一点吗？","这件外套有点大，不过很暖和。","最近睡得好一些了。","我爸妈的花棚也怕冷，我早上去帮忙盖了棉被。","白菜到冬天就甜了，您知道吗？"],"tap":["啊，我在。","对不起，我刚才没听见。","您也要注意保暖。"],"walk":["路上有冰，您小心一点。","我早上给剑术社扫雪了，手有点红。","您冷吗？围巾可以借您。"],"good":["好暖和……谢谢您。"],"chat":{"a":"","q":["今天社里就我一个人来扫雪。","扫到一半，学弟他们也来了。"],"o":[["大家都来帮你了","嗯，我本来想说不用的，后来还是说了谢谢。"],["一个人扫多累啊","其实还好。不过人多了确实快，还打了雪仗。"],["老师没来吗","来了，迟到了。来了就躺在雪里，说要休息一下。"]]}},"wi-ball1":{"hall":["老板娘。热的，什么都行。","冷，手指头不能冻着。","今天在屋里练的。","他把耳罩忘我这儿了，我先戴着。","雪停了就能去外面投了。"],"tap":["嗯？","在。","有事？"],"walk":["地上硬，跑不了。","早上送牛奶，瓶子都冻上了。","你手套呢？"],"good":["好吃。暖和。"],"chat":{"a":"","q":["早上送牛奶，有个奶奶给了我一双袜子。","她自己织的。"],"o":[["你穿上了吗","穿了。有点大，不过不漏风。"],["她人真好","嗯。我以后先送她家，她那份就不会凉。"],["你谢谢她了吗","谢了。……声音小了点，明天再说一次。"]]}},"wi-hunt3":{"hall":["汤师傅，天冷，生意还好吧？","来碗汤，坐一会儿就走，还有两家账没记完。","墨水都冻住了，只好揣在怀里。","家里那三个把炭用得太快了。","抱歉，手有点冰，我先捂一下杯子。"],"tap":["是，您说。","抱歉，走神了。","有什么我能帮忙的？"],"walk":["您走里面，外面有风。","今年冬天比去年冷。","他们说要堆雪人，我说了别用我的围巾。"],"good":["很好，身上都暖和了。"],"chat":{"a":"","q":["家里就一个炉子，晚上四个人都挤在旁边。","我想看会儿书都没地方坐。"],"o":[["再买一个炉子","算过了，够买。可他们说一个就行，挤着暖和。"],["你心里挺高兴吧","……被您看出来了。是比一个人住的时候热闹。"],["来我店里看书吧","那太好了，下午人少的时候我过来，不会打扰您。"]]}},"wi-rock2":{"hall":["姐妹，快给我来碗热的！","我这衣服暖和吧？我姐寄来的。","最近捡到好多手套，全是一只的。","小木屋窗户漏风，我拿纸糊上了。","刚才跟小孩打雪仗，我赢了。"],"tap":["在这儿！","怎么了？谁欺负你？","听着呢，说！"],"walk":["小心，屋檐上有冰溜子！","谁的帽子掉了？我去追他。","雪地里走路真有意思，咯吱咯吱的。"],"good":["好吃！我能再来一碗吗？"],"chat":{"a":"","q":["我姐信里问我，冷不冷，衣服合不合身。","我都不知道怎么回。"],"o":[["就说很暖和，谢谢姐姐","就这么简单？也对，我写了半张纸全划掉了。"],["叫她来玩吧","好主意！她还没来过呢，来了我带她来你这儿吃！"],["衣服合身吗","肩膀这儿有点紧，我一抬胳膊开了个线。你别笑！"]]}},"wi-sea7":{"hall":["大妹子，冷天也得喝冰汽水！","这外套怎么样，暖和又精神！","河面结冰，修船的活少了，我在给人修雪橇。","老鱼的泡脚盆我做好了，他天天泡。","手都冻裂了，有没有热毛巾？"],"tap":["来咯！","瞧好了，你说！","大妹子，咋了？"],"walk":["这雪橇是我修的，结实吧！","走，去河边看看冰有多厚。","我不冷，我是激动的！"],"good":["够劲儿！再来一份！"],"chat":{"a":"","q":["我给孩子们做了个雪橇，交货那天他们全来了。","一口一个师傅地叫我。"],"o":[["你又哭了吧","没有！风大！真的是风大！"],["他们玩得高兴吗","高兴坏了，从坡上一趟趟滑，天黑了才回家。"],["你自己坐了吗","坐了！一上去就给压到底了，动不了。孩子们推的我。"]]}},"va-sea4":{"hall":["老板娘，今天做巧克力，做了一早上。","这份是给你和你家先生的，两个人一起吃。","船上那帮人也有，一人一颗，不许多拿。","花店今天真热闹，门都进不去。","来杯咖啡就好，闻了一天甜味。"],"tap":["请讲。","老板娘今天也很漂亮，祝您二位节日快乐。","巧克力在这儿，别压着了。"],"walk":["今天街上都是成双成对的。","我去送巧克力，订单排到晚上了。","那位先生捧着花站半天了，但愿等得到人。"],"good":["味道真好，配红酒正合适。"],"chat":{"a":"","q":["有个小伙子找我定做巧克力，说要写名字。","写到一半他又说不写了，怕人家不高兴。"],"o":[["写上吧","我也是这么劝的。最后写了一个字，也算写了。"],["那就别为难他了","嗯，我多放了一颗，要是没送出去，他自己也能吃甜的。"],["后来送出去了吗","送了。他刚才跑回来跟我鞠了一躬，看来是成了。"]]}},"va-emp2":{"hall":["小丫头，过来尝尝我做的蛋糕！","这裙子是我家老三做的，好看吧！","今天甜的都打折，我买了一大包。","孩子们给我画了张贺卡，九个人的名字都写上了。","你家那口子今天送你什么了？"],"tap":["干什么？快说！","叫我吃东西是吧？来了！","节日快乐，小丫头。"],"walk":["走，去看看还有哪家卖蛋糕！","人这么多，拉着我点，别走散了。","这家的巧克力好吃，我试过了。"],"good":["这个好！再给我来一块！"],"chat":{"a":"","q":["隔壁那个大个子今天给我送了块点心。","放我门口就跑了，也不说句话。"],"o":[["他知道错了吧","哼，吃了我那么多回，送一块就想完？……不过挺好吃的。"],["你给他回一份","我早就端过去了，一大盘。他家没盘子，拿锅盖接的。"],["他是害羞吧","那么大个人害什么羞！下次让他坐下一起吃。"]]}},"va-ball3":{"hall":["今天人真多，还有位子吗？","别误会，这身是我妈让我穿的。","收到了两盒，是同学一起送的，不是单给我。","有不太甜的吗？","我做了三明治，切成心形是因为模具只有这个。"],"tap":["嗯？","请说。","今天就别取笑我了。"],"walk":["花店排队排到这边来了。","寸头在帮女生搬花，搬了一上午。","马尾巴收到最多，他自己还不知道为什么。"],"good":["很好吃，今天这份心情不错。"],"chat":{"a":"","q":["我抽屉里有一盒，没写名字。","我想了一上午是谁放的。"],"o":[["别想了，吃吧","也对。不过吃之前我想先说声谢谢，不知道该跟谁说。"],["你猜是谁","猜了三个，都不对。我去问，人家还笑我。"],["可能放错了吧","我也想过，所以留了张纸条在那儿，说东西在我这里。"]]}},"va-cur0":{"hall":["汤老师，节日快乐，巧克力有没有？","今天我收到一大袋，太幸福……咳，太开心了。","粉色适合我吧？","学生送的，说是全班一起凑的。","要最甜的那个。"],"tap":["来啦，是给我的吗？","嗯？想夸我？","节日快乐。"],"walk":["这家限定的我上礼拜就订了。","你家那位在后面排队买花呢，别回头。","今天街上都是甜的味道，真好。"],"good":["好甜！就是这个！"],"chat":{"a":"","q":["学生送我的巧克力里面，有一颗是苦的。","肯定是故意的。"],"o":[["谁干的","几个人都低头憋着笑，我看就是全班一起干的。"],["你吃了吗","吃了呀，当着他们面吃完的，还说好吃。眼泪都快出来了。"],["谁让你老迟到","好吧，那算我活该。明天我早点去，吓他们一跳。"]]}},"sp-sea6":{"hall":["馆长，花开了，今天天气真好。","这件是春天才穿的，好久没拿出来了。","我想坐窗边，能看见外面的树。","带了本书，一上午也没翻几页。","阿橘说下午风大，花就要落了。"],"tap":["您叫我？","嗯，在看花。","今天不看书，歇一天。"],"walk":["从这边走吧，这条路花最多。","落在您肩上了，别动。","坐一会儿好吗？"],"good":["很清爽，适合今天。"],"chat":{"a":"","q":["我在旧书里翻到一朵压干的花。","不知道是哪一年的，颜色还在。"],"o":[["夹回去吧","嗯，我又放回原来那一页了。它在那儿待惯了。"],["会是谁夹的呢","字迹像是个小姑娘。扉页写着“春游”，应该玩得很高兴。"],["我们也夹一朵","好主意。您选一朵吧，我带了本空的本子。"]]}},"sp-cur2":{"hall":["汤大厨！花全开了！你看见没有？","我们下午去野餐，能打包吗？","昨天下雨，花掉了好多，我有点难过。","春天吃什么最好？盖饭可以吗？","新衣服！妈妈说春天要穿粉的。"],"tap":["诶，在！","怎么了怎么了？","走，看花去！"],"walk":["哇，一阵风，全飘下来了！","我帮奶奶搬花盆，她送了我一盆！","在这儿铺布最好，我上次试过！"],"good":["春天的味道！超好吃！"],"chat":{"a":"","q":["汤大厨，我们全班一起拍了张照片，在那棵大树底下。","就我一个人闭眼了。"],"o":[["再拍一张嘛","太阳下山了……不过老师也没拍好，他根本没到，是后来贴上去的。"],["闭眼也好看","真的吗？那我洗一张给你！"],["花好看就行","对哦！花拍得可清楚了，一树都是！"]]}},"sp-ball1":{"hall":["老板娘，给我来份饭。","天暖和了，手不僵了。","明天有比赛。","他说花好看，非拉我来看。","袖子有点长。"],"tap":["嗯？","吃饭呢。","在。"],"walk":["花瓣掉球上了。","跑一圈，不热不冷，正好。","他在那边睡着了，草地上。"],"good":["好吃。再来一碗。"],"chat":{"a":"","q":["明天第一场比赛。","他今天一直在说话，我就跟着他出来走走。"],"o":[["你紧张吗","不紧张。他紧张，他一紧张就话多。"],["加油啊","嗯。你要是有空就来看，坐第三排，看得清楚。"],["早点睡","嗯。把他也叫回去睡。"]]}},"sp-hunt2":{"hall":["掌勺的，春天好啊，不急，慢慢来。","这身是旧货摊上淘的，料子不错吧？","花市开了，我去帮人讲了几单价。","给家里买了盆花，他们三个轮着浇，快浇死了。","天气一好，摊上人也多。"],"tap":["来了，慢慢说。","这个嘛，好商量。","坐，坐下说。"],"walk":["这盆多少钱？……我就问问。","走慢点，花又不会跑。","那棵树底下凉快，歇会儿。"],"good":["嗯，这个值。"],"chat":{"a":"","q":["有个老人家想卖他种的一盆老梅。","开了价又舍不得，来来回回好几趟。"],"o":[["那就别卖了","我也这么说。我帮他把牌子摘了，坐着喝了一下午茶。"],["你买下来吧","我倒是想，可他要是想它了怎么办，还得跑我家来看。"],["他是缺钱吗","不缺，是搬家放不下。后来搬到我们院子里了，他天天来浇水。"]]}},"sp-rock1":{"hall":["老板娘！花开了，我船上也飘进来不少！","今天甲板借给大家看花，挤满了！","鹅也出来晒太阳了。","来壶茶，再来几样点心，给船上的人带的！","这衣服白的，吃饭得小心点。"],"tap":["什么事？说！","在这儿呢！","来，一起看花去！"],"walk":["从河上看花更好看，改天带你坐船。","这么好的天，不出来太可惜了。","风再大点就能扬帆了。"],"good":["痛快！再给我装一份！"],"chat":{"a":"","q":["花瓣落了一甲板，我本来想叫人扫。","后来几个小孩躺在上面，我就没舍得。"],"o":[["留着吧","嗯，留了两天。第三天下雨，全粘上了，我刷了一上午。"],["小孩高兴就好","是啊，走的时候还问我明年能不能来。当然能！"],["你也躺了吧","哈哈，躺了！还睡着了，脸上晒出一个花瓣印。"]]}},"sp-sakura":{"hall":["汤前辈，花开了。","这是妈妈寄来的，每年春天都会穿。","看见花，有一点想家。","今天店里来了好多买信纸的客人。","我带了樱饼，您尝尝好吗？"],"tap":["是，我在。","前辈，您找我？","谢谢您叫我。"],"walk":["可以走慢一点吗？我想多看一会儿。","老家这个时候，也是这样的。","前辈，您头发上有一片花瓣。"],"good":["很好吃，谢谢款待。"],"chat":{"a":"","q":["我给妈妈寄了一片花瓣。","想告诉她这边也开了。"],"o":[["她一定很高兴","嗯。她回信里也放了一片，说家门口那棵也开了。"],["请她来看看吧","我问了，她说明年春天来。到时候想带她来您这里吃饭。"],["想家了就常来坐","谢谢您。来这里坐一坐，就好多了。"]]}},"su-sea0":{"hall":["阿汤，热死了！有冰的吗？","西瓜！给我来半个！","我刚从河里上来，头发还没干。","今天坐船的人好多，都是去游泳的。","这衣服凉快，花也好看。","晚上我们在船上烤肉，你来不来？"],"tap":["来了！","好热啊！","下水去不去？"],"walk":["地好烫，我都不敢光脚。","去河边吧，那边有风。","谁家在切西瓜，我闻见了。","我请你吃冰棍！"],"good":["好吃！吃完我再去游一圈！"],"chat":{"a":"","q":["我今天教小孩游泳，教了一上午。","他们都会了，就我还在岸上。"],"o":[["你不会游啊","会一点，一会儿就沉了。阿橘不让我下深的地方。"],["那你怎么教的","我喊“加油”，三刀在水里教。我嗓门大嘛！"],["套个救生圈","套了！小鸭子的那个。他们都笑我，挺舒服的，真的。"]]}},"su-sea2":{"hall":["汤老板，来杯冰的，越冰越好。","太阳太毒了，我抹了三层防晒。","今天条子卖光了，都来问哪天下雨。","橘子水喝不喝？我自己榨的。","这裙子轻，走路都凉快。"],"tap":["嗯？有话快说，热。","来啦。","在扇扇子呢。"],"walk":["走树底下，那边晒。","傍晚有阵雨，你衣服收了没有？","买根冰棍吧，你请我。"],"good":["清清爽爽的，好吃。"],"chat":{"a":"","q":["今天有人非说我报错了，说好的下雨没下。","结果他刚走出去两步，雨就来了。"],"o":[["哈哈，真准","那是，我还借了他一把伞呢。押金五块。"],["他淋湿了吧","湿了半边。回来又买了我三张条子，说以后都听我的。"],["你怎么算出来的","看云啊，还有闷不闷。你在厨房待久了都不知道外头什么样。"]]}},"su-sea8":{"hall":["汤夫人，天气真热，来杯冰牛奶。","在下倒不怕晒，就是帽子老被风吹走。","晚上河边有纳凉会，我去弹几首。","这外套透气，适合我。","大家都说热，我还好，里面通风。"],"tap":["在呢，汤夫人。","失礼了，请讲。","要听首歌吗？"],"walk":["晚上凉快了，出来走走正好。","蝉叫得真响，我的琴都听不见了。","您慢点走，这边有树荫。"],"good":["真好，喝完整个人都凉快了。"],"chat":{"a":"","q":["昨晚在河边弹琴，有个小孩一直盯着我看。","我以为他害怕，就想躲远一点。"],"o":[["他是喜欢听吧","是啊，他跑过来说，叔叔，能不能弹《小星星》。"],["小孩都会怕的吧","这个不怕。他还给我擦了擦汗……虽然我没有汗。"],["你弹什么了","弹了首慢的。后来他靠在他妈妈身上睡着了。"]]}},"su-ball0":{"hall":["大厨姐姐，晚上有祭典，你去不去？","看，金鱼！我自己选的！","捞金鱼我是专业的，去年捞了……一条。","木屐不好走，我脚趾头疼。","我要吃炒面，吃饱了再去逛！","投手也穿了，他还不肯出来。"],"tap":["在！","走吧走吧，去玩！","怎么啦怎么啦？"],"walk":["烟花几点开始来着？","苹果糖！我要那个最大的！","等等我，这鞋跑不快！"],"good":["好吃！跟祭典上的一样！"],"chat":{"a":"","q":["大厨姐姐，我刚才跟投手走散了。","人太多了，我喊他他也没听见。"],"o":[["去广播找人","对！……可是广播会不会念我名字啊，好丢人。"],["站着别动，等他","好，我就站这儿。啊，来了来了！他手里还拿着我的苹果糖！"],["他会找到你的","嗯，他每次都能找到我。那我先吃点东西等他。"]]}},"su-cur0":{"hall":["汤老师，冰的，甜的，快。","放暑假了，真好，学生也高兴，我也高兴。","这衬衫是在海边买的。","西瓜可以蘸糖吃吗？","一出门就晒，还好我戴墨镜。"],"tap":["嗯～热得不想动。","来啦。","叫我去玩吗？"],"walk":["那边有刨冰，走走走。","作业他们肯定还没写，我也还没批。","你家那位怎么不热啊，端盘子还穿那么整齐。"],"good":["冰冰甜甜的，舒服。"],"chat":{"a":"","q":["我带学生去河边写生，说好画风景。","结果全在玩水。"],"o":[["你怎么不管","我也在水里呀，怎么管？"],["有人画了吗","有一个画了，画的是我睡觉。画得还挺像。"],["玩得开心就好","是吧，我也这么觉得。作业就写“今天很开心”，一百字。"]]}},"su-hunt0":{"hall":["姐姐，今天祭典我去帮忙抬轿子！","好热啊，有绿豆汤吗？","这衣服是抬轿子的人才能穿的！","昨晚去捉萤火虫了，好多好多！","我又晒黑了，你看这儿。"],"tap":["来啦！","姐姐，什么事？","我闻见西瓜了！"],"walk":["走，去河边抓虾！","晚上有烟花，我知道哪儿看得最清楚！","鞋湿了，没事，一会儿就干。"],"good":["好好吃！我能带一份给他们吗？"],"chat":{"a":"","q":["姐姐，昨晚我捉了一罐萤火虫。","放在床头，一屋子都亮了。"],"o":[["早上放了吧","放了！一打开盖子，它们就飞走了，好漂亮。"],["他们没说你啊","链子哥说太亮了睡不着，结果他自己看到半夜。"],["下次带我去","好啊！今天晚上就去！穿长裤子，有蚊子！"]]}},"su-emp0":{"hall":["小汤，来，冰的先上一杯！","刚出海回来，晒脱了一层皮。","虾我带来了，今早捞的，你看着做！","晚上码头喝酒，都来！","天热，穿少点，凉快。"],"tap":["哈哈，在这儿呢！","来来来，坐！","小汤，啥事？"],"walk":["走，看看去，那边好像有热闹。","这天气在海上才舒服呢。","我钱包……在！今天在！"],"good":["痛快！大热天就得吃这个！"],"chat":{"a":"","q":["小汤，我晒成这样，回来渡船那小子都没认出我。","还问我去不去对岸，两块钱。"],"o":[["你坐了吗","坐了！到对岸他才反应过来，非要把钱退给我。"],["抹点药吧","小鹿给了我一罐，抹上凉飕飕的，还挺香。"],["你也不戴帽子","戴了，头一天就让风刮海里去了。"]]}},"su-ball4":{"hall":["汤姐，忙不忙？要不要我帮忙？","今天祭典我负责看东西，大家的包都在我这儿。","冰水我带了六瓶，给你一瓶。","这浴衣是奶奶给我做的。","他们都去玩了，我先吃点东西。"],"tap":["没事没事，你说。","汤姐，叫我？","我在呢。"],"walk":["你慢点走，不急。","刚才有个小孩找不到妈妈，我陪他等了一会儿。","蚊子多，这个给你抹上。"],"good":["真好吃。奶奶肯定也爱吃，我给她带一份。"],"chat":{"a":"","q":["祭典上他们都去捞金鱼了，让我看包。","看着看着就到放烟花了。"],"o":[["你一直没去玩啊","没事的，坐那儿也看得见烟花。后来他们都回来了，挤在一起看的。"],["下次轮着看","嗯，寸头也这么说，明年他来看包。"],["我陪你坐会儿","谢谢汤姐。那你坐这边，这边没有蚊子。"]]}},"mo-sea6":{"hall":["馆长，中秋快乐。","今晚的月亮应该很圆。","带了些月饼来，豆沙的，您尝尝。","这件衣服一年才穿一次。","阿橘说今晚没有云，可以放心赏月。"],"tap":["嗯，中秋快乐。","您说。","在看月亮出来没有。"],"walk":["今晚亮，不用打灯笼。","桂花开了，您闻到了吗？","一起去河边看月亮吧。"],"good":["很好吃，正适合今天。"],"chat":{"a":"","q":["小的时候，我总是一个人看月亮。","今年他们说要一起，连地方都占好了。"],"o":[["那多好啊","是啊。草帽先把月饼吃掉了一半，说是帮大家尝尝。"],["今年热闹了","嗯，热闹得有点听不清说话。不过我很喜欢。"],["也算我一个","当然，给您和您先生都留了座位。"]]}},"mo-cur3":{"hall":["那个，中秋快乐。","爸妈今天早点收工，晚上一起吃饭。","这个衣服，我走路老踩到。","月饼有五仁的吗？我爸爱吃。","我给楼下的大叔也送了一盒。"],"tap":["啊，中秋快乐。","对不起，我在想事情。","您也吃月饼了吗？"],"walk":["月亮好大。","您先走，我提着灯笼照路。","这边有台阶，请小心。"],"good":["真好吃……我想带一份回去给爸妈。"],"chat":{"a":"","q":["平时爸妈回来，我都睡了，或者我出门了。","今天是这个月第一次一起吃晚饭。"],"o":[["那快回去吧","嗯，还有一个小时。我想先学一个菜带回去。"],["做点什么好呢","他们说随便。……盐香油拌白菜可以吗？我只会这个。"],["他们肯定高兴","我也很高兴。昨天晚上就睡不着了，不过这次是因为高兴。"]]}},"mo-hunt3":{"hall":["汤师傅，中秋快乐，一点心意，请收下。","今天铺子都关门早，难得清闲。","家里那三个在抢月饼，我出来躲一会儿。","这身是房东太太借的，还算合身。","账今天不记了，明天再说。"],"tap":["是，中秋快乐。","您请讲。","抱歉，月亮太好，走了神。"],"walk":["今晚月色真好，慢慢走吧。","您拿的重不重？我来。","他们应该在河边，听声音就知道了。"],"good":["很合口味，谢谢您。"],"chat":{"a":"","q":["月饼八块，四个人，一人两块。","我数了三遍，怎么都是七块。"],"o":[["有人先吃了","小竿子嘴边还有渣呢，问他他说没有。"],["你少吃一块吧","也只能这样了。结果他们一人掰了一角给我，凑起来比一块还多。"],["我给你添两块","怎么好意思……那我替他们三个谢谢您。"]]}},"mo-ball4":{"hall":["汤姐，中秋快乐，奶奶让我送红烧肉来。","爸妈今天回来！晚上就到！","我来买两个菜，凑一桌。","月饼我买了好几种，不知道他们爱吃哪个。","这衣服是奶奶找出来的，我爸以前穿过。"],"tap":["汤姐，中秋快乐！","没事没事，你先忙。","我在呢，怎么啦？"],"walk":["我去车站接他们，还早，先走走。","桂花真香。","今天月亮真圆。"],"good":["好吃，我爸肯定喜欢，打包一份。"],"chat":{"a":"","q":["我爸妈上次回来还是过年。","我怕他们认不出我，我又长高了。"],"o":[["哪有认不出的","也是，嘿嘿。我就是有点紧张。"],["去车站等着吧","我四点就去过一趟了，车六点才到，我又回来了。"],["让他们多住几天","住三天呢！我都想好了，明天带他们来你这儿吃。"]]}},"mo-rock2":{"hall":["姐妹，中秋快乐！","这裙子好看是好看，不方便跑。","小兔子挂件是小西瓜给我做的。","我姐今天也在看月亮吧。","多来几个月饼，我请失物招领处的客人吃。"],"tap":["哎，在呢！","中秋快乐！","叫我？"],"walk":["月亮这么亮，丢东西的都好找了。","走，去灯塔上看，那儿最高！","我得提着裙子走，老踩着。"],"good":["好吃！这个馅儿真不错。"],"chat":{"a":"","q":["我姐信里说，中秋晚上八点，我们一起抬头看月亮。","她在星球那一边。"],"o":[["快八点了","对！走，出去看！……你说她看见了没有？"],["那边看得见吗","小葱说看得见，就是方向反过来。我也没听太懂。"],["真有心","是啊，她就是啰嗦，什么都要约好。不过我挺想她的。"]]}},"mo-fox":{"hall":["小汤，中秋快乐，今晚有舞会，来吗？","这身是我自己绣的，桂花绣了一个月。","给我来杯桂花茶。","今天请柬都发完了，累死我了。","允许你夸我几句。"],"tap":["呵，什么事？","中秋快乐。","好看吧？我知道。"],"walk":["月亮底下跳舞最好看了。","慢点走，我的裙摆。","灯笼都挂好了，你去看看，漂不漂亮。"],"good":["嗯，不错。给我留一份，跳完舞吃。"],"chat":{"a":"","q":["舞会上总有人站在墙边不好意思跳。","我一个个去请，嗓子都哑了。"],"o":[["你真有耐心","我第一次去舞会的时候，也是在墙边站了一晚上。"],["让他们看着也行","看着看着就想跳了。你信我，每年都这样。"],["我也不会跳","没关系，跟着走就行。你和你家那位一起来，我教你们。"]]}},"ha-sea3":{"hall":["汤大厨，别怕，是我！","我站在田边一下午，麻雀真的没来！","这稻草扎得我脖子痒。","晚上去要糖，我带着小孩们一起去！","昨晚那个南瓜灯是我刻的。"],"tap":["哇！吓到没有？","是我是我！","你也穿一身吧！"],"walk":["前面那个黑影是什么？……哦，是树。","你走前面好不好？我断后。","糖要了一兜，给你抓一把。"],"good":["好吃！吃饱了胆子也大一点！"],"chat":{"a":"","q":["磨坊那边今晚办鬼屋，请我去帮忙。","我在里面扮鬼，结果把自己吓着了。"],"o":[["被谁吓的","镜子……里面那个是我自己。小孩都笑我。"],["你不是胆子大吗","我、我那是没站稳！明天我还去！"],["小孩们怕不怕","不怕，他们还牵着我的手带我出来的。"]]}},"ha-sea8":{"hall":["汤夫人，今晚我不用打扮，大家都说我最像。","披风是借的，飘起来挺好看。","孩子们排着队跟我合影。","给我来杯热牛奶吧。","今天走在街上，居然没人害怕我。"],"tap":["晚上好，汤夫人。","要糖还是要听歌？","呵呵，吓着您了吗？"],"walk":["今晚街上全是小妖怪，真可爱。","我给孩子们弹首歌，走到哪儿弹到哪儿。","您拉着点我的披风，风大。"],"good":["真美味，谢谢款待。"],"chat":{"a":"","q":["今天有个孩子问我，你的衣服在哪儿买的，真像。","我就告诉他，这是我自己长的。"],"o":[["他吓跑了吧","没有，他敲了敲我的手，说好厉害。"],["一年就今天方便","是啊，平时我还得戴帽子低着头走。今天可以抬着头。"],["你骗他是买的就好","我也想过。不过他问得那么认真，还是说实话好。"]]}},"ha-cur1":{"hall":["掌勺的，本王来了。","哼，今天满街都是假的，本王才是真的。","披风太长，左下那只手一直提着。","有没有红的？番茄汤也行。","糖？小孩给的，一把一把往我手里塞。"],"tap":["何事？","哼。","看够了没有。"],"walk":["让开点，本王的披风。","那小孩怎么一直跟着我。","这南瓜刻得真丑。……我来刻。"],"good":["凑合。再来一碗。"],"chat":{"a":"","q":["有个小孩看见我，一点都不怕。","还说，叔叔你的四只手做得真好。"],"o":[["你没解释吧","解释什么，他拉着我去要糖了，一只手拎一个袋子。"],["他夸你呢","哼，本王知道。……糖分了他一半。"],["你不是大王吗","今晚就算了。小孩那么多，吵得很。"]]}},"ha-ball3":{"hall":["今晚请叫我魔法师。帽子有点大。","糖我都分好类了，硬糖、软糖、巧克力。","马尾巴什么都没穿，就披了条床单。","顺便一提，这袍子是我妈的窗帘改的。","来点热的，外面有风。"],"tap":["嗯？要施法吗？","在。","不给糖就……算了，你给吧。"],"walk":["前面那家糖最多，我去年记下来了。","帽子挡视线，你帮我看着点路。","寸头扮南瓜，进门都进不去。"],"good":["很好，我收回上次说的话，满分。"],"chat":{"a":"","q":["刚才有个小孩让我变个魔法给他看。","我什么都没准备。"],"o":[["那怎么办","我给他算了道题，说我能猜到他心里想的数字。猜对了。"],["变颗糖给他","也想过，可是我袖子里没有。最后把我自己的给他了。"],["直说不会嘛","他那么期待，我说不出口。平时我可不这样。"]]}},"ha-hunt2":{"hall":["掌勺的，听说这附近有鬼，我来看看。","这风衣口袋多，装糖正合适。","价钱好说，捉一只收一块，没捉到不要钱。","小竿子说闻见鬼味儿了，结果是臭豆腐。","来碗面，捉鬼是体力活。"],"tap":["嗯？有线索？","不急，慢慢讲。","嘘，小声点。"],"walk":["你走我后面。不是怕，是怕你踩着我。","那家糖给得大方，再去一趟。","灯笼我提着，看得见路吧？"],"good":["好，吃饱了接着捉。"],"chat":{"a":"","q":["今晚接了一单，有户人家说阁楼上有响动。","我爬上去一看，是一窝小猫。"],"o":[["收钱了吗","收什么钱，我还搭进去一条围巾，给猫垫着了。"],["小猫怎么办","主人家说留下。有一只跟着我下来了，现在在我家床上。"],["吓着没有","咳，有一点。黑漆漆的，好几双眼睛看着我。"]]}},"ha-rock4":{"hall":["大厨大人，今晚的场子最热闹了～","翅膀是真的能张开，您看。","我扮蝙蝠，鸽子吓得不肯出笼子。","给孩子们变糖，变到手抽筋。","来点喝的，说了一晚上的话。"],"tap":["在呢～","您也想要糖吗？","吓一跳吧？"],"walk":["您别怕，前面那个是道具。","这条街的糖都快让我变光了。","等会儿那场是最吓人的，您敢不敢来？"],"good":["真好吃，今晚值了～"],"chat":{"a":"","q":["今晚我变了个消失的魔术。","灯一灭，再亮的时候人就没了。"],"o":[["你躲哪儿了","桌子底下呀。结果有个小朋友蹲着呢，正好跟我脸对脸。"],["真厉害","您别夸，后面那句我没说呢，我斗篷露在外面一截。"],["观众信了吗","信了一半吧。小孩都信，大人都在笑。"]]}},"ha-emp1":{"hall":["厨子，来点肉。","毛背心，热。","今天不用低头，大家都当是装的角。","小孩非要摸，摸就摸吧。","那边的婆娘给我一筐糖。"],"tap":["嗯。","叫我？","别怕。"],"walk":["挡着了？我让让。","这条街，今天还挺好看。","你走里面，人多。"],"good":["好吃。……再来一盘。"],"chat":{"a":"","q":["有个小孩骑在我脖子上，要了一条街的糖。","下来的时候睡着了。"],"o":[["你送他回家了？","送了。他抓着我的角不撒手，在他家门口站了半天。"],["角没弄疼吧","不疼。就是粘了，糖化在上面。"],["你人真好","……没有。他自己爬上来的。"]]}}};{const h=setInterval(()=>{if(TALK){TALK._jz=JZTK;clearInterval(h)}},300)}
 
-/*合入:04*/
 /* ===== 收藏室的文字：每件东西的来历、两个人在各厅里说的话 =====
    规矩同 talk/写作要求3-说人话.md：平常人顺嘴说的话，不句句抖包袱 */
 /* 客人送东西时说的话 */
@@ -19828,11 +20048,11 @@ const zcSyN=b=>{for(const e of SY_ONE)if(e.id==b)return[e.n,e.t];for(const e of 
 const zcSeaW=id=>{const w=FSH[id].w;return w[0]>9?'近岸就有':w[1]>9?'要抛到河心':'深水里才有'};
 function zcMake(k){const t=S.att||{},sv=t.sv||{},L=[];
   if(k=='main')for(let i=0;i<10;i++)L.push({k:'t:'+i,n:ZCT[i][0],o:(t.tr||[]).includes(i),p:zcTr(i),t:ZCT[i][1],tip:i<9?`“${ZCR[i+1].s}”收到一半，就会送来`:'集齐五件镇室之宝，就会送来',go:i<9?'zc:'+(i+1):''});
-  if(k=='gift'){const G=lifeS().got;for(const p of PEOPLE)L.push({k:'g:'+p.id,n:lifeGiftOf(p.id).n,o:!!G[p.id],p:`<img src="assets/life/gift-${p.id}.png" alt="">`,s:`${p.n}送的`,t:ZCG[p.id],who:p.id,tip:S.guests[p.id]?`和${p.n}到 4 颗心，会送来一样东西`:'还没认识的客人，多开几天门就来了',go:'life'})}
+  if(k=='gift'){const G=lifeS().got;for(const p of PEOPLE)L.push({k:'g:'+p.id,n:lifeGiftOf(p.id).n,o:!!G[p.id],p:`<img src="assets/life/gift-${p.id}.png" alt="" onerror="this.outerHTML=img(lifeGiftOf('${p.id}').ic)">`,s:`${p.n}送的`,t:ZCG[p.id],who:p.id,tip:S.guests[p.id]?`和${p.n}到 4 颗心，会送来一样东西`:'还没认识的客人，多开几天门就来了',go:'life'})}
   if(k=='toy'){const P=plzS().prize;PLZ_PRIZE.forEach((q,i)=>L.push({k:'p:'+i,n:q.n,o:P['p'+i]>0,p:btPic(i),s:P['p'+i]>1?`有 ${P['p'+i]} 个`:'夜市赢来的',t:ZCP[i],tip:'夜市套圈、捞金鱼能赢到',go:'plaza:booth'}))}
   if(k=='hat'){const O=petOut()?petS().own:[];PTH.forEach((q,i)=>L.push({k:'h:'+i,n:q[0],o:O.includes(i),p:ptHatI(i,64),s:`${petOut()?petNm():'小包子'}的帽子`,t:ZCH[i],tip:!petOut()?'等家里那颗蛋孵出来再说':q[1]?`在“打扮”里买，¥${q[1]}`:q[2],go:'pet'}))}
   if(k=='sea'){const B=fshBook(),b=plzObj(plzSub('fish').best);for(const i in FSH)L.push({k:'f:'+i,id:i,n:fshName(i),o:B[i]>0,p:zcFi(i),s:B[i]?`钓到过 ${B[i]} 条${b[i]?`，最大 ${b[i]} 厘米`:''}`:'',t:ZCF[i],tip:zcSeaW(i)+'，去河边钓钓看',go:'plaza:fish'})}
-  if(k=='cloth'){const d=dressFix();for(let i=1;i<=DRESS_MAX;i++){const c=!!d.oc[i],a=!!d.oa[i];if(!dressHas('c',i)&&!dressHas('a',i))continue;L.push({k:'c:'+i,id:i,c,a,n:DRESS_C[i].n,o:c||a,m:c+a,mx:2,p:`<span class="zc-duo">${c?csMan('c',i):''}${a?csMan('a',i):''}</span>`,s:c&&a?'两个人的都有':c?'她的这件有了，还差好老公那件':'好老公那件有了，还差她的',t:c?DRESS_C[i].say:'这件是他的。她那件还在店里挂着。',tip:`云裳阁里有，她的 ¥${DRESS_C[i].p}，好老公的 ¥${DRESS_A[i].p}`,go:'cloth:'+i})}}
+  if(k=='cloth'){const d=dressFix();for(let i=1;i<=DRESS_MAX;i++){const c=!!d.oc[i],a=!!d.oa[i];if(!dressHas('c',i)&&!dressHas('a',i))continue;L.push({k:'c:'+i,id:i,c,a,n:DRESS_C[i].n,o:c||a,m:c+a,mx:2,p:`<span class="zc-duo">${c?csMan('c',i):''}${a?csMan('a',i):''}</span>`,s:c&&a?'两个人的都有':c?'她的这件有了，还差好老公那件':'好老公那件有了，还差她的',t:c?DRESS_C[i].say:'这件是他的。她那件还没拿到。',tip:DRESS_C[i].jr!=null?`${dressJrN(DRESS_C[i].jr)}那几天，集满 12 格送`:DRESS_C[i].x||DRESS_C[i].p?`云裳阁里有，她的 ¥${DRESS_C[i].p}，好老公的 ¥${DRESS_A[i].p}`:'衣柜里能换上',go:DRESS_C[i].jr!=null?'plaza:jr':'cloth:'+i})}}
   if(k=='photo'){const w=wmS().al,d=dressFix().al,f=in2S().fA;w.forEach((x,i)=>L.push({k:'w:'+i,o:1,n:`第 ${x.d} 天，${wmPlace(x.k)}`,p:wmShot(x),s:`和${wmNm(x.id)}`,t:x.t||'',ph:1,d:x.d}));f.forEach((x,i)=>L.push({k:'i:'+i,o:1,n:`第 ${x.d} 天，照相馆`,p:in2Pol(x,.4),big:in2Pol(x,.92),s:IN2_BG[x.b].n,t:'',ph:1,d:x.d}));d.forEach((x,i)=>L.push({k:'d:'+i,o:1,n:(DRESS_BG[x.b]||DRESS_BG[0]).n+'拍的合影',p:zcDs(x),s:DRESS_C[x.c].n,t:'',ph:1,d:0}));L.sort((a,b)=>b.d-a.d)}
   if(k=='dish')for(const r of REC)L.push({k:'r:'+r.id,n:r.n,o:S.open.includes(r.id),p:img(r.id),s:S.made[r.id]?`做过 ${S.made[r.id]} 份`:'学会了，还没做过',t:S.made[r.id]>99?'做了这么多回，早就熟了。':S.made[r.id]>19?'现在做这道挺顺手的。':S.made[r.id]?'再多做几次就熟了。':'学是学会了，还没人点过。',tip:condInfo(r).filter(c=>!c.ok).map(c=>c.t).join('，')||'条件够了，明天就会',go:'book'});
   if(k=='book'){const Y=zcSyS(),q=qS(),G=in2S().kG;for(const b of SY_ART){const[n,x]=zcSyN(b);L.push({k:'s:'+b,n,o:Y.has(b)||sv['s:'+b]!=null,p:()=>syPic({id:b}),s:'每日小事',t:x.slice(0,2).join(''),tip:'早上的每日小事里会碰到',go:'story'})}for(let i=0;i<8;i++)L.push({k:'s:q'+i,n:i<7?`第 ${i+1} 章　${QCH[i].n}`:'百桌宴',o:i<7?q.ch>i:q.ch>6,p:()=>qPicH(i<7?'c'+(i+1):'end'),s:'主线故事',t:i<7?QCH[i].s.join(''):'整条街的筷子一起响。',tip:'把主线往前做，就会有这张',go:'quest'});
@@ -19858,8 +20078,8 @@ function zcDust(){const t=zcS(),d=t.du;if(d.d!==S.day||!Array.isArray(d.h)){cons
 const zcDirty=k=>{const d=zcDust();return d.h.includes(k)&&!d.c.includes(k)};
 /* ----- 人 ----- */
 const ZCME=['zdust','zlook','zbox','zwow'],ZCHE=['zladder','zwipe','zcarry','zsee'];
-{const O=meH;meH=function(p,cls='',st='',id=meId()){const k=ZCME.indexOf(p);if(k<0)return O(p,cls,st,id);if(tdNo(id))return O(['greet','greet','greet','cheer'][k],cls,st,id);return`<i class="mc ${cls}" role="img" aria-label="汤大厨" style="${st};background-image:url(assets/dress/atm${id}.webp);background-size:400% 100%;background-position:${k*100/3}% 100%"></i>`}}
-{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){const k=ZCHE.indexOf(p);if(k<0)return O(cls,p,st,id);if(tdNo(id))return O(cls,['idle','wipe','carry','arm'][k],st,id);return`<i class="mc ${cls}" role="img" aria-label="好老公" style="${st};background-image:url(assets/dress/ath${id}.webp);background-size:400% 100%;background-position:${k*100/3}% 100%"></i>`}}
+{const O=meH;meH=function(p,cls='',st='',id=meId()){const k=ZCME.indexOf(p);if(k<0)return O(p,cls,st,id);const old=()=>O(['greet','greet','greet','cheer'][k],cls,st,id);if(tdNo(id))return old();return tdFig(`assets/dress/atm${id}.webp`,`<i class="mc ${cls}" role="img" aria-label="汤大厨" style="${st};background-image:url(assets/dress/atm${id}.webp);background-size:400% 100%;background-position:${k*100/3}% 100%"></i>`,old)}}
+{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){const k=ZCHE.indexOf(p);if(k<0)return O(cls,p,st,id);const old=()=>O(cls,['idle','wipe','carry','arm'][k],st,id);if(tdNo(id))return old();return tdFig(`assets/dress/ath${id}.webp`,`<i class="mc ${cls}" role="img" aria-label="好老公" style="${st};background-image:url(assets/dress/ath${id}.webp);background-size:400% 100%;background-position:${k*100/3}% 100%"></i>`,old)}}
 const ZCPO={main:['zwow','zsee',112,232],gift:['zlook','zwipe',96,346],toy:['zbox','zcarry',100,350],hat:['zwow','zladder',96,346],sea:['zlook','zsee',96,346],cloth:['zwow','zcarry',70,378],photo:['zdust','zladder',96,346],dish:['zdust','zwipe',96,346],book:['zlook','zsee',96,346],medal:['zwow','zwipe',96,346]};
 const zcHim=()=>!whBusy('hub');
 /* 说到哪样东西，得真有才说 */
@@ -19961,13 +20181,19 @@ KAMI.push('attic');QLOCK.attic=2;Object.assign(FX2,{atopen:.55,dustoff:.5,lift:.
 QDAY.push(['wz','给收藏室掸一次灰',1,'dust','attic','attic']);
 QACH.push(['mz','样样都要',n=>`收藏室里摆 ${n} 件东西`,()=>S.att?Object.keys(S.att.sv||{}).length:0,[30,100,220,380],0,'painting']);
 
-/*合入:05*/
-/*合入:07*/
+/* 收藏室里后来加的东西要说的话（节日、季节、动物、海上来客的礼物，20 号往后的帽子）。以后加新客人、新帽子，在这儿补一句；不补也不会坏，只是卡片上没话 */
+Object.assign(ZCG,{se0:'今年头一批春蜜，冲水喝就行，别放冰箱。',se1:'我自己写的签子，夹书里正好。',se2:'字是我刻的，刻得慢，你别嫌丑。',se3:'放屋里也不会化，你放心摆。',
+homie:'照着我家做的，你看像不像？',cheche:'这块是我补的，缝还看得出来，凑合摆着吧。',didi:'上几圈弦就会响，晚上听挺好的。',
+hy05:'你站一天了，哪儿不舒服要跟我说啊。',hy07:'我自己串的，松了我再给你紧一紧。',hy16:'做菜的时候头发别上去，方便。',hy25:'小孩来了给他们玩，摔不坏。',hy37:'晚上一个人回家，带着这个。',hy14:'修东西剩下的，挺亮的，你留着玩吧。',hy28:'我家那边的沙子，你看，是不是特别细？',hy26:'掉了一根毛，我就做成书签了，给你。',hy38:'边角料做的，磨过了，不扎手。',hy33:'表丢了，链子还在，你帮我收着吧。',hy09:'切水果够用了，挺快的，小心手。',hy15:'冬天戴耳机不冷，我有两个，给你一个。',hy24:'挂包上吧，可爱吧？',hy34:'我跳舞的时候戴的，送你啦。',hy40:'配茶吃，开了要早点吃完，会潮。',hy12:'这个红的衬你，戴上我看看。',hy11:'写菜单能用，墨水要另外买。',hy21:'饼干我吃了，盒子还好好的，你装点东西。',hy45:'钉个小钉子什么的，用这个就行！',hy39:'干了也挺好看的，插瓶子里就行，别放水。',hy10:'煮面的时候看着它，不用老看钟。',hy18:'我抄了好几天呢，你有空慢慢看。',hy31:'刚做的，趁软吃，别放到明天。',hy41:'骑车带上，路口按一下。',hy50:'灯泡是我新做的，坏了找我，别自己拆。',hy22:'挂钥匙上，找起来方便。',hy23:'这个大的我用不上，你压个纸什么的。',hy42:'天热了扇扇，平时摆着也行。',hy43:'那条船早就不在了，钥匙我一直没扔。你收着吧。',hy46:'放零钱的，看着是不是有点饿？',hy32:'端热锅用这个，厚，不烫手。',hy35:'这个是给鸽子戴的，不过你家那只应该也能戴。',hy44:'没事吹一吹，挺解闷的。',hy48:'打不通的，摆着好看。',hy17:'缺了一块，不要紧，擦擦还能挂墙上。',hy20:'不沉，你拿着当个镇纸吧。',hy47:'夏天厨房热，拿着扇扇。',hy49:'小的好带，想敲就敲两下。',
+jg1:'我先吃了一半，剩下的给你，真的很好吃！',jg2:'别衣服上，出门看花的时候戴。',jg3:'我小时候最喜欢的，借你摆，算了，送你吧。',jg4:'这个是我自己缝的，你挂着呀。',jg5:'剪线头很快，用完记得收好。',jg6:'今天刚烤的，趁热吃，凉了皮就软了。',jg7:'出门带着，找不着路就看看它。',jg8:'摇一摇就下雪，你试试。',
+jg9:'刚出锅的，小心烫啊，吃完船你留着。',jg10:'我用了好多年了，盛汤顺手，给你用吧。',jg11:'不会弹也没关系，随便拨两下就好听。',jg12:'晚上起来喝水开这个，不晃眼。',jg13:'插窗台上，有风它就转。',jg14:'坐窗边看街上的人，很有意思的。',jg15:'我画了一晚上！天热你就拿着扇。',jg16:'等天黑了再放，叫上你家那位一起看。',
+mo01:'我送信的时候戴的，给你一个一样的。',mo02:'缝东西的时候，针插这里，不会丢。',mo03:'要帮忙你就吹，我听得见。',mo04:'是我掉的毛做的，软吧？',mo05:'晚上看账本开着它，别把眼睛看坏了。',mo06:'趴着睡一会儿吧，这个很软的。',mo07:'洗手用的，我每天都洗好多遍。',mo08:'我天天用它梳毛，你也试试。',mo09:'花是我一朵一朵挑的，压了好几天。',mo10:'河边捡的，我挑了最好看的一个。',mo11:'蘑菇能吃的，我都尝过了。',mo12:'放在凉的地方，别晒着就行。'});
+'兔子耳朵做得软，不会掉。|戴着像小星星绕着转。|风一吹，上面那个真的会转。|珍珠是一颗一颗缝上去的。|绒绒的，耳朵那块最好摸。|帽子有点大，它老往下拽。|戴上就像小鹿了。|亮闪闪的，过节戴正好。|春天戴的，像顶着一朵花。|去海边戴，能挡太阳。|像个小蘑菇，它可喜欢了。|护着耳朵，出去玩雪就不冷了。'.split('|').forEach((s,i)=>{if(!ZCH[20+i])ZCH[20+i]=s});
+
 /* 许的愿管一整季 */
 on('paid',(c,s)=>{if(S.wsh&&!wsOk()&&S.wsh.k=='coin'){const g=Math.floor((+c?.pay||0)*.04+Math.random());if(g>0){S.coin+=g;if(typeof today=='object'&&today)today.inc=(today.inc||0)+g}}});
 on('dawn',()=>{try{if(!S.wsh||wsOk()||S.wsh.d===S.day)return;let k=S.wsh.k;if(k=='any')k=['eat','coin','see'][S.day%3];let t='';if(k=='eat'){const L=ddFoods(1,2);t=L[0]&&L[0].t}else if(k=='see'){const L=PEOPLE.filter(p=>ddMet(p.id)&&lifeS().p[p.id]&&lifeS().p[p.id].h<5);if(L.length){const p=pick(L);t=lifeAdd(p.id,1)||lifeNm(p.id)+' 好感 +1'}}else if(S.wsh.k=='any')t='金币 +'+flPay(2);if(t){save();setTimeout(()=>!UI&&say('许愿井的好运：'+t,'happy',5),5200)}}catch(e){console.error('wish',e)}});
 
-/*合入:08*/
 /* ===== 家具点了就能用（12-28 用户要） =====
    不在布置时：点床她去躺、点沙发她去坐，再点一下起来；下面的按钮能叫他也来、换个用法。叫去的人一直待着，不会自己走掉。
    点灯开关灯；晚上屋里有多亮，看开了几盏灯。床上晚上能直接睡到天亮。
@@ -20015,7 +20241,6 @@ Object.assign(ACT,{huDo(v){const[w,k]=v.split('|');huK=k;SFX.tap();if(w=='both')
  huUse(k){rmClear();rmOpen=false;render();setTimeout(()=>{if(UI!='room')return;rmLook(rmAbs(k)[0]);setTimeout(()=>UI=='room'&&!rmOpen&&fnPoke(k),900)},350)}});
 GUIDES.room.push({s:'点“布置好了”以后，点床能躺、点沙发能坐、点灯能开关'});
 
-/*合入:09*/
 /* ===== 街坊联名：新品会（12-28 重做，老婆嫌原来重复劳动、不好玩） =====
    不再要求“各做几次”。选一样，三步做完：①两家调味道（三样料各拨几格，街坊尝了给提示）②自己设计包装（盒子、颜色、贴纸随便摆）③开卖 40 秒：点人把货抛过去，猫会来偷，喇叭满了一喊全街都来。
    每样开卖时街上的情况不一样（LKW）。做成的包装以后一直摆在柜台和手册里；做成过的一天能返场一次。
@@ -20039,8 +20264,8 @@ function lkPkFix(p){if(!p||typeof p!='object')return null;const n=(v,a,b,d)=>Num
 const lkPkOf=i=>lkPkS()[i]||{b:i%6,c:i*3%8,s:[[i*5%12,50,62,0]],st:0,hi:0};
 /* 两人的新动作 */
 const LKQ=['lktaste','lkshout'],LKQH=['lknote','lkgift'],lkVb=(id,k,l,cls,st)=>`<i class="mc ${cls}" role="img" aria-label="${l}" style="${st};background-image:url(assets/dress/v${id}.webp);background-size:400% 100%;background-position:${k*100/3}% 100%"></i>`;
-{const O=meH;meH=function(p,cls='',st='',id=meId()){const k=LKQ.indexOf(p);return k<0?O(p,cls,st,id):tdNo(id)?O(['taste','cheer'][k],cls,st,id):lkVb(id,k,'汤大厨',cls,st)}}
-{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){const k=LKQH.indexOf(p);return k<0?O(cls,p,st,id):tdNo(id)?O(cls,['tea','carry'][k],st,id):lkVb(id,k+2,'好老公',cls,st)}}
+{const O=meH;meH=function(p,cls='',st='',id=meId()){const k=LKQ.indexOf(p);return k<0?O(p,cls,st,id):(old=>tdNo(id)?old():tdFig(`assets/dress/v${id}.webp`,lkVb(id,k,'汤大厨',cls,st),old))(()=>O(['taste','cheer'][k],cls,st,id))}}
+{const O=meHim;meHim=function(cls='',p='idle',st='',id=meA()){const k=LKQH.indexOf(p);return k<0?O(cls,p,st,id):(old=>tdNo(id)?old():tdFig(`assets/dress/v${id}.webp`,lkVb(id,k+2,'好老公',cls,st),old))(()=>O(cls,['tea','carry'][k],st,id))}}
 let lkg=null;const lkMate=()=>wmId()||(whBusy('hub')?'':'hub'),lkMateH=p=>{const m=lkg.m;return m=='hub'?meHim('',p):m?`<img src="${plzImg(m,'st')}" alt="">`:''};
 /* ----- ① 调味道 ----- */
 function lkNewT(){const w=[0,1,2].map(()=>Math.random()*5|0);if(w.every(x=>x==2))w[0]=4;const md=[0,2,1][Object.keys(lkS().got).length%3];/* 0 听意见慢慢调｜2 自己倒，倒到线上松手｜1 方子只说一遍，记住了照着放 */lkg={...lkg,k:'t',w,v:[2,2,2],n:0,hs:[],ok:0,q:0,md};if(md==2)Object.assign(lkg,{lv:[0,0,0],tg:[0,1,2].map(()=>rnd(.42,.86)),pi:0,pr:0,bad:[]});if(md==1)lkg.v=[0,0,0]}
@@ -20155,5 +20380,4 @@ GUIDES.lkg2=[{s:'盒子、颜色、贴纸，怎么好看怎么来',at:'#lk-pad'}
 GUIDES.lkg3=[{s:'头上冒出来的，就是他想要的',at:'#lk-st'},{s:'点一下人，手上这份就抛过去',at:'.lk-now'},{s:'不对路？点旁边这份换一下',at:'.lk-nx'},{s:'抛错了要赔一份，手也会乱，看准了再抛'},{s:'喇叭满了点它，全街都来买',at:'#lk-hr'}];
 QACH.push(['mL','联名大师',n=>`联名做成 ${n} 样三颗星`,()=>Object.values(plzObj(plzObj(S.link).pk)).filter(p=>p&&p.st>2).length,[1,4,8,16],0,'star']);
 
-/*合入:10*/
-/*合入:11*/</script></body></html>
+</script></body></html>
