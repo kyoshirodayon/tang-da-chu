@@ -1483,7 +1483,7 @@ button.plz-p:before{content:"";position:absolute;left:calc(-38px*var(--k));botto
 /* ===== 限定的东西会动 ===== */
 gw-l,gw-o,gw-d,gw-g{display:block;position:absolute;pointer-events:none}
 gw-l{inset:0;background:0 0/600% 100% no-repeat;visibility:hidden}gw-l.ok{visibility:inherit;animation:gw-lv .9s steps(6) infinite}@keyframes gw-lv{to{background-position:120% 0}}
-gw-o{inset:0}gw-o b{position:absolute;width:22px;height:24px;background:var(--p) 50%/contain no-repeat;opacity:0}gw-o b:nth-child(1){left:8%;top:18%}gw-o b:nth-child(2){left:64%;top:2%}gw-o b:nth-child(3){left:38%;top:30%}
+:where(.gwl){position:relative}gw-o{inset:0}gw-o b{position:absolute;width:22px;height:24px;background:var(--p) 50%/contain no-repeat;opacity:0}gw-o b:nth-child(1){left:8%;top:18%}gw-o b:nth-child(2){left:64%;top:2%}gw-o b:nth-child(3){left:38%;top:30%}
 .gwa gw-o b{animation:gw-fl 3s ease-in-out 2}.gwa gw-o b:nth-child(2){animation-delay:.9s;animation-iteration-count:1}.gwa gw-o b:nth-child(3){animation-delay:1.8s;animation-iteration-count:1}@keyframes gw-fl{0%{opacity:0;transform:translateY(8px) scale(.5)}20%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(9px,-38px) rotate(16deg)}}
 gw-o.wk b{width:13px;height:14px;animation:gw-wk 2.4s linear var(--t) infinite;left:0;top:52%}gw-o.wk b:nth-child(2){animation-delay:calc(var(--t) - .8s);top:62%;left:4%}gw-o.wk b:nth-child(3){animation-delay:calc(var(--t) - 1.6s);top:44%;left:-2%}@keyframes gw-wk{0%{opacity:0;transform:none}12%{opacity:1}100%{opacity:0;transform:translate(-26px,46px) rotate(200deg)}}
 :where(.gwa .gwm-sk>.fnp,.gwa .gwm-sk>.fnz){animation:gw-sk 3s ease-in-out 2;transform-origin:50% 100%}@keyframes gw-sk{25%{transform:skewX(2.4deg)}75%{transform:skewX(-2.4deg)}}
@@ -1789,7 +1789,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .pop.dq{padding:18px 16px 16px}
 .dq-t{display:flex;align-items:flex-end;gap:10px;text-align:left}
 .dq-p{flex:0 0 112px;height:150px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
-.dq-p>*{max-width:112px!important;max-height:150px!important;width:auto;height:150px;object-fit:contain;object-position:bottom;position:static!important}
+.dq-p>*{max-width:112px!important;max-height:150px!important;width:auto;height:150px;object-fit:contain;object-position:bottom;position:relative!important;inset:auto!important}
 .dq-b{flex:1;min-width:0;background:#fffaf0;border:2.4px solid #7a5240;border-radius:18px;padding:12px 14px;margin-bottom:18px}
 .dq-b b{display:block;color:#a8764a;font-size:15px;margin-bottom:4px}
 .dq-b p{margin:0;font-size:17px;line-height:1.55;color:#6b4a3a}
@@ -2313,7 +2313,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .aw-fa{width:40px;height:40px;background-size:400% 200%;background-position:0 0}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='01-01 03:44';
+<script>const BUILD='01-01 03:57';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -15114,7 +15114,7 @@ function gwBend(im,sx,w,h,hem,X,done){const c=document.createElement('canvas');c
      x.putImageData(D,0,0);X.drawImage(c,f*w,0);/* 一次只算一张，画面不会顿 */f<GWLN-1?setTimeout(()=>go(f+1),24):done()};go(0)}
 /* 网页里的人 */
 const gwWear=h=>{const m=/url\((assets\/dress\/[wfk]\d+\.webp)\)[^"]*?background-position:([\d.]+)%/.exec(h);if(!m)return h;const j=Math.round(m[2]*3/100),o=gwStrip(m[1],j);if(!o)return h;const now=performance.now(),mv=/\/w\d/.test(m[1])&&j<2;
-  return h.replace(/"><\/i>$/,`${o.u?';background-image:none':''}"><gw-l data-k="${o.key}" class="${o.u?'ok':''}" style="${o.u?`background-image:url(${o.u});`:''}animation-delay:-${now%900|0}ms"></gw-l>${mv&&o.p?`<gw-o class="wk" style="--p:${gwPSvg(o.p)};--t:-${(now%2400/1000).toFixed(2)}s"><b></b><b></b><b></b></gw-o>`:''}</i>`)};
+  /* gwl：衣摆那层要贴着人自己，不然没定位的地方会撑满整个弹窗 */return h.replace('class="mc','class="gwl mc').replace(/"><\/i>$/,`${o.u?';background-image:none':''}"><gw-l data-k="${o.key}" class="${o.u?'ok':''}" style="${o.u?`background-image:url(${o.u});`:''}animation-delay:-${now%900|0}ms"></gw-l>${mv&&o.p?`<gw-o class="wk" style="--p:${gwPSvg(o.p)};--t:-${(now%2400/1000).toFixed(2)}s"><b></b><b></b><b></b></gw-o>`:''}</i>`)};
 {const A=meH,B=meHim;meH=function(...a){return gwWear(A(...a))};meHim=function(...a){return gwWear(B(...a))}}
 /* 星球上走路的人（画布） */
 const gwFr=()=>Math.floor(performance.now()/150)%GWLN;
