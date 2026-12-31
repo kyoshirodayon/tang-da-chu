@@ -2312,7 +2312,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .aw-fa{width:40px;height:40px;background-size:400% 200%;background-position:0 0}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='01-01 03:16';
+<script>const BUILD='01-01 03:32';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -3082,13 +3082,13 @@ const SJAE=[['peanut','greens','carrot'],['shrimp','fish','lettuce'],['potato','
 
 /* ===== 四十道别国的菜和甜品：资料 =====   玩法（熟客教、旧书摊、专门来点的客人）在 nd.js，样式 nd.css，前缀 nd，存档 S.nd
    四种得到的办法 k：l 升级后每天学会一道｜t 熟客教｜b 早市的旧书摊拼菜谱｜z 招牌菜，同一类的都会了再卖够 40 份
-   排在 sjdata.js 后面、game.js 前面。加新菜往 NDR 末尾加，图在 assets/food/nd.webp（food.js 的 FDT.nd，切图 tools/nd_cut.py），顺序就是这里的顺序
+   排在 sjdata.js 后面、game.js 前面。加新菜往 NDR 末尾加（四十道以后的图在 assets/food/nh.webp，food.js 的 FDT.nh），图在 assets/food/nd.webp（food.js 的 FDT.nd，切图 tools/nd_cut.py），顺序就是这里的顺序
    价钱照 data.js 的 recOf 算，再按难得的程度加一点 */
 Object.assign(CUI,{ko:'韩国小馆',na:'南洋风味',mx:'墨西哥',dz:'甜品饮料'});
-Object.assign(FOOD,{ndkim:['泡菜',3],ndcake:['年糕条',4],ndhe:['河粉',4],ndcoco:['椰浆',6],ndlem:['香茅',2],ndmango:['芒果',6],ndban:['香蕉',3],ndavo:['牛油果',8],ndcorn:['玉米',3],ndbean:['黑豆',3],ndtort:['玉米饼',3],ndchoc:['巧克力',7],ndrasp:['树莓',7],ndtea:['红茶',3],ndtapi:['珍珠',4],ndclam:['蛤蜊',14],ndpap:['米纸',2],ndpuff:['酥皮',4]});
+Object.assign(FOOD,{ndkim:['泡菜',3],ndcake:['年糕条',4],ndhe:['河粉',4],ndcoco:['椰浆',6],ndlem:['香茅',2],ndmango:['芒果',6],ndban:['香蕉',3],ndavo:['牛油果',8],ndcorn:['玉米',3],ndbean:['黑豆',3],ndtort:['玉米饼',3],ndchoc:['巧克力',7],ndrasp:['树莓',7],ndtea:['红茶',3],ndtapi:['珍珠',4],ndclam:['蛤蜊',14],ndpap:['米纸',2],ndpuff:['酥皮',4],ndhao:['耗儿鱼',22]});
 /* 图没到时借谁的样子｜锅里、碗里那一小块的形状和颜色 */
-{const L={ndkim:['cabbage','leaf','#e0653f'],ndcake:['garlic','slab','#fff6e4'],ndhe:['vermicelli','noodle','#fbf3e2'],ndcoco:['milk','cube','#fffaf0'],ndlem:['scallion','strip','#cdd98a'],ndmango:['lemon','cube','#ffc04a'],ndban:['lemon','ring','#ffe9a0'],ndavo:['cucumber','cube','#b5cf74'],ndcorn:['peanut','grain','#ffcf4f'],ndbean:['peanut','grain','#5a4038'],ndtort:['biscuit','slab','#f0cf7e'],ndchoc:['biscuit','cube','#7a4a33'],ndrasp:['tomato','nut','#e0566a'],ndtea:['nori','grain','#9a5a34'],ndtapi:['jujube','nut','#4a342c'],ndclam:['abalone','nut','#e9d3b4'],ndpap:['wrapper','slab','#f6f3ea'],ndpuff:['biscuit','slab','#f2d49a']};for(const k in L){ING[k]=ING[L[k][0]];CH[k]=L[k].slice(1)}}
-Object.assign(SEAS,{ndgo:['韩式辣酱','#c33a28','#ef7f6c',2],ndfs:['鱼露','#c98a3f','#8fbfb4',1],ndsal:['莎莎酱','#e0563a','#a9c96a',2],ndcar:['焦糖浆','#a8622a','#ffe9a6',1],ndsat:['沙爹酱','#c98f4e','#e8b45c',2],ndwine:['红酒','#7a2f3a','#c9a27c',1]});
+{const L={ndkim:['cabbage','leaf','#e0653f'],ndcake:['garlic','slab','#fff6e4'],ndhe:['vermicelli','noodle','#fbf3e2'],ndcoco:['milk','cube','#fffaf0'],ndlem:['scallion','strip','#cdd98a'],ndmango:['lemon','cube','#ffc04a'],ndban:['lemon','ring','#ffe9a0'],ndavo:['cucumber','cube','#b5cf74'],ndcorn:['peanut','grain','#ffcf4f'],ndbean:['peanut','grain','#5a4038'],ndtort:['biscuit','slab','#f0cf7e'],ndchoc:['biscuit','cube','#7a4a33'],ndrasp:['tomato','nut','#e0566a'],ndtea:['nori','grain','#9a5a34'],ndtapi:['jujube','nut','#4a342c'],ndclam:['abalone','nut','#e9d3b4'],ndpap:['wrapper','slab','#f6f3ea'],ndpuff:['biscuit','slab','#f2d49a'],ndhao:['fish','slab','#fbeedd']};for(const k in L){ING[k]=ING[L[k][0]];CH[k]=L[k].slice(1)}}
+Object.assign(SEAS,{ndgo:['韩式辣酱','#c33a28','#ef7f6c',2],ndfs:['鱼露','#c98a3f','#8fbfb4',1],ndsal:['莎莎酱','#e0563a','#a9c96a',2],ndcar:['焦糖浆','#a8622a','#ffe9a6',1],ndsat:['沙爹酱','#c98f4e','#e8b45c',2],ndwine:['红酒','#7a2f3a','#c9a27c',1],ndhg:['火锅底料','#b3352a','#ef8a5c',2],ndyd:['香油蒜碟','#e0b04e','#f3e2a8',1]});
 /* 类|得到|第几级（l 是要到的级数，别的只用来定价）|编号|名字|食材|做法（写法跟 data.js 一样）|图没到时借谁的样子 */
 const NDR=`
 ko|l|3|ndkimbap|紫菜包饭|rice,nori,carrot,egg,cucumber|C carrot 5;T 打蛋 6;K griddle 4 0 1 egg;L nori,riceb,cucumber,carrot;T 卷紧 6|onigiri
@@ -3130,7 +3130,8 @@ dz|t|13|ndsticky|芒果糯米饭|ndmango,glutinous,ndcoco|K steamer 14 0 0 gluti
 dz|t|12|ndsplit|香蕉船|ndban,milk,ndchoc,ndrasp|C ndban 4;T 打奶油 9;T 挖冰球 6;S ndcar .5|sea_xigua
 dz|t|17|ndccake|莓果芝士糕|cheese,biscuit,egg,ndrasp|T 压碎饼底 8;T 打奶酪糊 9;S sugar .4;L biscuit,cream;K oven 11 0 0 cheese|tiramisu
 dz|b|15|ndsmooth|芒果椰奶冰|ndmango,ndcoco,milk|C ndmango 6;T 敲碎冰 9;T 打奶昔 8;S honey .4|sea_xigua
-dz|z|24|ndmacaron|彩虹马卡龙|egg,peanut,ndrasp,ndchoc|T 磨粉过筛 8;T 打蛋白 12;S sugar .5;K oven 8 0 0 ndrasp;T 挤夹心 6|shizi`;
+dz|z|24|ndmacaron|彩虹马卡龙|egg,peanut,ndrasp,ndchoc|T 磨粉过筛 8;T 打蛋白 12;S sugar .5;K oven 8 0 0 ndrasp;T 挤夹心 6|shizi
+cn|t|22|ndhaoer|耗儿鱼火锅|ndhao,potato,garlic,chili,scallion|C potato 6;C garlic 5;K wok 4 3 3 garlic,chili;S ndhg .7;K pot 13 0 2 potato,chili,ndhao;S huajiao .35;C scallion 4;S ndyd .5|shuizhuyu`;
 const NDL=[],NDUP={l:1.1,t:1.15,b:1.2,z:1.4};
 NDR.trim().split('\n').forEach((l,n)=>{const[cu,k,lv,id,nm,ing,st,like]=l.split('|'),near=REC.filter(r=>r.sea==null&&!r.nd&&r.lv<=+lv).length,r=recOf([lv,cu,id,nm,ing,st].join('|'),near);r.i=200+n;r.nd=k;/* 不靠等级学的排在最后，升级时也不报它的名字 */if(k!='l')r.lv=60+ +lv;r.price=Math.round(r.price*NDUP[k]);REC.push(r);R[id]=r;DISH[id]=DISH[like];NDL.push(r)});
 /* 本来就凉着吃的 */
@@ -3146,7 +3147,7 @@ let ndNow;
 /* 今天轮到哪一道：级数够了的里面最低的 */
 const ndTurn=()=>ndS().d===S.day?null:NDL.filter(r=>r.nd=='l'&&!S.open.includes(r.id)&&level()>=r.lv).sort((a,b)=>a.lv-b.lv||a.i-b.i)[0]||null;
 /* 熟客教菜：[谁, 要给过几次好评] */
-const NDT={ndbibim:['xiaotang',3],ndpajeon:['otter',5],ndtomyum:['jack',4],ndsatay:['dazhuang',4],ndquiche:['mimi',5],ndrata:['emma',3],ndelote:['mike',4],ndlava:['fox',6],ndsticky:['maomao',4],ndsplit:['tiantian',3],ndccake:['blogger',6]};
+const NDT={ndbibim:['xiaotang',3],ndpajeon:['otter',5],ndtomyum:['jack',4],ndsatay:['dazhuang',4],ndquiche:['mimi',5],ndrata:['emma',3],ndelote:['mike',4],ndlava:['fox',6],ndsticky:['maomao',4],ndsplit:['tiantian',3],ndccake:['blogger',6],ndhaoer:['rider',4]};
 const ndGd=id=>(S.guests[NDT[id][0]]||{}).g||0,ndWho=id=>PEOPLE[PID[NDT[id][0]]].n;
 function ndInfo(r){const o=S.open.includes(r.id),t=ndS();
   if(r.nd=='l'){const L=[{t:`餐厅等级 ${r.lv}`,ok:o||level()>=r.lv,p:`${level()}/${r.lv}`}];if(o||L[0].ok)L.push({t:'新菜一天学一道',ok:o||(ndNow===undefined?ndTurn():ndNow)===r,p:'排着队，快了'});return L}
@@ -3322,12 +3323,12 @@ for(const s of['fold/yard.webp','fold/r1.webp','fold/r2.webp','fold/r3.webp','fo
 
 /* ===== 手绘食物图集（由 tools/food_atlas.py 生成顺序表，图没加载好时用代码画的旧图顶着） =====
    i 食材 d 成品菜 c 锅里和碗里的块 l 叠放层 s 调料：[每行几格,格宽,格高,顺序] */
-const FDT={"i": [8, 168, 168, "liangpi cucumber dough greens tomato egg rice scallion bun pork pepper tofu beef carrot potato wrapper cabbage chicken peanut chili lamb vermicelli salmon nori glutinous jujube bread lettuce cheese shrimp pasta ramen octopus mushroom steak duck fish crab lobster eel tuna eggplant garlic onion lemon curry sausage milk baguette ham abalone fungus persimmon biscuit basil radish pidong suanmiao yacai pinenut baocui zhusun xianrou jicai watermelon lvdou lianzi lizi shanzha"], "d": [8, 208, 208, "steak_d liangpi_d tomatoegg youpo eggrice onigiri roujiamo tudousi guokui fries jiaozi wonton saozi jianbing mapo hotdog hulatang udon zhajiang salad kungpao sandwich zenggao gyudon paomo xlb springroll oyakodon beefnoodle burger kebab takoyaki huiguo friedchick yuxiang curryrice shizi pasta_d dandan okonomi fenzheng creamsoup ramen_d tangcu hongshao pizza_d tempura charsiu fishchips tonkatsu hargow sushi huluji lasagna shuizhuyu unadon steamfish tiramisu sukiyaki squirrel crab_d sashimi duck_d lobster_d fotiao sea_yandu sea_jicai sea_xigua sea_lvdou sea_lizi sea_crab sea_luobo sea_hulu"], "c": [8, 128, 128, "gk fries liangpi cucumber dough greens tomato egg rice scallion bun pork pepper tofu beef carrot potato wrapper cabbage chicken peanut chili lamb vermicelli salmon nori glutinous jujube bread lettuce cheese shrimp pasta ramen octopus mushroom steak duck fish crab lobster eel tuna eggplant garlic onion lemon curry sausage milk baguette ham abalone fungus persimmon biscuit radish pidong suanmiao yacai pinenut baocui roll patty skew fryd pers pizza cutlet gz zhusun xianrou jicai watermelon lvdou lianzi lizi shanzha"], "l": [5, 300, 128, "bunb pork pepper bunt skin baocui lettuce breadb sausage onion tomato cucumber breadt ham cheese jujube riceb patty bunt2 crust basil salmon nori pastas cream biscuit"], "s": [8, 168, 168, "salt soy vinegar chilioil sugar douban huajiao chilipowder hotoil gravy pepper_p honey tonkotsu parmesan sauce mayo cumin mustard cocoa dressing dashi butter scsauce flour peanutbut otafuku wasabi coffee sushivin huangjiang tianmian shaoxing"], "j": [6, 208, 208, "sj01 sj02 sj03 sj04 sj05 sj06 sj07 sj08 sj09 sj10 sj11 sj12 sj13 sj14 sj15 sj16 sjstraw sjpea sjblue sjcoco sjmelon sjpump sjapple sjcacao sjmarsh"], "nd": [8, 208, 208, "ndkimbap ndkimrice ndtopok ndbibim ndpajeon ndkfc ndbudae ndsamgye ndsummer ndpadthai ndhainan ndtomyum ndsatay ndpho ndgreen ndlaksa ndcarbo ndonion ndrisotto ndquiche ndrata ndvongole ndbourg ndbouil ndtaco ndguac ndquesa ndelote ndburrito ndmole ndboba ndflan ndwaffle ndcrepe ndlava ndsticky ndsplit ndccake ndsmooth ndmacaron ndkim ndcake ndhe ndcoco ndlem ndmango ndban ndavo ndcorn ndbean ndtort ndchoc ndrasp ndtea ndtapi ndclam ndpap ndpuff ndgo ndfs ndsal ndcar ndsat ndwine"]},FDI={};for(const k in FDT)FDT[k][3]=Object.fromEntries(FDT[k][3].split(' ').map((id,n)=>[id,n]));
-/* j 季节限定的菜和食材另放一张，i d c 里没有的去那儿找 */const fdJ=(k,id)=>FDT[k][3][id]==null&&FDT.nd[3][id]!=null&&k!='l'&&k!='c'?'nd':FDT[k][3][id]==null&&FDT.j[3][id]!=null&&k!='l'&&k!='s'?'j':k,fdHas=(k,id)=>{k=fdJ(k,id);return FDI[k]&&FDT[k][3][id]!=null};
+const FDT={"nh": [2, 208, 208, "ndhaoer ndhao ndhg ndyd"], "i": [8, 168, 168, "liangpi cucumber dough greens tomato egg rice scallion bun pork pepper tofu beef carrot potato wrapper cabbage chicken peanut chili lamb vermicelli salmon nori glutinous jujube bread lettuce cheese shrimp pasta ramen octopus mushroom steak duck fish crab lobster eel tuna eggplant garlic onion lemon curry sausage milk baguette ham abalone fungus persimmon biscuit basil radish pidong suanmiao yacai pinenut baocui zhusun xianrou jicai watermelon lvdou lianzi lizi shanzha"], "d": [8, 208, 208, "steak_d liangpi_d tomatoegg youpo eggrice onigiri roujiamo tudousi guokui fries jiaozi wonton saozi jianbing mapo hotdog hulatang udon zhajiang salad kungpao sandwich zenggao gyudon paomo xlb springroll oyakodon beefnoodle burger kebab takoyaki huiguo friedchick yuxiang curryrice shizi pasta_d dandan okonomi fenzheng creamsoup ramen_d tangcu hongshao pizza_d tempura charsiu fishchips tonkatsu hargow sushi huluji lasagna shuizhuyu unadon steamfish tiramisu sukiyaki squirrel crab_d sashimi duck_d lobster_d fotiao sea_yandu sea_jicai sea_xigua sea_lvdou sea_lizi sea_crab sea_luobo sea_hulu"], "c": [8, 128, 128, "gk fries liangpi cucumber dough greens tomato egg rice scallion bun pork pepper tofu beef carrot potato wrapper cabbage chicken peanut chili lamb vermicelli salmon nori glutinous jujube bread lettuce cheese shrimp pasta ramen octopus mushroom steak duck fish crab lobster eel tuna eggplant garlic onion lemon curry sausage milk baguette ham abalone fungus persimmon biscuit radish pidong suanmiao yacai pinenut baocui roll patty skew fryd pers pizza cutlet gz zhusun xianrou jicai watermelon lvdou lianzi lizi shanzha"], "l": [5, 300, 128, "bunb pork pepper bunt skin baocui lettuce breadb sausage onion tomato cucumber breadt ham cheese jujube riceb patty bunt2 crust basil salmon nori pastas cream biscuit"], "s": [8, 168, 168, "salt soy vinegar chilioil sugar douban huajiao chilipowder hotoil gravy pepper_p honey tonkotsu parmesan sauce mayo cumin mustard cocoa dressing dashi butter scsauce flour peanutbut otafuku wasabi coffee sushivin huangjiang tianmian shaoxing"], "j": [6, 208, 208, "sj01 sj02 sj03 sj04 sj05 sj06 sj07 sj08 sj09 sj10 sj11 sj12 sj13 sj14 sj15 sj16 sjstraw sjpea sjblue sjcoco sjmelon sjpump sjapple sjcacao sjmarsh"], "nd": [8, 208, 208, "ndkimbap ndkimrice ndtopok ndbibim ndpajeon ndkfc ndbudae ndsamgye ndsummer ndpadthai ndhainan ndtomyum ndsatay ndpho ndgreen ndlaksa ndcarbo ndonion ndrisotto ndquiche ndrata ndvongole ndbourg ndbouil ndtaco ndguac ndquesa ndelote ndburrito ndmole ndboba ndflan ndwaffle ndcrepe ndlava ndsticky ndsplit ndccake ndsmooth ndmacaron ndkim ndcake ndhe ndcoco ndlem ndmango ndban ndavo ndcorn ndbean ndtort ndchoc ndrasp ndtea ndtapi ndclam ndpap ndpuff ndgo ndfs ndsal ndcar ndsat ndwine"]},FDI={};for(const k in FDT)FDT[k][3]=Object.fromEntries(FDT[k][3].split(' ').map((id,n)=>[id,n]));
+/* j 季节限定的菜和食材另放一张，i d c 里没有的去那儿找 */const fdJ=(k,id)=>FDT[k][3][id]==null&&FDT.nh[3][id]!=null&&k!='l'&&k!='c'?'nh':FDT[k][3][id]==null&&FDT.nd[3][id]!=null&&k!='l'&&k!='c'?'nd':FDT[k][3][id]==null&&FDT.j[3][id]!=null&&k!='l'&&k!='s'?'j':k,fdHas=(k,id)=>{k=fdJ(k,id);return FDI[k]&&FDT[k][3][id]!=null};
 /* 画到 (x,y,w,h) 里，保持比例 */
 function fdDraw(c,k,id,x,y,w,h){k=fdJ(k,id);const[C,cw,ch,M]=FDT[k],n=M[id],z=Math.min(w/cw,h/ch),W0=cw*z,H0=ch*z;c.drawImage(FDI[k],n%C*cw,(n/C|0)*ch,cw,ch,x+(w-W0)/2,y+(h-H0)/2,W0,H0)}
 let fdT=0;const fdKind=id=>ING[id]?'i':DISH[id]?'d':SEAS[id]?'s':'';
-for(const k in FDT){pic('assets/food/'+k+'.webp',k=='d'?0:k=='j'||k=='nd'?2:1,m=>{FDI[k]=m;clearTimeout(fdT);fdT=setTimeout(()=>{SPR.clear();for(const u in URLS)delete URLS[u];redraw=true;if(['title','shop','book','quick'].includes(UI)){keep=true;render()}},k=='d'?0:60)})}
+for(const k in FDT){pic('assets/food/'+k+'.webp',k=='d'?0:k=='j'||k=='nd'||k=='nh'?2:1,m=>{FDI[k]=m;clearTimeout(fdT);fdT=setTimeout(()=>{SPR.clear();for(const u in URLS)delete URLS[u];redraw=true;if(['title','shop','book','quick'].includes(UI)){keep=true;render()}},k=='d'?0:60)})}
 
 /* ===== 各玩法之间的接头处：主流程在这些时刻喊一声，想听的自己登记 =====
    on('dawn',f)  睡醒进入新一天，f()          on('open',f)  开门营业，f()
@@ -19919,7 +19920,8 @@ ndsticky:[['maomao','芒果饭今天有吧？我一路想着它来的。'],['hua
 ndsplit:[['tiantian','香蕉船！我跟妈妈说好了可以吃的！'],['hy28','香蕉船给我一份，上面那颗果子别忘了。']],
 ndccake:[['blogger','芝士糕还有吧？我怕来晚了没有。'],['princess','给我一块芝士糕，配茶的。']],
 ndsmooth:[['se1','芒果冰？那我得尝尝，看看跟我卖的谁凉。'],['hy49','热死了，来个芒果冰。']],
-ndmacaron:[['princess','每种颜色都要一个，可以吗？'],['emp2','马卡龙，有多少上多少！']]};
+ndmacaron:[['princess','每种颜色都要一个，可以吗？'],['emp2','马卡龙，有多少上多少！']],
+ndhaoer:[['rider','耗儿鱼有吧？今天不接单了，坐下慢慢吃。'],['laoshan','那个鱼火锅给额来一锅，辣子别省。']]};
 /* 熟客教菜：头上冒的话｜来说的话（门口）｜教的时候几句｜学会以后 */
 const NDTX={
 ndbibim:['我想教你一道菜','我家里常做石锅拌饭，剩什么菜都能放。你要是有空，我现在教你？',['菜要分开炒，颜色才好看，别一锅倒进去。','饭先压一压，让它贴着锅，底下会有一层脆的。','最后放辣酱，端上来再拌。你自己试试。'],'对，就是这样。下回我来就点它了。'],
@@ -19932,7 +19934,8 @@ ndelote:['嘿，玉米！','我们那儿街上到处都有烤玉米，你这儿�
 ndlava:['有件事想告诉你','我有个蛋糕的方子，从来没给过别人。看在你汤做得不错的份上，今天可以教你。',['巧克力要好的，便宜的流不出来。','烤九分钟，多一分钟中间就干了。','出来马上端走，凉了就没意思了。'],'嗯，流得正好。别告诉别人是我教的。'],
 ndsticky:['我带了芒果','我买多了芒果，吃不完。有一种芒果配糯米饭的做法，很甜，我教你好不好？',['糯米蒸好，趁热拌椰浆，它会自己吸进去。','芒果切厚一点，咬着才过瘾。','上面再浇一点椰浆。好了，可以吃了吧？'],'好吃。那个，剩下的芒果也给你。'],
 ndsplit:['姐姐我会做这个','姐姐！我在书上看到香蕉船了！我会做！就是我不能自己切香蕉，你帮我切。',['香蕉切开，放两边，像小船。','冰淇淋要三个球！三个！','然后淋那个甜甜的，再放一颗红的，我来放！'],'做好啦！是我教你的对吧？'],
-ndccake:['芝士糕配方到手了','我跟一家很红的店磨了好久，人家终于肯告诉我芝士糕怎么做。我不会做，但你会啊！',['饼干压碎，铺底，要压实。','奶酪提前拿出来放软，不然有疙瘩。','烤完放凉再切，刀要擦干净，切面才好看。'],'这个切面绝了，等我先拍一张。']};
+ndccake:['芝士糕配方到手了','我跟一家很红的店磨了好久，人家终于肯告诉我芝士糕怎么做。我不会做，但你会啊！',['饼干压碎，铺底，要压实。','奶酪提前拿出来放软，不然有疙瘩。','烤完放凉再切，刀要擦干净，切面才好看。'],'这个切面绝了，等我先拍一张。'],
+ndhaoer:['你会做耗儿鱼不','我老去一家重庆火锅店取餐，他们家耗儿鱼卖得最好。跑熟了，老板把做法跟我说了。我不会做，说给你听？',['耗儿鱼买来就是去了头、剥了皮的，冲一冲就行。','蒜和干辣椒先炒香，再下火锅底料，汤要红。','鱼下锅就别老翻，肉嫩，一翻就碎了。','吃的时候蘸香油蒜碟，没那么辣。土豆也好吃，多放几片。'],'就是这个味儿！以后我不用骑那么远去吃了。']};
 /* 四种新菜系的好评 */
 Object.assign(SAY,{
 ko:'辣得刚刚好，还想再来一口。|酱拌得真匀，米饭都不够吃了。|{d}要跟朋友一起吃才过瘾。|吃得出汗了，舒服。|这个{d}，跟我在外面吃的一样。|下回我还点这个。',
@@ -19943,7 +19946,7 @@ for(const k of['ko','na','mx','dz'])SAY[k]=SAY[k].split('|');
 /* 活动：跟原来四种菜系一样，菜单上有这类菜才会轮到 */
 for(const[k,n,d]of[['ko','韩国菜的日子','街上在放韩剧，都想吃这一口，加价两成五'],['na','南洋的风','天气一暖，酸辣的菜人气翻倍，加价两成五'],['mx','塔可派对','塔可、卷饼人气翻倍，加价两成五'],['dz','下午茶的日子','甜品和奶茶人气翻倍，加价两成五']])EV[k]={n,d,w:1.1,cu:k,like:r=>r.cu==k,lk:2.6,pay:r=>r.cu==k?1.25:1};
 /* 口味认得出这些新菜：甜的、喝汤的、吃面的 */
-SOULDISH.sweet+=' ndboba ndflan ndwaffle ndcrepe ndlava ndsticky ndsplit ndccake ndsmooth ndmacaron';SOULDISH.soup+=' ndbudae ndsamgye ndtomyum ndpho ndlaksa ndonion ndbouil';SOULDISH.noodle+=' ndpadthai ndpho ndlaksa';SOULDISH.fried+=' ndkfc ndguac';SOULDISH.fast+=' ndkfc ndtaco ndburrito ndquesa';SOULTAG.sea+=' ndclam';SOULTAG.spicy+=' ndkim';
+SOULDISH.sweet+=' ndboba ndflan ndwaffle ndcrepe ndlava ndsticky ndsplit ndccake ndsmooth ndmacaron';SOULDISH.soup+=' ndbudae ndsamgye ndtomyum ndpho ndlaksa ndonion ndbouil ndhaoer';SOULDISH.noodle+=' ndpadthai ndpho ndlaksa';SOULDISH.fried+=' ndkfc ndguac';SOULDISH.fast+=' ndkfc ndtaco ndburrito ndquesa';SOULTAG.sea+=' ndclam ndhao';SOULTAG.spicy+=' ndkim';
 /* 会做的帮厨多认几样 */
 for(const[id,...c]of[['rock0','mx'],['emp2','dz'],['otter','na'],['sakura','dz'],['cur2','ko'],['yun','na']])if(COOKS[id]&&COOKS[id].cu)for(const k of c)if(!COOKS[id].cu.includes(k))COOKS[id].cu.push(k);
 /* 爱吃的写进各人的口味；没有台词的只多点几回，不说话 */
