@@ -2312,7 +2312,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .aw-fa{width:40px;height:40px;background-size:400% 200%;background-position:0 0}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='01-01 03:42';
+<script>const BUILD='01-01 03:43';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -3656,7 +3656,7 @@ function chefDraw(x,y,h){const f=FL.t<1,half=FL.t<.5,p=f&&half?FL.old:FL.cur;if(
 /* 到点打烊了：灶上、跑堂、吃饭都利索些，不让她干等。她正在亲手做的不催 */
 const lateK=()=>S.phase=='open'&&clock>=DAY;
 /* ===== 主循环 ===== */
-function update(dt){time+=dt;PR.t+=dt;hallCam(dt);fxStep(dt);if(sayT>0)sayT-=dt;if(chefT>0&&(chefT-=dt)<=0)chefM='idle';chefStep(dt);for(const k in SH)if((SH[k]-=dt*1.8)<=0)delete SH[k];if(warm.length)warm.shift()();
+function update(dt){time+=dt;PR.t+=dt;hallCam(dt);fxStep(dt);if(sayT>0)sayT-=dt;if(sayPd&&!(sayT>0&&time<sayRd)){const p=sayPd;sayPd=null;if(time-p.at<10)say(p.s,'idle',p.t,p.p)}if(chefT>0&&(chefT-=dt)<=0)chefM='idle';chefStep(dt);for(const k in SH)if((SH[k]-=dt*1.8)<=0)delete SH[k];if(warm.length)warm.shift()();
   if(mode!='play')return;
   let sz=0,bo=0;for(let i=0;i<jobs.length;i++){const j=jobs[i];if(!j)continue;const s=j.s,T=SX(s);s.lock-=dt;if(T.bg){T.bg(s,s.vk=='auto'&&lateK()?dt*5:dt,j);const v=s.st.v;v=='pot'||v=='steamer'?bo=1:v&&v!='oven'&&(sz=1)}if(i==cur&&j.s==s){s.t+=dt;T.up&&inK(()=>T.up(s,dt,j))()}}
   loop('sizzle',sz*.34);loop('boil',bo*.3);loop('crowd',S.phase=='open'?Math.min(.3,cust.length*.06):0);
@@ -3721,7 +3721,10 @@ function frame(t){requestAnimationFrame(frame);auSee();const raw=t-last;last=t;c
 let mode='title',paused=true,cust=[],jobs=[],cur=0,qty=1,clock=0,spawnT=2,DAY=150,NIGHT=75,nclock=0,today=null,chefM='idle',chefT=0,chefSay='',sayT=0,rush='',closing=0,seenToday=new Set(),time=0;
 let crew=[],dirty=[],queue=[],cat=null,catT=0;
 const newDay=()=>({inc:0,buy:0,n:0,good:0,bad:0,miss:0,tip:0,revs:[],ret:0,wage:0,cat:0});today=newDay();
-function say(s,m='idle',t=4,p){chefSay=s;sayT=t;chefM=m;chefT=m=='idle'?0:Math.min(t,jobs[cur]?1.3:2.4);FL.happy=p}
+/* 汤大厨说话：自己冒出来的（不是她手指点出来的，window.event 为空）不打断还没看完的那句，记下一句等着 */
+let sayPd=null,sayRd=0;
+function say(s,m='idle',t=4,p){if(!window.event&&sayT>0&&time<sayRd&&s!=chefSay){if(!sayPd||m=='worry'||t>=5||time-sayPd.at>6)sayPd={s,m,t,p,at:time};if(m!='idle'){chefM=m;chefT=Math.min(t,jobs[cur]?1.3:2.4);FL.happy=p}return}
+  chefSay=s;sayT=Math.max(t,ttDur(s));sayRd=time+ttDur(s);chefM=m;chefT=m=='idle'?0:Math.min(t,jobs[cur]?1.3:2.4);FL.happy=p}
 const TIER=[1,1.12,1.3,1.6,2],NEEDD=[1,1,2,5,8];
 /* 服务员五项属性（1~5）：spd 速度 / cap 端盘 / charm 亲和 / care 细心 / sta 体力。好老公全满、体力无限、不要钱 */
 const STAFF={a:{n:'好老公',fee:0,wage:0,spd:5,cap:5,charm:5,care:5,sta:5,inf:1,line:'不要工资，给我留碗热汤就行。'},
@@ -3793,26 +3796,26 @@ function eat(c,d,charm,w0){if(!Number.isFinite(d.q))d.q=.8;if(!Number.isFinite(d
   if(['oops','cold','slow'].includes(cat)||(d.q<.76&&d.bad))s=Math.min(s,cat=='slow'?4:d.q>.68?4:3);if(cat=='cold'&&/sushi|onigiri|liangpi|tiramisu|salad|sandwich|sashimi|bibimbap|cucumber/.test(r.id)||NDCOLD.includes(r.id)){cat='ok'}/* 本来就凉着吃的，不嫌它凉 */let line=lifeSay1('s'+cat,cat=='oops'?OOPS:SAY[cat]).replaceAll('{d}',r.n).replaceAll('{s}',d.bad?.s||'调料');const G=gst(c.P.id);if(s>=4&&c.P.line&&G.st<3){line=c.P.line.split('|')[G.st];G.st++}
   G.v++;G.last=s;if(s>=4){G.g++;grpCheck(c.P);G.due=S.day+1+(Math.random()<.4?1:0);G.fav=r.id}
   const tk=lifeServed(c,s,q);if(s>=4&&c.P.line&&line!==undefined&&(c.P.line.split('|').includes(line)))c.tpl='';const E=ev(),base=priceOf(r)*(.42+.62*q)*TIER[c.P.t]*(E.pay?E.pay(r):1),tip=s>=4?base*(.06+.12*w)*(s==5?1.6:1)*(1+charm*.05)*(E.tip||1)*sjTipK(r)*(c.tag=='rush'?2.6:1)*tk:0;if(c.tpl)line=c.tpl;
-  Object.assign(c,{st:'eat',t:0,dish:r.id,stars:s,line,mood:'idle',sayT:0,paid:0,claim:null,pay:Math.round((base+tip)*(1+perkOf('tip')*.04)*(petOn('tray')?1.05:1)*(1+.03*kjhLv())*menuPay())});today.tip+=tip;S.made[r.id]=(S.made[r.id]||0)+1;SFX.drop()}
+  Object.assign(c,{st:'eat',t:0,dish:r.id,stars:s,line,mood:'idle',sayT:ttShow()[0]==c?c.sayT:0,paid:0,claim:null,pay:Math.round((base+tip)*(1+perkOf('tip')*.04)*(petOn('tray')?1.05:1)*(1+.03*kjhLv())*menuPay())});today.tip+=tip;S.made[r.id]=(S.made[r.id]||0)+1;SFX.drop()}
 function review(P,s,line,dish){const v={g:P.id,s,t:line,d:dish,day:S.day};S.revs.unshift(v);S.revs.length>80&&S.revs.pop();today.revs.unshift(v);s>=4?(S.good++,today.good++):s<=2&&(S.bad++,today.bad++)}
 const to=(o,x,y,v,dt)=>{v*=kjRun(o,x);const dx=x-o.x,dy=y-o.y,d=Math.hypot(dx,dy);if(d<=v*dt||d<.5){o.x=x;o.y=y;o.mv=0;return true}o.mv=Math.abs(dx)>=Math.abs(dy)*.7?1:2;o.x+=dx/d*v*dt;o.y+=dy/d*v*dt;if(Math.abs(dx)>1)o.face=dx>0?1:-1;return false};
 function leave(c){c.st='out';c.t=0;c.leg=0}
 function custStep(dt){const LT=lateK();ttTick();lifeTick(dt);
-  for(let i=queue.length;i--;){const c=queue[i];c.sayT-=dt;c.qt+=dt;to(c,96+i*30,170,70,dt);c.mood=c.qt>16&&!S.calm?'worry':'idle';if(c.qt>26&&!S.calm){queue.splice(i,1);c.say='人太多啦，下次再来！';c.sayT=2;c.lv=2;c.seat=-1;cust.push(c);leave(c)}}
+  for(let i=queue.length;i--;){const c=queue[i];c.sayT-=dt;c.qt+=dt;to(c,96+i*30,170,70,dt);c.mood=c.qt>16&&!S.calm?'worry':'idle';if(c.qt>26&&!S.calm){queue.splice(i,1);c.say='人太多啦，下次再来！';c.sayT=2;c.lv=1.5;c.seat=-1;cust.push(c);leave(c)}}
   if(queue.length){const f=free();if(f.length){const c=queue.shift();twin(c,lifeSeatPick(c,f))}}
   for(let i=cust.length;i--;){const c=cust[i];c.t+=dt;c.sayT-=dt;const sx=c.seat>=0?seatX(c.seat):0;
   if(c.st=='in'){if(gwLook(c,dt))continue;if(to(c,sx,170,150*lifeV(c),dt)){c.st='wait';c.t=0;c.x=sx;c.y=176;c.flip=.28;emit('seat',c)}}
   else if(c.st=='wait'){c.p-=dt*(c.claim?.3:1)*(S.calm?.3:1)*(c.tag=='rush'?Math.min(1,lifeTpOf(c).p):lifeTpOf(c).p);if(S.calm)c.p=Math.max(c.p,c.pm*.3);/* 悠闲模式：客人会一直等，不生气 */const u=c.p/c.pm;c.mood=u>.5?'idle':u>.22?'worry':'angry';c.nag-=dt*(u<.3?2:1);
     if(c.chg>0&&!c.talk&&!c.claim&&(c.chg-=dt)<=0&&S.menu.length>1&&!jobs.some(j=>j&&j.r==c.r)&&bestDish(c.r.id)<0){const p=c.p;const old=c.r;order(c);c.chg=0;c.p=Math.max(p,c.pm*.6);if(c.r!=old){c.say=lifeSay1('chg',['等等，我改主意了！','那个……能换一道吗？','看了邻桌的，我也想吃别的。','还是换一道吧，麻烦啦。','不好意思啊，我想换个别的。','我刚才没看见还有这个。']);c.sayT=3;c.lv=1}}
     if(c.nag<0){c.say=lifeNag(c,u).replace('{d}',c.r.n);c.sayT=2.6;c.lv=u<.35&&!S.calm?1:0;c.hop=.4;if(u<.35)SFX.angry()}
-    if(c.p<=0){c.claim=null;c.mood='angry';c.say=lifeSay1('miss',SAY.missed);c.sayT=2.4;c.lv=2;const G=gst(c.P.id);G.v++;G.last=1;review(c.P,1,c.say,c.r.id);if(c.tag=='blog'){S.buzz=(S.buzz||0)-.12}today.miss++;SFX.angry();say('呜……有客人气走了','worry');leave(c)}}
+    if(c.p<=0){c.claim=null;c.mood='angry';c.say=lifeSay1('miss',SAY.missed);c.sayT=2.4;c.lv=1.5;const G=gst(c.P.id);G.v++;G.last=1;review(c.P,1,c.say,c.r.id);if(c.tag=='blog'){S.buzz=(S.buzz||0)-.12}today.miss++;SFX.angry();say('呜……有客人气走了','worry');leave(c)}}
   else if(c.st=='eat'){if(LT)c.t+=dt*.7;if(c.t>2.4&&!c.paid){c.paid=1;const s=c.stars,x=c.x;c.mood=s>=4?'happy':s==3?'idle':'worry';if(!c.talk){c.say=s>=4&&lifePayLine(c)||c.line;c.sayT=3;c.lv=s<4?1:0}c.hop=s>=4?.5:0;S.coin+=c.pay;S.exp+=s>=4?2:1;S.served++;today.inc+=c.pay;today.n++;review(c.P,s,c.line,c.dish);emit('paid',c,s);
       if(c.tag=='blog'){S.buzz=clamp((S.buzz||0)+(s>=4?.15:s<=2?-.12:0),-.3,.45);if(s>=4)SCR(()=>pop('被推荐啦，客流上涨！',W/2,POPY(),'#7f9f6c',22))}
       for(let k=0;k<Math.min(6,2+c.P.t);k++){const q=scr(x,140);setTimeout(()=>fly(coinS(),q.x,q.y,L+14,TP+17,.5),k*60)};SFX.coin();pop('+'+c.pay,x,146,'#d9962e',18);for(let k=0;k<s;k++)fx({k:'i',s:starS(),x:x-34+k*17,y:128,vy:-8,life:1.4,fade:1});if(s>=4)fx({k:'i',s:heartS(),x:x+26,y:100,vy:-40,life:1,fade:1});if(s>=5)say(tkPool('me_star',['被夸啦，嘿嘿！','这位客人还会再来的！','五星好评，耶！']),'happy',2.5)}
     const eT=Math.max(3.6,5.2*lifeE(c));if(c.t>eT&&!lifeHold(c,eT)){const more=c.tag=='big'?c.again<2:c.again<1&&Math.random()<.12+level()*.008+sjMore();if(more&&c.stars>=4&&c.p/c.pm>.3&&clock<DAY*.92){c.again++;order(c);c.st='wait';c.t=0;c.dish=null;c.say=lifeSay1('more',['再来一份！','没吃够，还要！','太好吃了，再给我来一份。','我还能再装一碗。','老板娘，添菜！','再来点，我今天特别饿。','我还没饱呢，再加一份。']);c.sayT=2.6;c.lv=1}else{dirty[c.seat]=1;leave(c);lifeBye(c)}}}
-  else if(c.st=='out'){if(!c.leg&&kjVis(c,dt)){if(c.hop>0)c.hop-=dt;continue}const dt1=dt;if(LT)dt=dt1*1.6;if(!c.leg){c.seat=-1;if(to(c,c.x,172,90*lifeV(c),dt))c.leg=1}else if(to(c,doorX()-26,172,c.mood=='angry'?190:125*lifeV(c),dt))cust.splice(i,1);dt=dt1}
+  else if(c.st=='out'){if(!c.leg&&kjVis(c,dt)){if(c.hop>0)c.hop-=dt;continue}const dt1=dt;if(LT)dt=dt1*1.6;if(ttCur&&ttCur.c==c)dt*=.5;/* 边走边说的走慢点，让人看完 */if(!c.leg){c.seat=-1;if(to(c,c.x,172,90*lifeV(c),dt))c.leg=1}else if(to(c,doorX()-26,172,c.mood=='angry'?190:125*lifeV(c),dt))cust.splice(i,1);dt=dt1}
   if(c.blush>0)c.blush-=dt;if(c.hop>0)c.hop-=dt;if(c.flip>0)c.flip-=dt}
-  if(typeof soulTick=='function')soulTick(dt);ttGate();
+  if(typeof soulTick=='function')soulTick(dt);ttGate(dt);
   /* 小猫偷吃 */
   if(cat){cat.t+=dt;if(cat.st=='creep'){cat.x-=46*dt;const g=cat.g??passX();if(cat.x<g+26){if(S.shelf.length){const d=S.shelf.shift();cat.dish=d.id;cat.st='run';say('小猫偷吃了一份'+R[d.id].n+'！','worry')}else cat.st='run'}}else{cat.x+=230*dt;if(cat.x>(cat.e??HW()+40))cat=null}}
   else if(S.day>2&&S.shelf.length>1&&(catT-=dt)<0){catT=rnd(70,150);{const e=Math.min(HW(),HZ.cam+kjHalf())+30;cat={x:e,e:e+20,g:e-kjHalf()-30,st:'creep',t:0}}}}
@@ -3838,7 +3841,7 @@ function crewStep(dt){crew.forEach((w,n)=>{const a=STAFF[w.id],v=(95+a.spd*30)*v
   else if(T.k=='bring'){const o=w.carry[0];if(!o){w.task=null;w.flip=.24;return}if(o.c.st!='wait'){w.carry.shift();const n=cust.find(c=>c.st=='wait'&&!c.claim&&c.r.id==o.d.id);if(n){n.claim=w;w.carry.push({d:o.d,c:n})}else if(S.shelf.length<shelfCap())S.shelf.push(o.d);return}
     if(to(w,seatX(o.c.seat)+(o.c.seat%2?22:-22),186,v,dt)){eat(o.c,o.d,a.charm,w);tire(w,1);w.carry.shift();w.wait=.22+(1-vigor(w))*.6}}
   else if(T.k=='clean'){if(to(w,seatX(T.seat),186,v,dt)){dirty[T.seat]=0;w.wait=(w.id=='a'?.75:.35)+(1-vigor(w))*.8;w.act='wipe';w.actT=time+w.wait;tire(w,.6);w.task=null;fx({k:'i',s:starS(),x:tabX(T.seat>>1),y:140,vy:-24,life:.6,fade:1});SFX.drop()}}})}
-const tapSoul=c=>{const s=!c.talk&&typeof soulTap=='function'&&soulTap(c);if(s){c.say=s;c.sayT=2.6;c.hop=.3;SFX.tap()}return s};
+const tapSoul=c=>{const s=!c.talk&&typeof soulTap=='function'&&soulTap(c);if(s){c.say=s;c.sayT=2.6;c.lv=2;c.hop=.3;SFX.tap()}return s};
 function tapCust(c){if(c.st=='eat'){tapSoul(c);return}if(c.st!='wait'&&c.st!='in')return;if(c.claim){if(tapSoul(c))return;say(STAFF[c.claim.id].n+'已经端过去啦！');return}if(bestDish(c.r.id)>=0){c.pri=time;say('先给'+c.P.n+'上菜！');SFX.tap();return}
   const j=jobs.findIndex(j=>j&&j.r==c.r);if(j>=0){if(!jobs[j].hp)cur=j;say(jobs[j].hp?PEOPLE[PID[jobs[j].hp]].n+'正在做这道呢！':'这道正在做呢，马上好！');return}const s=freeSlot();if(s<0){say('灶台都占着呢，先把手上的做完～','worry');return}cur=s;start(c.r)}
 function tapShelf(id){const c=cust.filter(c=>c.st=='wait'&&!c.claim&&c.r.id==id).sort((a,b)=>a.p-b.p)[0];if(c)tapCust(c);else if(cust.some(c=>c.claim&&c.r.id==id))say('服务员正来端呢～');else if(giftId==id&&time-giftT<3){const k=bestDish(id),b=Math.round(R[id].cost*.6);S.shelf.splice(k,1);S.coin+=b;giftT=time;pop('+'+b,L+60,LY.by-40,'#d9962e',16);SFX.coin()}else{giftId=id;giftT=time;say('没人点'+R[id].n+'。再点一下，送给街坊换点小钱')}}
@@ -3895,7 +3898,7 @@ function hallBody(){const O=opO(rLook()),oi=O&&ART['opf'+O.k],di=oi?'op'+O.k:loo
 const bubX=c=>c.x+(c.seat%2?-13:13);
 /* 大厅里这一刻已经占了地方的气泡：后来的话撞上了就不说，绝不叠在一起 */
 let SPK=[];const spFree=(s,x,y)=>{const b=spBox(s,x,y);return!SPK.some(q=>b.x<q.x+q.w+3&&q.x<b.x+b.w+3&&b.y<q.y+q.h+3&&q.y<b.y+b.h+3)};
-function bubbles(){/* 说话：同一刻只听一个人的（table.js）；挡住谁的点菜气泡，谁的就先收起来（小票上还看得见） */const T0=ttShow().filter(c=>kjSee(c.x,-4)),vl=(HZ.rect.x-HTF.x)/HTF.k+4,vr=(HZ.rect.x+HZ.rect.w-HTF.x)/HTF.k-4,box=c=>{const w=Math.min(11,[...c.say].length)*13.3+20,x=clamp(c.x-w/2,vl,Math.max(vl,vr-w));return[x,x+w]},B0=(()=>{const B=T0.map(box);if(B.length>1&&(cust.filter(c=>c.st=='wait').length>3||B[0][1]>B[1][0]-16&&B[1][1]>B[0][0]-16)){T0.pop();B.pop()}return B})(),hid=c=>B0.some((b,i)=>(T0[i]!=c||c.say.length>11)&&bubX(c)+27>b[0]&&bubX(c)-27<b[1]);
+function bubbles(){/* 说话：同一刻只听一个人的（table.js）；挡住谁的点菜气泡，谁的就先收起来（小票上还看得见） */const T0=ttShow().filter(c=>kjSee(c.x,-4)),vl=(HZ.rect.x-HTF.x)/HTF.k+4,vr=(HZ.rect.x+HZ.rect.w-HTF.x)/HTF.k-4,box=c=>{const w=Math.min(11,[...c.say].length)*13.3+20,x=clamp(c.x-w/2,vl,Math.max(vl,vr-w));return[x,x+w]},B0=(()=>{const B=T0.map(box);if(B.length>1&&(cust.filter(c=>c.st=='wait').length>3||B[0][1]>B[1][0]-16&&B[1][1]>B[0][0]-16)){T0.pop();B.pop()}return B})(),hw=ttHubW(),HB1=hw?(b=>[b.x,b.x+b.w])(spBox(whHs,hw.x,62)):null,hid=c=>HB1&&bubX(c)+27>HB1[0]&&bubX(c)-27<HB1[1]||B0.some((b,i)=>(T0[i]!=c||c.say.length>11)&&bubX(c)+27>b[0]&&bubX(c)-27<b[1]);
   for(const c of cust){if(c.st=='wait'&&!hid(c)){SPK.push({x:bubX(c)-31,y:17,w:62,h:66});const l=c.seat%2?1:0,x=bubX(c),u=c.p/c.pm,y=/* 抬高一点，别压着头发和帽子 */27+(u<.22?Math.sin(time*24)*1.6:0),bad=u<.22,f=bad?'#ffd9cc':'#fffaf0',q=31+(l?13:-13);im(spr('bub'+bad+l,62,58,g=>{g.r(4,3,54,42,14,f,2.2);g.p(`M${q-6} 45L${q} 53L${q+7} 45Z`,f,0)}),x-31,y);imc(icon(c.r.id,38),x,y+20);bar(x-21,y+38,42,5.5,u,u>.5?'#a9c485':u>.22?'#f0c05f':'#e5604a');
       if(c.claim||bestDish(c.r.id)>=0)imc(spr('tick',20,20,g=>{g.e(10,10,8.4,8.4,'#8fb06c',2);g.l('M6 10l3 3l5-6','#fff',2.6)}),x+22,y+7+Math.sin(time*6)*2);
       if(c.tag){const s=TAGN[c.tag],w=Math.min(74,s.length*12+10);pan(x-w/2,y-9,w,17,c.tag=='rush'?'#e5604a':c.tag=='blog'?'#a8718f':'#8fb0bd',8,1.8);txt(s,x,y-.5,w>70?10:11,'#fff')}}
@@ -7409,8 +7412,8 @@ function lifeActGo(x){if(x.g){const q=lifeSeq(x.g);if(q)lifeAct={k:'gang',w:[...
 function lifeKnow(r){const L=lifeS();L.mt[r.k]=S.day;const z=lifeRel(r[0],r[1]);z.s=Math.max(z.s,['rival','crush','fan','work'].includes(r[2])?1:2);
   if(!r.dyn&&!L.know[r.k]){L.know[r.k]=S.day;SCR(()=>fx({k:'t',s:'发现：'+r[3],x:26+(r[3].length+3)*8.2,y:POPY(),vy:-10,life:2,col:'#8a5574',z:16,bg:'#fff6e3'}));L.note='认识了一对：'+r[3]}save()}
 function lifeActOff(a){for(const c of a.w){c.talk=0;c.tk=''}lifeAct=null}
-function lifeTick(dt){if(!lifeAct){if(!lifeActQ.length)return;const x=lifeActQ.shift();if(x.g||lifeSit(x.c)&&lifeSit(x.o))try{lifeActGo(x)}catch(e){console.error('life act',e);lifeAct=null}if(lifeAct){const a=lifeAct;for(const c of a.w){c.talk=1;c.tk=a.r&&/^rival/.test(a.r[2])?'argue':a.k=='crush'&&c==a.w[0]?'shy':'laugh'}}return}
-  const a=lifeAct;/* 她点了谁、有要紧的话，先等那句说完 */if(ttCur){if(a.sp)a.sp.sayT=Math.max(a.sp.sayT,.1);return}if(a.sp&&a.t>.3){a.sp.say=a.tx;a.sp.sayT=Math.max(a.sp.sayT,a.t-.3)}if((a.t-=dt)>0)return;const gone=a.w.some(c=>!cust.includes(c)||c.st=='out');if(gone||a.i>=a.li.length){if(!gone&&a.k!='gang'&&a.k!='tt')lifeActEnd(a);lifeActOff(a);return}
+function lifeTick(dt){if(!lifeAct){if(!lifeActQ.length||ttSide())return;const x=lifeActQ.shift();if(x.g||lifeSit(x.c)&&lifeSit(x.o))try{lifeActGo(x)}catch(e){console.error('life act',e);lifeAct=null}if(lifeAct){const a=lifeAct;for(const c of a.w){c.talk=1;c.tk=a.r&&/^rival/.test(a.r[2])?'argue':a.k=='crush'&&c==a.w[0]?'shy':'laugh'}}return}
+  const a=lifeAct;/* 她点了谁、有要紧的话，先等那句说完 */if(ttCur){if(a.sp){a.sp.sayT=Math.max(a.sp.sayT,.1);/* 被打断的那句回头重新露一遍；快说完的就算了 */if(a.t>.3)a.t=a.t<1.3?.3:ttDur(a.tx)+.3}return}if(a.sp&&a.t>.3){a.sp.say=a.tx;a.sp.sayT=Math.max(a.sp.sayT,a.t-.3)}if((a.t-=dt)>0)return;const gone=a.w.some(c=>!cust.includes(c)||c.st=='out');if(gone||a.i>=a.li.length){if(!gone&&a.k!='gang'&&a.k!='tt')lifeActEnd(a);lifeActOff(a);return}
   const[c,tx]=a.li[a.i++];for(const q of a.w)if(q!=c){q.sayT=0;q.nag=Math.max(q.nag,4)}c.say=tx;c.sayT=ttDur(tx);a.sp=c;a.tx=tx;a.t=c.sayT+.3;c.nag=Math.max(c.nag,4);
   if(a.k=='rival')c.hop=.35;else if(a.k=='crush'||a.k=='love'){const x=a.w[0];x.blush=7;if(a.i==1)fx({k:'i',s:heartS(),x:x.x+16,y:96,vy:-22,life:1.3,fade:1})}else if(a.i==1)c.hop=.3}
 /* soul.js 的单人习惯会让人吃快一点、走慢一点 */
@@ -12303,7 +12306,7 @@ function petHallDraw(){const un=S.phase!='open'&&typeof npNew=='function'&&npNew
   if(un){h.go=0;h.p='news';h.until=0;h.x=ptView(Math.min(w-50,236),ptSj()?178:60);if(!(h.st>time)){h.say='报纸来啦！';h.st=time+.5}}else if(time>h.until){if(h.go){h.go=0;h.p=nt?'zzz':dr?'yay':pgIdle();h.until=time+(nt?12:rnd(3,7))}else if(!nt||Math.random()<.2){h.to=dr?doorX()+rnd(10,40):(h.pg=pgTo(w))!=null?h.pg:Math.random()<.25?doorX()+30:clamp((tabX(Math.random()*nTab()|0)+tabX(Math.random()*nTab()|0))/2+(nTab()%2?0:0),40,w-40);h.go=1;h.until=time+30}}
   let p=h.p,by=0;if(h.go){const d=h.to-h.x;if(Math.abs(d)<3){h.until=0}else{h.d=d>0?1:-1;h.x+=h.d*pgSpd()*dt;p=tr?'tray':(time*5|0)%2?'w0':'w1'}}else if(tr&&!un)p='tray';if(p=='yay')by=-Math.abs(Math.sin(time*6))*6;
   const H=[30,37,43][S.pet.lv];shade(h.x,188,H*.4);petDraw(X,h.x,190+by,H,p,/^w/.test(p)?h.d:1);
-  if(h.st>time){if(spFree(h.say,h.x,190-H-22))speech(h.say,h.x,190-H-22,'#fffaf0');else h.st=0}hit(h.x-(un?48:26),190-H-(un?44:4),un?96:52,H+(un?46:6),()=>{if(un)return openUI('news');ptVoice(nt?'zzz':'hi');h.say=petLine(nt?'zzz':'hall');h.st=time+2.6;h.go=0;h.p=nt?'zzz':'yay';h.until=time+2.6;if(petS().day.pat)return;petCare('pat')})}
+  /* 开口前看有没有地方；开了口就让人看完 */if(h.st>time){const nw=h.se!=h.st;if(nw&&!un)h.st=Math.max(h.st,time+ttDur(h.say));h.se=h.st;if(!nw||spFree(h.say,h.x,190-H-22))speech(h.say,h.x,190-H-22,'#fffaf0');else h.st=0}hit(h.x-(un?48:26),190-H-(un?44:4),un?96:52,H+(un?46:6),()=>{if(un)return openUI('news');ptVoice(nt?'zzz':'hi');h.say=petLine(nt?'zzz':'hall');h.st=time+2.6;h.go=0;h.p=nt?'zzz':'yay';h.until=time+2.6;if(petS().day.pat)return;petCare('pat')})}
 /* 星球上：划到哪儿它跟到哪儿 */
 function petPlanet(C,t,dt){if(!petOut()||C.e>.5)return;const h=ptPl;if(h.s==null||Math.abs(plWrap(plTh-h.s))>700)h.s=plTh-118;const d=plWrap(plTh-118-h.s),run=Math.abs(d)>(h.run?6:46);h.run=run;if(run)h.s=plTh-118-d+Math.sign(d)*Math.min(Math.abs(d),clamp(Math.abs(d)*2.4,60,900)*dt);const a=plVis(C,h.s,60);if(a==null)return;const q=PLZD.findIndex(z=>h.s>=z.a&&h.s<z.b);if(q>=0&&plRz(q)<1)return;const[u,v]=plAt(C,a,PLR-116),H=[52,62,74][S.pet.lv]*C.z;X.save();X.translate(u,v);X.rotate(a);X.fillStyle='#5a3a2a26';X.beginPath();X.ellipse(0,1,H*.36,H*.09,0,0,7);X.fill();X.restore();petDraw(X,u,v-(run?Math.abs(Math.sin(t*11))*4:0),H,run?(t*7|0)%2?'w0':'w1':(t*.13|0)%3?'st':'sit',run?Math.sign(d):1,a);plHit.push({f(){ptVoice('hi');h.say=petLine('out');h.st=t+2.8;if(!petS().day.pat)petCare('pat')},lo:1,x:u-H*.5,y:v-H,w:H,h:H+6});
   if(h.st>t){const l=wrapT(h.say,10),bw=Math.max(...l.map(s=>s.length))*14+18,bh=l.length*18+10,x=clamp(u,bw/2+6,W-bw/2-6);pan(x-bw/2,v-H-bh-8,bw,bh,'#fffaf0',11,2);l.forEach((s,k)=>txt(s,x,v-H-bh+6+k*18,13.5))}}
@@ -12733,7 +12736,7 @@ function rfDraw(){const f=rmEl('.rmf');if(!f)return;if(rmOpen&&!rmView){f.queryS
   if(whBusy('hub')&&rfSaid!=S.day+'d'){rfSaid=S.day+'d';setTimeout(()=>rfL.length&&rfBub('her','他还在楼下端菜，我上来歇一下下。'),900)}}
 function rfTick(){if(UI!='room'){rfL=[];rfK='';return}rfDraw();const n=performance.now();for(const p of rfL){if(p.go||n<p.until||!p.e)continue;const o={x:p.x,y:p.y},s=rfSpot(p);if(!s){p.until=n+5e3;continue}p.x=s[0];p.y=s[1];p.go=1;p.f=p.x<o.x?-1:1;const d=Math.hypot((p.x-o.x)*RMFW,(p.y-o.y)*440),T=Math.max(500,d/62*1000),el=p.e.el;let k=0;rfShow(p,'wa');const h=setInterval(()=>{if(!el.isConnected){clearInterval(h);return}k++;rfShow(p,k%2?'wb':'wa')},190);el.style.transition=`transform ${T}ms linear`;el.style.transform=rfTf(p);el.style.zIndex=100+Math.round(Math.max(o.y,p.y)*440);setTimeout(()=>{clearInterval(h);if(!el.isConnected)return;el.style.transition='';el.style.zIndex=100+Math.round(p.y*440);rfRest(p)},T)}
   if(rfL.length>1&&n>(rfTick.t||0)&&!rmDrag){rfTick.t=n+rnd(14e3,24e3);const s=tkLine('hub','room');if(s)rfBub('him',s)}}
-function rfBub(who,s){const p=rfL.find(p=>p.who==who);if(!p||!p.e||!s)return;const e=p.e.el;e.querySelector('.rf-t')?.remove();const b=document.createElement('span');b.className='rf-t';b.textContent=s;e.appendChild(b);{const q=e.getBoundingClientRect(),bx=ui.getBoundingClientRect(),k=SC*RMK,x=(q.left-bx.left)/k,w=b.offsetWidth/2+6,R=bx.width/k;b.style.marginLeft=(x<w?w-x:x>R-w?R-w-x:0)+'px'}/* 说话的人先挪到最前面 */const z=e.style.zIndex;e.style.zIndex=960;setTimeout(()=>{b.remove();if(e.style.zIndex=='960')e.style.zIndex=z},3600)}
+function rfBub(who,s){const p=rfL.find(p=>p.who==who);if(!p||!p.e||!s)return;const e=p.e.el;e.querySelector('.rf-t')?.remove();const b=document.createElement('span');b.className='rf-t';b.textContent=s;e.appendChild(b);{const q=e.getBoundingClientRect(),bx=ui.getBoundingClientRect(),k=SC*RMK,x=(q.left-bx.left)/k,w=b.offsetWidth/2+6,R=bx.width/k;b.style.marginLeft=(x<w?w-x:x>R-w?R-w-x:0)+'px'}/* 说话的人先挪到最前面 */const z=e.style.zIndex;e.style.zIndex=960;setTimeout(()=>{b.remove();if(e.style.zIndex=='960')e.style.zIndex=z},Math.max(3600,ttDur(s)*1000))}
 ACT.rfSay=w=>{if(rmOpen&&!rmView)return;SFX.tap();if(w=='him'&&Math.random()<.4&&!tkQ){if(!tkSaga('hub'))tkTalk('hub','');return}rfBub(w,w=='him'?tkLine('hub',Math.random()<.4?'tap':'room')||'在呢。':tkPool('me_room',['先坐会儿，碗明天再说。']))};
 rmUsH=()=>'';
 {const O=rmPetDraw;rmPetDraw=function(){O();rfDraw()}}
@@ -12741,7 +12744,7 @@ rmUsH=()=>'';
 
 /* 店里：好老公端菜间隙也会嘀咕两句；旁边有客人在说话时不抢 */
 let whHs='',whHt=0,whHn=0;
-{const O=bubbles;bubbles=function(){O();whHub()};const P=petHallDraw;petHallDraw=function(){P();if(S.phase!='open')whHub()};const whHub=()=>{const w=crew.find(w=>w.id=='a');if(!w||S.phase!='open'&&S.phase!='night')return;if(!whHn)whHn=time+rnd(8,16);if(S.phase=='open'&&time<whHt&&ttBusy())whHt=0;if(time>whHn&&!(S.phase=='open'&&(ttBusy()||clock<ttSil))&&spFree('一二三四五六七八九十一二三四五',w.x,(w.y||186)-124)&&!(w.carry&&w.carry.length)&&!cust.some(c=>c.sayT>0&&Math.abs(c.x-w.x)<130)){whHn=time+rnd(26,44);whHs=S.phase=='night'?tkMix('hub',[[3,'pm'],[2,'near5']]):tkHere('hub','hall');whHt=time+3.8}if(Math.abs(w.x-HZ.cam)>HZ.rect.w/HTF.k/2-16)return;/* 他不在镜头里就不冒话 */if(time<whHt&&whHs){if(!spFree(whHs,w.x,(w.y||186)-124)){whHt=0;return}speech(whHs,w.x,(w.y||186)-124,'#fffaf0')}}}
+{const O=bubbles;bubbles=function(){O();whHub()};const P=petHallDraw;petHallDraw=function(){P();if(S.phase!='open')whHub()};const whHub=()=>{const w=crew.find(w=>w.id=='a');if(!w||S.phase!='open'&&S.phase!='night')return;if(!whHn)whHn=time+rnd(8,16);if(S.phase=='open'&&time<whHt&&(ttCur||lifeAct))whHt=0;/* 只有她点了别人才会这样；别人要等他说完（table.js） */if(time>whHn&&!(S.phase=='open'&&(ttBusy()||ttPetOn()||clock<ttSil))&&spFree('一二三四五六七八九十一二三四五',w.x,(w.y||186)-124)&&!(w.carry&&w.carry.length)&&!cust.some(c=>c.sayT>0&&Math.abs(c.x-w.x)<130)){whHn=time+rnd(26,44);whHs=S.phase=='night'?tkMix('hub',[[3,'pm'],[2,'near5']]):tkHere('hub','hall');whHt=time+(whHs?ttDur(whHs):0)}if(!ttHubW())return;/* 他不在镜头里就不冒话 */if(time<whHt&&whHs){speech(whHs,w.x,(w.y||186)-124,'#fffaf0')}}}
 
 /* ===== 职业徽章：常做什么，就慢慢变成那一行的行家 =====
    八种职业，每种五档。经验就是平时做事的次数（S.q.c，quest.js 一直在数），所以旧存档一进来就有。升档要到老街的职业所，请老所长别上
@@ -17040,13 +17043,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    [吃,忙,去哪,烦,好事,熟人] 各一对 [问,答]，然后 反问、[听到好事的回应两句]、安慰、{哪一样:[提到了谁]}（当着那位的面不说）
    认识的人先用他们自己的段子（talk/all.json 的 __），今天说过了或没有段子，才用这里的。
    S.tt.n[id] 每样答过几回；S.tt.m['a|b'] 这两位聊过哪几样。坏了会自己补好。
-   店里别的话都过 ttGate：c.lv=2 一定说（她点的、改菜、气走），1 有空就说（要紧的），没标的只有一个人坐着才说，而且隔很久一句 */
+   店里别的话都过 ttGate：c.lv=2 马上说（只给她亲手点出来的），1.5 和 1 等别人说完再说（要紧的），没标的只有一个人坐着才说，而且隔很久一句 */
 let TTB=null;const TTQ=[4,2,0,3];/* 熟了以后聊：好事、去哪、吃什么、烦心事 */
 function ttLoad(n=0){fetch('assets/talk/table.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(tkOk(j))TTB=j}).catch(()=>{if(n<6)setTimeout(()=>ttLoad(n+1),4000*(n+1))})}setTimeout(ttLoad,1500);
 function ttS(){if(!tkOk(S.tt))S.tt={};const t=S.tt;if(!tkOk(t.n))t.n={};if(!tkOk(t.m))t.m={};return t}
 const ttCnt=(id,k)=>{const a=ttS().n[id];return Array.isArray(a)?Math.max(0,Math.floor(+a[k]||0)):0};
 function ttAdd(id,k){const n=ttS().n;if(!Array.isArray(n[id]))n[id]=[0,0,0,0,0,0];n[id][k]=ttCnt(id,k)+1}
-const ttDur=s=>clamp(1.5+[...s].length*.15,2.2,5.4);
+/* 一句话露多久：她一边做菜一边看，短句至少 3.2 秒，长句一秒约五个字 */
+const ttDur=s=>clamp(1.6+[...s].length*.2,3.2,8);
 /* 话多的先开口，怕生的和慢吞吞的等人问 */
 const TTW={话痨:6,爱热闹:6,大方:4,吃货:3,急性子:3,念旧:2,挑剔:2,迷糊:1.5,慢吞吞:.7,怕生:.5};
 /* 编一段：谁先问、聊哪一样 */
@@ -17070,20 +17074,30 @@ const ttFar=(c,o)=>c.seat>=0&&o.seat>=0&&(c.seat^1)!=o.seat;
 /* ttSil 到这时候之前谁都别插话；ttHush 一个人的自言自语还要再等久一点 */
 let ttSil=0,ttHush=0,ttTap=-1e4,ttPet='',ttCur=null;for(const e of['pointerdown','pointerup'])addEventListener(e,()=>{ttTap=performance.now()},{capture:true,passive:true});
 const ttTapped=()=>performance.now()-ttTap<260;
-/* 店里每句话都从这儿过：同一刻只留一句。ttCur 是聊天以外、正在台面上的那句 */
-function ttGate(){if(clock<ttSil-60||clock<ttNx-60)ttSil=ttNx=ttHush=0;const A=[...queue,...cust],T=lifeAct;if(ttCur&&(!(ttCur.c.sayT>0)||ttCur.c.say!=ttCur.s||!A.includes(ttCur.c)))ttCur=null;
-  let best=null;for(const c of A){if(!(c.sayT>0)){c.lv=0;continue}if(T&&T.sp==c&&c.say==T.tx||ttCur&&ttCur.c==c)continue;const lv=ttTapped()?2:c.lv||0;c.lv=0;
-    const alone=c.seat>=0&&lifeSit(c)&&!ttMate(c),ok=lv>1||!T&&!ttCur&&!lifeActQ.length&&(lv==1?clock>ttSil:alone&&clock>ttHush);
-    if(ok&&(!best||lv>best.lv))best={c,lv,s:c.say};else c.sayT=0}
-  if(best){for(const c of A)if(c!=best.c&&c.sayT>0&&!(T&&T.sp==c))c.sayT=0;ttCur=best;best.c.sayT=Math.max(best.c.sayT,ttDur(best.s))}
-  if(ttCur){ttSil=clock+2.6;ttHush=clock+11}else if(T){ttSil=clock+1.5;ttHush=clock+7;ttNx=clock+4.5}
-  /* 小宠物的气泡也让一让；她点的照说 */
-  if((T||ttCur)&&ptHall.st>time&&ptHall.say!=ttPet&&!ttTapped())ptHall.st=0;ttPet=ptHall.st>time?ptHall.say:''}
+/* 旁边还有谁的气泡正露着：好老公、汤包。看得见才算 */
+let ttHb=0;/* 看见他开口了，他端着菜走出画面也接着露，气泡靠边 */
+const ttHubW=()=>{if(!(time<whHt&&whHs))return null;const w=crew.find(w=>w.id=='a');if(!w)return null;if(kjSee(w.x,-16))ttHb=whHt;return ttHb==whHt?w:null},ttPetOn=()=>ptHall.st>time&&petOut()&&kjSee(ptHall.x,-4),ttSide=()=>S.phase=='open'&&!!(ttHubW()||ttPetOn());
+/* 店里每句话都从这儿过：同一刻只留一句，而且一开口就让人看完（ttDur）。ttCur 是聊天以外、正在台面上的那句；
+   只有她亲手点出来的（lv 2）能插队。别的来晚了：要紧的（lv≥1）记在 ttPd，等几秒轮到它；闲话就不说了 */
+let ttPd=null;const ttSee=c=>kjSee(c.x,-4)&&(c.st!='in'||c.seat<0||kjSee(seatX(c.seat),-4));/* 正往看不见的位子走的，不说 */const ttLate=(c,lv)=>{if(!ttPd||lv>=ttPd.lv)ttPd={c,s:c.say,lv,t:clock}};
+function ttGate(dt=0){if(clock<ttSil-60||clock<ttNx-60)ttSil=ttNx=ttHush=0;const A=[...queue,...cust],T=lifeAct;
+  /* 正在说的那位：上菜、付钱、走人都会来改他的话，先挡住 */
+  const keep=(c,s,t)=>{if(c.sayT>0&&c.lv>=2)return false;if(c.sayT>0&&c.say!=s&&c.lv>=1)ttLate(c,c.lv);c.say=s;c.sayT=Math.max(t,.05);c.lv=0;return true};
+  if(ttCur){const c=ttCur.c;ttCur.t-=dt;if(!A.includes(c))ttCur=null;else if(ttCur.t<=0){if(c.say==ttCur.s&&c.lv<2)c.sayT=0;ttCur=null}else if(!keep(c,ttCur.s,ttCur.t))ttCur=null}
+  if(T&&T.sp&&T.t>.3&&!ttCur&&A.includes(T.sp))keep(T.sp,T.tx,T.t-.3);
+  const side=ttSide();let best=null;for(const c of A){if(!(c.sayT>0)){c.lv=0;continue}const lv=c.lv||0;if(lv<2&&(T&&T.sp==c&&c.say==T.tx||ttCur&&ttCur.c==c))continue;c.lv=0;
+    const alone=c.seat>=0&&lifeSit(c)&&!ttMate(c),ok=lv>=2||!T&&!ttCur&&!side&&!lifeActQ.length&&ttSee(c)&&(lv>1||(lv==1?clock>ttSil:alone&&clock>ttHush));
+    if(ok&&(!best||lv>best.lv))best={c,lv,s:c.say};else{if(lv>=1)ttLate(c,lv);c.sayT=0}}
+  if(!best&&ttPd&&!T&&!ttCur&&!side&&clock>ttSil-1.6){const p=ttPd;ttPd=null;if(clock-p.t<7&&A.includes(p.c)&&p.c.st!='out'&&ttSee(p.c)){p.c.say=p.s;best=p}}
+  if(best){for(const c of A)if(c!=best.c&&c.sayT>0&&!(T&&T.sp==c))c.sayT=0;ttCur={c:best.c,s:best.s,t:ttDur(best.s)};best.c.sayT=ttCur.t}
+  if(ttCur){ttSil=clock+2.6;ttHush=clock+11}else if(T){ttSil=clock+1.5;ttHush=clock+7;ttNx=clock+4.5}else if(side)ttSil=Math.max(ttSil,clock+1.2);
+  /* 小宠物刚要开口时让一让；已经在说的让它说完；她点的照说 */
+  if((T||ttCur||ttHubW())&&ptHall.st>time&&ptHall.say!=ttPet&&!ttTapped())ptHall.st=0;ttPet=ptHall.st>time?ptHall.say:''}
 /* 该画谁的话：她点的、要紧的先说，不然就是正在聊的那位 */
 const ttShow=()=>{if(ttCur&&ttCur.c.sayT>0)return[ttCur.c];const T=lifeAct;return T&&T.sp&&T.sp.sayT>0&&cust.includes(T.sp)?[T.sp]:[]};
 const ttBusy=()=>!!lifeAct||!!ttCur||lifeActQ.length>0;
 /* 话没说完先别走，最多多坐十几秒 */
-const ttHold=(c,end)=>!!(lifeAct&&c.talk&&c.t<end+15);
+const ttHold=(c,end)=>!!(lifeAct&&c.talk&&(c.t<end+15||lifeAct.sp==c&&c.sayT>0)||ttCur&&ttCur.c==c);
 
 /* ===== 老街坊：八位一直守在老地方的人 =====
    每人站在星球上自己的地方，十五步的长线，一天办一步；每五步他的地方变一次样。走完以后，隔天还会托点小事。
