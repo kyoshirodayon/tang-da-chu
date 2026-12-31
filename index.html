@@ -2312,7 +2312,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .aw-fa{width:40px;height:40px;background-size:400% 200%;background-position:0 0}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='01-01 03:32';
+<script>const BUILD='01-01 03:42';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -18140,11 +18140,11 @@ function gcStage(cv,c,o,op={}){const R={ok:0,tilt(){},stop(){}},K={t:0,f:1,z:2,g
    （程序里还叫 gacha、gc，是因为最早做的是扭蛋；她看得到的地方都叫卡包）
    存档 S.gc：o {卡:几张}｜d {卡:哪天得的}｜nw {卡:1} 还没在卡册里看过｜n 一共拆过几张｜pr ph 常驻包多少次没出稀有、隐藏｜lp {系列:多少次} 限定包没出稀有｜pp 碎片｜tk 卡包券｜day,u,f 今天、今天花钱拆了几张、免费那次用了没｜rw {系列:1} 集齐的红包领过
    结果先记进存档再放动画，半路关掉也不会丢 */
-/* 规矩（用户 12-28 定）：500 一小包一张，一大包十张必有稀有；稀有重样给 10 个碎片，80 个碎片换一张稀有卡（12-31 用户嫌太便宜，原来 20，普通原来 5，隐藏款 200），限定的只有过节那几天能换；
+/* 规矩（用户 12-28 定）：500 一小包一张，一大包十张必有稀有；稀有重样给 10 个碎片，100 个碎片换一张稀有卡、500 个换隐藏款（01-01 用户定的数；最早是 20），限定的只有过节那几天能换；
    常驻包里是街坊日常＋星座（5%）、隐藏；限定包里那一套 9%。花钱拆不限次数（用户定）；过节时多卖一种限定包，里面只有街坊日常＋那一套限定，没有星座和隐藏。玩具节三种限定包一起卖
    我补的：普通重样给 1 个，15 个碎片换一张普通的。两种包各记各的“再几包必有稀有”。“节日”那套是过节填格子送的，拆不到
    哪天过节、节日叫什么问 jr.js 的 jrNow、jrNext，没有那个文件就只卖常驻包 */
-const GCP=500,GCTN=10,GCRT=.09,GCRS=.05,/* 扑克包：54 张自成一包，一直有卖。48 张 10%，六张隐藏款（大小王、四张 A）0.8% */GCRP=.1,GCEX={p:80,n:15,z:80,h:200,f:80,g:80,t:80},GCDP={p:10,n:1,f:10,z:10,g:10,t:10,h:10,j:0},GCB={r:10,h:100},GCL={eg:['f'],ki:['f','g','t'],ha:['t'],xm:['g'],ny:['f'],me:['f','g','t'],fo:['t'],fl:['g']},GCLW={f:'春天和夏天过节的那几天',t:'秋天和夏天过节的那几天',g:'冬天和夏天过节的那几天'},GCJW=['彩蛋节','玩具节','南瓜夜','铃雪节','星河节','小船节','月兔节','烟火节'],GCPK={n:'街坊卡包',p:'扑克卡包',f:'花精灵卡包',g:'彩窗卡包',t:'塔罗卡包'};
+const GCP=500,GCTN=10,GCRT=.09,GCRS=.05,/* 扑克包：54 张自成一包，一直有卖。48 张 10%，六张隐藏款（大小王、四张 A）0.8% */GCRP=.1,GCEX={p:100,n:15,z:100,h:500,f:100,g:100,t:100},GCDP={p:10,n:1,f:10,z:10,g:10,t:10,h:10,j:0},GCB={r:10,h:100},GCL={eg:['f'],ki:['f','g','t'],ha:['t'],xm:['g'],ny:['f'],me:['f','g','t'],fo:['t'],fl:['g']},GCLW={f:'春天和夏天过节的那几天',t:'秋天和夏天过节的那几天',g:'冬天和夏天过节的那几天'},GCJW=['彩蛋节','玩具节','南瓜夜','铃雪节','星河节','小船节','月兔节','烟火节'],GCPK={n:'街坊卡包',p:'扑克卡包',f:'花精灵卡包',g:'彩窗卡包',t:'塔罗卡包'};
 const gcFs=()=>{const j=typeof jrNow=='function'?jrNow():null,s=j&&j.e&&GCL[j.e.id];return s?{s,n:j.e.n,left:j.left}:null},gcNf=()=>{const j=typeof jrNext=='function'?jrNext():null,s=j&&j.e&&GCL[j.e.id];return s?{s,n:j.e.n,d:j.d}:null},gcLim=s=>!!GCLW[s],gcOn=s=>s!='j'&&(!gcLim(s)||!!(gcFs()&&gcFs().s.includes(s))),gcPks=()=>['n','p',...(gcFs()?gcFs().s:[])];
 /* 这一张要多少碎片：隐藏款（含扑克的六张）最贵 */const gcPx=c=>gcOn(c.s)?gcHd(c)?GCEX.h:GCEX[c.s]||0:0;
 let gcPk='n';const gcPkN=()=>gcPks().includes(gcPk)?gcPk:gcPk='n';
