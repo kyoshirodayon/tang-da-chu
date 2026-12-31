@@ -2312,7 +2312,7 @@ gw-g{width:16%;height:17%;translate:-50% -50%;background:50%/contain no-repeat;o
 .aw-fa{width:40px;height:40px;background-size:400% 200%;background-position:0 0}
 </style></head><body>
 <div id="probe"></div><div id="edge"></div><div id="app"><div id="box"><canvas id="bg"></canvas><div id="tint"></div><canvas id="fg"></canvas><div id="ui"></div></div></div>
-<script>const BUILD='01-01 03:11';
+<script>const BUILD='01-01 03:16';
 /* ===== 美术：全部用代码绘制，启动时预渲染成贴图缓存 ===== */
 const OL='#7a5240';                       // 统一的暖棕描边
 let DPR=2;
@@ -8012,7 +8012,9 @@ const BSAME=['跟{n}一样，来两份{d}！','{n}吃什么我就吃什么。','
 /* ----- 画：合照、花饰、烛光、左上角的小牌 ----- */
 function bdPhoto(k,x,y){const[a,b]=k.split('|');X.save();X.translate(x,y);X.rotate(Math.sin(time*1.1+x)*.03);X.strokeStyle='#7a5240';X.lineWidth=1.4;X.beginPath();X.moveTo(0,-7);X.lineTo(0,0);X.stroke();X.fillStyle='#7a5240';rr(-16,0,32,30,3);X.fillStyle='#fffaf0';rr(-14.5,1.5,29,27,2);X.beginPath();X.rect(-12,4,24,19);X.clip();X.fillStyle='#f6dfb6';X.fillRect(-12,4,24,19);for(const[id,q]of[[a,-5.5],[b,5.5]]){const s=figure(PID[id],'st').s,z=.36;X.drawImage(s,q-s.w*z/2,5,s.w*z,s.h*z)}X.restore()}
 function bdBack(){if(!S.bond||mode!='play')return;const B=bdS();/* 大厅里不挂结婚照（12-29 用户定）：都在照片墙（wall.js），从“客人”页进 */wdHall()}
-function bdFront(){if(!S.bond||S.phase!='open')return;const B=S.bond;for(const[k,x,y]of bdOn()){const g=B.td.g[k];if(!g||x.seat<0)continue;const tx=x.seat>>1==y.seat>>1?tabX(x.seat>>1):x.x;if(g=='candle'){const f=1+Math.sin(time*11)*.12;X.fillStyle='#ffe3a044';X.beginPath();X.arc(tx,126,30*f,0,7);X.fill();X.fillStyle='#fffaf0';rr(tx-2.5,128,5,12,1.5);X.fillStyle='#f0a050';X.beginPath();X.ellipse(tx,124,2.6,4.4*f,0,0,7);X.fill()}else if(g=='song'){for(let i=0;i<3;i++){const u=(time*.4+i/3)%1;X.globalAlpha=1-u;txt('♪',tx-24+i*24,110-u*44,16,'#a8718f','c','#fff')}X.globalAlpha=1}else if(g=='tea')im(steamS(),tx-8,108+Math.sin(time*3)*2,16,22)}}
+/* 蜡烛、热气、音符都放在桌子正中。两位分坐两桌时，两张桌子各放一份；同一张桌子同一样只画一次。别用客人的 x，会画到人身上 */
+function bdFront(){if(!S.bond||S.phase!='open')return;const B=S.bond,D=new Set();for(const[k,x,y]of bdOn()){const g=B.td.g[k];if(!g)continue;for(const c of[x,y]){if(!(c.seat>=0))continue;const i=c.seat>>1;if(D.has(g+i))continue;D.add(g+i);bdProp(g,tabX(i))}}}
+function bdProp(g,tx){if(g=='candle'){const f=1+Math.sin(time*11)*.12;X.fillStyle='#ffe3a044';X.beginPath();X.arc(tx,126,30*f,0,7);X.fill();X.fillStyle='#fffaf0';rr(tx-2.5,128,5,12,1.5);X.fillStyle='#f0a050';X.beginPath();X.ellipse(tx,124,2.6,4.4*f,0,0,7);X.fill()}else if(g=='song'){for(let i=0;i<3;i++){const u=(time*.4+i/3)%1;X.globalAlpha=1-u;txt('♪',tx-24+i*24,110-u*44,16,'#a8718f','c','#fff')}X.globalAlpha=1}else if(g=='tea')im(steamS(),tx-8,108+Math.sin(time*3)*2,16,22)}
 function bdChips(){if(mode!='play'||!HZ.rect)return;const B=bdS(),r=HZ.rect,A=wdChips(),on=S.phase=='open';if(on)for(const k in B.r)if(B.r[k].rd&&A.length<2)A.push([bdLv(k)==4?'婚礼开始啦':'他们有话想说',k,1]);if(on&&!B.auto)for(const[k]of bdOn())if(!B.td.g[k]&&bdLv(k)<5&&A.length<2&&!B.r[k].rd)A.push(['加点心意',k,0]);
   /* 一次只亮一张，放在大厅左下角的地板上，不挡话也不挡点菜 */A.slice(0,1).forEach(([t,k,h,go])=>{const[a,b]=k.split('|'),z=`${t}　${bdN(a)}和${bdN(b)}`.slice(0,20),w=Math.min(r.w-90,z.length*12.6+44),x=r.x+6,y=r.y+r.h-33-(HW()>kjHalf()*2+30?16:0);tap(x,y,w,29,()=>{pan(x,y,w,29,h?'#e5806a':'#fff6e3',14,2.2);X.save();X.translate(x+17,y+15);X.scale(.8,.8);{const q=h?1+Math.sin(time*6)*.12:1;imc(heartS(),0,0,q)}X.restore();txt(z,x+31,y+15.5,12.6,h?'#fff':'#c05a48','l')},()=>go?go():h?ACT.bdsee(k):bdOpen('bondg',k));hit(x,y-8,w,45,()=>go?go():h?ACT.bdsee(k):bdOpen('bondg',k))})}
 {const H0=hallBody,D=drawWindow;let er=0;const sf=f=>{if(er<3)try{f()}catch(e){er++;console.error('bond draw',e)}};hallBody=function(){sf(bdBack);H0();sf(bdFront)};drawWindow=function(){D();sf(bdChips)}}
